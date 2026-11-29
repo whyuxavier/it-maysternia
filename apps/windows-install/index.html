@@ -486,6 +486,37 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 .bbs .f{border-top:2px solid #0000a8;padding:6px 20px;font-size:24px;line-height:26px}
 .txt2{position:absolute;inset:0;background:#000;color:#bdbdbd;font:28px/1.25 VT323,ui-monospace,Consolas,monospace;padding:30px 36px;white-space:pre-wrap}
 
+/* ===== пропорційне робоче місце v2 ===== */
+.station{position:relative;width:calc(var(--M,600px) + var(--g,18px) + var(--T,160px) + var(--pad,30px)*2);max-width:100%;padding:0 var(--pad,30px) calc(var(--M,600px)*.02);margin:0 auto}
+.station::before{content:"";position:absolute;left:0;right:0;top:var(--deskY,70%);bottom:0;border-radius:22px;background:linear-gradient(#f3eee6,#e4ddd1 40%,#d9d1c3);box-shadow:0 6px 0 rgba(60,56,72,.12),inset 0 2px 0 rgba(255,255,255,.7)}
+.station>*{position:relative}
+.pcrow{align-items:flex-end;justify-content:space-between;width:100%;gap:var(--g)}
+.neck{width:10%;height:calc(var(--M)*.055);background:linear-gradient(90deg,#1f1f25,#4a4a53 50%,#1f1f25)}
+.base{width:34%;height:calc(var(--M)*.016 + 4px);margin:0 auto;border-radius:6px 6px 12px 12px;background:linear-gradient(#45454f,#1d1d23);box-shadow:0 6px 10px rgba(40,30,60,.25)}
+.tower{width:var(--T);border-radius:calc(var(--T)*.06)}
+.pwr{width:30%;top:8%}
+.tports{top:23%;width:62%;gap:calc(var(--T)*.13)}
+.slot{height:calc(var(--T)*.085);border-radius:3px;transition:box-shadow .15s}
+.slot.over{box-shadow:inset 0 0 0 2px #3a3a44,0 0 0 3px #7cc0ff,0 0 14px rgba(124,192,255,.7)}
+.slot .fl{left:-7%;right:-7%;top:-38%;bottom:-38%;font-size:calc(var(--T)*.052);border-radius:5px;cursor:grab;touch-action:none}
+.jacks{top:43%}
+.jacks i{width:calc(var(--T)*.07);height:calc(var(--T)*.07)}
+.tlabel{font-size:calc(var(--T)*.055)}
+.deskwrap{position:relative;width:100%;height:var(--dh,150px);perspective:calc(var(--M)*1.4);perspective-origin:50% -60%;margin-top:calc(var(--M)*.012)}
+.plane{position:absolute;left:0;right:0;bottom:0;height:var(--ph,200px);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);transform:rotateX(38deg);transform-origin:50% 100%;transform-style:preserve-3d;padding-right:calc(var(--T) + var(--g))}
+.dflashes{width:calc(var(--u)*4);display:flex;flex-direction:column;gap:calc(var(--u)*1);align-items:center;flex:none}
+.dflash{width:100%;transform:rotate(-10deg);touch-action:none;cursor:grab}
+.dflash.p{transform:rotate(7deg)}
+.dflash.gone{visibility:hidden}
+.kb{width:calc(var(--u)*18.95);height:calc(var(--u)*6.95)}
+.mouse{width:calc(var(--u)*3.3);height:calc(var(--u)*5.6);border-radius:48% 48% 46% 46%/42% 42% 58% 58%;background:radial-gradient(ellipse at 40% 30%,#4a4a54,#24242b 70%);box-shadow:0 10px 14px rgba(40,30,60,.32),inset 0 -6px 10px rgba(0,0,0,.25)}
+.mouse::before{top:5%;height:32%;width:2px;background:#121216}
+.mouse::after{content:"";position:absolute;left:50%;top:14%;width:calc(var(--u)*.38);height:calc(var(--u)*.8);margin-left:calc(var(--u)*-.19);border-radius:6px;background:#15151a}
+.fghost{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-50%) rotate(-8deg);filter:drop-shadow(0 10px 10px rgba(40,30,60,.35))}
+.fghost svg{width:100%;display:block}
+body.dragging,body.dragging *{cursor:grabbing!important}
+@media (max-width:899px){.station{width:100%;padding:0}.station::before{display:none}.deskwrap{display:none}.pcrow{justify-content:center}}
+
 </style>
 </head>
 <body>
@@ -513,14 +544,16 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 
 <main class="app">
  <section class="rig" id="rig">
-  <div class="pcrow">
-   <div class="monitor" id="monitor">
-    <div class="bezel" id="bezel"><div class="screen" id="screen"><div id="sim"></div></div><div class="chin"><span class="brand">VIEWLINE</span><i class="led" id="monLed"></i></div></div>
-    <div class="neck"></div>
+  <div class="station" id="station">
+   <div class="pcrow">
+    <div class="monitor" id="monitor">
+     <div class="bezel" id="bezel"><div class="screen" id="screen"><div id="sim"></div></div><div class="chin"><span class="brand">VIEWLINE</span><i class="led" id="monLed"></i></div></div>
+     <div class="neck"></div><div class="base"></div>
+    </div>
+    <div class="tower" id="tower"></div>
    </div>
-   <div class="tower" id="tower"></div>
+   <div class="deskwrap" id="deskwrap"><div class="plane"><div class="dflashes" id="dflash"></div><div class="kb" id="kb"></div><div class="mouse"></div></div></div>
   </div>
-  <div class="deskrow" id="deskrow"><div id="dflash" class="dfslot"></div><div class="kb" id="kb"></div><div class="mouse"></div></div>
   <div class="desk" id="desk"></div>
  </section>
  <aside class="side" id="side"></aside>
@@ -614,7 +647,7 @@ function clearT(){timers.forEach(clearTimeout);timers=[]}
 function newGame(mode){
  clearT();
  const m=makeMission(mode==='exam');
- S={mode,m,pc:'A',scr:'a-desk',flash:'hand',dl:false,mlist:false,drive:null,usbRadio:'usb',m2rec:true,projLost:false,written:false,
+ S={mode,m,pc:'A',scr:'a-desk',flash:'hand',kPort:0,pflash:'desk',pPort:1,mlistE:false,dl:false,mlist:false,drive:null,usbRadio:'usb',m2rec:true,projLost:false,written:false,
   bOn:false,tpm:m.tpm,sb:m.sb,csm:m.csm,fast:true,wol:false,installed:false,instDisk:null,edition:null,compatFailed:false,
   s1lang:true,s3opt:'inst',s3ok:false,ed:null,part:'d0u',parts:{p1:1,p2:1,p3:1,p4:1},dataLost:false,smodal:null,
   layout2:null,wsel:null,wstage:'list',net:false,pcName:'',setupType:null,priv:Object.fromEntries(PRIV.map(p=>[p[0],true])),
@@ -715,19 +748,19 @@ function startMenu(){
 }
 function exRows(f){return `<div class="ex-hd"><span>Ім’я</span><span>Дата змінення</span><span>Тип</span><span>Розмір</span></div>${f.map(x=>`<div class="ex-row" ${x[4]?`data-a="${x[4]}"`:''}><span class="nm">${x[1].startsWith('Папка')?IC.fsmall:x[5]||IC.file}${x[0]}</span><span>${x[2]||new Date().toLocaleDateString('uk-UA')+' '+clock()}</span><span>${x[1]}</span><span>${x[3]||''}</span></div>`).join('')}`}
 function explorer(){
- const D=S.flash==='A';if(S.exp==='D'&&!D)S.exp='pc';const p=S.exp;
+ const D=S.flash==='A';if((S.exp==='D'&&!D)||(S.exp==='E'&&S.pflash!=='A'))S.exp='pc';const p=S.exp;
  const nm={dl:'Завантаження',pc:'Цей ПК',D:'KINGSTON (D:)',E:S.projLost?'SanDisk (E:)':'ПРОЄКТИ (E:)'};
  let main='',n=0;const empty='<div class="ex-empty">Ця папка порожня.</div>';
  if(p==='dl'){const f=S.dl?[['mediacreationtool.exe','Застосунок',null,'12 615 КБ','runMct',IC.mct.replace('<svg','<svg width="16" height="16"')]]:[];main=f.length?exRows(f):empty;n=f.length}
  else if(p==='pc'){const dr=[['C','Локальний диск (C:)','301 ГБ вільно з 476 ГБ',.37,IC.drive]];
   if(D)dr.push(['D','KINGSTON (D:)',S.written?'7,1 ГБ вільно з 14,4 ГБ':'14,3 ГБ вільно з 14,4 ГБ',S.written?.51:.01,IC.usbD('#3b7be0')]);
-  dr.push(['E',nm.E,S.projLost?'28,5 ГБ вільно з 28,6 ГБ':'19,2 ГБ вільно з 28,6 ГБ',S.projLost?.01:.33,IC.usbD('#d94e47')]);
+  if(S.pflash==='A')dr.push(['E',nm.E,S.projLost?'28,5 ГБ вільно з 28,6 ГБ':'19,2 ГБ вільно з 28,6 ГБ',S.projLost?.01:.33,IC.usbD('#d94e47')]);
   main=`<div class="ex-sec">Пристрої та диски</div><div class="ex-drives">${dr.map(d=>`<div class="ex-drv" ${d[0]!=='C'?`data-a="openExp" data-v="${d[0]}"`:''}>${d[4]}<div><div>${d[1]}</div><div class="ub"><b style="width:${d[3]*100}%"></b></div><small>${d[2]}</small></div></div>`).join('')}</div>`;n=dr.length}
  else if(p==='D'){const f=S.written?[['boot','Папка файлів'],['efi','Папка файлів'],['sources','Папка файлів'],['support','Папка файлів'],['autorun.inf','Відомості про встановлення',null,'1 КБ'],['setup.exe','Застосунок',null,'97 КБ']]:[];main=f.length?exRows(f):empty;n=f.length}
  else if(p==='E'){const f=S.projLost?[]:[['Гра_Коваленко.sb3','Файл SB3','14.11.2026 10:42','2 310 КБ'],['Лабіринт_Ткаченко.py','Файл Python','18.11.2026 12:05','4 КБ'],['Презентація_Бондар.pptx','Презентація','20.11.2026 09:17','5 870 КБ'],['Сайт_Мельник.html','Документ HTML','21.11.2026 13:30','12 КБ']];main=f.length?exRows(f):empty;n=f.length}
  const nav=[['dl','Головна',IC.fsmall],['dl','Робочий стіл',IC.fsmall],['dl','Завантаження',IC.fsmall],['dl','Документи',IC.fsmall],['hr'],['pc','Цей ПК',IC.drive.replace('width="44" height="44"','width="16" height="16"')]];
  if(D)nav.push(['D','KINGSTON (D:)',IC.usbD('#3b7be0').replace('width="44" height="44"','width="16" height="16"'),1]);
- nav.push(['E',nm.E,IC.usbD('#d94e47').replace('width="44" height="44"','width="16" height="16"'),1]);
+ if(S.pflash==='A')nav.push(['E',nm.E,IC.usbD('#d94e47').replace('width="44" height="44"','width="16" height="16"'),1]);
  return `<div class="win ex" style="left:160px;top:44px;width:960px;height:580px"><div class="tstrip"><div class="btab">${IC.fsmall}<span>${nm[p]}</span><span class="bx" data-a="closeExp">${SV.x}</span></div><span class="tplus">+</span><div class="sp"></div>${caps('closeExp')}</div>
  <div class="ex-tool">${IC.nav}<div class="crumb">${IC.fsmall}${p==='pc'?'Цей ПК':p==='dl'?'Цей ПК  ›  Завантаження':'Цей ПК  ›  '+nm[p]}</div><div class="exs">${IC.search.replace('<svg','<svg width="14" height="14"')}Пошук: ${nm[p]}</div></div>
  <div class="ex-cmd"><span>＋ Створити</span><i></i><span>Вирізати</span><span>Копіювати</span><span>Вставити</span><i></i><span>Сортувати</span><span>Переглянути</span><span>•••</span></div>
@@ -801,7 +834,7 @@ const SC={
   if(!S.mlist)return['Онови список','Програма ще не бачить нову флешку — натисни «Оновити список дисків».','[data-a="m4refresh"]'];
   if(S.drive!=='D')return['Обери правильну флешку','Обери D: KINGSTON. Флешка «ПРОЄКТИ» — з роботами учнів, її не чіпаємо!','[data-v="D"]','Програма зітре ВСЕ на вибраній флешці. Завжди звіряй назву й обсяг.'];
   return['Починай запис','Флешку D: обрано — натисни «Далі».','[data-a="m4next"]'];},
- r:()=>{const drives=[S.flash==='A'&&S.mlist?['D','D: (KINGSTON)','14,4 ГБ']:null,['E',S.projLost?'E: (SanDisk)':'E: ПРОЄКТИ (SanDisk)','28,6 ГБ']].filter(Boolean);
+ r:()=>{const drives=[S.flash==='A'&&S.mlist?['D','D: (KINGSTON)','14,4 ГБ']:null,S.pflash==='A'&&S.mlistE&&['E',S.projLost?'E: (SanDisk)':'E: ПРОЄКТИ (SanDisk)','28,6 ГБ']].filter(Boolean);
   return desktopA(mctWin('Виберіть USB-накопичувач флеш-пам’яті',`<p style="font-size:14px;margin:0 0 12px">Усі файли на цьому USB-накопичувачі флеш-пам’яті буде видалено.</p><div style="font-size:14px;margin-bottom:6px">Знімні диски</div>
   <div class="list">${drives.map(d=>`<div class="li ${S.drive===d[0]?'on':''}" data-a="drive" data-v="${d[0]}"><span style="flex:1">${d[1]}</span><span>${d[2]}</span></div>`).join('')}</div>
   <div style="margin-top:12px"><a class="wl" data-a="m4refresh">Оновити список дисків</a></div>`,
@@ -1005,20 +1038,6 @@ function powerB(){
  if(S.scr==='inst'){clearT();S.bOn=false;S.scr='b-off';render();oops('Інсталяцію перервано!','Ти вимкнув ПК посеред інсталяції — система не встановилася, усе доведеться починати знову з меню завантаження. Під час інсталяції ПК вимикати не можна!',2);return}
  clearT();S.bOn=false;S.scr='b-off';render();
 }
-function flashBtn(){
- sfx.click();
- if(S.pc==='A'){
-  if(S.flash==='A'){
-   if(S.writing){clearT();S.writing=false;S.flash='hand';S.mlist=false;S.drive=null;S.scr='m4';render();oops('Флешку вийнято під час запису','Запис обірвався, і флешка тепер пошкоджена — запис доведеться почати знову. Не виймай флешку, доки програма не скаже «готово».',2);return}
-   S.flash='hand';S.mlist=S.mlist&&false;if(S.drive==='D')S.drive=null;
-   if(S.aOff){toB();return}
-   render();return}
-  S.flash='A';S.toastW=['USB-накопичувач (D:)','Виберіть, що робити зі знімними дисками.'];later(()=>{S.toastW=null;if(S.scr[0]==='a'||S.scr[0]==='m')render()},3500);render();return;
- }
- if(S.flash==='B'){S.flash='hand';toast('Флешку вийнято');render();return}
- S.flash='B';toast('Флешку вставлено в новий ПК');render();
-}
-
 function toB(){S.pc='B';S.bOn=false;clearT();S.scr='b-off';render();toast('Флешка в руці. Тепер — новий ПК кабінету')}
 function powerA(){if(S.pc!=='A')return;sfx.click();if(S.aOff){S.aOff=false;go('a-desk');return}if(S.scr==='a-shut')return;A.shutdown()}
 /* ---------- дії ---------- */
@@ -1049,8 +1068,8 @@ const A={
  m2rec(){S.m2rec=!S.m2rec;render()},
  m2next(){sfx.click();go('m3')},
  m3r(x){S.usbRadio=x;render()},
- m3next(){sfx.click();if(S.usbRadio==='iso'){oops('Флешка залишилася порожньою','Ти зберіг ISO-файл, а флешка так і не стала завантажувальною. Для нашого завдання треба «USB-накопичувач флеш-пам’яті».',1,()=>{S.usbRadio='usb';render()});return}S.mlist=false;go('m4')},
- m4refresh(){sfx.click();S.mlist=S.flash==='A';render();if(S.flash!=='A')toast('Нових USB-накопичувачів не знайдено')},
+ m3next(){sfx.click();if(S.usbRadio==='iso'){oops('Флешка залишилася порожньою','Ти зберіг ISO-файл, а флешка так і не стала завантажувальною. Для нашого завдання треба «USB-накопичувач флеш-пам’яті».',1,()=>{S.usbRadio='usb';render()});return}S.mlist=false;S.mlistE=false;go('m4')},
+ m4refresh(){sfx.click();S.mlist=S.flash==='A';S.mlistE=S.pflash==='A';render();if(S.flash!=='A'&&S.pflash!=='A')toast('Нових USB-накопичувачів не знайдено')},
  drive(x){S.drive=x;render()},
  m4next(){if(!S.drive)return;sfx.click();
   if(S.drive==='E'){if(S.projLost){info('Ця флешка вже стерта','Для запису використовуємо флешку KINGSTON з наряду.');return}
@@ -1145,16 +1164,18 @@ function render(){
  const t=curTask();
  if(t&&t[2]&&(S.mode==='learn'||S.hinted[S.scr])){document.querySelectorAll(t[2]).forEach(el=>el.classList.add('hl'))}
 }
-const FLASH_SVG=`<svg viewBox="0 0 124 44"><rect x="0" y="12" width="28" height="20" rx="2" fill="#cfd2da"/><rect x="0" y="12" width="28" height="4" fill="#e6e8ee"/><rect x="7" y="18" width="5" height="4" fill="#6b6f7a"/><rect x="16" y="18" width="5" height="4" fill="#6b6f7a"/><rect x="26" y="4" width="94" height="36" rx="9" fill="#2f6fd6"/><rect x="26" y="4" width="94" height="13" rx="9" fill="#5a92ea" opacity=".55"/><text x="70" y="27.5" font-family="Nunito,sans-serif" font-weight="800" font-size="12.5" fill="#fff" text-anchor="middle">KINGSTON</text><rect x="104" y="17" width="10" height="10" rx="5" fill="none" stroke="#1d4fa8" stroke-width="3"/></svg>`;
+const FLASH_SVG=(c1,c2,label,tape)=>`<svg viewBox="0 0 124 44"><rect x="0" y="12" width="28" height="20" rx="2" fill="#cfd2da"/><rect x="0" y="12" width="28" height="4" fill="#e6e8ee"/><rect x="7" y="18" width="5" height="4" fill="#6b6f7a"/><rect x="16" y="18" width="5" height="4" fill="#6b6f7a"/><rect x="26" y="4" width="94" height="36" rx="9" fill="${c1}"/><rect x="26" y="4" width="94" height="13" rx="9" fill="#fff" opacity=".22"/>${tape?`<rect x="31" y="11" width="74" height="22" rx="2" fill="#fbf6e6" transform="rotate(-3 68 22)"/><text x="68" y="23" font-family="Nunito,sans-serif" font-weight="800" font-size="10.5" fill="#2f2a4a" text-anchor="middle" dominant-baseline="central" transform="rotate(-3 69 22)">${label}</text>`:`<text x="70" y="23" font-family="Nunito,sans-serif" font-weight="800" font-size="12.5" fill="#fff" text-anchor="middle" dominant-baseline="central">${label}</text>`}<rect x="104" y="17" width="10" height="10" rx="5" fill="none" stroke="${c2}" stroke-width="3"/></svg>`;
+const FK=FLASH_SVG('#2f6fd6','#1d4fa8','KINGSTON'),FP=()=>FLASH_SVG('#d9463d','#9e2a24',S.projLost?'SanDisk':'ПРОЄКТИ 9-Б',!S.projLost);
+function slotOf(i){if(S.pc==='A'){if(S.flash==='A'&&S.kPort===i)return'k';if(S.pflash==='A'&&S.pPort===i)return'p'}else if(S.flash==='B'&&S.kPort===i)return'k';return null}
 function towerHTML(){
- const A=S.pc==='A',on=A?!S.aOff:S.bOn,p1=A?S.flash==='A':S.flash==='B';
- return `<div class="tw-face"></div><button class="pwr ${on?'on':''}" data-dev="${A?'powerA':'power'}" aria-label="Кнопка живлення" title="Кнопка живлення">${'<svg viewBox="0 0 24 24"><path d="M12 3v8M7 6.3a7.5 7.5 0 1 0 10 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>'}</button>
- <div class="tports"><div class="slot" data-dev="flash" title="${p1?'Вийняти флешку KINGSTON':'USB-порт'}">${p1?'<span class="fl k">KINGSTON</span>':''}</div><div class="slot" ${A?'data-dev="proj" title="Флешка ПРОЄКТИ 9-Б"':''}>${A?`<span class="fl p">${S.projLost?'SanDisk':'ПРОЄКТИ'}</span>`:''}</div></div>
- <div class="jacks"><i></i><i></i></div><div class="vents"></div><div class="tlabel">${A?'OFFICE':v().n}</div>`;
+ const A=S.pc==='A',on=A?!S.aOff:S.bOn;
+ const slot=i=>{const f=slotOf(i);return `<div class="slot" data-dev="slot" data-port="${i}" title="USB-порт">${f==='k'?'<span class="fl k" data-drag="k" data-dev="flash" title="Флешка KINGSTON — перетягни, щоб вийняти">KINGSTON</span>':f==='p'?`<span class="fl p" data-drag="p" data-dev="proj" title="Флешка ПРОЄКТИ 9-Б">${S.projLost?'SanDisk':'ПРОЄКТИ'}</span>`:''}</div>`};
+ return `<div class="tw-face"></div><button class="pwr ${on?'on':''}" data-dev="${A?'powerA':'power'}" aria-label="Кнопка живлення" title="Кнопка живлення"><svg viewBox="0 0 24 24"><path d="M12 3v8M7 6.3a7.5 7.5 0 1 0 10 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></button>
+ <div class="tports">${slot(0)}${slot(1)}</div><div class="jacks"><i></i><i></i></div><div class="vents"></div><div class="tlabel">${A?'OFFICE':v().n}</div>`;
 }
 function buildKb(){
- const u=1,K=[],add=(x,y,w,l,k,c)=>K.push({x,y,w:w||1,l,k,c});
- add(0,0,1,'Esc','Esc');['F1','F2','F3','F4'].forEach((f,i)=>add(2+i,0,1,f,f));['F5','F6','F7','F8'].forEach((f,i)=>add(6.5+i,0,1,f,f));['F9','F10','F11','F12'].forEach((f,i)=>add(11+i,0,1,f,f===`F11`?null:f));
+ const K=[],add=(x,y,w,l,k,c)=>K.push({x,y,w:w||1,l,k,c});
+ add(0,0,1,'Esc','Esc');['F1','F2','F3','F4'].forEach((f,i)=>add(2+i,0,1,f,f));['F5','F6','F7','F8'].forEach((f,i)=>add(6.5+i,0,1,f,f));['F9','F10','F11','F12'].forEach((f,i)=>add(11+i,0,1,f,f==='F11'?null:f));
  ['PrtSc','ScrLk','Pause'].forEach((f,i)=>add(15.25+i,0,1,f));
  '`1234567890-='.split('').forEach((c,i)=>add(i,1.25,1,c));add(13,1.25,2,'Backspace');['Ins','Home','PgUp'].forEach((f,i)=>add(15.25+i,1.25,1,f));
  const cy='ЙЦУКЕНГШЩЗХЇФІВАПРОЛДЖЄЯЧСМИТЬБЮ';let ci=0;
@@ -1163,18 +1184,19 @@ function buildKb(){
  add(0,4.25,2.25,'Shift');'ZXCVBNM,./'.split('').forEach((c,i)=>add(2.25+i,4.25,1,c,null,i<9?cy[ci++]:null));add(12.25,4.25,2.75,'Shift');add(16.25,4.25,1,'↑','Up');
  [['Ctrl',1.25],['Win',1.25],['Alt',1.25],['',6.25],['Alt',1.25],['Win',1.25],['Menu',1.25],['Ctrl',1.25]].reduce((x,[l,w])=>{add(x,5.25,w,l);return x+w},0);
  add(15.25,5.25,1,'←','Left');add(16.25,5.25,1,'↓','Down');add(17.25,5.25,1,'→','Right');
- $('#kb').innerHTML=K.map(q=>`<button class="kk" tabindex="-1" ${q.k?`data-k="${q.k}"`:''} style="left:calc(var(--u)*${q.x+.35} + 1px);top:calc(var(--u)*${q.y+.35} + 1px);width:calc(var(--u)*${q.w} - 3px);height:calc(var(--u) - 3px)">${esc(q.l)}${q.c&&/[A-Z]/.test(q.l)||q.c&&q.c?`<small>${q.c}</small>`:''}</button>`).join('');
+ $('#kb').innerHTML=K.map(q=>`<button class="kk" tabindex="-1" ${q.k?`data-k="${q.k}"`:''} style="left:calc(var(--u)*${q.x+.35} + 1px);top:calc(var(--u)*${q.y+.35} + 1px);width:calc(var(--u)*${q.w} - 3px);height:calc(var(--u) - 3px)">${esc(q.l)}${q.c?`<small>${q.c}</small>`:''}</button>`).join('');
 }
 function renderDesk(){
  $('#tower').innerHTML=towerHTML();
  {const on=S.pc==='A'?!S.aOff:S.bOn;$('#monLed').classList.toggle('on',on);$('#monLed').classList.toggle('sb',!on)}
- $('#dflash').innerHTML=S.flash==='hand'?`<button class="dflash" data-dev="flash" title="Флешка KINGSTON — вставити в системний блок" aria-label="Флешка KINGSTON">${FLASH_SVG}</button>`:'';
+ const kd=S.flash==='hand',pd=S.pc==='A'&&S.pflash==='desk';
+ $('#dflash').innerHTML=`<button class="dflash ${kd?'':'gone'}" data-drag="k" data-dev="flash" title="Флешка KINGSTON — перетягни до USB-порту" aria-label="Флешка KINGSTON">${FK}</button><button class="dflash p ${pd?'':'gone'}" data-drag="p" data-dev="proj" title="Флешка ПРОЄКТИ 9-Б" aria-label="Флешка ПРОЄКТИ 9-Б">${FP()}</button>`;
  const keys=['Esc','F1','F2','F8','F9','F10','F12','Del','Left','Up','Down','Right','Enter'],kl={Left:'←',Up:'↑',Down:'↓',Right:'→'};
  let h='';
  if(S.pc==='A'){
   h+=`<span class="pclabel">Робочий ПК · з інтернетом</span>`;
-  h+=`<button class="port ${S.flash==='A'?'on':''}" data-dev="flash"><svg class="ic"><use href="#ic-usb"/></svg>${S.flash==='A'?'Вийняти флешку KINGSTON':'Вставити флешку KINGSTON'}</button>`;
-  h+=`<button class="port fixed" data-dev="proj"><svg class="ic"><use href="#ic-usb"/></svg>${S.projLost?'SanDisk (порожня)':'ПРОЄКТИ 9-Б'}</button>`;
+  h+=`<button class="port ${S.flash==='A'?'on':''}" data-dev="flash"><svg class="ic"><use href="#ic-usb"/></svg>${S.flash==='A'?'Вийняти KINGSTON':'Вставити KINGSTON'}</button>`;
+  h+=`<button class="port ${S.pflash==='A'?'on':''}" data-dev="proj"><svg class="ic"><use href="#ic-usb"/></svg>${S.pflash==='A'?'Вийняти':'Вставити'} ${S.projLost?'SanDisk':'ПРОЄКТИ 9-Б'}</button>`;
   h+=`<button class="port pw ${S.aOff?'':'on'}" data-dev="powerA"><svg class="ic"><use href="#ic-power"/></svg>${S.aOff?'Увімкнути':'Живлення'}</button>`;
  }else{
   h+=`<span class="pclabel">Новий ПК · кабінет ${S.m.room}</span>`;
@@ -1184,6 +1206,59 @@ function renderDesk(){
  h+=`<div class="keys">${keys.map(k=>`<button class="key" data-k="${k}">${kl[k]||k}</button>`).join('')}</div>`;
  $('#desk').innerHTML=h;
 }
+/* ---------- флешки: вставити / вийняти ---------- */
+const freePort=()=>[0,1].find(i=>!slotOf(i));
+function kIn(port){
+ if(port==null){toast('Немає вільного USB-порту');return}
+ sfx.click();S.kPort=port;
+ if(S.pc==='A'){S.flash='A';S.toastW=['USB-накопичувач (D:)','Виберіть, що робити зі знімними дисками.'];later(()=>{S.toastW=null;if(S.scr[0]==='a'||S.scr[0]==='m')render()},3500);render();return}
+ S.flash='B';toast('Флешку вставлено в новий ПК');render();
+}
+function kOut(){
+ sfx.click();
+ if(S.pc==='A'){
+  if(S.writing){clearT();S.writing=false;S.flash='hand';S.mlist=false;S.drive=null;S.scr='m4';render();oops('Флешку вийнято під час запису','Запис обірвався, і флешка тепер пошкоджена — запис доведеться почати знову. Не виймай флешку, доки програма не скаже «готово».',2);return}
+  S.flash='hand';S.mlist=false;if(S.drive==='D')S.drive=null;
+  if(S.aOff&&S.written){toB();return}
+  render();return}
+ S.flash='hand';toast('Флешку вийнято');render();
+}
+function pIn(port){if(S.pc!=='A')return;if(port==null){toast('Немає вільного USB-порту');return}sfx.click();S.pflash='A';S.pPort=port;S.toastW=['USB-накопичувач (E:)','Виберіть, що робити зі знімними дисками.'];later(()=>{S.toastW=null;if(S.scr[0]==='a'||S.scr[0]==='m')render()},3500);render()}
+function pOut(){sfx.click();S.pflash='desk';S.mlistE=false;if(S.drive==='E')S.drive=null;render()}
+function flashBtn(){if(S.flash==='hand')kIn(freePort());else kOut()}
+function projBtn(){if(S.pc!=='A')return;if(S.pflash==='desk')pIn(freePort());else pOut()}
+function dropFlash(id,port){
+ const inPort=id==='k'?(S.flash!=='hand'):(S.pflash==='A');
+ if(port==null){if(inPort)(id==='k'?kOut():pOut());return}
+ const occ=slotOf(port);
+ if(occ===id)return;
+ if(occ){toast('Цей порт уже зайнятий');return}
+ if(id==='k'){if(inPort){if(S.writing){kOut();return}S.kPort=port;sfx.click();render();return}kIn(port)}
+ else{if(inPort){S.pPort=port;sfx.click();render();return}pIn(port)}
+}
+let drag=null,noClick=false;
+document.addEventListener('pointerdown',e=>{
+ const el=e.target.closest('[data-drag]');if(!el||e.button>0||el.closest('#desk'))return;
+ if(el.dataset.drag==='p'&&S.pc!=='A')return;
+ drag={id:el.dataset.drag,el,x0:e.clientX,y0:e.clientY,moved:false,w:Math.max(90,el.getBoundingClientRect().width*1.1)};
+});
+document.addEventListener('pointermove',e=>{
+ if(!drag)return;
+ if(!drag.moved){if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<6)return;drag.moved=true;
+  const g=document.createElement('div');g.className='fghost';g.style.width=drag.w+'px';g.innerHTML=drag.id==='k'?FK:FP();document.body.appendChild(g);drag.g=g;drag.el.style.opacity='.25';document.body.classList.add('dragging')}
+ e.preventDefault();drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';
+ const s=document.elementFromPoint(e.clientX,e.clientY);const sl=s&&s.closest('#tower .slot');
+ document.querySelectorAll('.slot.over').forEach(x=>x!==sl&&x.classList.remove('over'));if(sl)sl.classList.add('over');
+},{passive:false});
+document.addEventListener('pointerup',e=>{
+ if(!drag)return;const d=drag;drag=null;
+ if(!d.moved)return;
+ d.g.remove();d.el.style.opacity='';document.body.classList.remove('dragging');document.querySelectorAll('.slot.over').forEach(x=>x.classList.remove('over'));
+ const s=document.elementFromPoint(e.clientX,e.clientY);const sl=s&&s.closest('#tower .slot');
+ noClick=true;setTimeout(()=>noClick=false,50);
+ dropFlash(d.id,sl?+sl.dataset.port:null);
+});
+document.addEventListener('pointercancel',()=>{if(drag&&drag.g){drag.g.remove();drag.el.style.opacity='';document.body.classList.remove('dragging')}drag=null});
 function renderSide(){
  const sc=SC[S.scr],st=sc?sc.st:0,t=curTask(),m=S.m,exam=S.mode==='exam',names=['Флешка','Запуск і UEFI','Інсталяція','Налаштування'];
  const showT=!exam||S.hinted[S.scr];
@@ -1218,7 +1293,7 @@ document.addEventListener('click',e=>{
  const k=e.target.closest('[data-k]');if(k&&k.closest('.rig')){pressKey(k.dataset.k);return}
  const d=e.target.closest('[data-dev]');if(!d)return;
  const t=d.dataset.dev;
- if(t==='flash')flashBtn();else if(t==='power')powerB();else if(t==='powerA')powerA();else if(t==='proj')toast('Це флешка з роботами учнів 9-Б — її не чіпаємо');
+ if(noClick)return;if(t==='flash')flashBtn();else if(t==='power')powerB();else if(t==='powerA')powerA();else if(t==='proj')projBtn();else if(t==='slot'){if(S.flash==='hand')kIn(+d.dataset.port);else toast('Перетягни флешку до USB-порту')}
 });
 function pressKey(k){
  if(document.querySelector('dialog[open]'))return;
@@ -1238,17 +1313,20 @@ document.addEventListener('keydown',e=>{
 
 /* ---------- масштаб ---------- */
 function fit(){
- const rig=$('#rig'),mon=$('#monitor');
+ const rig=$('#rig'),st=$('#station');
  if(innerWidth>=900){
   const W=rig.clientWidth,H=rig.clientHeight;
-  // ширина: монітор + проміжок + системний блок; висота: екран + рамка + ніжка + клавіатура
-  let M=Math.min(W/1.19,(H-58)/(0.5625+0.03*6.95));
+  // ширина: монітор + проміжок + системний блок (0.3M) + поля столу; висота: монітор з ніжкою (~0.65M) + клавіатура в перспективі (~0.19M)
+  let M=Math.min((W-50)/1.33,(H-40)/0.86);
   M=Math.max(420,Math.floor(M));
-  rig.style.setProperty('--M',M+'px');rig.style.setProperty('--T',Math.round(M*.165)+'px');rig.style.setProperty('--g',Math.round(M*.025)+'px');
-  $('#kb').style.setProperty('--u',(M*.03).toFixed(2)+'px');rig.style.setProperty('--u',(M*.03).toFixed(2)+'px');
-  mon.style.width='';
-  const bz=$('#bezel');$('#tower').style.height=bz.offsetHeight+'px';
- }else{mon.style.width='100%'}
+  const u=M*.66/18.95,T=Math.round(M*.3),g=Math.round(M*.03),pad=Math.round(M*.035);
+  [['--M',M],['--T',T],['--g',g],['--u',u.toFixed(2)],['--pad',pad]].forEach(([k,x])=>rig.style.setProperty(k,x+'px'));
+  $('#kb').style.setProperty('--u',u.toFixed(2)+'px');
+  const ph=u*6.95+u*.8;rig.style.setProperty('--ph',ph+'px');rig.style.setProperty('--dh',Math.round(ph*.82)+'px');
+  $('#monitor').style.width='';
+  const mh=$('#monitor').offsetHeight;$('#tower').style.height=Math.round(mh*.92)+'px';
+  rig.style.setProperty('--deskY',(mh-M*.03)+'px');
+ }else{$('#monitor').style.width='100%'}
  const s=$('#screen').clientWidth/1280;$('#sim').style.transform=`scale(${s})`;
 }
 new ResizeObserver(fit).observe(document.body);addEventListener('resize',fit);
