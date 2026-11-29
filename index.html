@@ -780,7 +780,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <div class="dlg">
     <button class="x" type="button" id="infoClose" aria-label="Закрити">×</button>
     <h2 id="infoTitle">ІТ-Майстерня</h2>
-    <p>Усі навчальні ігри, квести й тренажери з інформатики в одному місці — для учнів 1–11 класу та вчителів.</p>
+    <p>Усі навчальні ігри, квести й тренажери з інформатики в одному місці — для учнів 1–12 класу та вчителів.</p>
     <p style="margin-top:8px">Автор — Олександр Васильович Мрочко, вчитель інформатики.</p>
     <h3>Як користуватися</h3>
     <ul>
@@ -842,10 +842,10 @@ const APPS = [
   {t:'first',g:[1,4],      title:'Тренажер мишки та клавіатури', desc:'Перші кроки з комп\'ютером разом з котиком Фіфі', type:'Тренажер',    art:'pctrainer', bg:'--peach',  repo:'pc-trainer', url:GH+'it-maysternia/apps/pc-trainer/'},
   {t:'first',g:[1,4],      title:'Мій перший ПК',                 desc:'Віртуальний ПК для перших кроків: вправи з Фіфі', type:'Тренажер', art:'sandos',  bg:'--peach',  repo:'it-maysternia', url:GH+'it-maysternia/apps/sand-os/'},
   {t:'first',g:[1,4],      title:'Клавіатурний пазл',            desc:'Збери клавіатуру з розсипаних клавіш',            type:'Гра',         art:'keys',      bg:'--sky',    repo:'key-puzzle', url:GH+'it-maysternia/apps/key-puzzle/'},
-  {t:'first',g:[2,4],      title:'Сортувальня',                  desc:'Розклади предмети по кошиках, порахуй і склади',  type:'Тренажер',    art:'sorting',   bg:'--sky',  repo:'sortuvalnia', url:GH+'it-maysternia/apps/sortuvalnia/'},
-  {t:'first',g:[1,7],      title:'MOUSE RACER',                  desc:'Аркадні перегони де мишка - це твоє кермо',      type:'Гра',         art:'racer',     bg:'--mint',  repo:'mouse-racer', url:GH+'it-maysternia/apps/mouse-racer/'},
-  {t:'first',g:[1,12],     title:'Клавіатурні перегони',         desc:'Друкуй без помилок — і машинка мчить до фінішу', type:'Тренажер',    art:'keyrace',   bg:'--butter', repo:'it-maysternia', url:GH+'it-maysternia/apps/keyboard-race/'},
-  {t:'first',g:[5,12],     title:'Встановлення Windows 11',      desc:'Підготуй флешку, налаштуй UEFI і встанови систему', type:'Тренажер', art:'wininstall', bg:'--sky', repo:'it-maysternia', url:GH+'it-maysternia/apps/windows-install/'},
+  {t:'first',g:[1,4],      title:'Сортувальня',                  desc:'Розклади предмети по кошиках, порахуй і склади',  type:'Тренажер',    art:'sorting',   bg:'--sky',  repo:'sortuvalnia', url:GH+'it-maysternia/apps/sortuvalnia/'},
+  {t:'first',g:[1,12],     title:'MOUSE RACER',                  desc:'Аркадні перегони де мишка - це твоє кермо',      type:'Гра',         art:'racer',     bg:'--mint',  repo:'mouse-racer', url:GH+'it-maysternia/apps/mouse-racer/'},
+  {t:'first',g:[2,12],     title:'Клавіатурні перегони',         desc:'Друкуй без помилок — і машинка мчить до фінішу', type:'Тренажер',    art:'keyrace',   bg:'--butter', repo:'it-maysternia', url:GH+'it-maysternia/apps/keyboard-race/'},
+  {t:'first',g:[7,12],     title:'Встановлення Windows 11',      desc:'Підготуй флешку, налаштуй UEFI і встанови систему', type:'Тренажер', art:'wininstall', bg:'--sky', repo:'it-maysternia', url:GH+'it-maysternia/apps/windows-install/'},
   {t:'first',g:[1,4],      title:'Пазл з твого фото',            desc:'Завантаж своє фото і склади його по шматочках',  type:'Гра',         art:'photopuzzle', bg:'--butter', repo:'photo-puzzle', url:GH+'it-maysternia/apps/photo-puzzle/'},
   {t:'first',g:[1,12],     title:'Пікселька',                    desc:'Малюй піксельні картинки',                        type:'Редактор',    art:'pixel',     bg:'--lilac',  repo:'pixelka', url:GH+'it-maysternia/apps/pixelka/'},
 
@@ -869,7 +869,7 @@ const APPS = [
   {t:'data',exam:1,g:[9,9],   title:'Місія «Документ»',             desc:'Списки, стовпці, колонтитули й зміст',           type:'Тест',       art:'textdoc',   bg:'--butter', repo:'text-document-quest', url:GH+'it-maysternia/apps/text-document-quest/'},
   {t:'data',exam:1,g:[9,9],   title:'Місія «Інтернет речей»',       desc:'Тест про розумні пристрої',                     type:'Тест',       art:'iot',       bg:'--lilac',  repo:'iot-quest', url:GH+'it-maysternia/apps/iot-quest/'},
   {t:'data',exam:1,g:[10,10], title:'Місія «Аналітик даних»',       desc:'Мода, медіана й середнє на практиці',            type:'Тест',       art:'data',      bg:'--lilac',  repo:'data-analysis-quest', url:GH+'it-maysternia/apps/data-analysis-quest/'},
-  {t:'data',g:[8,12],  title:'Excel Tournament',                    desc:'Змагання з електронних таблиць',                 type:'Квест',         art:'excel',     bg:'--mint',   repo:'excel-tournament', url:GH+'it-maysternia/apps/excel-tournament/'},
+  {t:'data',g:[9,12],  title:'Excel Tournament',                    desc:'Змагання з електронних таблиць',                 type:'Квест',         art:'excel',     bg:'--mint',   repo:'excel-tournament', url:GH+'it-maysternia/apps/excel-tournament/'},
 
 
   /* — Ігри для перерви — */
@@ -879,7 +879,7 @@ const APPS = [
   {fun:1,g:[5,12], title:'Сапер',                        desc:'Знайди всі міни й не підірвись',                 type:'Гра',         art:'mines',     bg:'--sky',    repo:'minesweeper', url:GH+'it-maysternia/apps/minesweeper/'},
   {fun:1,g:[5,12], title:'WordShaker',                   desc:'Знайди якомога більше слів за 3 хвилини',        type:'Гра',         art:'wordshaker',bg:'--sky',    repo:'wordshaker', url:GH+'it-maysternia/apps/wordshaker/'},
   {fun:1,g:[5,12], title:'Інформатичний Еліас',          desc:'Поясни IT-термін команді',                       type:'Гра',         art:'alias',     bg:'--lilac',  repo:'it-alias', url:GH+'it-maysternia/apps/it-alias/'},
-  {fun:1,g:[5,12], title:'SERVER ROOM',                  desc:'Полагодь серверну разом з професором',           type:'Гра',         art:'server',    bg:'--lilac',  repo:'server-room', url:GH+'it-maysternia/apps/server-room/'},
+  {fun:1,g:[7,12], title:'SERVER ROOM',                  desc:'Полагодь серверну разом з професором',           type:'Гра',         art:'server',    bg:'--lilac',  repo:'server-room', url:GH+'it-maysternia/apps/server-room/'},
 
   /* — Для вчителя — (pin:1 — закріплена картка, завжди перша) */
   {teacher:1, pin:1, title:'Матеріали на Всеосвіті', desc:'Розробки уроків, презентації й тести для вчителів', type:'Матеріали', art:'vseosvita', bg:'--peach', url:'https://vseosvita.ua/user/id2306166/library'},
