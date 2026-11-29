@@ -817,7 +817,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         type  — бейдж: 'Гра', 'Квест', 'Курс', 'Тренажер', 'Редактор', 'Інструмент'
         art   — картинка. Поки немає своєї — пиши 'default'
                 (або взагалі не пиши art — буде загальна картинка).
-                Готові: pctrainer, keys, pixel, academy, mines, compass,
+                Готові: pctrainer, keys, pixel, academy, keyrace, mines, compass,
                 circle, alias, tangram, invaders, blocks, firstpc, flowchart, wordshaker, cyber, phishing, robot, snake, python9, textdoc, data, iot, excel,
                 bugs, ghost, server, qr, web, pybook, randomizer, timer, factcheck
         bg    — колір фону картинки: '--peach' | '--mint' | '--lilac' |
@@ -844,7 +844,7 @@ const APPS = [
   {t:'first',g:[1,4],      title:'Клавіатурний пазл',            desc:'Збери клавіатуру з розсипаних клавіш',            type:'Гра',         art:'keys',      bg:'--sky',    repo:'key-puzzle', url:GH+'it-maysternia/apps/key-puzzle/'},
   {t:'first',g:[2,4],      title:'Сортувальня',                  desc:'Розклади предмети по кошиках, порахуй і склади',  type:'Тренажер',    art:'sorting',   bg:'--sky',  repo:'sortuvalnia', url:GH+'it-maysternia/apps/sortuvalnia/'},
   {t:'first',g:[1,7],      title:'MOUSE RACER',                  desc:'Аркадні перегони де мишка - це твоє кермо',      type:'Гра',         art:'racer',     bg:'--mint',  repo:'mouse-racer', url:GH+'it-maysternia/apps/mouse-racer/'},
-  {t:'first',g:[1,12],     title:'Клавіатурні перегони',         desc:'Друкуй без помилок — і машинка мчить до фінішу', type:'Тренажер',    art:'academy',   bg:'--butter', repo:'it-maysternia', url:GH+'it-maysternia/apps/keyboard-race/'},
+  {t:'first',g:[1,12],     title:'Клавіатурні перегони',         desc:'Друкуй без помилок — і машинка мчить до фінішу', type:'Тренажер',    art:'keyrace',   bg:'--butter', repo:'it-maysternia', url:GH+'it-maysternia/apps/keyboard-race/'},
   {t:'first',g:[1,4],      title:'Пазл з твого фото',            desc:'Завантаж своє фото і склади його по шматочках',  type:'Гра',         art:'photopuzzle', bg:'--butter', repo:'photo-puzzle', url:GH+'it-maysternia/apps/photo-puzzle/'},
   {t:'first',g:[1,12],     title:'Пікселька',                    desc:'Малюй піксельні картинки',                        type:'Редактор',    art:'pixel',     bg:'--lilac',  repo:'pixelka', url:GH+'it-maysternia/apps/pixelka/'},
 
@@ -983,6 +983,20 @@ const ART={
     [0,1].map(r=>[...Array(10)].map((_,c)=>`<rect x="${50+c*22.4+r*6}" y="${110+r*22}" width="18" height="16" rx="5" fill="${r===1&&(c===3||c===6)?u('y'):u('w')}"/>`).join('')).join('')+
     `<rect x="96" y="155" width="128" height="12" rx="6" fill="${u('w')}"/><rect x="${50+3*22.4+6+6}" y="141" width="6" height="2.5" rx="1.2" fill="#b98a1c"/><rect x="${50+6*22.4+6+6}" y="141" width="6" height="2.5" rx="1.2" fill="#b98a1c"/>`,
     u=>spark(286,40,9,u('o'))+`<circle cx="22" cy="150" r="6" fill="${u('v')}"/>`)},
+  keyrace(){return sc('butter',[276,150,48],u=>{
+    const fin=[0,1,2,3,4,5].map(r=>[0,1].map(c=>(r+c)%2?'':`<rect x="${258+c*9}" y="${30+r*10}" width="9" height="10" fill="#fff"/>`).join('')).join('');
+    const keys=[0,1].map(r=>[...Array(10)].map((_,c)=>{const hot=r===1&&c===3,x=50+c*22.4+r*6,y=118+r*22;
+      return `<rect x="${x}" y="${y}" width="18" height="16" rx="5" fill="${hot?u('o'):u('w')}"/>`+(hot?TX(x+9,y+8.5,11,'А','#fff'):'');}).join('')).join('');
+    return `<rect x="26" y="26" width="268" height="64" rx="16" fill="${u('k')}"/>${fin}`+
+      [0,1,2,3].map(i=>`<rect x="${44+i*52}" y="56" width="26" height="4" rx="2" fill="#fff" opacity=".35"/>`).join('')+
+      `<rect x="52" y="44" width="30" height="5" rx="2.5" fill="#fff" opacity=".75"/><rect x="42" y="64" width="38" height="5" rx="2.5" fill="#fff" opacity=".75"/>
+       <path d="M98 76q0-13 13-15l20-17h36l18 17h12q12 2 12 15v4H98z" fill="${u('o')}"/>
+       <path d="M135 48h17v14h-29z" fill="${u('s')}"/><path d="M157 48h9l13 14h-22z" fill="${u('s')}"/>
+       <rect x="102" y="66" width="12" height="5" rx="2.5" fill="#fff" opacity=".6"/>
+       <circle cx="122" cy="80" r="10" fill="#2f2a4a"/><circle cx="122" cy="80" r="4" fill="#fff"/><circle cx="182" cy="80" r="10" fill="#2f2a4a"/><circle cx="182" cy="80" r="4" fill="#fff"/>
+       <rect x="38" y="108" width="244" height="72" rx="18" fill="${u('k')}"/>`+keys+
+      `<rect x="96" y="162" width="128" height="11" rx="5.5" fill="${u('w')}"/>`;},
+    u=>`<ellipse cx="150" cy="56" rx="16" ry="4" fill="url(#gl${UID})"/>`+spark(30,138,9,u('y')))},
   racer(){return sc('mint',[40,40,40],u=>{
     const car=(x,y,c)=>`<rect x="${x-4}" y="${y+8}" width="6" height="13" rx="3" fill="#2f2a4a"/><rect x="${x+28}" y="${y+8}" width="6" height="13" rx="3" fill="#2f2a4a"/><rect x="${x-4}" y="${y+32}" width="6" height="13" rx="3" fill="#2f2a4a"/><rect x="${x+28}" y="${y+32}" width="6" height="13" rx="3" fill="#2f2a4a"/><rect x="${x}" y="${y}" width="30" height="54" rx="11" fill="${c}"/><rect x="${x+5}" y="${y+12}" width="20" height="10" rx="4" fill="${u('s')}"/><rect x="${x+5}" y="${y+40}" width="20" height="6" rx="3" fill="${u('s')}"/><rect x="${x+5}" y="${y+3}" width="8" height="5" rx="2.5" fill="#fff" opacity=".6"/>`;
     let d='';for(let y=-8;y<200;y+=40)d+=`<rect x="158" y="${y}" width="5" height="20" rx="2.5" fill="#fff" opacity=".75"/>`;
