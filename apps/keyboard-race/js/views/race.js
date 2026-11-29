@@ -3,7 +3,7 @@ import { store } from '../core/store.js';
 import { icon, esc, sound, announce } from '../core/ui.js';
 import { createTypingBlock } from '../core/typing.js';
 import { checkAchievements, totalStars, activity } from '../core/stats.js';
-import { TRACKS, RIVALS, BOTS } from '../content/tracks.js';
+import { TRACKS, GROUPS, RIVALS, BOTS, RECORD_KINDS, RECORD_SEC } from '../content/tracks.js';
 import { CARS, COLORS, carById, carEl } from '../core/cars.js';
 import { setLast } from '../core/nav.js';
 
@@ -16,10 +16,11 @@ const myCar = () => { const c = carById(R().car); return totalStars() >= c.stars
 
 export function render(el, { parts }) {
   if (parts[0] === 'garage') return renderGarage(el);
-  const t = TRACKS.find(x => x.id === parts[0]);
+  const rk = parts[0] === 'record' && RECORD_KINDS.find(x => x.id === parts[1]);
+  const t = rk || TRACKS.find(x => x.id === parts[0]);
   if (t) {
     let stop = null;
-    const start = () => { stop && stop(); stop = renderRace(el, t, start); };
+    const start = () => { stop && stop(); stop = rk ? renderRecord(el, rk, start) : renderRace(el, t, start); };
     start();
     return () => stop && stop();
   }
@@ -43,8 +44,17 @@ function renderList(el) {
       <div class="field"><span class="lbl">Суперники</span><div class="seg" role="group" aria-label="Суперники">
         ${RIVALS.map(r => `<button type="button" data-rival="${r.id}" aria-pressed="${R().rival === r.id}">${r.name}</button>`).join('')}</div></div>
     </div>
+    <section class="record-card">
+      <div><h2>${icon('clock')} Рекорд за ${RECORD_SEC} секунд</h2><p>Текст не закінчується — скільки встигнеш надрукувати?</p></div>
+      <div class="rec-btns">${RECORD_KINDS.map(k => {
+        const r = R().records[tKey(l, k.id)];
+        return `<a class="rec-btn" href="#/race/record/${k.id}"><b>${k.name}</b><small>${r ? `Рекорд: ${r.chars} знаків` : 'Спробуй!'}</small></a>`;
+      }).join('')}</div>
+    </section>
+    ${GROUPS.map(g => `<h2 class="group-title">${esc(g.name)}</h2>
     <div class="track-grid">
-      ${TRACKS.map((t, i) => {
+      ${g.tracks.map(t => {
+        const i = TRACKS.indexOf(t);
         const r = R().tracks[tKey(l, t.id)];
         return `<a class="track-card" href="#/race/${t.id}">
           <span class="tc-num">${i + 1}</span>
@@ -52,7 +62,7 @@ function renderList(el) {
           <span class="tc-side">${starRow(r?.stars || 0)}${r?.bestCpm ? `<small>${r.bestCpm} зн/хв</small>` : ''}</span>
         </a>`;
       }).join('')}
-    </div>
+    </div>`).join('')}
   </div>`;
   el.querySelector('[data-car]').appendChild(carEl(myCar().id, R().color, 3));
   el.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { store.data.settings.typingLang = b.dataset.lang; store.save(); renderList(el); }));
@@ -247,4 +257,109 @@ function renderRace(el, track, restart) {
     block && block.destroy();
   }
   return cleanup;
+}
+
+/* ---------- режим рекорду: 60 секунд ---------- */
+function renderRecord(el, kind, restart) {
+  setLast(`Рекорд: ${kind.name}`);
+  const l = lang();
+  const key = tKey(l, kind.id);
+  const best = R().records[key];
+  const car = myCar();
+  const racers = [{ name: 'Ти', you: true, car: car.id, color: R().color }];
+  if (best) racers.push({ name: 'Рекорд', ghost: true, car: car.id, color: R().color });
+  // масштаб траси: трохи далі за рекорд, щоб було куди їхати
+  const scale = Math.max(120, (best?.chars || 0) * 1.15);
+  const text = kind.gen(l);
+
+  el.innerHTML = `<div class="page race-page">
+    <div class="race-head">
+      <a class="back" href="#/race">${icon('left')} Траси</a>
+      <h1>Рекорд: ${esc(kind.name)}</h1>
+      <span class="race-stats"><span><b data-left>${RECORD_SEC}</b> с</span><span><b data-n>0</b> знаків</span><span><b data-acc>100</b>%</span></span>
+    </div>
+    <div class="track${reduced() ? ' still' : ''}">
+      ${racers.map((r, i) => `<div class="lane${r.you ? ' you' : ''}${r.ghost ? ' ghost' : ''}"><span class="lane-name">${esc(r.name)}</span><div class="runner"></div></div>`).join('')}
+      <div class="countdown" aria-live="assertive"></div>
+    </div>
+    <div data-typing><div class="tb-preview">${esc(text.slice(0, 120))}…</div></div>
+  </div>`;
+  el.querySelectorAll('.lane').forEach((ln, i) => { racers[i].el = ln.querySelector('.runner'); racers[i].el.appendChild(carEl(racers[i].car, racers[i].color, 3)); });
+  const cd = el.querySelector('.countdown'), host = el.querySelector('[data-typing]');
+  let block = null, raf = 0, goAt = 0, typed = 0, finished = false, samples = [], timers = [], alive = true;
+
+  function place(r, chars) {
+    const ln = r.el.parentElement;
+    const w = ln.clientWidth - r.el.offsetLeft - r.el.offsetWidth - 20;
+    r.el.style.transform = `translateX(${Math.min(1, chars / scale) * Math.max(0, w)}px)`;
+  }
+  racers.forEach(r => place(r, 0));
+  ['3', '2', '1', 'Руш!'].forEach((s, i) => timers.push(setTimeout(() => {
+    if (!alive) return;
+    cd.textContent = s; cd.classList.remove('pop'); void cd.offsetWidth; cd.classList.add('pop');
+    sound(i < 3 ? 'key' : 'success');
+    if (i === 3) go();
+  }, 300 + i * 700)));
+  timers.push(setTimeout(() => { if (alive) cd.textContent = ''; }, 300 + 4 * 700 + 300));
+
+  function go() {
+    goAt = performance.now();
+    host.innerHTML = '';
+    block = createTypingBlock(host, {
+      text, lang: l, stopOnError: true, hands: false, stats: false, countChars: true,
+      startLabel: 'Натисни тут і друкуй',
+      extend: () => ' ' + kind.gen(l),
+      onProgress: p => {
+        typed = p;
+        el.querySelector('[data-n]').textContent = p;
+        el.querySelector('[data-acc]').textContent = Math.round(block.stats().acc);
+      },
+      onFinish: st => finish(st),
+    });
+    timers.push(setTimeout(() => block && block.finish(), RECORD_SEC * 1000));
+    raf = requestAnimationFrame(loop);
+  }
+  function loop(now) {
+    if (!alive) return;
+    const t = now - goAt;
+    el.querySelector('[data-left]').textContent = Math.max(0, Math.ceil(RECORD_SEC - t / 1000));
+    racers.forEach(r => {
+      if (r.you) place(r, typed);
+      else {
+        const i = t / 200, a = best.s[Math.floor(i)], b = best.s[Math.floor(i) + 1];
+        place(r, a === undefined ? best.chars : b === undefined ? a : a + (b - a) * (i % 1));
+      }
+    });
+    if (!finished && t / 200 >= samples.length) samples.push(typed);
+    raf = requestAnimationFrame(loop);
+  }
+  function finish(st) {
+    if (finished) return;
+    finished = true;
+    activity();
+    const chars = typed, acc = Math.round(st.acc);
+    const isRec = !best || chars > best.chars;
+    if (isRec && chars > 0) R().records[key] = { chars, acc, s: samples.slice(0, 400) };
+    R().races++;
+    store.save();
+    checkAchievements();
+    sound(isRec ? 'finish' : 'success');
+    timers.push(setTimeout(() => {
+      if (!alive) return;
+      host.innerHTML = `<div class="result card">
+        <h2 tabindex="-1">${isRec ? 'Новий рекорд!' : 'Час вийшов!'}</h2>
+        <div class="res-nums"><span><b>${chars}</b> знаків за ${RECORD_SEC} с</span><span><b>${acc}%</b> точність</span>${best ? `<span><b>${Math.max(best.chars, chars)}</b> твій рекорд</span>` : ''}</div>
+        <p class="res-note">${isRec ? (best ? `На ${chars - best.chars} знаків більше, ніж минулого разу!` : 'Тепер з тобою їздитиме «привид» цього рекорду.') : `До рекорду не вистачило ${best.chars - chars} знаків. Спробуй ще!`}</p>
+        <div class="btn-row">
+          <button class="btn primary" type="button" data-again>${icon('repeat')} Ще раз</button>
+          ${RECORD_KINDS.filter(k => k !== kind).map(k => `<a class="btn" href="#/race/record/${k.id}">${icon('clock')} ${k.name}</a>`).join('')}
+          <a class="btn" href="#/race">${icon('flag')} Усі траси</a>
+        </div>
+      </div>`;
+      host.querySelector('[data-again]').addEventListener('click', restart);
+      host.querySelector('h2').focus();
+      announce(`${chars} знаків за ${RECORD_SEC} секунд, точність ${acc}%.`);
+    }, 500));
+  }
+  return () => { alive = false; cancelAnimationFrame(raf); timers.forEach(clearTimeout); block && block.destroy(); };
 }

@@ -32,7 +32,7 @@ export function defaultData() {
     records: {},          // { uk: {wpm, cpm, acc, at}, en: ... }
     chars: { uk: {}, en: {} }, // статистика символів { "ж": {h: спроби, e: помилки} }
     shortcuts: {},        // { copy: {ok: n, at} }
-    race: { tracks: {}, ghosts: {}, car: 'sedan', color: '#e03131', rival: 'normal', wins: 0, races: 0 },
+    race: { tracks: {}, ghosts: {}, records: {}, car: 'sedan', color: '#e03131', rival: 'normal', wins: 0, races: 0 },
     keys: [],             // вивчені в «Знайомстві з клавіатурою» клавіші
     practice: { total: 0, days: {} }, // секунди практики
     achievements: {},     // { id: "дата" }
@@ -79,6 +79,7 @@ export function sanitize(raw) {
     const r = raw.race, dr = d.race;
     if (isObj(r.tracks)) for (const [k, v] of Object.entries(r.tracks)) if (/^(uk|en):\w+$/.test(k) && isObj(v)) dr.tracks[k] = { stars: Math.min(3, num(v.stars)), bestCpm: num(v.bestCpm), bestMs: num(v.bestMs), place: num(v.place) };
     if (isObj(r.ghosts)) for (const [k, v] of Object.entries(r.ghosts)) if (/^(uk|en):\w+$/.test(k) && isObj(v) && Array.isArray(v.s)) dr.ghosts[k] = { ms: num(v.ms), s: v.s.slice(0, 1500).map(x => Math.min(1, Math.max(0, num(x)))) };
+    if (isObj(r.records)) for (const [k, v] of Object.entries(r.records)) if (/^(uk|en):\w+$/.test(k) && isObj(v) && Array.isArray(v.s)) dr.records[k] = { chars: num(v.chars), acc: num(v.acc), s: v.s.slice(0, 400).map(x => Math.max(0, num(x))) };
     if (typeof r.car === 'string') dr.car = r.car.slice(0, 20);
     if (typeof r.color === 'string' && /^#[0-9a-f]{6}$/i.test(r.color)) dr.color = r.color;
     if (['calm', 'normal', 'fast'].includes(r.rival)) dr.rival = r.rival;

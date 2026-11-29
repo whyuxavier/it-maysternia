@@ -73,7 +73,7 @@ export function render(el) {
     <section class="section" aria-labelledby="mod-title">
       <h2 id="mod-title">Обери режим</h2>
       <div class="grid mods">
-        ${card('#/race', 'flag', 'coral', 'Перегони', 'Вісім трас: від літер до речень.', stars ? `${stars} ${plural(stars, 'зірочка', 'зірочки', 'зірочок')}` : 'Рушити')}
+        ${card('#/race', 'flag', 'coral', 'Перегони', '23 траси: літери, склади, слова й речення. А ще рекорд за 60 секунд.', stars ? `${stars} ${plural(stars, 'зірочка', 'зірочки', 'зірочок')}` : 'Рушити')}
         ${card('#/academy', 'hands', 'sky', 'Уроки друку', 'Крок за кроком вчимося друкувати всіма пальцями.', `${lessonsDone(lang)} з ${COURSES[lang].length} уроків`)}
         ${card('#/explorer', 'keyboard', 'butter', 'Знайомство з клавіатурою', 'Що робить кожна клавіша, і гра «Знайди клавішу».', `Вивчено клавіш: ${d.keys.length}`)}
         ${card('#/speed', 'gauge', 'mint', 'Швидкість друку', 'Скільки знаків ти надрукуєш за хвилину?', best ? `Найкраще в перегонах: ${best} зн/хв` : 'Перевірити')}

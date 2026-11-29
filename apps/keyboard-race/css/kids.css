@@ -241,3 +241,14 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 .hero-actions .btn{width:auto;min-height:50px;justify-content:center}
 .brand{min-width:0}
 .brand-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* режим рекорду й групи трас */
+.record-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.5rem;padding:1.1rem 1.3rem;border-radius:22px;background:var(--butter);box-shadow:0 5px 0 var(--shadow-c),0 0 0 1px var(--line);color:#3b3450;margin-bottom:.4rem}
+.record-card h2{display:flex;align-items:center;gap:.5rem;margin:0 0 .2rem;font-size:1.35rem}
+.record-card p{margin:0;font-weight:700;opacity:.8}
+.rec-btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.rec-btn{display:flex;flex-direction:column;padding:.65rem 1.1rem;border-radius:16px;background:#fbfbfa;color:#3b3450;text-decoration:none;box-shadow:0 4px 0 rgba(60,56,72,.2),0 0 0 1px rgba(59,52,80,.12);min-width:130px;transition:transform .12s}
+.rec-btn:hover{transform:translateY(-2px)}
+.rec-btn b{font-family:var(--head);font-size:1.1rem}
+.rec-btn small{font-weight:700;color:#6f6787}
+.group-title{margin:1.6rem 0 .7rem;font-size:1.3rem}
+@media (max-width:640px){.rec-btn{flex:1;min-width:0}}
