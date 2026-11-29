@@ -810,9 +810,9 @@ const APPS = [
   {t:'algo',g:[5,8],   title:'Блок-схеми',                         desc:'Будуй алгоритми з блоків',                       type:'Редактор',    art:'flowchart', bg:'--mint',  repo:'flowchart', url:GH+'it-maysternia/apps/flowchart/'},
   {t:'algo',g:[5,6],   title:'Робот-кур\'єр',                      desc:'Склади програму з блоків і достав посилки',     type:'Гра',         art:'robot',     bg:'--peri',   repo:'robot-courier', url:GH+'it-maysternia/apps/robot-courier/'},
   {t:'algo',g:[7,8],   title:'Робот-кур\'єр 2.0',                  desc:'Керуй роботом командами Python: цикли, умови, функції', type:'Гра',         art:'robot2',    bg:'--peri',  repo:'robot-courier-2', url:GH+'it-maysternia/apps/robot-courier-2/'},
-  {t:'algo',g:[7,7],   title:'Python з нуля · 7 клас',             desc:'Курс Python для 7 класу',                      type:'Курс',        art:'pybook',    bg:'--lilac',  repo:'learn-python-7'},
-  {t:'algo',g:[8,8],   title:'Python з нуля · 8 клас',             desc:'Курс Python для 8 класу',                      type:'Курс',        art:'pybook',    bg:'--mint',   repo:'learn-python'},
-  {t:'algo',g:[9,9],   title:'Python з нуля · 9 клас',             desc:'Курс Python для 9 класу',                      type:'Курс',        art:'pybook',    bg:'--sky',    repo:'learn-python-9'},
+  {t:'algo',g:[7,7],   title:'Python з нуля',                     desc:'Курс Python для 7 класу',                      type:'Курс',        art:'py7',       bg:'--lilac',  repo:'learn-python-7',key:'Python з нуля · 7 клас'},
+  {t:'algo',g:[8,8],   title:'Python з нуля',                     desc:'Курс Python для 8 класу',                      type:'Курс',        art:'py8',       bg:'--mint',   repo:'learn-python-8',key:'Python з нуля · 8 клас'},
+  {t:'algo',g:[9,9],   title:'Python з нуля',                     desc:'Курс Python для 9 класу',                      type:'Курс',        art:'py9',       bg:'--sky',    repo:'learn-python-9',key:'Python з нуля · 9 клас'},
   {t:'algo',exam:1,g:[8,8],   title:'Тест: Python, 8 клас',        desc:'Перші кроки в Python',                           type:'Тест',       art:'snake',     bg:'--mint',   repo:'python-quest-8', url:GH+'it-maysternia/apps/python-quest-8/'},
   {t:'algo',exam:1,g:[9,9],   title:'Тест: Python, 9 клас',        desc:'Цикли, списки, Turtle і Tkinter',                type:'Тест',       art:'python9',   bg:'--sky',    repo:'python-quest-9', url:GH+'it-maysternia/apps/python-quest-9/'},
   {t:'algo',g:[10,12], title:'Веб-програмування',                  desc:'HTML, CSS і JavaScript за 12 уроків',            type:'Курс',        art:'web',       bg:'--mint',  repo:'learn-web'},
@@ -1121,13 +1121,14 @@ const ART={
     TX(212,94,30,'HTML','url(#o'+UID+')')+`<rect x="186" y="122" width="54" height="7" rx="3.5" fill="#e3dff5"/><rect x="192" y="136" width="42" height="7" rx="3.5" fill="#e3dff5"/>
      <path d="M232 38h14v34l-7-6-7 6z" fill="${u('r')}"/>`,
     u=>spark(36,150,9,u('y'))+`<circle cx="290" cy="156" r="6" fill="${u('s')}"/>`)},
-  pybook(){return sc('mint',[276,40,44],u=>
+  pybook(g){return sc('mint',[276,40,44],u=>
     `<path d="M50 50q50-14 106 4v122q-56-16-106-4z" fill="${u('k')}"/><path d="M270 50q-50-14-106 4v122q56-16 106-4z" fill="${u('k')}"/>
      <path d="M58 44q46-12 98 6v118q-52-16-98-6z" fill="${u('w')}"/><path d="M262 44q-46-12-98 6v118q52-16 98-6z" fill="${u('w')}"/><path d="M160 50v120" stroke="#d9d3f1" stroke-width="3"/>`+
     [[72,70,56,'#b3a6ff'],[84,86,46,'#ffc0a0'],[84,102,52,'#b9f0d4'],[72,118,40,'#b3a6ff'],[84,134,56,'#cfe6ff']].map(([x,y,w,c])=>`<rect x="${x}" y="${y}" width="${w}" height="7" rx="3.5" fill="${c}"/>`).join('')+
-    TX(212,96,38,'Py','url(#v'+UID+')')+`<rect x="186" y="126" width="54" height="7" rx="3.5" fill="#e3dff5"/><rect x="192" y="140" width="42" height="7" rx="3.5" fill="#e3dff5"/>
+    TX(212,96,g?52:38,g||'Py','url(#v'+UID+')')+`<rect x="186" y="126" width="54" height="7" rx="3.5" fill="#e3dff5"/><rect x="192" y="140" width="42" height="7" rx="3.5" fill="#e3dff5"/>
      <path d="M232 38h14v34l-7-6-7 6z" fill="${u('r')}"/>`,
     u=>spark(36,150,9,u('y'))+`<circle cx="290" cy="156" r="6" fill="${u('o')}"/>`)},
+  py7(){return ART.pybook(7)},py8(){return ART.pybook(8)},py9(){return ART.pybook(9)},
 };
 
 
@@ -1229,7 +1230,7 @@ setDlg.addEventListener('click',e=>{if(e.target===setDlg||e.target.closest('[dat
 swT.addEventListener('click',()=>{setTeach(!TEACH);syncSet();route()});
 const tipDlg=document.getElementById('tipDlg');
 tipDlg.addEventListener('click',e=>{if(e.target===tipDlg||e.target.closest('[data-x]'))tipDlg.close()});
-document.addEventListener('click',e=>{const b=e.target.closest('.tbtn');if(!b)return;const a=appBy(b.dataset.tip),t=TIPS[a.title];
+document.addEventListener('click',e=>{const b=e.target.closest('.tbtn');if(!b)return;const a=appBy(b.dataset.tip),t=TIPS[KEY(a)];
   const H=(ic,n,v)=>`<h4>${ic}${n}</h4><p>${v}</p>`;
   document.getElementById('tipBody').innerHTML=`<button class="x" type="button" data-x aria-label="Закрити">×</button><h2 id="tipT">${a.title}</h2>
   <div class="tgs"><span>${a.type}</span>${a.g?`<span>${grades(a)}</span>`:''}</div>
@@ -1357,7 +1358,8 @@ document.getElementById('pForm').addEventListener('submit',e=>{e.preventDefault(
   if(!PROF[id])PROF[id]={name,cls,done:{}};PROF[id].t=Date.now();e.target.reset();whoDlg.close();login(id)});
 /* активність продовжує сесію */
 let lastTouch=0;document.addEventListener('click',()=>{if(ME&&Date.now()-lastTouch>60e3){lastTouch=Date.now();saveR()}});
-const appBy=t=>APPS.find(a=>a.title===t);
+const KEY=a=>a.key||a.title;
+const appBy=t=>APPS.find(a=>KEY(a)===t);
 const linkOf=a=>a.url||GH+a.repo+'/';
 const cls=g=>g[0]+'–'+g[1]+' клас';
 function rState(rt){const st=rt.steps.filter(s=>appBy(s[0]));const done=st.filter(s=>RDONE[s[0]]).length;return {st,done,next:st.find(s=>!RDONE[s[0]])}}
@@ -1368,7 +1370,7 @@ function routeHTML(rt){const {st,done,next}=rState(rt);
   <ol class="rsteps">${st.map((s,i)=>{const a=appBy(s[0]),d=!!RDONE[s[0]],nx=next&&next[0]===s[0];
     return `<li class="rstep${d?' done':''}${nx?' next':''}"><span class="rn">${i+1}</span><a class="rpic" href="${linkOf(a)}" target="_blank" rel="noopener" style="--cbg:var(${a.bg})" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 320 200">${(ART[a.art]||ART.default)()}</svg></a>
     <div class="rt">${nx?'<span class="nx">Наступний крок</span>':''}<h3>${a.title}</h3><p>${s[1]}</p></div>
-    <div class="ract"><a class="btn${nx?' main':''}" href="${linkOf(a)}" target="_blank" rel="noopener">Відкрити</a><button type="button" class="rchk" data-done="${a.title.replace(/"/g,'&quot;')}" aria-pressed="${d}">${CHK}Пройдено</button></div></li>`}).join('')}</ol></div>`}
+    <div class="ract"><a class="btn${nx?' main':''}" href="${linkOf(a)}" target="_blank" rel="noopener">Відкрити</a><button type="button" class="rchk" data-done="${KEY(a).replace(/"/g,'&quot;')}" aria-pressed="${d}">${CHK}Пройдено</button></div></li>`}).join('')}</ol></div>`}
 function weekTop(){
   const now=new Date(),from=new Date(TOP3.from+'T00:00:00');
   if(now-from>=0&&now-from<7*864e5)return TOP3.items.map(appBy).filter(Boolean);
@@ -1400,7 +1402,7 @@ function card(a,color){const tag=a.type;
     <div class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">${(ART[a.art]||ART.default)()}</svg></div>
     <span class="cpy" role="button" tabindex="0" title="Скопіювати посилання" aria-label="Скопіювати посилання: ${a.title.replace(/"/g,'&quot;')}" data-url="${a.url||GH+a.repo+'/'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/><path class="k" d="M5.5 12.5l4.5 4.5L18.5 8"/></svg></span>
     <div class="txt"><h3>${a.title}</h3><p>${a.desc}</p><span class="tags">${a.pin?`<span class="tag pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg>Закріплено</span>`:''}<span class="tag">${tag}</span>${a.g&&!a.fun?`<span class="tag gr">${grades(a)}</span>`:''}</span></div></a>`;
-  return TEACH&&TIPS[a.title]?`<div class="tcard">${h}<button type="button" class="tbtn" data-tip="${a.title.replace(/"/g,'&quot;')}">${BULB}Як на уроці</button></div>`:h}
+  return TEACH&&TIPS[KEY(a)]?`<div class="tcard">${h}<button type="button" class="tbtn" data-tip="${KEY(a).replace(/"/g,'&quot;')}">${BULB}Як на уроці</button></div>`:h}
 function course(a){return `<a class="ccard" href="${a.url||GH+a.repo+'/'}" target="_blank" rel="noopener" style="--cbg:var(${a.bg})">
     <div class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">${(ART[a.art]||ART.default)()}</svg></div>
     <div class="txt"><span class="kicker">Курс для учнів</span><h3>${a.title}</h3><p>${a.mods}</p><span class="tags"><span class="tag">Уроки з практикою</span><span class="tag gr">Працює з телефона</span></span></div>
@@ -1480,7 +1482,7 @@ function renderUpdates(){
 }
 function updItem(it){
   const kind=UKIND[it.k]||UKIND.msg;
-  const app=it.t&&APPS.find(x=>x.title===it.t);
+  const app=it.t&&APPS.find(x=>KEY(x)===it.t);
   const a=app||{title:it.h||it.t||'Оголошення',desc:'',bg:it.k==='msg'?'--sky':'--bg2',art:it.k==='msg'?'notice':'default'};
   const tab=app&&navOf(app);
   const inner=`<div class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">${(ART[a.art]||ART.default)()}</svg></div>
