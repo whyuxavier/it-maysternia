@@ -1,0 +1,157 @@
+// Точка входу: налаштування, навігація, маршрутизація, PWA.
+import { store } from './core/store.js';
+import { $, $$, hydrateIcons, icon, modal, toast, stopSpeech, esc, sound } from './core/ui.js';
+import { checkAchievements } from './core/stats.js';
+import { initPWA } from './core/pwa.js';
+import { REPO_URL } from './core/nav.js';
+import * as home from './views/home.js';
+import * as academy from './views/academy.js';
+import * as speed from './views/speed.js';
+import * as shortcuts from './views/shortcuts.js';
+import * as explorer from './views/explorer.js';
+import * as race from './views/race.js';
+import * as free from './views/free.js';
+import * as daily from './views/daily.js';
+import * as achievements from './views/achievements.js';
+import * as settings from './views/settings.js';
+import * as help from './views/help.js';
+
+const ROUTES = { home, race, academy, speed, shortcuts, explorer, free, daily, achievements, settings, help };
+
+store.load();
+applySettings();
+hydrateIcons();
+
+/* ---------- налаштування вигляду ---------- */
+export function applySettings() {
+  const s = store.data.settings;
+  const root = document.documentElement;
+  const dark = s.theme === 'dark';
+  root.dataset.theme = dark ? 'dark' : 'light';
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#15151A' : '#FFF6DF');
+  root.dataset.contrast = s.contrast ? 'on' : 'off';
+  root.dataset.large = s.large ? 'on' : 'off';
+  root.dataset.motion = s.motion;
+  root.style.fontSize = (s.fontScale * 100) + '%';
+  const sb = $('#soundBtn');
+  if (sb) {
+    sb.setAttribute('aria-pressed', String(!!s.sound));
+    sb.title = s.sound ? 'Вимкнути звук' : 'Увімкнути звук';
+    sb.querySelector('[data-ico], .ico').outerHTML = icon(s.sound ? 'sound' : 'mute');
+    sb.querySelector('.lbl').textContent = s.sound ? 'Звук увімкнено' : 'Звук вимкнено';
+  }
+}
+window.addEventListener('ka:settings', applySettings);
+
+/* ---------- шапка ---------- */
+$('#soundBtn').addEventListener('click', () => {
+  store.data.settings.sound = !store.data.settings.sound;
+  store.save();
+  applySettings();
+});
+$('#infoBtn').addEventListener('click', showInfo);
+
+const sidebar = $('#sidebar'), scrim = $('#scrim'), menuBtn = $('#menuBtn');
+function setMenu(open) {
+  sidebar.classList.toggle('open', open);
+  scrim.hidden = !open;
+  menuBtn.setAttribute('aria-expanded', String(open));
+  if (open) sidebar.querySelector('a')?.focus();
+}
+menuBtn.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+scrim.addEventListener('click', () => { setMenu(false); menuBtn.focus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sidebar.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+
+function studentName() {
+  // Учень, який увійшов у каталозі ІТ-Майстерні (той самий сайт — спільне сховище).
+  try {
+    const prof = JSON.parse(localStorage.getItem('itm-profiles') || '{}') || {};
+    const me = JSON.parse(localStorage.getItem('itm-me') || 'null');
+    if (me && prof[me.id] && Date.now() - me.t < 90 * 60e3) return `${prof[me.id].name}${prof[me.id].cls ? ', ' + prof[me.id].cls : ''}`;
+  } catch (e) { /* */ }
+  return '';
+}
+
+export function showInfo() {
+  const s = store.data.settings;
+  const who = studentName();
+  const dlg = modal({
+    title: 'Панель керування',
+    body: `
+      <p>Тренажер клавіатури для дітей: перегони друку, уроки сліпого друку й знайомство з клавіатурою. Українська та англійська розкладки.</p>
+      <div class="panel-grid">
+        <div class="panel-row"><span>${icon('sound')} Звук</span><button type="button" class="switch" data-snd aria-pressed="${!!s.sound}"><span></span></button></div>
+        <div class="panel-row"><span>${icon('keyboard')} Мова друку</span><div class="seg" role="group" aria-label="Мова друку">
+          <button type="button" data-lng="uk" aria-pressed="${s.typingLang === 'uk'}">УКР</button><button type="button" data-lng="en" aria-pressed="${s.typingLang === 'en'}">ENG</button></div></div>
+        <div class="panel-row"><span>${icon('hands')} Учень</span><b>${who ? esc(who) : 'Гість'}</b></div>
+      </div>
+      ${who ? '' : '<p class="muted small-note">Увійди в ІТ-Майстерні — і прогрес збережеться під твоїм іменем.</p>'}
+      <h3>Правила перегонів</h3>
+      <ul>
+        <li>Друкуй текст під трасою — кожна правильна літера штовхає машинку вперед.</li>
+        <li>Помилка зупиняє машинку, доки не натиснеш правильну клавішу.</li>
+        <li>Зірочки: фініш, точність від 90%, перше місце.</li>
+        <li>«Рекорд» — це привид твого найкращого заїзду на цій трасі.</li>
+        <li>За зірочки в гаражі відкриваються нові машинки.</li>
+      </ul>
+      <h3>Керування</h3>
+      <ul>
+        <li><b>Клавіатура:</b> друкуй літери; підсвічена клавіша й колір показують, яким пальцем натискати.</li>
+        <li><b>Миша чи дотик:</b> обирай траси, уроки й машинки.</li>
+        <li><kbd class="kc">Esc</kbd> — вийти з поля друку.</li>
+      </ul>
+      <p style="margin-top:1rem"><a class="gh-link" href="${REPO_URL}" target="_blank" rel="noopener">${icon('github')} Репозиторій на GitHub <span class="star">${icon('star')}</span></a></p>`,
+  });
+  const b = dlg.body;
+  b.querySelector('[data-snd]').addEventListener('click', e => {
+    s.sound = !s.sound; store.save(); applySettings();
+    e.currentTarget.setAttribute('aria-pressed', String(!!s.sound));
+    sound('key');
+  });
+  b.querySelectorAll('[data-lng]').forEach(btn => btn.addEventListener('click', () => {
+    s.typingLang = btn.dataset.lng; store.save();
+    b.querySelectorAll('[data-lng]').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+    route();
+  }));
+}
+
+/* ---------- маршрутизація ---------- */
+let cleanup = null;
+function parse() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const [path, qs] = h.split('?');
+  const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
+  const query = Object.fromEntries(new URLSearchParams(qs || ''));
+  return { name: parts[0] || 'home', parts: parts.slice(1), query };
+}
+function route() {
+  const { name, parts, query } = parse();
+  const view = ROUTES[name] || home;
+  const navName = name === 'race' && parts[0] === 'garage' ? 'garage' : name;
+  if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
+  stopSpeech();
+  const main = $('#view');
+  main.innerHTML = '';
+  $$('#sidebar a').forEach(a => a.toggleAttribute('aria-current', a.dataset.nav === (ROUTES[name] ? navName : 'home')));
+  $$('#sidebar a[aria-current]').forEach(a => a.setAttribute('aria-current', 'page'));
+  setMenu(false);
+  try {
+    cleanup = view.render(main, { parts, query }) || null;
+  } catch (e) {
+    console.error(e);
+    main.innerHTML = `<div class="page"><div class="card"><h2>Щось пішло не так</h2><p>Цю сторінку не вдалося показати. Ваш прогрес у безпеці.</p><a class="btn primary" href="#/home">На головну</a></div></div>`;
+  }
+  hydrateIcons(main);
+  const h1 = main.querySelector('h1');
+  document.title = (h1 ? h1.textContent.trim() + ' — ' : '') + 'Клавіатурні перегони';
+  window.scrollTo(0, 0);
+  if (!main.contains(document.activeElement)) main.focus({ preventScroll: true });
+}
+window.addEventListener('hashchange', route);
+
+window.addEventListener('ka:storage-error', () => toast('Не вдається зберегти прогрес: браузер обмежив сховище. Звільніть місце або вимкніть режим «інкогніто».', { duration: 8000, icon: 'warn' }));
+
+route();
+checkAchievements();
+initPWA();
+// Для дітей без вступного майстра: головна сама пояснює, з чого почати.

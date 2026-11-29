@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<script data-goatcounter="https://whyuxavier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Клавіатурні перегони</title>
+<meta name="description" content="Тренажер клавіатури для дітей: перегони друку, уроки сліпого друку, знайомство з клавіатурою. Українська та англійська розкладки.">
+<meta name="theme-color" content="#eef3fb">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='6' width='58' height='52' rx='14' fill='%23eba497'/%3E%3Crect x='12' y='34' width='40' height='16' rx='5' fill='%23fbfbfa'/%3E%3Crect x='16' y='38' width='8' height='8' rx='2' fill='%233b3450'/%3E%3Crect x='28' y='38' width='8' height='8' rx='2' fill='%23bddcf3'/%3E%3Crect x='40' y='38' width='8' height='8' rx='2' fill='%23bddcf3'/%3E%3Cpath d='M14 26l5-9h22l7 9z' fill='%233b3450'/%3E%3Ccircle cx='21' cy='27' r='4' fill='%23fbfbfa'/%3E%3Ccircle cx='43' cy='27' r='4' fill='%23fbfbfa'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/kids.css">
+</head>
+<body>
+<a class="skip-link" href="#view">Перейти до змісту</a>
+
+<header class="topbar">
+  <button id="menuBtn" class="btn ghost menu-btn" type="button" aria-label="Меню" title="Меню" aria-expanded="false" aria-controls="sidebar">
+    <span class="ico" data-ico="menu"></span>
+  </button>
+  <a href="#/home" class="brand" aria-label="Клавіатурні перегони — на головну">
+    <img class="brand-logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='6' width='58' height='52' rx='14' fill='%23eba497'/%3E%3Crect x='12' y='34' width='40' height='16' rx='5' fill='%23fbfbfa'/%3E%3Crect x='16' y='38' width='8' height='8' rx='2' fill='%233b3450'/%3E%3Crect x='28' y='38' width='8' height='8' rx='2' fill='%23bddcf3'/%3E%3Crect x='40' y='38' width='8' height='8' rx='2' fill='%23bddcf3'/%3E%3Cpath d='M14 26l5-9h22l7 9z' fill='%233b3450'/%3E%3Ccircle cx='21' cy='27' r='4' fill='%23fbfbfa'/%3E%3Ccircle cx='43' cy='27' r='4' fill='%23fbfbfa'/%3E%3C/svg%3E" alt="">
+    <span class="brand-name">Клавіатурні перегони</span>
+  </a>
+  <div class="top-actions">
+    <button id="soundBtn" class="round-btn" type="button" aria-pressed="true" title="Звук"><span class="ico" data-ico="sound"></span><span class="lbl sr-only">Звук</span></button>
+    <button id="infoBtn" class="round-btn panel-btn" type="button" aria-label="Панель керування" title="Панель керування"><span class="ico" data-ico="gear"></span></button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Розділи">
+    <ul>
+      <li><a href="#/home" data-nav="home"><span class="ico" data-ico="home"></span>Головна</a></li>
+      <li class="nav-label">Грати й вчитися</li>
+      <li><a href="#/race" data-nav="race"><span class="ico" data-ico="flag"></span>Перегони</a></li>
+      <li><a href="#/academy" data-nav="academy"><span class="ico" data-ico="hands"></span>Уроки друку</a></li>
+      <li><a href="#/speed" data-nav="speed"><span class="ico" data-ico="gauge"></span>Швидкість друку</a></li>
+      <li><a href="#/shortcuts" data-nav="shortcuts"><span class="ico" data-ico="combo"></span>Комбінації клавіш</a></li>
+      <li><a href="#/explorer" data-nav="explorer"><span class="ico" data-ico="keyboard"></span>Знайомство з клавіатурою</a></li>
+      <li><a href="#/free" data-nav="free"><span class="ico" data-ico="pencil"></span>Вільний друк</a></li>
+      <li class="nav-label">Моє</li>
+      <li><a href="#/daily" data-nav="daily"><span class="ico" data-ico="calendar"></span>Щоденне тренування</a></li>
+      <li><a href="#/race/garage" data-nav="garage"><span class="ico" data-ico="car"></span>Гараж</a></li>
+      <li><a href="#/achievements" data-nav="achievements"><span class="ico" data-ico="award"></span>Досягнення</a></li>
+      <li><a href="#/settings" data-nav="settings"><span class="ico" data-ico="gear"></span>Налаштування</a></li>
+      <li><a href="#/help" data-nav="help"><span class="ico" data-ico="help"></span>Довідка</a></li>
+    </ul>
+  </nav>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="view" tabindex="-1"></main>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+<div id="sr-live" class="sr-only" aria-live="assertive"></div>
+
+<noscript><p class="noscript">Для роботи тренажера потрібно увімкнути JavaScript у браузері.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
