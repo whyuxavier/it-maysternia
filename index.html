@@ -524,9 +524,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .card .cpy .k{display:none}
 .card .cpy.ok{background:#bfe3cf;color:#24533a;opacity:1}
 .card .cpy.ok .l{display:none}.card .cpy.ok .k{display:inline}
-.card .hlp{position:absolute;top:18px;right:62px;z-index:3;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--card) 92%,transparent);box-shadow:0 2px 0 var(--shadow),0 0 0 1px var(--line);opacity:.85;transition:.15s;font:800 18px Rubik,sans-serif}
+.card .hlp{position:absolute;top:18px;right:18px;z-index:3;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--card) 92%,transparent);box-shadow:0 2px 0 var(--shadow),0 0 0 1px var(--line);opacity:.85;transition:.15s;font:800 18px Rubik,sans-serif}
 .card .hlp:hover,.card .hlp:focus-visible{opacity:1;transform:translateY(-1px)}
-@media (max-width:600px){.card .hlp{top:11px;right:47px;width:30px;height:30px;border-radius:10px;font-size:15px}}
+.card span.cpy{right:62px}
+@media (max-width:600px){.card span.cpy{right:47px}.card .hlp{top:11px;right:11px;width:30px;height:30px;border-radius:10px;font-size:15px}}
 #hlpDlg{max-width:500px}
 .hsteps{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:12px}
 .hsteps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;color:var(--ink)!important;font-size:16px!important;line-height:1.45}
