@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script data-goatcounter="https://whyuxavier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<title>Встановлення Windows 11 — симулятор</title>
+<meta name="description" content="Симулятор встановлення Windows 11: завантажувальна флешка, меню завантаження, UEFI (TPM 2.0, Secure Boot), інсталяція й перше налаштування.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%23bddcf3'/%3E%3Crect x='11' y='14' width='42' height='28' rx='4' fill='%233b3450'/%3E%3Crect x='15' y='18' width='34' height='20' rx='2' fill='%23fbfbfa'/%3E%3Crect x='26' y='44' width='12' height='5' fill='%233b3450'/%3E%3Crect x='20' y='49' width='24' height='4' rx='2' fill='%233b3450'/%3E%3Cpath d='M32 21v10m-5-5 5 5 5-5' stroke='%23eba497' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Rubik:wght@600;700;800&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#3b3450;--muted:#6f6787;--card:#fbfbfa;--line:rgba(59,52,80,.12);--shadow:rgba(60,56,72,.18);
+ --peach:#f6c6a6;--mint:#bfe3cf;--lilac:#d5c7f1;--sky:#bddcf3;--butter:#f6e19c;--coral:#eba497;--pink:#f5bfd3;
+ --hl:#ff7a2f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:600 16px/1.45 Nunito,system-ui,sans-serif;color:var(--ink);background:#eef3fb;background-image:
+ radial-gradient(circle at 8% 10%,#ffe3dc 0,transparent 32%),
+ radial-gradient(circle at 92% 12%,#d9ecff 0,transparent 34%),
+ radial-gradient(circle at 85% 95%,#e6dcff 0,transparent 32%),
+ radial-gradient(circle at 10% 92%,#d8f6e6 0,transparent 30%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:inherit}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;margin:0}
+button{font:inherit;color:inherit}
+.ic{width:21px;height:21px;flex:none}
+
+/* ---------- шапка ---------- */
+.top{position:sticky;top:0;z-index:20;height:58px;display:flex;align-items:center;gap:12px;padding:0 16px;background:rgba(238,243,251,.96);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px Rubik,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo svg{width:32px;height:32px;flex:none}
+.top .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:12px;font:800 13px Nunito;background:var(--sky)}
+.chip.exam{background:var(--peach)}
+.rbtn{width:42px;height:42px;border-radius:14px;border:0;display:grid;place-items:center;background:var(--card);box-shadow:0 4px 0 var(--shadow),0 0 0 1px var(--line);cursor:pointer;transition:transform .15s}
+.rbtn:hover{transform:translateY(-2px)}
+.rbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow),0 0 0 1px var(--line)}
+.rbtn.menu{background:var(--lilac)}
+
+/* ---------- кнопки ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:16px;border:0;font:700 17px Nunito;background:var(--card);box-shadow:0 4px 0 var(--shadow),0 0 0 1px var(--line);cursor:pointer;transition:transform .15s;text-decoration:none;color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow),0 0 0 1px var(--line)}
+.btn.main{background:var(--coral)}
+.btn.sm{padding:9px 14px;font-size:15px;border-radius:13px}
+.btn[aria-pressed="true"]{background:var(--sky)}
+
+/* ---------- макет ---------- */
+.app{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;padding:14px 16px 16px;height:calc(100dvh - 58px);max-width:1680px;margin:0 auto}
+.rig{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center}
+.monitor{width:100%;max-width:100%}
+.bezel{background:#1f1d26;border-radius:16px;padding:10px;box-shadow:0 6px 0 var(--shadow),0 0 0 1px rgba(0,0,0,.25)}
+.screen{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000;border-radius:6px}
+#sim{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;user-select:none;-webkit-user-select:none}
+.stand{width:22%;height:14px;margin:0 auto;background:#2b2833;border-radius:0 0 10px 10px}
+.desk{width:100%;margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.pclabel{font:800 14px Nunito;color:var(--muted);padding:0 4px}
+.port{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:13px;border:0;background:var(--card);box-shadow:0 3px 0 var(--shadow),0 0 0 1px var(--line);font:800 14px Nunito;cursor:pointer}
+.port.on{background:var(--mint)}
+.port.pw.on{background:var(--butter)}
+.port.fixed{background:#f1eef6;cursor:default}
+.keys{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.key{min-width:44px;height:36px;padding:0 9px;border-radius:9px;border:0;background:var(--card);box-shadow:0 3px 0 var(--shadow),0 0 0 1px var(--line);font:800 13px ui-monospace,Consolas,monospace;cursor:pointer}
+.key:active,.key.press{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow),0 0 0 1px var(--line)}
+
+/* ---------- бокова панель ---------- */
+.side{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding-bottom:6px}
+.panel{background:var(--card);border-radius:20px;box-shadow:0 5px 0 var(--shadow),0 0 0 1px var(--line);padding:14px 16px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}
+.stg{height:7px;border-radius:5px;background:#e7e3ee}
+.stg.done{background:var(--mint)}.stg.now{background:var(--coral)}
+.stname{font:800 13px Nunito;color:var(--muted)}
+.task h3{font-size:17px;margin-bottom:6px}
+.task p{margin:0;font-size:15.5px}
+.task .why{margin-top:8px;font-size:14px;color:var(--muted)}
+.mission h3{font-size:16px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.mission dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px}
+.mission dt{color:var(--muted);font-weight:700}
+.mission dd{margin:0;font-weight:800;word-break:break-word}
+.mission code{font:700 13.5px ui-monospace,Consolas,monospace;background:#f1eef6;padding:1px 5px;border-radius:6px}
+.score{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800}
+.score b{font:800 22px Rubik}
+
+/* ---------- діалоги ---------- */
+dialog{border:0;border-radius:22px;padding:0;background:var(--card);color:var(--ink);box-shadow:0 8px 0 var(--shadow),0 0 0 1px var(--line);max-width:min(560px,94vw);width:100%}
+dialog::backdrop{background:rgba(30,25,45,.45)}
+.dlg{padding:22px 22px 20px;position:relative}
+.dlg h2{font-size:24px;margin:0 40px 8px 0}
+.dlg p{margin:0 0 12px}
+.x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:12px;border:0;background:#f1eef6;cursor:pointer;display:grid;place-items:center}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}
+.seg button{border:0;border-radius:16px;padding:12px 14px;text-align:left;background:#f4f2f8;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.seg button b{display:block;font:800 17px Rubik}
+.seg button span{font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--sky);box-shadow:0 0 0 2px #7fb3dc}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.sec{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.sec h3{font-size:16px;margin-bottom:6px}
+.sec ol,.sec ul{margin:0;padding-left:20px;font-size:15px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tgl{width:54px;height:30px;border-radius:20px;border:0;background:#ddd8e6;position:relative;cursor:pointer;flex:none}
+.tgl::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+.tgl[aria-checked="true"]{background:#8fcfac}
+.tgl[aria-checked="true"]::after{left:28px}
+.ev-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--peach);margin-bottom:10px}
+.ev-ic.ok{background:var(--mint)}
+.pen{display:inline-block;margin-bottom:12px;padding:4px 10px;border-radius:10px;background:#f7d9d3;font:800 13px Nunito}
+.grade{font:800 64px/1 Rubik;margin:6px 0 4px}
+.mlist{margin:6px 0 14px;padding:0;list-style:none;font-size:15px;display:grid;gap:6px}
+.mlist li{background:#f4f2f8;border-radius:12px;padding:8px 11px;display:flex;justify-content:space-between;gap:10px}
+.mlist li b{white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.gh{display:inline-flex;align-items:center;gap:8px}
+
+@media (max-width:899px){
+ .app{grid-template-columns:1fr;height:auto}
+ .side{overflow:visible}
+ .chip{display:none}
+ .logo{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* =============== СИМУЛЯЦІЯ (логічні 1280×720) =============== */
+.w{position:absolute;inset:0;font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;font-weight:400;color:#1b1b1b;line-height:1.35}
+.hl{outline:4px solid var(--hl)!important;outline-offset:4px;box-shadow:0 0 0 10px rgba(255,122,47,.25)!important;position:relative;z-index:5}
+.wb{min-width:120px;height:34px;padding:0 16px;border-radius:5px;border:1px solid #d0d0d0;background:#fdfdfd;font:14px "Segoe UI",system-ui,sans-serif;color:#1b1b1b;cursor:pointer}
+.wb:hover{background:#f5f5f5}
+.wb.p{background:#005fb8;border-color:#005fb8;color:#fff}
+.wb.p:hover{background:#1a6fc2}
+.wb:disabled{opacity:.45;cursor:default}
+.wl{color:#005fb8;cursor:pointer;text-decoration:none;font-size:14px}
+.wl:hover{text-decoration:underline}
+.inp{height:36px;border:1px solid #c8c8c8;border-bottom:2px solid #005fb8;border-radius:5px;padding:0 10px;font:16px "Segoe UI",system-ui,sans-serif;background:#fff;width:100%;color:#1b1b1b}
+.err{color:#c42b1c;font-size:14px;min-height:20px;margin-top:6px}
+/* робочий стіл */
+.wall{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 55% 75%,#9cc8ff 0,rgba(90,150,240,.55) 30%,transparent 65%),radial-gradient(ellipse 50% 40% at 30% 30%,rgba(120,170,255,.5),transparent 70%),linear-gradient(160deg,#081f55,#1747a6 55%,#4f8de6)}
+.wall.w10{background:linear-gradient(160deg,#002050,#0a4a9c 60%,#0063b1)}
+.dicons{position:absolute;left:14px;top:14px;display:grid;gap:10px}
+.dic{width:86px;padding:8px 4px;border-radius:6px;text-align:center;color:#fff;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,.6);cursor:pointer}
+.dic:hover{background:rgba(255,255,255,.15)}
+.dic svg{width:44px;height:44px;display:block;margin:0 auto 4px}
+.task-bar{position:absolute;left:0;right:0;bottom:0;height:50px;background:rgba(238,242,248,.92);border-top:1px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;gap:6px}
+.tbi{width:42px;height:42px;border-radius:6px;display:grid;place-items:center;cursor:pointer}
+.tbi:hover{background:rgba(0,0,0,.06)}
+.tbi svg{width:26px;height:26px}
+.tray{position:absolute;right:14px;top:0;height:50px;display:flex;align-items:center;gap:14px;font-size:12.5px;text-align:right}
+.toastw{position:absolute;right:14px;bottom:62px;width:330px;background:#f3f3f3;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.35);padding:14px 16px;font-size:14px}
+.toastw b{display:block;font-weight:600;margin-bottom:2px}
+/* вікно */
+.win{position:absolute;background:#f3f3f3;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.15);overflow:hidden;display:flex;flex-direction:column}
+.tbar{height:34px;display:flex;align-items:center;padding-left:12px;font-size:13px;gap:8px;background:#ececec;flex:none}
+.tbar .tt{flex:1}
+.wc{width:46px;height:34px;display:grid;place-items:center;font-size:14px;color:#333;cursor:default}
+.wc.cl{cursor:pointer}
+.wc.cl:hover{background:#c42b1c;color:#fff}
+/* браузер */
+.addr{height:40px;background:#f7f7f7;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #e3e3e3;flex:none}
+.addr .u{flex:1;height:28px;border-radius:14px;background:#fff;border:1px solid #ddd;display:flex;align-items:center;padding:0 14px;font-size:13.5px;color:#333}
+.page{flex:1;overflow:hidden;background:#fff;padding:26px 60px;position:relative}
+.page h1{font:600 32px "Segoe UI",system-ui,sans-serif;margin:0 0 6px}
+.blk{border-top:1px solid #e5e5e5;padding:16px 0}
+.blk h2{font:600 20px "Segoe UI",system-ui,sans-serif;margin:0 0 6px}
+.blk p{margin:0 0 10px;font-size:14.5px;color:#444;max-width:780px}
+.mbtn{background:#0067b8;color:#fff;border:0;height:36px;padding:0 18px;font:600 14px "Segoe UI",system-ui;cursor:pointer}
+.dlfly{position:absolute;right:14px;top:84px;width:360px;background:#fff;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:14px 16px;font-size:14px;z-index:3}
+.dlfly .f{display:flex;align-items:center;gap:12px;margin-top:10px;padding:8px;border-radius:6px;cursor:pointer}
+.dlfly .f:hover{background:#f2f2f2}
+/* UAC */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.uac{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:470px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.uac .hd{background:#f0f0f0;padding:16px 22px;font-size:13px}
+.uac .hd h3{font:600 20px "Segoe UI",system-ui;margin:6px 0 0}
+.uac .bd{padding:18px 22px;font-size:14px}
+.uac .ft{display:flex;gap:10px;padding:14px 22px;background:#f3f3f3}
+.uac .ft .wb{flex:1}
+/* MCT */
+.mct{left:260px;top:90px;width:760px;height:530px}
+.mct .bd{flex:1;background:#fff;padding:28px 40px;position:relative;overflow:hidden}
+.mct h2{font:400 26px "Segoe UI",system-ui;margin:0 0 14px;color:#1b1b1b}
+.mct .ft{height:62px;background:#fff;border-top:1px solid #eee;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 24px;flex:none}
+.lic{height:250px;overflow:hidden;border:1px solid #ddd;padding:12px 14px;font-size:13px;color:#444}
+.fld{display:grid;grid-template-columns:150px 260px;gap:12px;align-items:center;margin-bottom:12px;font-size:14px}
+.sel{height:32px;border:1px solid #c8c8c8;border-radius:4px;display:flex;align-items:center;padding:0 10px;background:#f7f7f7;color:#777}
+.radio{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:6px;cursor:pointer;font-size:15px}
+.radio:hover{background:#f3f7fc}
+.radio i{width:18px;height:18px;border-radius:50%;border:2px solid #666;flex:none;margin-top:2px;position:relative}
+.radio.on i{border-color:#005fb8}
+.radio.on i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#005fb8}
+.radio small{display:block;color:#666;font-size:13px}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer;margin-top:12px}
+.chk i{width:18px;height:18px;border:2px solid #666;border-radius:3px;flex:none;display:grid;place-items:center;font-style:normal;color:#fff;font-size:13px;font-weight:700}
+.chk.on i{background:#005fb8;border-color:#005fb8}
+.list{border:1px solid #d6d6d6;background:#fff}
+.li{display:flex;gap:16px;padding:9px 12px;font-size:14px;cursor:pointer;border-bottom:1px solid #f0f0f0}
+.li:hover{background:#eef5fd}
+.li.on{background:#cce4f7}
+.bar{height:6px;background:#e3e3e3;border-radius:3px;overflow:hidden;margin-top:14px}
+.bar b{display:block;height:100%;background:#005fb8}
+/* POST/BIOS */
+.mono{font-family:ui-monospace,Consolas,"Courier New",monospace}
+.post{position:absolute;inset:0;background:#000;color:#fff}
+.post .vend{position:absolute;left:0;right:0;top:250px;text-align:center;font:700 92px/1 Rubik,sans-serif;letter-spacing:22px}
+.post .vend small{display:block;font:400 18px/1.6 ui-monospace,Consolas,monospace;letter-spacing:4px;color:#9aa}
+.post .hint{position:absolute;left:40px;bottom:36px;font-size:19px;color:#ddd}
+.post .tbarp{position:absolute;left:40px;right:40px;bottom:16px;height:4px;background:#222}
+.post .tbarp b{display:block;height:100%;background:#4a90e2}
+.txt{position:absolute;inset:0;background:#000;color:#ddd;padding:40px;font-size:20px;white-space:pre-wrap}
+.bm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:640px;border:2px solid #aaa;background:#111;color:#ddd;font-size:19px}
+.bm .t{padding:10px 18px;border-bottom:2px solid #aaa;text-align:center}
+.bm .it{padding:7px 18px;cursor:pointer}
+.bm .it.on{background:#ddd;color:#111}
+.bm .f{padding:10px 18px;border-top:2px solid #aaa;font-size:15px;color:#aaa}
+.uefi{position:absolute;inset:0;background:#15275a;color:#e7ecf7;font-size:17px}
+.uefi .hd{background:#c8cfdc;color:#15275a;text-align:center;padding:6px;font-weight:700}
+.uefi .tabs{display:flex;background:#2a4590;padding:0 20px}
+.uefi .tab{padding:8px 20px;cursor:pointer;color:#c9d6f5}
+.uefi .tab.on{background:#15275a;color:#fff;font-weight:700}
+.uefi .main{position:absolute;left:0;right:0;top:78px;bottom:44px;display:grid;grid-template-columns:1fr 380px}
+.uefi .rows{padding:18px 26px}
+.uefi .r{display:grid;grid-template-columns:1fr 340px;padding:5px 10px;cursor:pointer;border-radius:2px}
+.uefi .r .v{color:#8fd3ff}
+.uefi .r.on{background:#e7ecf7;color:#15275a}
+.uefi .r.on .v{color:#0b4bb3}
+.uefi .r.info{color:#a9b6d6}
+.uefi .help{border-left:2px solid #3a55a0;padding:18px 20px;color:#cfd8ef;font-size:15.5px}
+.uefi .ft{position:absolute;left:0;right:0;bottom:0;height:44px;background:#2a4590;display:flex;align-items:center;gap:26px;padding:0 24px;font-size:14.5px;color:#dbe4fb}
+.upop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:360px;background:#c8cfdc;color:#15275a;border:2px solid #fff;font-size:17px;z-index:4}
+.upop .t{background:#2a4590;color:#fff;padding:6px 12px;text-align:center}
+.upop .o{padding:7px 16px;cursor:pointer}
+.upop .o.on{background:#15275a;color:#fff}
+.upop .yn{display:flex;justify-content:center;gap:24px;padding:16px}
+.upop .yn span{padding:5px 18px;cursor:pointer;border:1px solid #15275a}
+.upop .yn span.on{background:#15275a;color:#fff}
+/* інсталятор */
+.setup{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 80%,#4b3aa6 0,transparent 55%),linear-gradient(135deg,#140e35,#2b1e66 45%,#163a86)}
+.sd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:880px;height:580px;background:#f3f3f3;border-radius:8px;box-shadow:0 20px 70px rgba(0,0,0,.5);display:flex;flex-direction:column}
+.sd .cap{padding:14px 20px 0;font-size:12.5px;color:#555;display:flex;align-items:center;gap:8px}
+.sd .bd{flex:1;padding:18px 48px 10px;overflow:hidden;position:relative}
+.sd h1{font:600 28px "Segoe UI",system-ui;margin:0 0 6px}
+.sd .sub{font-size:14.5px;color:#444;margin:0 0 20px}
+.sd .ft{display:flex;align-items:center;gap:10px;padding:16px 28px 22px}
+.sd .ft .lnk{flex:1;font-size:12.5px;color:#666;display:flex;gap:18px}
+.sdl{display:grid;gap:6px;font-size:14px;margin-bottom:16px}
+.ptab{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid #d6d6d6}
+.ptab th{text-align:left;font-weight:600;padding:8px 10px;border-bottom:1px solid #d6d6d6;background:#fafafa}
+.ptab td{padding:9px 10px;border-bottom:1px solid #f0f0f0;cursor:pointer}
+.ptab tr.on td{background:#cce4f7}
+.ptab tr.gone td{color:#999}
+.pact{display:flex;gap:22px;margin-top:12px;font-size:14px}
+.pact a{color:#005fb8;cursor:pointer}
+.pact a.off{color:#aaa;cursor:default}
+.smodal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:520px;background:#fff;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.45);padding:22px 24px;font-size:14.5px;z-index:6}
+.smodal .row2{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+/* OOBE */
+.oobe{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 0%,#24507f 0,transparent 55%),linear-gradient(160deg,#0c1e38,#17345c 60%,#0f2442)}
+.oc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1020px;height:600px;background:#fbfbfb;border-radius:10px;box-shadow:0 24px 70px rgba(0,0,0,.5);display:grid;grid-template-columns:400px 1fr;overflow:hidden}
+.oc .il{background:linear-gradient(160deg,#e8f1fb,#d7e6f8);display:grid;place-items:center}
+.oc .il svg{width:240px;height:240px}
+.oc .ct{display:flex;flex-direction:column;padding:56px 52px 30px}
+.oc h1{font:600 30px/1.25 "Segoe UI",system-ui;margin:0 0 10px}
+.oc .sub{font-size:15px;color:#444;margin:0 0 18px}
+.oc .sp{flex:1}
+.oc .ft{display:flex;justify-content:flex-end;gap:10px}
+.ol{border:1px solid #ddd;border-radius:6px;background:#fff}
+.ol .li{padding:11px 14px;font-size:15px}
+.wifi{display:flex;align-items:center;gap:12px}
+.wifi svg{width:22px;height:22px}
+.opt{border:1px solid #ddd;border-radius:8px;padding:14px 16px;background:#fff;cursor:pointer;margin-bottom:10px;font-size:15px}
+.opt.on{border:2px solid #005fb8;background:#eef5fd;padding:13px 15px}
+.opt small{display:block;color:#555;font-size:13px;margin-top:2px}
+.pv{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px}
+.pvi{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid #eee}
+.wt{width:44px;height:22px;border-radius:11px;border:1.5px solid #666;position:relative;cursor:pointer;flex:none;background:#fff}
+.wt::after{content:"";position:absolute;left:4px;top:4px;width:11px;height:11px;border-radius:50%;background:#444;transition:left .15s}
+.wt.on{background:#005fb8;border-color:#005fb8}
+.wt.on::after{left:26px;background:#fff}
+.hello{position:absolute;inset:0;background:linear-gradient(160deg,#0c1e38,#17345c);display:grid;place-items:center;color:#fff;font:300 56px "Segoe UI",system-ui;text-align:center}
+.spin{width:56px;height:56px;border-radius:50%;border:5px solid rgba(255,255,255,.18);border-top-color:#fff;animation:sp 1s linear infinite;margin:0 auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fadein{animation:fi .6s ease both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+/* ===== реалістичне робоче місце ===== */
+.rig{justify-content:flex-start}
+.pcrow{display:flex;align-items:flex-start;justify-content:center;gap:var(--g,18px);width:100%}
+.monitor{width:var(--M,100%);flex:none;max-width:100%}
+.bezel{background:linear-gradient(#141418,#0c0c0f);border-radius:10px;padding:9px 9px 0;box-shadow:0 14px 30px rgba(40,30,60,.28),inset 0 0 0 1px rgba(255,255,255,.05)}
+.screen{border-radius:1px}
+.chin{height:22px;display:flex;align-items:center;justify-content:center;position:relative}
+.chin .brand{font:700 9px Rubik,sans-serif;letter-spacing:4px;color:#4c4c56}
+.chin .led{position:absolute;right:16px;top:9px;width:5px;height:5px;border-radius:50%;background:#26262c}
+.chin .led.sb{background:#e0902a;box-shadow:0 0 5px #e0902a}
+.chin .led.on{background:#5aa9ff;box-shadow:0 0 6px #5aa9ff}
+.neck{width:12%;height:16px;margin:0 auto;background:linear-gradient(90deg,#222228,#4a4a53 50%,#222228)}
+.tower{flex:none;width:var(--T,140px);position:relative;border-radius:9px;background:linear-gradient(90deg,#141418 0,#2c2c34 10%,#25252c 90%,#121216);box-shadow:0 14px 28px rgba(40,30,60,.28)}
+.tw-face{position:absolute;inset:5% 11% 5%;border-radius:6px;background:linear-gradient(#202027,#18181e);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.pwr{position:absolute;left:50%;top:9%;transform:translateX(-50%);width:36%;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 40% 35%,#3b3b45,#1b1b21);box-shadow:0 0 0 2px #0d0d11,0 0 0 4px #34343e;color:#666673;display:grid;place-items:center;cursor:pointer}
+.pwr svg{width:46%;height:46%}
+.pwr.on{color:#8ec9ff;box-shadow:0 0 0 2px #0d0d11,0 0 0 4px #3a8be6,0 0 14px rgba(80,160,255,.55)}
+.tports{position:absolute;left:50%;top:27%;transform:translateX(-50%);display:grid;gap:12px;width:58%}
+.slot{position:relative;height:15px;border-radius:2px;background:#09090b;box-shadow:inset 0 0 0 2px #3a3a44}
+.slot[data-dev]{cursor:pointer}
+.slot::after{content:"";position:absolute;left:16%;right:16%;top:36%;height:28%;background:#2a2a33}
+.slot .fl{position:absolute;left:-16%;right:-16%;top:-45%;bottom:-45%;border-radius:4px;z-index:1;display:grid;place-items:center;font:800 9px Nunito,sans-serif;color:#fff;letter-spacing:.3px;overflow:hidden;white-space:nowrap}
+.fl.k{background:linear-gradient(#3b7be0,#1d4fa8);box-shadow:0 2px 0 #133a7c}
+.fl.p{background:linear-gradient(#e45a4f,#b5302f);box-shadow:0 2px 0 #7d1f1f}
+.jacks{position:absolute;left:50%;top:45%;transform:translateX(-50%);display:flex;gap:9px}
+.jacks i{width:9px;height:9px;border-radius:50%;background:#09090b;box-shadow:inset 0 0 0 2px #3a3a44}
+.jacks i:first-child{box-shadow:inset 0 0 0 2px #4f8a4f}.jacks i:last-child{box-shadow:inset 0 0 0 2px #a8566e}
+.vents{position:absolute;left:22%;right:22%;bottom:15%;height:24%;background:repeating-linear-gradient(#0f0f14 0 3px,#25252c 3px 7px);border-radius:3px}
+.tlabel{position:absolute;left:0;right:0;bottom:6%;text-align:center;font:700 9px Rubik,sans-serif;letter-spacing:3px;color:#4f4f5a}
+.deskrow{display:flex;align-items:center;justify-content:center;gap:calc(var(--u,20px)*1.3);width:var(--M,100%);margin:6px 0 0;padding-right:calc(var(--T,140px) + var(--g,18px))}
+.dfslot{width:calc(var(--u,20px)*3.8);flex:none}
+.dflash{border:0;background:none;padding:0;cursor:pointer;width:100%;transform:rotate(-14deg);display:block}
+.dflash svg{width:100%;display:block;filter:drop-shadow(0 4px 4px rgba(40,30,60,.3))}
+.kb{position:relative;flex:none;--u:20px;width:calc(var(--u)*18.95);height:calc(var(--u)*6.95);background:linear-gradient(#36363e,#24242a);border-radius:calc(var(--u)*.35);box-shadow:0 10px 18px rgba(40,30,60,.3),inset 0 1px 0 rgba(255,255,255,.08)}
+.kk{position:absolute;border-radius:calc(var(--u)*.13);background:linear-gradient(#fbfbfd,#e2e2e9);box-shadow:0 calc(var(--u)*.09) 0 #a7a7b4;font:800 calc(var(--u)*.3)/1 Nunito,sans-serif;color:#3a3a46;padding:calc(var(--u)*.11) calc(var(--u)*.14);border:0;text-align:left;overflow:hidden;white-space:nowrap;cursor:default}
+.kk small{position:absolute;right:calc(var(--u)*.13);bottom:calc(var(--u)*.12);font-size:calc(var(--u)*.27);color:#c0392b}
+.kk[data-k]{cursor:pointer}
+.kk[data-k]:hover{background:linear-gradient(#fff,#ececf3)}
+.kk.press{transform:translateY(calc(var(--u)*.07));box-shadow:0 calc(var(--u)*.02) 0 #a7a7b4}
+.mouse{flex:none;width:calc(var(--u,20px)*2.5);height:calc(var(--u,20px)*4);border-radius:46% 46% 48% 48%;background:linear-gradient(90deg,#26262d,#3e3e48 50%,#26262d);box-shadow:0 10px 16px rgba(40,30,60,.3);position:relative}
+.mouse::before{content:"";position:absolute;left:50%;top:8%;height:30%;width:2px;margin-left:-1px;background:#141418}
+.desk{display:none}
+@media (max-width:899px){
+ .tower,.deskrow{display:none}
+ .desk{display:flex}
+ .monitor{width:100%}
+}
+
+/* ===== Windows 11 ===== */
+.wallsvg{position:absolute;inset:0;width:100%;height:100%}
+.dicons{left:10px;top:10px;gap:4px}
+.dic{width:80px;padding:6px 4px;border-radius:4px;font-size:12px;border:1px solid transparent}
+.dic:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
+.dic svg{width:42px;height:42px}
+.tb{position:absolute;left:0;right:0;bottom:0;height:48px;background:rgba(236,240,248,.84);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);box-shadow:0 -1px 0 rgba(0,0,0,.1);font-size:12px;color:#1b1b1b;z-index:10}
+.tb-c{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;align-items:center;gap:3px;height:48px}
+.tbi{width:40px;height:40px;border-radius:5px;display:grid;place-items:center;position:relative;cursor:default}
+.tbi[data-a]{cursor:pointer}
+.tbi:hover,.tbi.act{background:rgba(255,255,255,.7)}
+.tbi svg{width:24px;height:24px}
+.tbi.open::after{content:"";position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:6px;height:3px;border-radius:2px;background:#8a8a8a}
+.tbi.open.fg::after{width:16px;background:#005fb8}
+.tb-search{width:190px;height:32px;border-radius:16px;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.07);display:flex;align-items:center;gap:8px;padding:0 12px;color:#5b5b5b;font-size:13px;margin:0 3px}
+.tb-search svg{width:15px;height:15px}
+.tb-wx{position:absolute;left:12px;top:0;height:48px;display:flex;align-items:center;gap:8px;line-height:1.25;font-size:12px}
+.tb-wx svg{width:26px;height:26px}
+.tb-wx small{color:#555;font-size:11.5px}
+.tb-tray{position:absolute;right:10px;top:0;height:48px;display:flex;align-items:center;gap:11px;font-size:12px}
+.tb-tray svg{width:16px;height:16px}
+.tclock{text-align:right;line-height:1.35}
+.win{background:#fff;border-radius:8px;box-shadow:0 28px 64px rgba(0,0,0,.36),0 0 0 1px rgba(0,0,0,.14)}
+.tbar{height:32px;background:#eef1f8;font-size:12px}
+.wc{width:46px;height:32px;cursor:default}
+.wc svg{width:10px;height:10px}
+.wc.cl{cursor:pointer;color:#1b1b1b}
+.wc.cl:hover{background:#c42b1c;color:#fff}
+.tstrip{height:40px;background:#dfe5ef;display:flex;align-items:flex-end;padding-left:8px;flex:none}
+.tstrip .wc{align-self:flex-start}
+.tstrip .sp{flex:1}
+.btab{height:34px;width:250px;background:#fff;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:12px}
+.btab .bx{margin-left:auto;width:18px;height:18px;display:grid;place-items:center;border-radius:3px}
+.btab .bx svg{width:8px;height:8px}
+.tplus{width:28px;height:28px;display:grid;place-items:center;font-size:18px;color:#444;margin:0 0 3px 4px}
+.addr{height:44px;background:#fff;border-bottom:1px solid #e5e5e5;gap:6px}
+.addr .u{gap:8px;background:#f1f3f6;border:0;height:32px;border-radius:16px;font-size:13px}
+.addr .u .h{color:#777}
+.ai{width:32px;height:32px;display:grid;place-items:center;border-radius:4px;position:relative}
+.ai[data-a]{cursor:pointer}
+.ai:hover{background:#f0f0f0}
+.ai.badge::after{content:"";position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:#005fb8}
+.page{padding:0 60px 20px}
+.mshdr{height:52px;border-bottom:1px solid #e6e6e6;display:flex;align-items:center;gap:26px;margin:0 -60px 20px;padding:0 60px;font-size:13.5px;color:#262626}
+.mshdr b{font:600 19px "Segoe UI",system-ui;color:#737373;margin-right:12px;letter-spacing:-.2px}
+.dlfly{top:86px;border:1px solid #e5e5e5}
+.dlfly .hd{display:flex;justify-content:space-between;font-weight:600}
+.startm{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);width:620px;height:590px;background:rgba(242,244,249,.95);backdrop-filter:blur(40px) saturate(1.5);-webkit-backdrop-filter:blur(40px) saturate(1.5);border-radius:8px;box-shadow:0 30px 70px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.1);z-index:12;display:flex;flex-direction:column;animation:smup .18s ease-out}
+@keyframes smup{from{transform:translate(-50%,16px);opacity:0}}
+.sm-catch{position:absolute;left:0;right:0;top:0;bottom:48px;z-index:11}
+.sm-search{margin:26px 32px 20px;height:36px;border-radius:18px;background:#fff;border:1px solid #ddd;border-bottom:2px solid #005fb8;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:13.5px;color:#666}
+.sm-search svg{width:15px;height:15px}
+.sm-h{display:flex;justify-content:space-between;align-items:center;margin:0 46px 8px;font-size:14px}
+.sm-h b{font-weight:600}
+.sm-h .pill{font-size:12px;background:#fff;border:1px solid #ddd;border-radius:4px;padding:2px 9px}
+.sm-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin:0 32px 16px}
+.sm-app{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 2px 10px;border-radius:5px;font-size:12px;text-align:center}
+.sm-app[data-a]{cursor:pointer}
+.sm-app:hover{background:rgba(255,255,255,.85)}
+.sm-app svg{width:32px;height:32px}
+.sm-rec{margin:0 32px;flex:1}
+.sm-ri{display:flex;gap:12px;align-items:center;padding:8px 12px;border-radius:5px;font-size:13px;cursor:pointer;width:50%}
+.sm-ri:hover{background:rgba(255,255,255,.85)}
+.sm-ri svg{width:30px;height:30px}
+.sm-ri small{display:block;color:#666;font-size:12px}
+.sm-empty{font-size:13px;color:#666;padding:8px 14px}
+.sm-foot{height:64px;background:rgba(230,234,241,.9);border-top:1px solid rgba(0,0,0,.06);border-radius:0 0 8px 8px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;font-size:13px;position:relative}
+.sm-user{display:flex;align-items:center;gap:10px}
+.av{width:32px;height:32px;border-radius:50%;background:#c8d6ea;display:grid;place-items:center;font-weight:600;color:#3a4a66}
+.sm-pw{width:40px;height:40px;border-radius:5px;display:grid;place-items:center;cursor:pointer}
+.sm-pw:hover,.sm-pw.act{background:rgba(255,255,255,.85)}
+.sm-pw svg{width:18px;height:18px}
+.pwm{position:absolute;right:30px;bottom:58px;width:230px;background:#f9f9f9;border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.08);padding:4px;z-index:13}
+.pwm div{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:4px;font-size:13.5px;cursor:pointer}
+.pwm div:hover{background:#ececec}
+.pwm svg{width:16px;height:16px}
+.ex-tool{height:42px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1px solid #eee;flex:none}
+.crumb{flex:1;height:30px;border:1px solid #e2e2e2;border-radius:4px;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:13px}
+.exs{width:220px;height:30px;border:1px solid #e2e2e2;border-radius:4px;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:13px;color:#777}
+.ex-cmd{height:44px;background:#fff;display:flex;align-items:center;gap:22px;padding:0 18px;border-bottom:1px solid #eee;font-size:13px;color:#333;flex:none}
+.ex-cmd i{width:1px;height:22px;background:#ddd}
+.ex-body{flex:1;display:grid;grid-template-columns:200px 1fr;background:#fff;min-height:0}
+.ex-nav{border-right:1px solid #eee;padding:8px 6px;font-size:13px}
+.ex-nav div{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:4px;cursor:pointer}
+.ex-nav div:hover{background:#f2f2f2}
+.ex-nav div.on{background:#e5ecf6}
+.ex-nav .sub{padding-left:28px}
+.ex-nav hr{border:0;border-top:1px solid #eee;margin:6px 4px}
+.ex-main{padding:10px 18px;font-size:13px;overflow:hidden}
+.ex-hd,.ex-row{display:grid;grid-template-columns:2.3fr 1.5fr 1.2fr .8fr;gap:10px;align-items:center;padding:5px 8px}
+.ex-hd{color:#555;border-bottom:1px solid #eee;margin-bottom:4px}
+.ex-row{border-radius:4px}
+.ex-row[data-a]{cursor:pointer}
+.ex-row:hover{background:#eef4fc}
+.ex-row .nm{display:flex;align-items:center;gap:8px}
+.ex-empty{color:#777;text-align:center;margin-top:50px}
+.ex-sec{font-weight:600;margin:6px 0 10px}
+.ex-drives{display:grid;grid-template-columns:repeat(2,310px);gap:10px}
+.ex-drv{display:flex;gap:10px;align-items:center;padding:8px;border-radius:4px}
+.ex-drv[data-a]{cursor:pointer}
+.ex-drv:hover{background:#eef4fc}
+.ub{height:12px;width:200px;background:#e6e6e6;border:1px solid #cfcfcf;margin:4px 0 2px}
+.ub b{display:block;height:100%;background:#26a0da}
+.ex-drv small{color:#666;font-size:12px}
+.ex-status{height:26px;background:#fff;border-top:1px solid #eee;font-size:12px;padding:0 14px;display:flex;align-items:center;flex:none}
+.toastw{right:12px;bottom:60px;width:364px;background:rgba(243,244,248,.97);border-radius:8px;padding:12px 16px 14px;box-shadow:0 12px 30px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.08);font-size:13px;z-index:9}
+.tw-app{display:flex;align-items:center;gap:8px;font-size:12px;color:#555;margin-bottom:8px}
+.tw-app svg{width:14px;height:14px}
+.mct .ft{justify-content:flex-start}
+.mct-ms{flex:1;display:flex;gap:16px;font-size:12px;color:#666;align-items:center}
+.mct-ms b{font:600 15px "Segoe UI",system-ui;color:#737373}
+.shut{position:absolute;inset:0;background:#0b2a5e;color:#fff;display:grid;place-items:center;text-align:center;font:300 26px "Segoe UI",system-ui}
+.shut .spin{margin-bottom:26px}
+/* ===== POST / BIOS ===== */
+.post2{position:absolute;inset:0;background:#000;color:#fff}
+.post2 .logo{position:absolute;left:0;right:0;top:250px;text-align:center;animation:fi .5s .35s both}
+.post2 .logo b{font:800 112px/1 Rubik,sans-serif;letter-spacing:20px;padding-left:20px;background:linear-gradient(#ffffff,#9aa3b5 55%,#e6e9f0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.post2 .logo i{display:block;width:440px;height:4px;margin:18px auto 0;background:linear-gradient(90deg,transparent,#e23b3b,transparent)}
+.post2 .ptxt{position:absolute;left:36px;bottom:34px;font:18px "Segoe UI",system-ui,sans-serif;color:#cfd3dc}
+.post2 .ptxt b{color:#fff}
+.post2 .tbarp{position:absolute;left:36px;right:36px;bottom:14px;height:3px;background:#1c1c1c}
+.post2 .tbarp b{display:block;height:100%;background:#3c86e0}
+.bios{position:absolute;inset:0;background:#b8b8b8;font:26px/28px VT323,ui-monospace,Consolas,monospace;color:#0000a8}
+.b-title{background:#0000a8;color:#e6e6e6;text-align:center;height:30px;line-height:30px}
+.b-tabs{background:#0000a8;height:30px;display:flex;padding-left:16px}
+.b-tab{padding:0 16px;line-height:30px;color:#e6e6e6;cursor:pointer}
+.b-tab.on{background:#b8b8b8;color:#0000a8}
+.b-body{position:absolute;left:10px;right:10px;top:66px;bottom:36px;display:grid;grid-template-columns:1fr 390px;border:2px solid #0000a8}
+.b-left{padding:10px 18px}
+.b-row{display:grid;grid-template-columns:420px 1fr;min-height:28px}
+.b-row[data-a]{cursor:pointer}
+.b-row .b-v{color:#0000a8}
+.b-row.info .b-v{color:#262626}
+.b-row.on,.b-row.on .b-v{color:#fff}
+.b-right{border-left:2px solid #0000a8;display:flex;flex-direction:column}
+.b-help{flex:1;padding:10px 14px}
+.b-keys{border-top:2px solid #0000a8;padding:10px 14px;font-size:23px;line-height:25px}
+.b-foot{position:absolute;bottom:0;left:0;right:0;height:30px;background:#0000a8;color:#e6e6e6;text-align:center;line-height:30px}
+.b-pop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:400px;background:#0000a8;color:#e6e6e6;border:4px double #e6e6e6;padding:0 0 12px;z-index:4}
+.b-pop .t{text-align:center;padding:2px 10px;border-bottom:2px solid #e6e6e6;margin-bottom:8px}
+.b-pop .o{padding:0 22px;cursor:pointer}
+.b-pop .o.on{background:#e6e6e6;color:#0000a8}
+.b-pop .q{padding:4px 22px}
+.b-pop .yn{display:flex;justify-content:center;gap:34px;margin-top:10px}
+.b-pop .yn span{padding:0 14px;cursor:pointer}
+.b-pop .yn span.on{background:#e6e6e6;color:#0000a8}
+.bbs{position:absolute;inset:0;background:#000;font:27px/31px VT323,ui-monospace,Consolas,monospace}
+.bbs .box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:680px;background:#b8b8b8;color:#0000a8;border:4px double #0000a8}
+.bbs .t{background:#0000a8;color:#e6e6e6;text-align:center;padding:2px}
+.bbs .its{padding:8px 0}
+.bbs .it{padding:0 20px;cursor:pointer}
+.bbs .it.on{background:#0000a8;color:#fff}
+.bbs .f{border-top:2px solid #0000a8;padding:6px 20px;font-size:24px;line-height:26px}
+.txt2{position:absolute;inset:0;background:#000;color:#bdbdbd;font:28px/1.25 VT323,ui-monospace,Consolas,monospace;padding:30px 36px;white-space:pre-wrap}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></symbol>
+ <symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></symbol>
+ <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z" fill="currentColor"/></symbol>
+ <symbol id="ic-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+ <symbol id="ic-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
+ <symbol id="ic-redo" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5M19 4v5h-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+ <symbol id="ic-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+ <symbol id="ic-usb" viewBox="0 0 24 24"><path d="M8 3h8v7H8zM6 10h12v11H6z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" fill="none"/><path d="M10.5 6h.01M13.5 6h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+ <symbol id="ic-power" viewBox="0 0 24 24"><path d="M12 3v8M7 6.3a7.5 7.5 0 1 0 10 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></symbol>
+ <symbol id="ic-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" fill="none"/><path d="M12 10v4.5M12 17.4h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+ <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+ <symbol id="ic-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" fill="none"/><path d="M9 12h6M9 16h6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="top">
+ <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#bddcf3"/><rect x="11" y="14" width="42" height="28" rx="4" fill="#3b3450"/><rect x="15" y="18" width="34" height="20" rx="2" fill="#fbfbfa"/><rect x="26" y="44" width="12" height="5" fill="#3b3450"/><rect x="20" y="49" width="24" height="4" rx="2" fill="#3b3450"/><path d="M32 21v10m-5-5 5 5 5-5" stroke="#eba497" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Встановлення Windows 11</span></div>
+ <div class="sp"></div>
+ <span class="chip" id="modeChip">Навчання</span>
+ <button class="rbtn menu" id="menuBtn" aria-label="Панель керування"><svg class="ic"><use href="#ic-menu"/></svg></button>
+</header>
+
+<main class="app">
+ <section class="rig" id="rig">
+  <div class="pcrow">
+   <div class="monitor" id="monitor">
+    <div class="bezel" id="bezel"><div class="screen" id="screen"><div id="sim"></div></div><div class="chin"><span class="brand">VIEWLINE</span><i class="led" id="monLed"></i></div></div>
+    <div class="neck"></div>
+   </div>
+   <div class="tower" id="tower"></div>
+  </div>
+  <div class="deskrow" id="deskrow"><div id="dflash" class="dfslot"></div><div class="kb" id="kb"></div><div class="mouse"></div></div>
+  <div class="desk" id="desk"></div>
+ </section>
+ <aside class="side" id="side"></aside>
+</main>
+
+<dialog id="startDlg">
+ <div class="dlg">
+  <h2>Встановлення Windows 11</h2>
+  <p>Підготуй флешку, налаштуй UEFI й встанови систему на новий комп’ютер кабінету — як справжній технік.</p>
+  <div class="seg" id="startSeg">
+   <button data-mode="learn" aria-pressed="true"><b>Навчання</b><span>з підказками на кожному кроці</span></button>
+   <button data-mode="exam" aria-pressed="false"><b>Іспит</b><span>без підказок, оцінка з 12</span></button>
+  </div>
+  <div class="row">
+   <button class="btn main" id="goFull"><svg class="ic"><use href="#ic-full"/></svg>На весь екран</button>
+   <button class="btn" id="goWin"><svg class="ic"><use href="#ic-play"/></svg>Залишитися у вікні</button>
+  </div>
+ </div>
+</dialog>
+
+<dialog id="menuDlg">
+ <div class="dlg">
+  <button class="x" data-close aria-label="Закрити"><svg class="ic"><use href="#ic-x"/></svg></button>
+  <h2>Панель керування</h2>
+  <p>Симулятор встановлення Windows 11: від завантажувальної флешки до робочого столу. Помилки мають наслідки — як у житті.</p>
+  <div class="seg" id="menuSeg">
+   <button data-mode="learn"><b>Навчання</b><span>з підказками</span></button>
+   <button data-mode="exam"><b>Іспит</b><span>оцінка з 12</span></button>
+  </div>
+  <div class="sw"><span>Звук</span><button class="tgl" id="sndTgl" role="switch" aria-checked="true" aria-label="Звук"></button></div>
+  <div class="row" style="margin-top:12px">
+   <button class="btn sm" id="fullBtn"><svg class="ic"><use href="#ic-full"/></svg>Повний екран</button>
+   <button class="btn sm" id="restartBtn"><svg class="ic"><use href="#ic-redo"/></svg>Почати спочатку</button>
+  </div>
+  <div class="sec"><h3>Правила</h3>
+   <ol>
+    <li>Виконуй наряд праворуч: там усі дані — флешка, випуск, мережа, ім’я ПК, пароль.</li>
+    <li>Не все минає безслідно: стерта флешка чи диск з архівом — назавжди.</li>
+    <li>В іспиті стартуєш із 12 балів: помилка — від −1 до −3, підказка — −1. Деякі наслідки з’являються лише в кінці.</li>
+    <li>В іспиті щоразу інший комп’ютер: інші клавіші меню, паролі й налаштування UEFI.</li>
+   </ol></div>
+  <div class="sec"><h3>Керування</h3>
+   <ul>
+    <li>Миша — натискай кнопки й пункти у вікнах.</li>
+    <li>Клавіатура — F-клавіші, Del, Esc, стрілки, Enter (як на справжньому ПК).</li>
+    <li>Дотик — екранні клавіші під монітором, кнопки флешки й живлення.</li>
+   </ul></div>
+  <div class="sec"><a class="btn sm gh" href="https://github.com/whyuxavier/it-maysternia" target="_blank" rel="noopener"><svg class="ic"><use href="#ic-star"/></svg>GitHub</a></div>
+ </div>
+</dialog>
+
+<dialog id="evDlg"><div class="dlg" id="evBody"></div></dialog>
+<dialog id="resDlg"><div class="dlg" id="resBody"></div></dialog>
+<div id="toast"></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store={};try{store=window.localStorage}catch(e){}
+const ls={get(k,d){try{const v=store.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{store.setItem(k,v)}catch(e){}}};
+
+/* ---------- звук ---------- */
+let snd=ls.get('wi-sound','1')==='1',actx=null;
+function tone(f,d,type,v,delay){if(!snd)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime+(delay||0),o=actx.createOscillator(),g=actx.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.05,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const sfx={click(){tone(880,.05,'triangle',.025)},key(){tone(520,.04,'square',.015)},err(){tone(220,.22,'sawtooth',.03);tone(170,.3,'sawtooth',.03,.12)},ok(){tone(660,.12,'sine',.04);tone(990,.18,'sine',.04,.1)},beep(){tone(1000,.12,'square',.02)},chime(){[523,659,784,1047].forEach((f,i)=>tone(f,.5,'sine',.035,i*.14))}};
+
+/* ---------- наряд ---------- */
+const VENDORS=[{n:'NOVA',boot:'F12',setup:'F2'},{n:'ORION',boot:'F8',setup:'Del'},{n:'ATLAS',boot:'F9',setup:'F10'},{n:'VEGA',boot:'F12',setup:'F1'},{n:'LYRA',boot:'Esc',setup:'Del'}];
+const EDITIONS=['Windows 11 Домашня','Windows 11 Домашня для однієї мови','Windows 11 Для освіти','Windows 11 Pro','Windows 11 Pro для освіти','Windows 11 Pro для робочих станцій'];
+const PRIV=[['loc','Розташування'],['find','Знайти мій пристрій'],['diag','Необов’язкові діагностичні дані'],['ink','Покращення рукописного вводу'],['tail','Персоналізовані можливості'],['ads','Рекламний ідентифікатор']];
+const PRIVN=Object.fromEntries(PRIV);
+function makeMission(exam){
+ if(!exam)return{room:12,v:VENDORS[0],edition:'Windows 11 Pro для освіти',wifi:'Kab12-Lider',pcName:'KAB12-PC05',email:'kab12.pc05@nasha-shkola.edu.ua',pass:'Kashtan-2026',pin:'2580',off:['loc','tail','ads'],tpm:false,sb:false,csm:false};
+ const room=rnd([5,7,9,12,14,21,23]),pc=String(ri(1,15)).padStart(2,'0');
+ const words=['Kashtan','Sonyakh','Kalyna','Dnipro','Lelka','Zoria','Barvinok','Vyshnia'];
+ let tpm=Math.random()<.5,sb=Math.random()<.5,csm=Math.random()<.35;if(tpm&&sb&&!csm)tpm=false;
+ const off=[...PRIV.map(p=>p[0])].sort(()=>Math.random()-.5).slice(0,ri(2,3));
+ return{room,v:rnd(VENDORS),edition:rnd(['Windows 11 Pro','Windows 11 Для освіти','Windows 11 Pro для освіти']),
+  wifi:`${rnd(words)}-${ri(10,99)}`,pcName:`KAB${room}-PC${pc}`,email:`kab${room}.pc${pc}@nasha-shkola.edu.ua`,
+  pass:`${rnd(words)}-${ri(1000,9999)}`,pin:String(ri(1000,999999)),off,tpm,sb,csm};
+}
+
+/* ---------- стан ---------- */
+let S={};
+let timers=[];
+function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t}
+function clearT(){timers.forEach(clearTimeout);timers=[]}
+function newGame(mode){
+ clearT();
+ const m=makeMission(mode==='exam');
+ S={mode,m,pc:'A',scr:'a-desk',flash:'hand',dl:false,mlist:false,drive:null,usbRadio:'usb',m2rec:true,projLost:false,written:false,
+  bOn:false,tpm:m.tpm,sb:m.sb,csm:m.csm,fast:true,wol:false,installed:false,instDisk:null,edition:null,compatFailed:false,
+  s1lang:true,s3opt:'inst',s3ok:false,ed:null,part:'d0u',parts:{p1:1,p2:1,p3:1,p4:1},dataLost:false,smodal:null,
+  layout2:null,wsel:null,wstage:'list',net:false,pcName:'',setupType:null,priv:Object.fromEntries(PRIV.map(p=>[p[0],true])),
+  start:false,pwrMenu:false,exp:null,aOff:false,pen:0,mistakes:[],hints:0,hinted:{},form:{},err:'',t0:Date.now(),done:false,sel:0,oobeAt:'o1',ip:0,wp:0,wphase:0,toastW:null};
+ $('#modeChip').textContent=mode==='exam'?'Іспит':'Навчання';
+ $('#modeChip').classList.toggle('exam',mode==='exam');
+ go('a-desk');
+}
+function go(id){clearT();S.scr=id;S.start=false;S.pwrMenu=false;S.err='';S.sel=0;S.smodal=null;if(id[0]==='o'&&id.length<=4)S.oobeAt=id;const sc=SC[id];if(sc.enter)sc.enter();render()}
+
+/* ---------- події / помилки ---------- */
+function showEv({title,text,pen,ok,btn},then){
+ const exam=S.mode==='exam';
+ $('#evBody').innerHTML=`<div class="ev-ic ${ok?'ok':''}"><svg class="ic"><use href="#ic-${ok?'check':'warn'}"/></svg></div><h2>${title}</h2>${pen?`<span class="pen">${exam?'−'+pen+' '+(pen===1?'бал':'бали'):'Помилка'}</span>`:''}<p>${text}</p><div class="row"><button class="btn main" id="evOk">${btn||'Зрозуміло'}</button></div>`;
+ const d=$('#evDlg');d.showModal();
+ $('#evOk').onclick=()=>{d.close();then&&then()};
+ d.oncancel=e=>{e.preventDefault()};
+}
+function oops(title,text,pen,then){S.pen+=pen;S.mistakes.push({t:title,p:pen});sfx.err();showEv({title,text,pen},then);renderSide()}
+function info(title,text,then){showEv({title,text,ok:true},then)}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)}
+
+/* ---------- графіка ---------- */
+const IC={
+ bin:`<svg viewBox="0 0 48 48"><path d="M13 14h22l-2 28H15z" fill="#dfe9f7" stroke="#7b8fae" stroke-width="2"/><path d="M10 14h28M19 10h10" stroke="#7b8fae" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+ web:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#2f8be6"/><path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36" stroke="#cfe6ff" stroke-width="2.4" fill="none"/></svg>`,
+ folder:`<svg viewBox="0 0 48 48"><path d="M5 13h15l4 4h19v21H5z" fill="#f3c34a"/><path d="M5 19h38v19H5z" fill="#ffd970"/></svg>`,
+ start:`<svg viewBox="0 0 26 26"><rect x="3" y="3" width="20" height="20" rx="4" fill="#2b7de0"/><path d="M8 13h10M13 8v10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+ search:`<svg viewBox="0 0 26 26"><circle cx="11" cy="11" r="6.5" stroke="#333" stroke-width="2.2" fill="none"/><path d="M16 16l5 5" stroke="#333" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+ mct:`<svg viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="36" rx="4" fill="#e9eef6" stroke="#8aa0c0" stroke-width="2"/><path d="M24 14v14m-6-6 6 6 6-6" stroke="#0067b8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 34h16" stroke="#0067b8" stroke-width="3" stroke-linecap="round"/></svg>`,
+ setupLogo:`<svg width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="#005fb8" stroke-width="2"/><path d="M9 20h6M12 16v4" stroke="#005fb8" stroke-width="2" stroke-linecap="round"/></svg>`,
+ wifi:(lock)=>`<svg viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0" stroke="#1b1b1b" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.6" fill="#1b1b1b"/>${lock?'<rect x="16" y="14" width="7" height="6" rx="1" fill="#1b1b1b"/><path d="M17.5 14v-1.5a2 2 0 0 1 4 0V14" stroke="#1b1b1b" stroke-width="1.5" fill="none"/>':''}</svg>`
+};
+function ill(k){
+ const s={
+  globe:`<circle cx="120" cy="120" r="80" fill="#7fb5ea"/><path d="M40 120h160M120 40c30 30 30 130 0 160M120 40c-30 30-30 130 0 160M58 80h124M58 160h124" stroke="#eaf4ff" stroke-width="5" fill="none"/><path d="M150 170l22 22" stroke="#2c5d93" stroke-width="10" stroke-linecap="round"/>`,
+  kbd:`<rect x="30" y="80" width="180" height="90" rx="12" fill="#7fb5ea"/>${[0,1,2].map(r=>[0,1,2,3,4,5,6].map(c=>`<rect x="${44+c*23}" y="${94+r*22}" width="17" height="15" rx="3" fill="#eaf4ff"/>`).join('')).join('')}<rect x="76" y="160" width="88" height="0" />`,
+  wifi:`<path d="M40 110a115 115 0 0 1 160 0M66 138a78 78 0 0 1 108 0M92 166a40 40 0 0 1 56 0" stroke="#4a8fd6" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="120" cy="192" r="12" fill="#4a8fd6"/>`,
+  pc:`<rect x="40" y="56" width="160" height="104" rx="10" fill="#4a8fd6"/><rect x="52" y="68" width="136" height="80" rx="4" fill="#eaf4ff"/><path d="M100 160h40v22h-40zM80 186h80" stroke="#4a8fd6" stroke-width="10" stroke-linecap="round" fill="#4a8fd6"/><path d="M72 108h96" stroke="#7fb5ea" stroke-width="8" stroke-linecap="round"/>`,
+  user:`<circle cx="120" cy="92" r="38" fill="#4a8fd6"/><path d="M50 196c6-44 34-62 70-62s64 18 70 62z" fill="#7fb5ea"/>`,
+  pin:`<rect x="62" y="104" width="116" height="92" rx="12" fill="#4a8fd6"/><path d="M86 104V82a34 34 0 0 1 68 0v22" stroke="#4a8fd6" stroke-width="14" fill="none"/>${[0,1,2,3].map(i=>`<circle cx="${90+i*20}" cy="150" r="7" fill="#eaf4ff"/>`).join('')}`,
+  shield:`<path d="M120 36l70 26v50c0 46-30 78-70 94-40-16-70-48-70-94V62z" fill="#4a8fd6"/><path d="M92 120l20 20 38-42" stroke="#eaf4ff" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+  update:`<circle cx="120" cy="120" r="74" fill="none" stroke="#4a8fd6" stroke-width="14"/><path d="M120 76v50l30 18" stroke="#4a8fd6" stroke-width="12" stroke-linecap="round" fill="none"/>`,
+  star:`<path d="M120 40l22 46 50 7-36 35 9 50-45-24-45 24 9-50-36-35 50-7z" fill="#4a8fd6"/>`
+ }[k];
+ return `<div class="il"><svg viewBox="0 0 240 240">${s}</svg></div>`;
+}
+const SV={
+ min:'<svg viewBox="0 0 10 10"><path d="M0 5.5h10" stroke="currentColor" stroke-width="1"/></svg>',
+ max:'<svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor"/></svg>',
+ x:'<svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0 0 10" stroke="currentColor" stroke-width="1"/></svg>'
+};
+function caps(cl){return `<span class="wc">${SV.min}</span><span class="wc">${SV.max}</span><span class="wc cl" ${cl?`data-a="${cl}"`:''}>${SV.x}</span>`}
+const tile=(c,g)=>`<svg viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="7" fill="${c}"/>${g}</svg>`;
+Object.assign(IC,{
+ pc:`<svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="25" rx="2.5" fill="#2b88d8"/><rect x="8" y="11" width="32" height="19" fill="#9bd6ff"/><path d="M18 33h12l2 6H16z" fill="#7a8796"/><rect x="13" y="39" width="22" height="3" rx="1.5" fill="#5b6672"/></svg>`,
+ tview:`<svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="14" rx="2" fill="none" stroke="#1b1b1b" stroke-width="1.5"/><rect x="16" y="5" width="5" height="6" rx="1.5" fill="none" stroke="#1b1b1b" stroke-width="1.5"/><rect x="16" y="13" width="5" height="6" rx="1.5" fill="none" stroke="#1b1b1b" stroke-width="1.5"/></svg>`,
+ store:`<svg viewBox="0 0 24 24"><path d="M3.5 8h17l-1.3 12.5H4.8z" fill="#2b7de0"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8" stroke="#2b7de0" stroke-width="1.8" fill="none"/><path d="M12 11.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" fill="#fff"/></svg>`,
+ net:`<svg viewBox="0 0 16 16"><rect x="1.5" y="2" width="13" height="9" rx="1" fill="none" stroke="#1b1b1b" stroke-width="1.2"/><path d="M5 14h6M8 11v3" stroke="#1b1b1b" stroke-width="1.2"/></svg>`,
+ vol:`<svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z" fill="none" stroke="#1b1b1b" stroke-width="1.2" stroke-linejoin="round"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6 6 0 0 1 0 9" stroke="#1b1b1b" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>`,
+ bell:`<svg viewBox="0 0 16 16"><path d="M4 11V7a4 4 0 0 1 8 0v4l1.3 1.5H2.7z" fill="none" stroke="#1b1b1b" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.5 14h3" stroke="#1b1b1b" stroke-width="1.2" stroke-linecap="round"/></svg>`,
+ usbT:`<svg viewBox="0 0 16 16"><rect x="5" y="1.5" width="6" height="5" fill="none" stroke="#1b1b1b" stroke-width="1.2"/><rect x="3.5" y="6.5" width="9" height="8" rx="1.5" fill="none" stroke="#1b1b1b" stroke-width="1.2"/></svg>`,
+ cloud:`<svg viewBox="0 0 28 28"><circle cx="11" cy="11" r="5" fill="#f6c443"/><path d="M8 22h13a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4 1.6A3.8 3.8 0 0 0 8 22z" fill="#eef2f8" stroke="#9fb0c8"/></svg>`,
+ lock:`<svg viewBox="0 0 16 16" width="14" height="14"><rect x="3.5" y="7" width="9" height="7" rx="1.5" fill="none" stroke="#444" stroke-width="1.2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="#444" stroke-width="1.2" fill="none"/></svg>`,
+ dl:`<svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 3v9m-4-4 4 4 4-4M4 16h12" stroke="#1b1b1b" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ nav:`<svg viewBox="0 0 66 20" width="66" height="20"><path d="M6 10h10M6 10l4-4M6 10l4 4" stroke="#1b1b1b" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M38 10H28M38 10l-4-4M38 10l-4 4" stroke="#aaa" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M61 10a5 5 0 1 1-1.6-3.7M60 4v3h-3" stroke="#1b1b1b" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`,
+ dots:`<svg viewBox="0 0 20 20" width="18" height="18"><circle cx="4" cy="10" r="1.4" fill="#1b1b1b"/><circle cx="10" cy="10" r="1.4" fill="#1b1b1b"/><circle cx="16" cy="10" r="1.4" fill="#1b1b1b"/></svg>`,
+ fav:`<svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 2.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.8l5-.7z" fill="none" stroke="#1b1b1b" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
+ page:`<svg viewBox="0 0 16 16" width="16" height="16"><rect x="2" y="2" width="12" height="12" rx="2" fill="#5b6e8c"/><path d="M5 6h6M5 9h6M5 12h4" stroke="#fff" stroke-width="1.2"/></svg>`,
+ fsmall:`<svg viewBox="0 0 16 16" width="16" height="16"><path d="M1.5 3.5h5l1.5 1.5h6.5v8.5h-13z" fill="#f3c34a"/><path d="M1.5 6h13v7.5h-13z" fill="#ffd970"/></svg>`,
+ drive:`<svg viewBox="0 0 48 48" width="44" height="44"><rect x="6" y="14" width="36" height="20" rx="3" fill="#dfe3ea" stroke="#8a96a8"/><rect x="6" y="14" width="36" height="6" rx="3" fill="#2b88d8"/><circle cx="35" cy="28" r="2" fill="#3cb35c"/></svg>`,
+ usbD:c=>`<svg viewBox="0 0 48 48" width="44" height="44"><rect x="18" y="5" width="12" height="11" fill="#c9ccd4" stroke="#7a8090"/><rect x="21" y="8" width="2.5" height="3" fill="#7a8090"/><rect x="25" y="8" width="2.5" height="3" fill="#7a8090"/><rect x="13" y="16" width="22" height="27" rx="4" fill="${c}"/></svg>`,
+ file:`<svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 1.5h6.5L13 5v9.5H3z" fill="#fff" stroke="#8a96a8"/><path d="M9.5 1.5V5H13" fill="none" stroke="#8a96a8"/></svg>`,
+ pwr:`<svg viewBox="0 0 16 16"><path d="M8 1.5v6M4.6 3.8a5.5 5.5 0 1 0 6.8 0" stroke="#1b1b1b" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>`,
+ moon:`<svg viewBox="0 0 16 16"><path d="M12.5 10.5A5.5 5.5 0 0 1 5.5 3.5a5.5 5.5 0 1 0 7 7z" fill="none" stroke="#1b1b1b" stroke-width="1.2"/></svg>`,
+ redo:`<svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.5M12 2v3H9" stroke="#1b1b1b" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>`
+});
+function wallSVG(){return `<svg class="wallsvg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="wg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06205c"/><stop offset=".55" stop-color="#1249ad"/><stop offset="1" stop-color="#4f8fe8"/></linearGradient><linearGradient id="wg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fb8ff" stop-opacity="0"/><stop offset=".55" stop-color="#bfe0ff"/><stop offset="1" stop-color="#3f7fe0" stop-opacity="0"/></linearGradient><radialGradient id="wg2" cx=".62" cy=".72" r=".45"><stop offset="0" stop-color="#a9d3ff" stop-opacity=".9"/><stop offset="1" stop-color="#a9d3ff" stop-opacity="0"/></radialGradient><filter id="wbl"><feGaussianBlur stdDeviation="16"/></filter></defs><rect width="1280" height="720" fill="url(#wg0)"/><rect width="1280" height="720" fill="url(#wg2)"/><g filter="url(#wbl)"><path d="M-80 540C260 380 520 650 860 440S1260 300 1380 380v90c-200-50-380 90-560 90S300 520-80 650z" fill="url(#wg1)" opacity=".85"/><path d="M-60 300C300 200 560 420 900 260s340-100 460-40v40c-160-30-380 100-540 100S300 300-60 380z" fill="url(#wg1)" opacity=".45"/></g><path d="M-80 572C300 430 560 668 900 478s360-118 480-58" stroke="#d6ebff" stroke-width="1.5" fill="none" opacity=".55"/></svg>`}
+function taskbar(){
+ const A=S.pc==='A',open={br:S.scr==='a-br',ex:!!S.exp&&S.scr==='a-desk',mct:/^m\d$/.test(S.scr)||S.scr==='a-uac'},d=new Date().toLocaleDateString('uk-UA');
+ return `<div class="tb"><div class="tb-wx">${IC.cloud}<div><b style="font-weight:600">+6°C</b><br><small>Хмарно</small></div></div>
+ <div class="tb-c"><div class="tbi ${S.start?'act':''}" ${A?'data-a="start"':''}>${IC.start}</div><div class="tb-search">${IC.search}<span>Пошук</span></div><div class="tbi">${IC.tview}</div>
+ <div class="tbi ${open.ex?'open fg':''}" ${A?'data-a="openExp" data-v="dl"':''}>${IC.folder}</div><div class="tbi ${open.br?'open fg':''}" ${A?'data-a="openBrowser"':''}>${IC.web}</div><div class="tbi">${IC.store}</div>${open.mct?`<div class="tbi open fg">${IC.mct}</div>`:''}</div>
+ <div class="tb-tray"><span>˄</span>${A&&S.flash==='A'?IC.usbT:''}${IC.net}${IC.vol}<span>УКР</span><span class="tclock">${clock()}<br>${d}</span>${IC.bell}</div></div>`;
+}
+function startMenu(){
+ const apps=[['Браузер',IC.web,'openBrowser'],['Провідник',IC.folder,'openExp','dl'],['Параметри',tile('#6b7a90','<circle cx="16" cy="16" r="5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M16 7v3M16 22v3M7 16h3M22 16h3M9.6 9.6l2.1 2.1M20.3 20.3l2.1 2.1M9.6 22.4l2.1-2.1M20.3 11.7l2.1-2.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>')],
+  ['Магазин',IC.store],['Фотографії',tile('#3aa0e8','<circle cx="12" cy="12" r="3" fill="#fff"/><path d="M6 24l7-8 5 5 3-3 5 6z" fill="#fff"/>')],['Блокнот',tile('#4f8bd6','<path d="M9 9h14M9 14h14M9 19h9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>')],
+  ['Калькулятор',tile('#4a4a52','<rect x="9" y="7" width="14" height="5" rx="1" fill="#fff"/><g fill="#fff"><circle cx="11" cy="17" r="1.5"/><circle cx="16" cy="17" r="1.5"/><circle cx="21" cy="17" r="1.5"/><circle cx="11" cy="22" r="1.5"/><circle cx="16" cy="22" r="1.5"/><circle cx="21" cy="22" r="1.5"/></g>')],['Paint',tile('#e8a23a','<path d="M10 22c3 0 4-2 4-4l8-9 2 2-9 8c0 2-2 4-5 3z" fill="#fff"/>')],
+  ['Годинник',tile('#2f6fd6','<circle cx="16" cy="16" r="8" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M16 11v5l3 2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/>')],['Пошта',tile('#3077d9','<rect x="8" y="10" width="16" height="12" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M8.5 11l7.5 6 7.5-6" stroke="#fff" stroke-width="2" fill="none"/>')],['Камера',tile('#45464f','<rect x="8" y="11" width="16" height="11" rx="2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16.5" r="3" fill="#fff"/>')],['Музика',tile('#e0565b','<path d="M13 21V10l9-2v11" stroke="#fff" stroke-width="2" fill="none"/><circle cx="11" cy="21" r="2.5" fill="#fff"/><circle cx="20" cy="19" r="2.5" fill="#fff"/>')]];
+ return `<div class="sm-catch" data-a="closeStart"></div><div class="startm"><div class="sm-search">${IC.search}Пошук програм, параметрів і документів</div>
+ <div class="sm-h"><b>Закріплені</b><span class="pill">Усі ›</span></div>
+ <div class="sm-grid">${apps.map(a=>`<div class="sm-app" ${a[2]?`data-a="${a[2]}"`:''} ${a[3]?`data-v="${a[3]}"`:''}>${a[1]}<span>${a[0]}</span></div>`).join('')}</div>
+ <div class="sm-h"><b>Рекомендовані</b><span class="pill">Більше ›</span></div>
+ <div class="sm-rec">${S.dl?`<div class="sm-ri" data-a="runMct">${IC.mct}<div>mediacreationtool.exe<small>Щойно</small></div></div>`:'<div class="sm-empty">Нещодавно відкриті файли й нові програми з’являться тут.</div>'}</div>
+ <div class="sm-foot"><div class="sm-user"><span class="av">В</span>Вчитель</div><div class="sm-pw ${S.pwrMenu?'act':''}" data-a="smPower" title="Живлення">${IC.pwr}</div>
+ ${S.pwrMenu?`<div class="pwm"><div data-a="pwSleep">${IC.moon}Сплячий режим</div><div data-a="shutdown">${IC.pwr}Завершити роботу</div><div data-a="pwRestart">${IC.redo}Перезавантажити</div></div>`:''}</div></div>`;
+}
+function exRows(f){return `<div class="ex-hd"><span>Ім’я</span><span>Дата змінення</span><span>Тип</span><span>Розмір</span></div>${f.map(x=>`<div class="ex-row" ${x[4]?`data-a="${x[4]}"`:''}><span class="nm">${x[1].startsWith('Папка')?IC.fsmall:x[5]||IC.file}${x[0]}</span><span>${x[2]||new Date().toLocaleDateString('uk-UA')+' '+clock()}</span><span>${x[1]}</span><span>${x[3]||''}</span></div>`).join('')}`}
+function explorer(){
+ const D=S.flash==='A';if(S.exp==='D'&&!D)S.exp='pc';const p=S.exp;
+ const nm={dl:'Завантаження',pc:'Цей ПК',D:'KINGSTON (D:)',E:S.projLost?'SanDisk (E:)':'ПРОЄКТИ (E:)'};
+ let main='',n=0;const empty='<div class="ex-empty">Ця папка порожня.</div>';
+ if(p==='dl'){const f=S.dl?[['mediacreationtool.exe','Застосунок',null,'12 615 КБ','runMct',IC.mct.replace('<svg','<svg width="16" height="16"')]]:[];main=f.length?exRows(f):empty;n=f.length}
+ else if(p==='pc'){const dr=[['C','Локальний диск (C:)','301 ГБ вільно з 476 ГБ',.37,IC.drive]];
+  if(D)dr.push(['D','KINGSTON (D:)',S.written?'7,1 ГБ вільно з 14,4 ГБ':'14,3 ГБ вільно з 14,4 ГБ',S.written?.51:.01,IC.usbD('#3b7be0')]);
+  dr.push(['E',nm.E,S.projLost?'28,5 ГБ вільно з 28,6 ГБ':'19,2 ГБ вільно з 28,6 ГБ',S.projLost?.01:.33,IC.usbD('#d94e47')]);
+  main=`<div class="ex-sec">Пристрої та диски</div><div class="ex-drives">${dr.map(d=>`<div class="ex-drv" ${d[0]!=='C'?`data-a="openExp" data-v="${d[0]}"`:''}>${d[4]}<div><div>${d[1]}</div><div class="ub"><b style="width:${d[3]*100}%"></b></div><small>${d[2]}</small></div></div>`).join('')}</div>`;n=dr.length}
+ else if(p==='D'){const f=S.written?[['boot','Папка файлів'],['efi','Папка файлів'],['sources','Папка файлів'],['support','Папка файлів'],['autorun.inf','Відомості про встановлення',null,'1 КБ'],['setup.exe','Застосунок',null,'97 КБ']]:[];main=f.length?exRows(f):empty;n=f.length}
+ else if(p==='E'){const f=S.projLost?[]:[['Гра_Коваленко.sb3','Файл SB3','14.11.2026 10:42','2 310 КБ'],['Лабіринт_Ткаченко.py','Файл Python','18.11.2026 12:05','4 КБ'],['Презентація_Бондар.pptx','Презентація','20.11.2026 09:17','5 870 КБ'],['Сайт_Мельник.html','Документ HTML','21.11.2026 13:30','12 КБ']];main=f.length?exRows(f):empty;n=f.length}
+ const nav=[['dl','Головна',IC.fsmall],['dl','Робочий стіл',IC.fsmall],['dl','Завантаження',IC.fsmall],['dl','Документи',IC.fsmall],['hr'],['pc','Цей ПК',IC.drive.replace('width="44" height="44"','width="16" height="16"')]];
+ if(D)nav.push(['D','KINGSTON (D:)',IC.usbD('#3b7be0').replace('width="44" height="44"','width="16" height="16"'),1]);
+ nav.push(['E',nm.E,IC.usbD('#d94e47').replace('width="44" height="44"','width="16" height="16"'),1]);
+ return `<div class="win ex" style="left:160px;top:44px;width:960px;height:580px"><div class="tstrip"><div class="btab">${IC.fsmall}<span>${nm[p]}</span><span class="bx" data-a="closeExp">${SV.x}</span></div><span class="tplus">+</span><div class="sp"></div>${caps('closeExp')}</div>
+ <div class="ex-tool">${IC.nav}<div class="crumb">${IC.fsmall}${p==='pc'?'Цей ПК':p==='dl'?'Цей ПК  ›  Завантаження':'Цей ПК  ›  '+nm[p]}</div><div class="exs">${IC.search.replace('<svg','<svg width="14" height="14"')}Пошук: ${nm[p]}</div></div>
+ <div class="ex-cmd"><span>＋ Створити</span><i></i><span>Вирізати</span><span>Копіювати</span><span>Вставити</span><i></i><span>Сортувати</span><span>Переглянути</span><span>•••</span></div>
+ <div class="ex-body"><div class="ex-nav">${nav.map(x=>x[0]==='hr'?'<hr>':`<div class="${x[3]?'sub':''} ${(x[1]==='Завантаження'&&p==='dl')||(x[0]===p&&p!=='dl')?'on':''}" data-a="openExp" data-v="${x[0]}">${x[2]}${x[1]}</div>`).join('')}</div><div class="ex-main">${main}</div></div>
+ <div class="ex-status">Елементів: ${n}</div></div>`;
+}
+function clock(){const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
+const btnRow=(back,next,nextLbl,dis)=>`${back?`<button class="wb" data-a="${back}">Назад</button>`:''}<button class="wb p" data-a="${next}" ${dis?'disabled':''}>${nextLbl||'Далі'}</button>`;
+function setupWrap(inner,foot,extra){return `<div class="w setup"><div class="sd"><div class="cap">${IC.setupLogo}Інсталяція Windows 11</div><div class="bd">${inner}</div><div class="ft"><div class="lnk"><span>Підтримка Microsoft</span><span>Правові відомості</span></div>${foot}</div>${extra||''}</div></div>`}
+function oobeWrap(k,inner,foot){return `<div class="w oobe"><div class="oc fadein">${ill(k)}<div class="ct">${inner}<div class="sp"></div><div class="ft">${foot}</div></div></div></div>`}
+function desktopA(over){
+ return `<div class="w">${wallSVG()}<div class="dicons"><div class="dic" data-a="openExp" data-v="pc">${IC.pc}Цей ПК</div><div class="dic">${IC.bin}Кошик</div><div class="dic" data-a="openBrowser">${IC.web}Браузер</div></div>
+ ${S.scr==='a-desk'&&S.exp?explorer():''}${over||''}${S.start?startMenu():''}
+ ${S.toastW?`<div class="toastw"><div class="tw-app">${IC.usbT} Автовідтворення</div><b style="font-weight:600">${S.toastW[0]}</b>${S.toastW[1]}</div>`:''}${taskbar()}</div>`;
+}
+function mctWin(title,body,foot){return `<div class="win mct"><div class="tbar">${IC.mct.replace('<svg','<svg width="16" height="16"')}<span class="tt">Інсталяція Windows 11</span>${caps('mctClose')}</div><div class="bd"><h2>${title}</h2>${body}</div><div class="ft"><div class="mct-ms"><b>Microsoft</b><span>Підтримка</span><span>Правові відомості</span></div>${foot}</div></div>`}
+const v=()=>S.m.v;
+const sbOk=()=>S.sb&&!S.csm;
+
+/* ---------- екрани ---------- */
+const SC={
+/* ===== ЕТАП 1: флешка на робочому ПК ===== */
+'a-desk':{st:0,
+ task:()=>{
+  if(S.written){
+   if(!S.start)return['Заверши роботу ПК','Флешка готова. Тепер правильно вимкни робочий ПК: відкрий «Пуск».','[data-a="start"]','Вимикати ПК, просто висмикнувши кабель, не можна — так псуються файли.'];
+   if(!S.pwrMenu)return['Заверши роботу ПК','Натисни кнопку живлення внизу меню «Пуск».','[data-a="smPower"]'];
+   return['Заверши роботу ПК','Обери «Завершити роботу».','[data-a="shutdown"]'];}
+  return S.dl?['Відкрий браузер','Засіб уже завантажено — відкрий браузер, файл чекає в «Завантаженнях».','[data-a="openBrowser"].dic']
+  :['Завантаж засіб для флешки','Щоб зробити завантажувальну флешку, потрібна програма від Microsoft. Відкрий браузер.','[data-a="openBrowser"].dic'];},
+ r:()=>desktopA()},
+'a-br':{st:0,
+ task:()=>S.dl?['Запусти програму','Відкрий завантажений файл mediacreationtool.exe.','[data-a="runMct"]']
+  :['Обери правильний блок','Потрібен «Створення інсталяційного носія Windows 11» → «Завантажити зараз».','[data-v="mct"]',
+    'Помічник з інсталяції лише оновлює цей ПК, а ISO — це образ без запису на флешку.'],
+ r:()=>desktopA(`<div class="win" style="left:60px;top:18px;width:1160px;height:640px"><div class="tstrip"><div class="btab">${IC.page}<span>Завантажити Windows 11</span><span class="bx" data-a="closeBrowser">${SV.x}</span></div><span class="tplus">+</span><div class="sp"></div>${caps('closeBrowser')}</div>
+  <div class="addr">${IC.nav}<div class="u">${IC.lock}<span>microsoft.com<span class="h">/uk-ua/software-download/windows11</span></span></div><span class="ai">${IC.fav}</span><span class="ai ${S.dl?'badge':''}" data-a="dlfly">${IC.dl}</span><span class="ai">${IC.dots}</span></div>
+  <div class="page"><div class="mshdr"><b>Microsoft</b><span>Windows</span><span>Surface</span><span>Xbox</span><span>Підтримка</span></div><h1>Завантажити Windows 11</h1><p style="color:#555;margin:0 0 10px;font-size:14.5px">Є кілька способів інсталювати або створити носій Windows 11. Виберіть потрібний варіант.</p>
+  <div class="blk"><h2>Помічник з інсталяції Windows 11</h2><p>Найкращий спосіб оновити до Windows 11 пристрій, на якому ви зараз працюєте.</p><button class="mbtn" data-a="dl" data-v="assist">Завантажити зараз</button></div>
+  <div class="blk"><h2>Створення інсталяційного носія Windows 11</h2><p>Щоб виконати повторну інсталяцію або чисту інсталяцію Windows 11 на новому чи вживаному ПК, створіть завантажувальний USB-накопичувач або DVD-диск.</p><button class="mbtn" data-a="dl" data-v="mct">Завантажити зараз</button></div>
+  <div class="blk"><h2>Завантажити образ диска Windows 11 (ISO)</h2><p>Для користувачів, які хочуть створити завантажувальний інсталяційний носій іншими засобами або віртуальну машину.</p><button class="mbtn" data-a="dl" data-v="iso">Завантажити</button></div>
+  ${S.dl?`<div class="dlfly"><div class="hd"><span>Завантаження</span><span>${IC.dots}</span></div><div class="f" data-a="runMct">${IC.mct.replace('<svg','<svg width="34" height="34"')}<div><div style="font-weight:600">mediacreationtool.exe</div><div style="color:#005fb8;font-size:13px">Відкрити файл</div></div></div></div>`:''}
+  </div></div>`)},
+'a-uac':{st:0,
+ task:()=>['Дозволь запуск','Windows питає дозволу. Видавець — Microsoft Corporation, програмі можна довіряти: «Так».','[data-a="uacYes"]'],
+ r:()=>desktopA(`<div class="dim" style="background:rgba(0,0,0,.62);z-index:20"></div><div class="uac" style="z-index:21"><div class="hd">Керування обліковими записами користувачів<h3>Дозволити цій програмі вносити зміни на вашому пристрої?</h3></div><div class="bd"><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">${IC.mct.replace('<svg','<svg width="40" height="40"')}<b style="font-weight:600;font-size:16px">Засіб створення носія Windows</b></div>Перевірений видавець: Microsoft Corporation<br>Походження файлу: Жорсткий диск на цьому комп’ютері<div style="margin-top:12px"><a class="wl">Показати додаткові відомості</a></div></div><div class="ft"><button class="wb p" data-a="uacYes">Так</button><button class="wb" data-a="uacNo">Ні</button></div></div>`)},
+'a-shut':{st:0,
+ task:()=>['Завершення роботи','Windows закриває програми й вимикає ПК.',null],
+ enter:()=>later(()=>{if(S.restartA){S.restartA=false;go('a-desk');return}S.aOff=true;if(S.flash!=='A'&&S.written){toB();return}go('a-off')},2400),
+ r:()=>`<div class="shut"><div><div class="spin"></div>Завершення роботи</div></div>`},
+'a-off':{st:0,
+ task:()=>S.written?['Вийми флешку','Робочий ПК вимкнено. Вийми флешку KINGSTON із системного блока — понесемо її до нового ПК.','[data-dev="flash"]']:['ПК вимкнено','Увімкни робочий ПК кнопкою на системному блоці, щоб продовжити.','[data-dev="powerA"]'],
+ r:()=>`<div class="w" style="background:#030304"></div>`},
+'m1':{st:0,
+ task:()=>['Умови ліцензії','Щоб продовжити, треба прийняти умови: «Прийняти».','[data-a="m1ok"]'],
+ r:()=>desktopA(mctWin('Застосовні примітки та умови ліцензії',`<p style="font-size:14px;margin:0 0 10px">Прочитайте наведені нижче умови ліцензії.</p><div class="lic"><b>УМОВИ ЛІЦЕНЗІЇ НА ПРОГРАМНЕ ЗАБЕЗПЕЧЕННЯ MICROSOFT</b><br><br>ЗАСІБ СТВОРЕННЯ НОСІЯ WINDOWS<br><br>Ці умови ліцензії є угодою між вами та корпорацією Microsoft. Вони поширюються на вказане вище програмне забезпечення. Використовуючи програмне забезпечення, ви приймаєте ці умови. Якщо ви не приймаєте їх, не використовуйте програмне забезпечення…<br><br>1. ПРАВА НА ІНСТАЛЯЦІЮ ТА ВИКОРИСТАННЯ. Ви можете інсталювати й використовувати програмне забезпечення для створення носіїв…</div>`,
+ `<button class="wb" data-a="m1no">Відхилити</button><button class="wb p" data-a="m1ok">Прийняти</button>`))},
+'m2':{st:0,
+ task:()=>['Мова й випуск','Мова — українська, випуск — Windows 11. Залиш рекомендовані параметри: «Далі».','[data-a="m2next"]'],
+ r:()=>desktopA(mctWin('Вибір мови та випуску',`<p style="font-size:14px;margin:0 0 18px">Виберіть один із доступних варіантів, щоб продовжити.</p><div class="fld"><span>Мова</span><div class="sel">Українська</div></div><div class="fld"><span>Випуск</span><div class="sel">Windows 11</div></div><div class="chk ${S.m2rec?'on':''}" data-a="m2rec"><i>${S.m2rec?'✓':''}</i>Використовувати рекомендовані параметри для цього ПК</div>`,
+ `<button class="wb" data-a="mback" data-v="m1">Назад</button><button class="wb p" data-a="m2next">Далі</button>`))},
+'m3':{st:0,
+ task:()=>S.usbRadio!=='usb'?['Обери флешку','Нам потрібна саме флешка: обери «USB-накопичувач флеш-пам’яті».','[data-v="usb"]']:['Тип носія','«USB-накопичувач флеш-пам’яті» вже обрано — натисни «Далі».','[data-a="m3next"]','ISO-файл — це лише образ диска. Щоб флешка стала завантажувальною, його ще треба записати іншою програмою.'],
+ r:()=>desktopA(mctWin('Виберіть носій для використання',`<p style="font-size:14px;margin:0 0 14px">Якщо ви хочете інсталювати Windows 11 в іншому розділі, вам потрібно створити й запустити носій для інсталяції.</p>
+  <div class="radio ${S.usbRadio==='usb'?'on':''}" data-a="m3r" data-v="usb"><i></i><div>USB-накопичувач флеш-пам’яті<small>Потрібно щонайменше 8 ГБ.</small></div></div>
+  <div class="radio ${S.usbRadio==='iso'?'on':''}" data-a="m3r" data-v="iso"><i></i><div>ISO-файл<small>Пізніше потрібно буде записати ISO-файл на DVD-диск.</small></div></div>`,
+ `<button class="wb" data-a="mback" data-v="m2">Назад</button><button class="wb p" data-a="m3next">Далі</button>`))},
+'m4':{st:0,
+ task:()=>{
+  if(S.flash!=='A')return['Встав флешку','Встав порожню флешку KINGSTON: кнопка «Вставити флешку KINGSTON» під монітором.','[data-dev="flash"]'];
+  if(!S.mlist)return['Онови список','Програма ще не бачить нову флешку — натисни «Оновити список дисків».','[data-a="m4refresh"]'];
+  if(S.drive!=='D')return['Обери правильну флешку','Обери D: KINGSTON. Флешка «ПРОЄКТИ» — з роботами учнів, її не чіпаємо!','[data-v="D"]','Програма зітре ВСЕ на вибраній флешці. Завжди звіряй назву й обсяг.'];
+  return['Починай запис','Флешку D: обрано — натисни «Далі».','[data-a="m4next"]'];},
+ r:()=>{const drives=[S.flash==='A'&&S.mlist?['D','D: (KINGSTON)','14,4 ГБ']:null,['E',S.projLost?'E: (SanDisk)':'E: ПРОЄКТИ (SanDisk)','28,6 ГБ']].filter(Boolean);
+  return desktopA(mctWin('Виберіть USB-накопичувач флеш-пам’яті',`<p style="font-size:14px;margin:0 0 12px">Усі файли на цьому USB-накопичувачі флеш-пам’яті буде видалено.</p><div style="font-size:14px;margin-bottom:6px">Знімні диски</div>
+  <div class="list">${drives.map(d=>`<div class="li ${S.drive===d[0]?'on':''}" data-a="drive" data-v="${d[0]}"><span style="flex:1">${d[1]}</span><span>${d[2]}</span></div>`).join('')}</div>
+  <div style="margin-top:12px"><a class="wl" data-a="m4refresh">Оновити список дисків</a></div>`,
+  `<button class="wb" data-a="mback" data-v="m3">Назад</button><button class="wb p" data-a="m4next" ${S.drive?'':'disabled'}>Далі</button>`))}},
+'m5':{st:0,
+ task:()=>['Зачекай','Програма завантажує Windows і записує флешку. Не виймай її до кінця!',null],
+ enter:()=>{S.wp=0;S.wphase=0;S.writing=true;const tick=()=>{S.wp+=2;if(S.wp>=100){if(S.wphase===0){S.wphase=1;S.wp=0}else{S.writing=false;S.written=true;go('m6');return}}render();later(tick,70)};later(tick,300)},
+ r:()=>desktopA(mctWin(S.wphase===0?'Завантаження Windows 11':'Створення носія Windows 11',`<p style="font-size:14px">Можна користуватися ПК далі.</p><div style="font-size:15px;margin-top:20px">Хід виконання: ${S.wp}%</div><div class="bar"><b style="width:${S.wp}%"></b></div>`,`<button class="wb" disabled>Назад</button><button class="wb p" disabled>Далі</button>`))},
+'m6':{st:0,
+ task:()=>['Флешка готова','Натисни «Готово».','[data-a="m6ok"]'],
+ r:()=>desktopA(mctWin('USB-накопичувач флеш-пам’яті готовий',`<p style="font-size:15px;margin:0 0 6px">D:</p><p style="font-size:14px;color:#444">Тепер з цієї флешки можна інсталювати Windows 11 на іншому ПК.</p>`,`<button class="wb p" data-a="m6ok">Готово</button>`))},
+
+/* ===== ЕТАП 2: новий ПК, POST, UEFI ===== */
+'b-off':{st:1,
+ task:()=>S.flash!=='B'?['Встав флешку','Це новий ПК кабінету. Встав флешку KINGSTON у його USB-порт.','[data-dev="flash"]']:['Увімкни ПК','Натисни кнопку живлення під монітором — і будь готовий до наступного кроку!','[data-dev="power"]','Одразу після ввімкнення буде кілька секунд, щоб натиснути потрібну клавішу.'],
+ r:()=>`<div class="w" style="background:#050507"><div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.05),transparent 40%)"></div><div style="position:absolute;left:0;right:0;top:330px;text-align:center;color:#555;font-size:22px"></div></div>`},
+'post':{st:1,
+ task:()=>{const b=v().boot,s=v().setup;
+  if(S.installed)return['Нічого не натискай','Інсталяцію завершено: тепер ПК має сам завантажитися з SSD. Флешка більше не потрібна — можеш її вийняти.',null];
+  if(S.compatFailed&&!(S.tpm&&sbOk()))return[`Натисни ${s}`,`Тепер заходимо в налаштування UEFI, щоб увімкнути TPM і Secure Boot: швидко натисни ${s}.`,`[data-k="${s}"]`];
+  return[`Швидко натисни ${b}`,`Підказка про клавіші — внизу екрана. ${b} відкриває меню завантаження, де можна обрати флешку.`,`[data-k="${b}"]`,'У різних виробників клавіші різні: F12, F8, F9, Esc… Завжди читай підказку на екрані.'];},
+ enter:()=>{S.pp=0;const dur=S.mode==='exam'?5000:9000,step=100;const tick=()=>{S.pp+=step/dur*100;if(S.pp>=100){postEnd();return}const b=$('#postBar');if(b)b.style.width=S.pp+'%';later(tick,step)};later(tick,step)},
+ r:()=>`<div class="w post2"><div class="logo"><b>${v().n}</b><i></i></div><div class="ptxt">Press <b>&lt;${v().setup}&gt;</b> to enter UEFI Setup &nbsp;&nbsp; <b>&lt;${v().boot}&gt;</b> to select boot device</div>${S.mode==='learn'?'<div class="tbarp"><b id="postBar" style="width:0"></b></div>':''}</div>`,
+ key:k=>{if(k===v().boot){sfx.beep();go('bm')}else if(k===v().setup){sfx.beep();enterUefi()}}},
+'bm':{st:1,
+ task:()=>{const it=bmItems();const want=S.installed?it.findIndex(x=>x.id==='ssd'):it.findIndex(x=>x.id==='usb');
+  if(want<0)return['Немає флешки','Флешку не вставлено! Встав її в системний блок і перезапусти ПК.','[data-dev="flash"]'];
+  return[S.installed?'Обери SSD':'Обери флешку',S.installed?'Обери Windows Boot Manager на новому SSD.':'Стрілками ↑ ↓ або мишкою обери рядок із KINGSTON і натисни Enter.',`[data-a="bm"][data-v="${want}"]`];},
+ r:()=>{const it=bmItems();return `<div class="w bbs"><div class="box"><div class="t">Please select boot device:</div><div class="its">${it.map((x,i)=>`<div class="it ${S.sel===i?'on':''}" data-a="bm" data-v="${i}">${x.l}</div>`).join('')}</div><div class="f">↑ and ↓ to move selection<br>ENTER to select boot device<br>ESC to boot using defaults</div></div></div>`},
+ key:k=>{const it=bmItems();if(k==='Up'){S.sel=(S.sel+it.length-1)%it.length;render()}else if(k==='Down'){S.sel=(S.sel+1)%it.length;render()}else if(k==='Enter'){bmPick(S.sel)}else if(k==='Esc'){postEnd()}}},
+'nob':{st:1,
+ task:()=>['Тут нічого немає','На цьому диску ще немає системи. Натисни будь-яку клавішу (наприклад, Enter) — ПК перезапуститься.','[data-k="Enter"]'],
+ r:()=>`<div class="txt2">Reboot and Select proper Boot device\nor Insert Boot Media in selected Boot device and press a key_</div>`,
+ key:()=>boot()},
+'pxe':{st:1,
+ task:()=>['Мережеве завантаження','Завантаження з мережі в кабінеті не налаштоване. Зачекай перезапуску.',null],
+ enter:()=>later(boot,3200),
+ r:()=>`<div class="txt2">>>Start PXE over IPv4.\n  Station IP address is 0.0.0.0\n\n  PXE-E18: Server response timeout.\n  PXE-M0F: Exiting Intel Boot Agent.</div>`},
+'w10':{st:1,
+ task:()=>[`Перезапусти ПК`,`Ти не встиг натиснути клавішу — і ПК завантажив стару Windows 10 зі старого диска. Натисни «Перезапустити» й цього разу встигни натиснути ${v().boot}.`,'[data-a="reboot"]'],
+ r:()=>`<div class="w"><div class="wall w10"></div><div class="win" style="left:330px;top:200px;width:620px;height:250px"><div class="tbar"><span class="tt">Windows 10</span></div><div style="flex:1;background:#fff;padding:22px 26px"><div style="font:600 22px 'Segoe UI',system-ui;margin-bottom:8px">Підтримку Windows 10 завершено</div><div style="font-size:14.5px;color:#444">Цей пристрій більше не отримує оновлень безпеки. Це стара система зі старого жорсткого диска.</div><div style="display:flex;justify-content:flex-end;margin-top:30px"><button class="wb p" data-a="reboot">Перезапустити</button></div></div></div><div class="task-bar" style="justify-content:flex-start;background:#1a1a2a"></div></div>`},
+'uefi':{st:1,
+ task:()=>{const u=S.u,T=['Main','Advanced','Security','Boot','Save & Exit'];
+  const need=!u.tpm?[2,'tpm','Увімкни TPM 2.0','Вкладка Security → «Intel(R) PTT (TPM 2.0)» → Enabled.']
+   :u.csm?[1,'csm','Вимкни CSM','Вкладка Advanced → «CSM Support» → Disabled. З увімкненим CSM безпечне завантаження не працює.']
+   :!u.sb?[3,'sb','Увімкни Secure Boot','Вкладка Boot → «Secure Boot» → Enabled.']:null;
+  if(S.upop&&S.upop.k){const want=need&&S.upop.k===need[1]?(need[1]==='csm'?'Disabled':'Enabled'):null;return['Обери значення',want?`Обери ${want} і натисни Enter (або клацни).`:'Закрий вікно клавішею Esc.',want?`[data-a="uopt"][data-v="${want}"]`:'[data-k="Esc"]']}
+  if(S.upop&&S.upop.save)return['Підтверди збереження','Обери Yes — зміни збережуться, і ПК перезапуститься.','[data-a="uyes"]'];
+  if(!need)return['Збережи зміни','Усе ввімкнено. Натисни F10 і підтвердь Yes — збережи зміни й перезапусти ПК.','[data-k="F10"]','Якщо вийти без збереження, усі зміни зникнуть.'];
+  if(S.utab!==need[0])return[need[2],`Відкрий вкладку ${T[need[0]]} (стрілками ← → або мишкою).`,`[data-a="utab"][data-v="${need[0]}"]`];
+  const idx=urows(S.utab).findIndex(r=>r.k===need[1]);return[need[2],need[3],`[data-a="urow"][data-v="${idx}"]`,need[1]==='tpm'?'TPM 2.0 — вбудований модуль безпеки, без нього Windows 11 не встановиться.':need[1]==='sb'?'Secure Boot не дає запуститися шкідливим завантажувачам — ще одна вимога Windows 11.':''];},
+ r:()=>{const T=['Main','Advanced','Security','Boot','Save & Exit'],rows=urows(S.utab),cur=rows[S.usel]||{};
+  let pop='';if(S.upop){if(S.upop.k){pop=`<div class="b-pop"><div class="t">${esc(S.upop.l)}</div>${['Disabled','Enabled'].map((o,i)=>`<div class="o ${S.upop.i===i?'on':''}" data-a="uopt" data-v="${o}">${o}</div>`).join('')}</div>`}
+   else pop=`<div class="b-pop"><div class="t">${S.upop.save?'Save &amp; Exit Setup':'Exit Without Saving'}</div><div class="q">${S.upop.save?'Save configuration and reset?':'Quit without saving?'}</div><div class="yn"><span class="${S.upop.i===0?'on':''}" data-a="uyes">Yes</span><span class="${S.upop.i===1?'on':''}" data-a="uno">No</span></div></div>`}
+  return `<div class="bios"><div class="b-title">Setup Utility – Copyright (C) 2026 ${v().n} Firmware, Inc.</div><div class="b-tabs">${T.map((t,i)=>`<span class="b-tab ${S.utab===i?'on':''}" data-a="utab" data-v="${i}">${t}</span>`).join('')}</div>
+  <div class="b-body"><div class="b-left">${rows.map((r,i)=>{const sel=selectable(r);return `<div class="b-row ${sel?'':'info'} ${S.usel===i?'on':''}" ${sel?`data-a="urow" data-v="${i}"`:''}><span>${r.l}</span><span class="b-v">${r.k?'['+(S.u[r.k]?'Enabled':'Disabled')+']':r.v||''}</span></div>`}).join('')}</div>
+  <div class="b-right"><div class="b-help">${cur.h||''}</div><div class="b-keys">→←: Select Screen<br>↑↓: Select Item<br>Enter: Select<br>+/-: Change Opt.<br>F1: General Help<br>F9: Optimized Defaults<br>F10: Save &amp; Exit<br>ESC: Exit</div></div></div>
+  <div class="b-foot">Version 2.21.1278 · Copyright (C) 2026 ${v().n} Firmware, Inc.</div>${pop}</div>`},
+ key:k=>uefiKey(k)},
+
+/* ===== ЕТАП 3: інсталятор ===== */
+'s1':{st:2,
+ task:()=>['Мова','Мова інсталяції й формат — українські. Натисни «Далі».','[data-a="next"][data-v="s2"]'],
+ r:()=>setupWrap(`<h1>Вибрати мовні параметри</h1><p class="sub">Виберіть мову й формат часу та грошових одиниць.</p><div class="sdl"><span>Мова для інсталяції</span><div class="sel" style="width:420px;color:#1b1b1b;background:#fff">Українська</div><span style="margin-top:10px">Формат часу та грошових одиниць</span><div class="sel" style="width:420px;color:#1b1b1b;background:#fff">Українська (Україна)</div></div>`,btnRow(null,'next" data-v="s2'))},
+'s2':{st:2,
+ task:()=>['Клавіатура','Розкладка — українська. «Далі».','[data-a="next"][data-v="s3"]'],
+ r:()=>setupWrap(`<h1>Вибір параметрів клавіатури</h1><p class="sub">Виберіть параметри клавіатури або метод введення.</p><div class="sdl"><span>Клавіатура або метод введення</span><div class="sel" style="width:420px;color:#1b1b1b;background:#fff">Українська</div></div>`,btnRow('next" data-v="s1','next" data-v="s3'))},
+'s3':{st:2,
+ task:()=>S.s3opt!=='inst'?['Інсталяція, а не відновлення','Обери «Інсталювати Windows 11».','[data-a="s3r"][data-v="inst"]']
+  :!S.s3ok?['Згода на видалення','Постав позначку «Я погоджуюся…» — на новому SSD нічого немає, тож це безпечно.','[data-a="s3c"]']:['Далі','Натисни «Далі».','[data-a="s3next"]'],
+ r:()=>setupWrap(`<h1>Вибір параметра інсталяції</h1><p class="sub">Що потрібно зробити?</p>
+  <div class="radio ${S.s3opt==='repair'?'on':''}" data-a="s3r" data-v="repair"><i></i><div>Відновити мій ПК<small>Спробувати виправити наявну систему Windows.</small></div></div>
+  <div class="radio ${S.s3opt==='inst'?'on':''}" data-a="s3r" data-v="inst"><i></i><div>Інсталювати Windows 11<small>Чиста інсталяція нової системи.</small></div></div>
+  <div class="chk ${S.s3ok?'on':''}" data-a="s3c" style="margin-left:10px"><i>${S.s3ok?'✓':''}</i>Я погоджуюся, що все, зокрема файли, програми та параметри, буде видалено</div>
+  <div style="margin:16px 10px 0"><a class="wl">Попередня версія інсталяції</a></div>`,btnRow('next" data-v="s2','s3next','Далі',!S.s3ok))},
+'s4':{st:2,
+ task:()=>['Ключ продукту','За нарядом ключ активують пізніше. Натисни «У мене немає ключа продукту».','[data-a="nokey"]'],
+ r:()=>setupWrap(`<h1>Ключ продукту</h1><p class="sub">Ключ продукту складається з 25 символів. Його можна знайти на коробці, у листі після покупки або на наклейці.</p><div style="width:460px"><input class="inp" data-f="key" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" value="${esc(S.form.key||'')}"><div class="err">${S.err}</div></div><div style="margin-top:10px"><a class="wl" data-a="nokey">У мене немає ключа продукту</a></div>`,btnRow('next" data-v="s3','keynext'))},
+'s5':{st:2,
+ task:()=>S.ed!==S.m.edition?['Випуск із наряду',`Обери «${S.m.edition}».`,`[data-a="ed"][data-v="${EDITIONS.indexOf(S.m.edition)}"]`,'Випуск має збігатися з ліцензією школи, інакше Windows не активується.']:['Далі','Випуск обрано правильно — «Далі».','[data-a="ednext"]'],
+ r:()=>setupWrap(`<h1>Виберіть образ</h1><p class="sub">Виберіть випуск Windows 11, який потрібно інсталювати.</p><div class="list" style="width:560px">${EDITIONS.map((e,i)=>`<div class="li ${S.ed===e?'on':''}" data-a="ed" data-v="${i}">${e}</div>`).join('')}</div>`,btnRow('next" data-v="s4','ednext','Далі',!S.ed))},
+'compat':{st:2,
+ task:()=>['Проблема з вимогами','Інсталятор не пускає далі: в UEFI вимкнено потрібні функції. Натисни «Закрити» — ПК перезапуститься, і ти все виправиш у налаштуваннях UEFI.','[data-a="compatClose"]'],
+ r:()=>setupWrap(`<h1>Цей ПК не відповідає вимогам до системи Windows 11</h1><p class="sub">Наразі цей ПК не відповідає мінімальним вимогам до системи. Ось що потрібно виправити:</p><ul style="font-size:15px;line-height:1.9">${!S.tpm?'<li>На ПК має бути ввімкнено TPM 2.0.</li>':''}${!sbOk()?'<li>ПК має підтримувати безпечне завантаження (Secure Boot).</li>':''}</ul>`,`<button class="wb p" data-a="compatClose">Закрити</button>`)},
+'s6':{st:2,
+ task:()=>['Ліцензія','Прийми умови ліцензії.','[data-a="lic"]'],
+ r:()=>setupWrap(`<h1>Примітки й умови ліцензії</h1><div class="lic" style="height:300px;background:#fff">УМОВИ ЛІЦЕНЗІЇ НА ПРОГРАМНЕ ЗАБЕЗПЕЧЕННЯ MICROSOFT<br><br>ОПЕРАЦІЙНА СИСТЕМА WINDOWS<br><br>Дякуємо, що вибрали Microsoft! Залежно від того, як ви отримали програмне забезпечення Windows, ця угода є ліцензійною угодою між вами та виробником пристрою або вами та корпорацією Microsoft…</div>`,`<button class="wb" data-a="licNo">Відхилити</button><button class="wb p" data-a="lic">Прийняти</button>`)},
+'s7':{st:2,
+ task:()=>S.part!=='d0u'?['Обери SSD','Обери «Диск 0 Незайняте місце» — це новий швидкий SSD.','[data-v="d0u"] td:first-child','Диск 1 — старий HDD: там стара Windows 10 і розділ «Дані» з архівом кабінету. Його не чіпаємо!']:['Далі','Новий SSD обрано — «Далі». Інсталятор сам створить потрібні розділи.','[data-a="partNext"]'],
+ r:()=>{const rows=partRows();const sel=rows.find(r=>r.id===S.part)||{};const canMod=sel.id&&sel.id!=='d0u'&&sel.id!=='d1u';
+  return setupWrap(`<h1>Виберіть розташування для інсталяції Windows 11</h1><p class="sub" style="margin-bottom:12px">Виберіть диск або розділ.</p>
+  <table class="ptab"><tr><th>Ім’я</th><th>Загальний розмір</th><th>Вільне місце</th><th>Тип</th></tr>${rows.map(r=>`<tr class="${S.part===r.id?'on':''}" data-a="part" data-v="${r.id}"><td>${r.n}</td><td>${r.s}</td><td>${r.f}</td><td>${r.t}</td></tr>`).join('')}</table>
+  <div class="pact"><a class="${canMod?'':'off'}" data-a="pdel">Видалити розділ</a><a class="${canMod?'':'off'}" data-a="pfmt">Форматувати</a><a data-a="pnew">Створити розділ</a><a>Завантажити драйвер</a><a>Оновити</a></div><div class="err">${S.err}</div>`,
+  btnRow('next" data-v="s6','partNext','Далі',!S.part),
+  S.smodal?`<div class="smodal">${S.smodal.text}<div class="row2"><button class="wb p" data-a="pmOk">OK</button><button class="wb" data-a="pmNo">Скасувати</button></div></div>`:'')}},
+'s8':{st:2,
+ task:()=>['Перевір і запускай','Перевір випуск і диск — натисни «Інсталювати».','[data-a="install"]'],
+ r:()=>setupWrap(`<h1>Усе готово до інсталяції</h1><p class="sub">Буде виконано такі дії:</p><ul style="font-size:15px;line-height:2"><li>Інсталювати ${esc(S.edition)}</li><li>Розташування: ${S.instDisk==='hdd'?'Диск 1 (WDC WD10EZEX)':'Диск 0 (Samsung SSD 980)'}</li><li>Збереження: нічого</li></ul>`,`<button class="wb" data-a="next" data-v="s7">Назад</button><button class="wb p" data-a="install">Інсталювати</button>`)},
+'inst':{st:2,
+ task:()=>['Не вимикай ПК!','Іде інсталяція. ПК кілька разів перезапуститься — це нормально.',null],
+ enter:()=>{S.ip=0;const tick=()=>{S.ip+=1;if(S.ip>=100){S.installed=true;later(()=>{boot()},900);render();return}render();later(tick,75)};later(tick,300)},
+ r:()=>{const ph=S.ip<30?'Копіювання файлів':S.ip<60?'Підготовка файлів до інсталяції':S.ip<88?'Інсталяція компонентів':'Інсталяція оновлень';
+  return setupWrap(`<h1>Інсталяція Windows 11</h1><p class="sub">Комп’ютер перезапуститься кілька разів. Це може зайняти деякий час.</p><div style="font-size:16px;margin-top:40px">${S.ip>=100?'Перезапуск ПК…':ph+' — '+S.ip+'%'}</div><div class="bar" style="height:8px"><b style="width:${S.ip}%"></b></div>`,'')}},
+
+/* ===== ЕТАП 4: перше налаштування ===== */
+'winboot':{st:3,
+ task:()=>['Завантаження','Windows запускається з нового SSD.',null],
+ enter:()=>later(()=>go(S.oobeAt||'o1'),2200),
+ r:()=>`<div class="w" style="background:#000;color:#fff"><div style="position:absolute;left:0;right:0;top:250px;text-align:center;font:700 64px Rubik,sans-serif;letter-spacing:16px">${v().n}</div><div style="position:absolute;left:0;right:0;top:470px"><div class="spin"></div></div></div>`},
+'o1':{st:3,task:()=>['Країна','Україна вже обрана — «Так».','[data-a="next"][data-v="o2"]'],
+ r:()=>oobeWrap('globe',`<h1>Це правильна країна чи регіон?</h1><div class="ol">${['Тунiс','Туреччина','Уганда','Угорщина','Узбекистан','Україна','Уругвай'].map(c=>`<div class="li ${c==='Україна'?'on':''}">${c}</div>`).join('')}</div>`,`<button class="wb p" data-a="next" data-v="o2">Так</button>`)},
+'o2':{st:3,task:()=>['Розкладка','Українська — «Так».','[data-a="next"][data-v="o3"]'],
+ r:()=>oobeWrap('kbd',`<h1>Це правильна розкладка клавіатури або метод введення?</h1><div class="ol">${['Українська','Українська (розширена)','Російська','Англійська (США)'].map((c,i)=>`<div class="li ${i===0?'on':''}">${c}</div>`).join('')}</div>`,`<button class="wb p" data-a="next" data-v="o3">Так</button>`)},
+'o3':{st:3,task:()=>['Друга розкладка','Учням потрібна англійська — для коду й паролів. Натисни «Додати розкладку».','[data-a="next"][data-v="o3b"]'],
+ r:()=>oobeWrap('kbd',`<h1>Хочете додати другу розкладку клавіатури?</h1><p class="sub">Між розкладками можна перемикатися клавішами Win + Пробіл.</p>`,`<button class="wb" data-a="skipLayout">Пропустити</button><button class="wb p" data-a="next" data-v="o3b">Додати розкладку</button>`)},
+'o3b':{st:3,task:()=>S.selLay!=='Англійська (США)'?['Обери англійську','Обери «Англійська (США)».','[data-a="lay"][data-v="Англійська (США)"]']:['Додай','«Додати розкладку».','[data-a="addLayout"]'],
+ r:()=>oobeWrap('kbd',`<h1>Яку розкладку додати?</h1><div class="ol">${['Англійська (Велика Британія)','Англійська (США)','Німецька','Польська','Французька'].map(c=>`<div class="li ${S.selLay===c?'on':''}" data-a="lay" data-v="${c}">${c}</div>`).join('')}</div>`,`<button class="wb" data-a="next" data-v="o3">Назад</button><button class="wb p" data-a="addLayout" ${S.selLay?'':'disabled'}>Додати розкладку</button>`)},
+'o4':{st:3,
+ task:()=>{if(S.wstage==='pw')return['Пароль Wi-Fi',`Введи пароль із наряду (${S.m.wifi}) і натисни «Далі».`,'[data-f="wpw"]'];
+  if(S.wsel!=='Shkola_WiFi')return['Обери мережу','Обери шкільну мережу Shkola_WiFi.','[data-a="wsel"][data-v="Shkola_WiFi"]','Невідомі відкриті мережі (без замочка) небезпечні: хтось може бачити ваші дані.'];
+  return['Підключайся','Натисни «Підключитися».','[data-a="wcon"]'];},
+ r:()=>{const nets=[['Shkola_WiFi',1],['Shkola_Guest',1],[`Kab${S.m.room}_Printer`,1],['FREE_WiFi_5G',0]];
+  return oobeWrap('wifi',`<h1>Підключімося до мережі</h1><p class="sub">Для подальших кроків потрібне підключення до Інтернету.</p><div class="ol" style="max-height:330px">${nets.map(n=>`<div class="li ${S.wsel===n[0]?'on':''}" data-a="wsel" data-v="${n[0]}" style="display:block"><div class="wifi">${IC.wifi(n[1])}<div><div>${n[0]}</div><div style="font-size:12.5px;color:#555">${n[1]?'Захищено':'Відкрито'}</div></div></div>${S.wsel===n[0]?(S.wstage==='pw'?`<div style="margin:10px 0 2px 34px"><div style="font-size:13px;margin-bottom:4px">Введіть ключ безпеки мережі</div><input class="inp" type="password" data-f="wpw" value="${esc(S.form.wpw||'')}" style="width:300px"><div class="err">${S.err}</div><div style="display:flex;gap:8px"><button class="wb p" data-a="wpw">Далі</button><button class="wb" data-a="wcancel">Скасувати</button></div></div>`:`<div style="text-align:right;margin-top:8px"><button class="wb p" data-a="wcon">Підключитися</button></div>`):''}</div>`).join('')}</div>`,`<button class="wb p" disabled>Далі</button>`)}},
+'o5':{st:3,task:()=>['Зачекай','Windows перевіряє оновлення.',null],
+ enter:()=>later(()=>go('o6'),2400),
+ r:()=>oobeWrap('update',`<h1>Перевірка наявності оновлень…</h1><p class="sub">Це може зайняти кілька хвилин.</p><div style="margin-top:30px"><div class="spin" style="border-color:rgba(0,95,184,.15);border-top-color:#005fb8;margin:0"></div></div>`,'')},
+'o6':{st:3,task:()=>['Ім’я ПК',`Введи ім’я з наряду: ${S.m.pcName}. Без пробілів, до 15 символів.`,'[data-f="pcname"]','За ім’ям учитель знаходить ПК у шкільній мережі.'],
+ r:()=>oobeWrap('pc',`<h1>Дайте назву своєму пристрою</h1><p class="sub">Унікальне ім’я допоможе розпізнати пристрій у мережі. Можна використовувати літери, цифри й дефіси.</p><input class="inp" data-f="pcname" value="${esc(S.form.pcname||'')}" maxlength="30" style="width:380px"><div class="err">${S.err}</div>`,`<button class="wb p" data-a="pcname">Далі</button>`)},
+'o7':{st:3,task:()=>S.setupType!=='school'?['Для навчального закладу','Це шкільний ПК: обери «Налаштувати для роботи або навчального закладу».','[data-a="stype"][data-v="school"]']:['Далі','«Далі».','[data-a="stypeNext"]'],
+ r:()=>oobeWrap('user',`<h1>Як ви хочете налаштувати цей пристрій?</h1><div class="opt ${S.setupType==='personal'?'on':''}" data-a="stype" data-v="personal">Налаштувати для особистого використання<small>Для дому: обліковий запис Microsoft, сімейні параметри.</small></div><div class="opt ${S.setupType==='school'?'on':''}" data-a="stype" data-v="school">Налаштувати для роботи або навчального закладу<small>Доступ до ресурсів школи, керування адміністратором.</small></div>`,`<button class="wb p" data-a="stypeNext" ${S.setupType?'':'disabled'}>Далі</button>`)},
+'o8':{st:3,task:()=>['Обліковий запис',`Введи шкільну пошту з наряду: ${S.m.email}`,'[data-f="email"]'],
+ r:()=>oobeWrap('user',`<h1>Увійти</h1><p class="sub">Використайте свій обліковий запис ${S.setupType==='school'?'закладу освіти':'Microsoft'}.</p><input class="inp" data-f="email" value="${esc(S.form.email||'')}" placeholder="Адреса електронної пошти" style="width:420px"><div class="err">${S.err}</div>`,`<button class="wb p" data-a="email">Далі</button>`)},
+'o8p':{st:3,task:()=>['Пароль',`Введи пароль облікового запису з наряду (${S.m.pass}).`,'[data-f="apass"]'],
+ r:()=>oobeWrap('user',`<h1>Введіть пароль</h1><p class="sub">${esc(S.m.email)}</p><input class="inp" type="password" data-f="apass" value="${esc(S.form.apass||'')}" placeholder="Пароль" style="width:420px"><div class="err">${S.err}</div>`,`<button class="wb" data-a="next" data-v="o8">Назад</button><button class="wb p" data-a="apass">Увійти</button>`)},
+'o9':{st:3,task:()=>['PIN-код',`Створи PIN із наряду (${S.m.pin}) і введи його вдруге для підтвердження.`,'[data-f="pin1"]','PIN працює лише на цьому ПК — так безпечніше, ніж пароль від пошти.'],
+ r:()=>oobeWrap('pin',`<h1>Створіть PIN-код</h1><p class="sub">PIN-код — це швидкий і безпечний спосіб входу на цей пристрій.</p><input class="inp" type="password" inputmode="numeric" data-f="pin1" value="${esc(S.form.pin1||'')}" placeholder="Новий PIN-код" style="width:320px;margin-bottom:10px"><br><input class="inp" type="password" inputmode="numeric" data-f="pin2" value="${esc(S.form.pin2||'')}" placeholder="Підтвердьте PIN-код" style="width:320px"><div class="err">${S.err}</div>`,`<button class="wb p" data-a="pin">OK</button>`)},
+'o10':{st:3,
+ task:()=>{const left=S.m.off.filter(k=>S.priv[k]);if(left.length)return['Конфіденційність',`Вимкни: ${S.m.off.map(k=>PRIVN[k]).join(', ')}.`,`[data-a="priv"][data-v="${left[0]}"]`,'На шкільному ПК не потрібно стежити за розташуванням чи показувати персональну рекламу.'];return['Прийняти','Готово — натисни «Прийняти».','[data-a="privOk"]']},
+ r:()=>oobeWrap('shield',`<h1>Виберіть параметри конфіденційності для свого пристрою</h1><p class="sub">Ці параметри можна змінити пізніше.</p><div class="pv">${PRIV.map(p=>`<div class="pvi"><span>${p[1]}</span><span class="wt ${S.priv[p[0]]?'on':''}" data-a="priv" data-v="${p[0]}"></span></div>`).join('')}</div>`,`<button class="wb p" data-a="privOk">Прийняти</button>`)},
+'o11':{st:3,task:()=>['Можна пропустити','Цей крок необов’язковий — «Пропустити».','[data-a="next"][data-v="hello"]'],
+ r:()=>oobeWrap('star',`<h1>Налаштуймо ваші можливості</h1><p class="sub">Виберіть, для чого використовуватимете пристрій, — і отримаєте поради.</p>${['Навчання','Творчість','Розваги','Бізнес'].map(c=>`<div class="chk"><i></i>${c}</div>`).join('')}`,`<button class="wb" data-a="next" data-v="hello">Пропустити</button><button class="wb p" data-a="next" data-v="hello">Прийняти</button>`)},
+'hello':{st:3,task:()=>['Майже готово','Windows готує робочий стіл.',null],
+ enter:()=>{S.hp=0;const t=()=>{S.hp++;if(S.hp>2){go('deskB');return}render();later(t,1500)};later(t,1500)},
+ r:()=>`<div class="hello"><div class="fadein" key="${S.hp}">${['Привіт','Це може зайняти кілька хвилин','Майже готово'][S.hp||0]}</div></div>`},
+'deskB':{st:3,task:()=>['Готово!','Windows 11 встановлено й налаштовано.',null],
+ enter:()=>later(finish,1400),
+ r:()=>`<div class="w">${wallSVG()}<div class="dicons"><div class="dic">${IC.pc}Цей ПК</div><div class="dic">${IC.bin}Кошик</div></div><div class="toastw"><div class="tw-app">${IC.bell} Windows</div><b>${esc(S.pcName||S.m.pcName)}</b>Ласкаво просимо до Windows 11</div>${taskbar()}</div>`}
+};
+
+/* ---------- логіка ПК B ---------- */
+function boot(){clearT();S.bOn=true;go('post')}
+function postEnd(){if(!S.installed)go('w10');else go('winboot')}
+function bmItems(){
+ const a=[];if(S.flash==='B')a.push({id:'usb',l:'UEFI: KINGSTON DataTraveler 3.0, Partition 1'});
+ a.push(S.installed?{id:'ssd',l:'Windows Boot Manager (Samsung SSD 980)'}:{id:'ssd0',l:'UEFI: Samsung SSD 980 512GB'});
+ a.push({id:'hdd',l:'Windows Boot Manager (WDC WD10EZEX 1TB)'});a.push({id:'pxe',l:'UEFI: PXE IPv4 Intel(R) Ethernet'});a.push({id:'setup',l:'Enter Setup'});return a;
+}
+function bmPick(i){const x=bmItems()[i];if(!x)return;sfx.key();
+ if(x.id==='usb'){if(S.installed){oops('Інсталяція почалася спочатку','Ти знову завантажився з флешки — інсталятор пропонує ставити Windows заново. Після першого перезапуску нічого не натискай: ПК сам продовжить із SSD. А флешку краще вийняти.',1,()=>boot())}else go('s1')}
+ else if(x.id==='ssd0')go('nob');else if(x.id==='ssd')go('winboot');else if(x.id==='hdd')go('w10');else if(x.id==='pxe')go('pxe');else enterUefi();
+}
+function enterUefi(){S.u={tpm:S.tpm,sb:S.sb,csm:S.csm,fast:S.fast,wol:S.wol};S.utab=0;S.upop=null;S.usel=firstSel(0);go('uefi')}
+function urows(t){
+ const H=l=>({l}),B={l:' '},d=new Date(),dt=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' '+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')+'/'+d.getFullYear(),tm=[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':');
+ return [
+  [H('BIOS Information'),{l:'BIOS Vendor',v:`${v().n} Firmware`},{l:'Core Version',v:'5.24'},{l:'Compliancy',v:'UEFI 2.8; PI 1.7'},{l:'Project Version',v:'2.21.1278 x64'},{l:'Build Date and Time',v:'09/12/2026 14:02:31'},B,H('Processor Information'),{l:'Brand String',v:'Intel(R) Core(TM) i5-12400'},{l:'Total Memory',v:'16384 MB'},B,{l:'System Date',v:`[${dt}]`,s:1,h:'Set the Date. Use Tab to switch between Date elements.'},{l:'System Time',v:`[${tm}]`,s:1,h:'Set the Time. Use Tab to switch between Time elements.'},B,{l:'Access Level',v:'Administrator'}],
+  [{l:'► CPU Configuration',s:1,h:'CPU Configuration Parameters'},{l:'► SATA Configuration',s:1,h:'SATA Device Options Settings'},{l:'► USB Configuration',s:1,h:'USB Configuration Parameters'},{l:'► Network Stack Configuration',s:1,h:'Network Stack Settings'},B,{l:'CSM Support',k:'csm',h:'Enable/Disable CSM (Compatibility Support Module). Must be Disabled to use Secure Boot.'},{l:'Wake on LAN',k:'wol',h:'Enable or disable integrated LAN to wake the system.'}],
+  [{l:'Administrator Password',v:'Not Installed'},{l:'User Password',v:'Not Installed'},B,{l:'Administrator Password',s:1,h:'Set Administrator Password'},{l:'User Password',s:1,h:'Set User Password'},B,H('Trusted Computing'),{l:'Intel(R) PTT (TPM 2.0)',k:'tpm',h:'Enable/Disable Intel Platform Trust Technology (firmware TPM 2.0).'}],
+  [H('Boot Configuration'),{l:'Boot Mode Select',v:'[UEFI]'},{l:'Fast Boot',k:'fast',h:'Enables or disables boot with initialization of a minimal set of devices required to launch active boot option.'},{l:'Secure Boot',k:'sb',h:'Secure Boot feature is Active if Secure Boot is Enabled, Platform Key (PK) is enrolled and the system is in User mode. Requires CSM Disabled.'},B,H('Boot Option Priorities'),{l:'Boot Option #1',v:'[Windows Boot Manager (WDC WD10EZEX)]',s:1,h:'Sets the system boot order'},{l:'Boot Option #2',v:S.flash==='B'?'[UEFI: KINGSTON DataTraveler 3.0]':'[UEFI: PXE IPv4 Intel(R) Ethernet]',s:1,h:'Sets the system boot order'}],
+  [{l:'Save Changes and Reset',a:'save',h:'Reset the system after saving the changes.'},{l:'Discard Changes and Exit',a:'discard',h:'Exit system setup without saving any changes.'}]
+ ][t];
+}
+const selectable=r=>!!(r&&(r.k||r.a||r.s));
+function firstSel(t){return urows(t).findIndex(selectable)}
+function uAct(i){const r=urows(S.utab)[i];if(!selectable(r))return;S.usel=i;
+ if(r.k){S.upop={k:r.k,l:r.l,i:S.u[r.k]?1:0}}else if(r.a==='save')S.upop={save:1,i:0};else if(r.a==='discard')S.upop={disc:1,i:0};render()}
+function uSave(){S.tpm=S.u.tpm;S.sb=S.u.sb;S.csm=S.u.csm;S.fast=S.u.fast;S.wol=S.u.wol;sfx.ok();toast('Зміни збережено. Перезапуск…');later(boot,700);S.upop=null;render()}
+function uMove(d){const rows=urows(S.utab);let i=S.usel;for(let n=0;n<rows.length;n++){i=(i+d+rows.length)%rows.length;if(selectable(rows[i])){S.usel=i;break}}render()}
+function uefiKey(k){
+ if(S.upop){
+  if(S.upop.k){if(k==='Up'||k==='Down'){S.upop.i=1-S.upop.i;render()}else if(k==='Enter'){S.u[S.upop.k]=S.upop.i===1;S.upop=null;sfx.key();render()}else if(k==='Esc'){S.upop=null;render()}}
+  else{if(k==='Left'||k==='Right'){S.upop.i=1-S.upop.i;render()}else if(k==='Enter'){S.upop.i===0?(S.upop.save?uSave():(S.upop=null,boot())):(S.upop=null,render())}else if(k==='Esc'){S.upop=null;render()}}
+  return;}
+ if(k==='Left'){S.utab=(S.utab+4)%5;S.usel=firstSel(S.utab);render()}else if(k==='Right'){S.utab=(S.utab+1)%5;S.usel=firstSel(S.utab);render()}
+ else if(k==='Up')uMove(-1);else if(k==='Down')uMove(1);
+ else if(k==='Enter')uAct(S.usel);else if(k==='F10'){S.upop={save:1,i:0};render()}else if(k==='Esc'){S.upop={disc:1,i:0};render()}
+}
+function partRows(){
+ const p=S.parts,r=[{id:'d0u',n:'Диск 0 Незайняте місце',s:'476.9 ГБ',f:'476.9 ГБ',t:''}];
+ if(p.p1)r.push({id:'p1',n:'Диск 1 Розділ 1',s:'100.0 МБ',f:'71.0 МБ',t:'Система'});
+ if(p.p2)r.push({id:'p2',n:'Диск 1 Розділ 2',s:'16.0 МБ',f:'16.0 МБ',t:'MSR (зарезервований)'});
+ if(p.p3)r.push({id:'p3',n:'Диск 1 Розділ 3: Windows 10',s:'199.4 ГБ',f:'63.2 ГБ',t:'Основний'});
+ if(p.p4)r.push({id:'p4',n:'Диск 1 Розділ 4: Дані',s:'731.9 ГБ',f:S.dataLost?'731.8 ГБ':'318.5 ГБ',t:'Основний'});
+ const gone=[!p.p1&&.1,!p.p2&&.016,!p.p3&&199.4,!p.p4&&731.9].filter(Boolean).reduce((a,b)=>a+b,0);
+ if(gone)r.push({id:'d1u',n:'Диск 1 Незайняте місце',s:gone.toFixed(1)+' ГБ',f:gone.toFixed(1)+' ГБ',t:''});
+ return r;
+}
+function powerB(){
+ if(!S.bOn){if(S.pc!=='B')return;sfx.click();boot();return}
+ sfx.click();
+ if(S.scr==='inst'){clearT();S.bOn=false;S.scr='b-off';render();oops('Інсталяцію перервано!','Ти вимкнув ПК посеред інсталяції — система не встановилася, усе доведеться починати знову з меню завантаження. Під час інсталяції ПК вимикати не можна!',2);return}
+ clearT();S.bOn=false;S.scr='b-off';render();
+}
+function flashBtn(){
+ sfx.click();
+ if(S.pc==='A'){
+  if(S.flash==='A'){
+   if(S.writing){clearT();S.writing=false;S.flash='hand';S.mlist=false;S.drive=null;S.scr='m4';render();oops('Флешку вийнято під час запису','Запис обірвався, і флешка тепер пошкоджена — запис доведеться почати знову. Не виймай флешку, доки програма не скаже «готово».',2);return}
+   S.flash='hand';S.mlist=S.mlist&&false;if(S.drive==='D')S.drive=null;
+   if(S.aOff){toB();return}
+   render();return}
+  S.flash='A';S.toastW=['USB-накопичувач (D:)','Виберіть, що робити зі знімними дисками.'];later(()=>{S.toastW=null;if(S.scr[0]==='a'||S.scr[0]==='m')render()},3500);render();return;
+ }
+ if(S.flash==='B'){S.flash='hand';toast('Флешку вийнято');render();return}
+ S.flash='B';toast('Флешку вставлено в новий ПК');render();
+}
+
+function toB(){S.pc='B';S.bOn=false;clearT();S.scr='b-off';render();toast('Флешка в руці. Тепер — новий ПК кабінету')}
+function powerA(){if(S.pc!=='A')return;sfx.click();if(S.aOff){S.aOff=false;go('a-desk');return}if(S.scr==='a-shut')return;A.shutdown()}
+/* ---------- дії ---------- */
+const A={
+ noop(){},
+ openBrowser(){if(S.scr==='m5'){toast('Спершу дочекайся завершення запису');return}sfx.click();S.exp=null;go('a-br')},
+ start(){S.start=!S.start;S.pwrMenu=false;sfx.click();render()},
+ closeStart(){S.start=false;S.pwrMenu=false;render()},
+ smPower(){S.pwrMenu=!S.pwrMenu;sfx.click();render()},
+ pwSleep(){S.start=false;S.pwrMenu=false;render();toast('Сплячий режим не вимикає ПК повністю')},
+ pwRestart(){sfx.click();if(S.writing){A.shutdown();return}go('a-shut');S.restartA=true},
+ shutdown(){sfx.click();if(S.writing){clearT();S.writing=false;S.mlist=false;S.drive=null;oops('Запис перервано','Ти вимкнув ПК, поки програма записувала флешку. Флешка тепер пошкоджена — запис доведеться почати знову.',2)}S.restartA=false;go('a-shut')},
+ openExp(x){if(S.scr==='m5'){toast('Спершу дочекайся завершення запису');return}sfx.click();S.exp=x==='home'?'dl':x;S.start=false;if(S.scr!=='a-desk')go('a-desk');else render()},
+ closeExp(){S.exp=null;render()},
+
+ closeBrowser(){go('a-desk')},
+ dlfly(){},
+ dl(x){sfx.click();if(x==='mct'){S.dl=true;render()}
+  else if(x==='assist')oops('Не той інструмент','«Помічник з інсталяції» оновлює до Windows 11 саме цей комп’ютер, на якому ти працюєш. А нам треба флешка для іншого ПК.',1);
+  else oops('Лише образ, не флешка','ISO — це файл-образ диска. Щоб флешка стала завантажувальною, його ще треба записати окремою програмою (наприклад, Rufus). Простіше взяти засіб створення носія.',1)},
+ runMct(){sfx.click();go('a-uac')},
+ uacYes(){sfx.click();go('m1')},
+ uacNo(){go('a-desk');info('Програму не запущено','Без дозволу засіб створення носія не зможе працювати. Відкрий файл ще раз і натисни «Так».')},
+ m1ok(){sfx.click();go('m2')},
+ m1no(){go('a-desk');info('Програма закрилася','Без згоди з умовами ліцензії засіб не працює. Запусти його знову з «Завантажень» у браузері.')},
+ mctClose(){if(S.scr==='m5')return;go('a-desk')},
+ mback(x){go(x)},
+ m2rec(){S.m2rec=!S.m2rec;render()},
+ m2next(){sfx.click();go('m3')},
+ m3r(x){S.usbRadio=x;render()},
+ m3next(){sfx.click();if(S.usbRadio==='iso'){oops('Флешка залишилася порожньою','Ти зберіг ISO-файл, а флешка так і не стала завантажувальною. Для нашого завдання треба «USB-накопичувач флеш-пам’яті».',1,()=>{S.usbRadio='usb';render()});return}S.mlist=false;go('m4')},
+ m4refresh(){sfx.click();S.mlist=S.flash==='A';render();if(S.flash!=='A')toast('Нових USB-накопичувачів не знайдено')},
+ drive(x){S.drive=x;render()},
+ m4next(){if(!S.drive)return;sfx.click();
+  if(S.drive==='E'){if(S.projLost){info('Ця флешка вже стерта','Для запису використовуємо флешку KINGSTON з наряду.');return}
+   S.projLost=true;S.drive=null;oops('Стерто флешку «ПРОЄКТИ»','Засіб створення носія стирає ВСЕ на вибраній флешці. Роботи учнів 9-Б втрачено назавжди. Перед записом завжди звіряй назву й обсяг диска.',3);render();return}
+  go('m5')},
+ m6ok(){sfx.ok();go('a-desk')},
+ reboot(){sfx.click();boot()},
+ bm(i){S.sel=+i;bmPick(+i)},
+ utab(i){S.utab=+i;S.usel=0;S.upop=null;sfx.key();render()},
+ urow(i){sfx.key();uAct(+i)},
+ uopt(o){S.u[S.upop.k]=o==='Enabled';S.upop=null;sfx.key();render()},
+ uyes(){if(S.upop.save)uSave();else{S.upop=null;boot()}},
+ uno(){S.upop=null;render()},
+ next(x){sfx.click();go(x)},
+ s3r(x){S.s3opt=x;render();if(x==='repair')oops('Не той варіант','«Відновити мій ПК» лагодить уже встановлену систему. На новому SSD системи немає — нам потрібна інсталяція.',1,()=>{S.s3opt='inst';render()})},
+ s3c(){S.s3ok=!S.s3ok;render()},
+ s3next(){if(!S.s3ok)return;sfx.click();go('s4')},
+ nokey(){sfx.click();go('s5')},
+ keynext(){const k=(S.form.key||'').trim();if(!k){S.err='Введіть ключ продукту або натисніть «У мене немає ключа продукту».';render();return}
+  oops('Ключ не підійшов','Вигаданий чи чужий ключ не працює — і так робити не варто. За нарядом ключ активують пізніше: обирай «У мене немає ключа продукту».',1,()=>{S.form.key='';S.err='Цей ключ продукту не працює. Перевірте його й повторіть спробу.';render()})},
+ ed(i){S.ed=EDITIONS[+i];render()},
+ ednext(){if(!S.ed)return;sfx.click();S.edition=S.ed;if(!(S.tpm&&sbOk())){S.compatFailed=true;sfx.err();go('compat')}else go('s6')},
+ compatClose(){sfx.click();boot()},
+ lic(){sfx.click();go('s7')},
+ licNo(){info('Без згоди — без Windows','Якщо відхилити умови ліцензії, інсталяція зупиниться. Прийми їх, щоб продовжити.')},
+ part(id){S.part=id;S.err='';render()},
+ pdel(){const id=S.part;if(!id||id==='d0u'||id==='d1u')return;S.smodal={id,op:'del',text:'Розділ може містити файли відновлення, системні файли або важливе програмне забезпечення від виробника ПК. Якщо видалити цей розділ, усі дані на ньому буде втрачено.'};render()},
+ pfmt(){const id=S.part;if(!id||id==='d0u'||id==='d1u')return;S.smodal={id,op:'fmt',text:'Якщо відформатувати цей розділ, усі дані на ньому буде втрачено.'};render()},
+ pnew(){info('Розділи не потрібні','Інсталятор сам створить усі потрібні розділи на незайнятому місці. Просто обери «Диск 0 Незайняте місце» й натисни «Далі».')},
+ pmNo(){S.smodal=null;render()},
+ pmOk(){const {id,op}=S.smodal;S.smodal=null;
+  if(op==='del')S.parts[id]=0;if(id==='p4'||op==='del'&&id==='p4')S.dataLost=true;
+  S.part=op==='del'?'d1u':id;render();
+  if(id==='p4')oops('Архів кабінету знищено','Розділ «Дані» на старому диску зберігав архів кабінету — тепер його немає. Перед видаленням чи форматуванням розділу завжди перевіряй, що на ньому.',3);
+  else oops('Чужий диск зачеплено','У наряді сказано: старий HDD не чіпати. Ти змінив розділ, де лежала стара система чи службові дані. Цього разу обійшлося, але так ризикувати не можна.',1)},
+ partNext(){const id=S.part;if(!id)return;
+  if(id==='d0u'){sfx.click();S.instDisk='ssd';go('s8');return}
+  if(id==='p1'||id==='p2'){S.err='Не вдається інсталювати Windows у цей розділ: він замалий або службовий.';sfx.err();render();return}
+  S.instDisk='hdd';sfx.click();go('s8')},
+ install(){sfx.click();go('inst')},
+ skipLayout(){S.layout2=null;sfx.click();go('o4')},
+ lay(x){S.selLay=x;render()},
+ addLayout(){if(!S.selLay)return;S.layout2=S.selLay;sfx.click();go('o4')},
+ wsel(x){if(S.wsel!==x){S.wsel=x;S.wstage='list';S.err='';S.form.wpw='';render()}},
+ wcon(){sfx.click();if(S.wsel==='FREE_WiFi_5G'){oops('Небезпечна мережа','FREE_WiFi_5G — відкрита мережа невідомо чия. Через неї хтось може підглядати дані. Шкільний ПК підключаємо лише до шкільної мережі з паролем.',1,()=>{S.wsel=null;render()});return}S.wstage='pw';render();focusF('wpw')},
+ wcancel(){S.wstage='list';S.err='';render()},
+ wpw(){if((S.form.wpw||'')===S.m.wifi&&S.wsel==='Shkola_WiFi'){sfx.ok();S.net=true;go('o5')}else{S.err='Неправильний мережевий ключ. Спробуйте ще раз.';sfx.err();render();focusF('wpw')}},
+ pcname(){const n=(S.form.pcname||'').trim();let e='';
+  if(!n)e='Введіть ім’я для ПК.';else if(/\s/.test(n))e='Ім’я ПК не може містити пробіли.';else if(n.length>15)e='Ім’я ПК не може бути довшим за 15 символів.';else if(!/^[A-Za-z0-9-]+$/.test(n))e='Ім’я ПК може містити лише латинські літери, цифри й дефіси.';else if(/^\d+$/.test(n))e='Ім’я ПК не може складатися лише з цифр.';
+  if(e){S.err=e;sfx.err();render();focusF('pcname');return}S.pcName=n;sfx.click();go('o7')},
+ stype(x){S.setupType=x;render()},
+ stypeNext(){sfx.click();go('o8')},
+ email(){const e=(S.form.email||'').trim().toLowerCase();if(e!==S.m.email){S.err='Цей обліковий запис не знайдено. Перевірте адресу з наряду.';sfx.err();render();focusF('email');return}sfx.click();go('o8p')},
+ apass(){if((S.form.apass||'')!==S.m.pass){S.err='Неправильний пароль. Спробуйте ще раз.';sfx.err();render();focusF('apass');return}sfx.ok();go('o9')},
+ pin(){const a=S.form.pin1||'',b=S.form.pin2||'';let e='';if(!/^\d+$/.test(a))e='PIN-код може містити лише цифри.';else if(a.length<4)e='PIN-код має містити щонайменше 4 цифри.';else if(a!==b)e='PIN-коди не збігаються.';
+  if(e){S.err=e;sfx.err();render();return}S.pinSet=a;sfx.click();go('o10')},
+ priv(k){S.priv[k]=!S.priv[k];sfx.key();render()},
+ privOk(){sfx.click();go('o11')}
+};
+function focusF(f){setTimeout(()=>{const e=$(`[data-f="${f}"]`);if(e&&matchMedia('(pointer:fine)').matches)e.focus()},30)}
+
+/* ---------- фінал ---------- */
+function finish(){
+ if(S.done)return;S.done=true;const m=S.m,late=[];
+ if(S.edition!==m.edition)late.push(['Windows не активується',`Встановлено «${S.edition}», а ліцензія школи — на «${m.edition}».`,2]);
+ if(S.instDisk==='hdd')late.push(['Система на старому HDD','Windows працює повільно, а новий SSD лишився порожнім.',2]);
+ if(S.layout2!=='Англійська (США)')late.push(['Немає англійської розкладки','Учні не зможуть набирати код і паролі латиницею без додаткових налаштувань.',1]);
+ if(S.pcName!==m.pcName)late.push(['Не те ім’я ПК',`Учитель шукатиме в мережі ${m.pcName}, а знайде ${S.pcName}.`,1]);
+ if(S.setupType!=='school')late.push(['Налаштовано як особистий ПК','Школа не зможе керувати цим комп’ютером і ставити програми централізовано.',1]);
+ if(S.pinSet!==m.pin)late.push(['PIN не з наряду','Учитель не зможе увійти на цей ПК своїм PIN-кодом.',1]);
+ if(m.off.some(k=>S.priv[k]))late.push(['Зайві дані передаються',`Не вимкнено: ${m.off.filter(k=>S.priv[k]).map(k=>PRIVN[k]).join(', ')}.`,1]);
+ late.forEach(l=>{S.pen+=l[2];S.mistakes.push({t:l[0],p:l[2],late:l[1]})});
+ const exam=S.mode==='exam',grade=Math.max(1,12-S.pen-S.hints),sec=Math.round((Date.now()-S.t0)/1000),tm=`${Math.floor(sec/60)} хв ${sec%60} с`;
+ if(!S.mistakes.length)sfx.chime();else sfx.ok();
+ $('#resBody').innerHTML=`<div class="ev-ic ok"><svg class="ic"><use href="#ic-check"/></svg></div><h2>Windows 11 встановлено!</h2>
+ ${exam?`<div class="grade">${grade}<span style="font-size:26px;color:var(--muted)"> / 12</span></div>`:''}
+ <p>Час: ${tm}${exam?` · підказок: ${S.hints}`:''} · помилок: ${S.mistakes.length}</p>
+ ${late.length?'<p style="margin:4px 0 4px;font-weight:800">Наслідки, що з’явилися після встановлення:</p>':''}
+ ${S.mistakes.length?`<ul class="mlist">${S.mistakes.map(x=>`<li><span>${x.t}${x.late?`<br><small style="color:var(--muted)">${x.late}</small>`:''}</span>${exam?`<b>−${x.p}</b>`:''}</li>`).join('')}</ul>`:'<p>Жодної помилки — справжній технік!</p>'}
+ <div class="row"><button class="btn main" id="resAgain"><svg class="ic"><use href="#ic-redo"/></svg>${exam?'Ще раз':'Пройти ще раз'}</button><button class="btn" id="resSwitch">${exam?'До навчання':'Перейти до іспиту'}</button></div>`;
+ const d=$('#resDlg');d.showModal();
+ $('#resAgain').onclick=()=>{d.close();newGame(S.mode)};
+ $('#resSwitch').onclick=()=>{d.close();newGame(exam?'learn':'exam')};
+ renderSide();
+}
+
+/* ---------- рендер ---------- */
+function curTask(){const sc=SC[S.scr];return sc&&sc.task?sc.task():null}
+function render(){
+ const sc=SC[S.scr];$('#sim').innerHTML=sc.r();renderDesk();renderSide();
+ document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));
+ const t=curTask();
+ if(t&&t[2]&&(S.mode==='learn'||S.hinted[S.scr])){document.querySelectorAll(t[2]).forEach(el=>el.classList.add('hl'))}
+}
+const FLASH_SVG=`<svg viewBox="0 0 124 44"><rect x="0" y="12" width="28" height="20" rx="2" fill="#cfd2da"/><rect x="0" y="12" width="28" height="4" fill="#e6e8ee"/><rect x="7" y="18" width="5" height="4" fill="#6b6f7a"/><rect x="16" y="18" width="5" height="4" fill="#6b6f7a"/><rect x="26" y="4" width="94" height="36" rx="9" fill="#2f6fd6"/><rect x="26" y="4" width="94" height="13" rx="9" fill="#5a92ea" opacity=".55"/><text x="70" y="27.5" font-family="Nunito,sans-serif" font-weight="800" font-size="12.5" fill="#fff" text-anchor="middle">KINGSTON</text><rect x="104" y="17" width="10" height="10" rx="5" fill="none" stroke="#1d4fa8" stroke-width="3"/></svg>`;
+function towerHTML(){
+ const A=S.pc==='A',on=A?!S.aOff:S.bOn,p1=A?S.flash==='A':S.flash==='B';
+ return `<div class="tw-face"></div><button class="pwr ${on?'on':''}" data-dev="${A?'powerA':'power'}" aria-label="Кнопка живлення" title="Кнопка живлення">${'<svg viewBox="0 0 24 24"><path d="M12 3v8M7 6.3a7.5 7.5 0 1 0 10 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>'}</button>
+ <div class="tports"><div class="slot" data-dev="flash" title="${p1?'Вийняти флешку KINGSTON':'USB-порт'}">${p1?'<span class="fl k">KINGSTON</span>':''}</div><div class="slot" ${A?'data-dev="proj" title="Флешка ПРОЄКТИ 9-Б"':''}>${A?`<span class="fl p">${S.projLost?'SanDisk':'ПРОЄКТИ'}</span>`:''}</div></div>
+ <div class="jacks"><i></i><i></i></div><div class="vents"></div><div class="tlabel">${A?'OFFICE':v().n}</div>`;
+}
+function buildKb(){
+ const u=1,K=[],add=(x,y,w,l,k,c)=>K.push({x,y,w:w||1,l,k,c});
+ add(0,0,1,'Esc','Esc');['F1','F2','F3','F4'].forEach((f,i)=>add(2+i,0,1,f,f));['F5','F6','F7','F8'].forEach((f,i)=>add(6.5+i,0,1,f,f));['F9','F10','F11','F12'].forEach((f,i)=>add(11+i,0,1,f,f===`F11`?null:f));
+ ['PrtSc','ScrLk','Pause'].forEach((f,i)=>add(15.25+i,0,1,f));
+ '`1234567890-='.split('').forEach((c,i)=>add(i,1.25,1,c));add(13,1.25,2,'Backspace');['Ins','Home','PgUp'].forEach((f,i)=>add(15.25+i,1.25,1,f));
+ const cy='ЙЦУКЕНГШЩЗХЇФІВАПРОЛДЖЄЯЧСМИТЬБЮ';let ci=0;
+ add(0,2.25,1.5,'Tab');'QWERTYUIOP[]'.split('').forEach((c,i)=>add(1.5+i,2.25,1,c,null,cy[ci++]));add(13.5,2.25,1.5,'\\');[['Del','Del'],['End'],['PgDn']].forEach((f,i)=>add(15.25+i,2.25,1,f[0],f[1]));
+ add(0,3.25,1.75,'Caps');"ASDFGHJKL;'".split('').forEach((c,i)=>add(1.75+i,3.25,1,c,null,cy[ci++]));add(12.75,3.25,2.25,'Enter','Enter');
+ add(0,4.25,2.25,'Shift');'ZXCVBNM,./'.split('').forEach((c,i)=>add(2.25+i,4.25,1,c,null,i<9?cy[ci++]:null));add(12.25,4.25,2.75,'Shift');add(16.25,4.25,1,'↑','Up');
+ [['Ctrl',1.25],['Win',1.25],['Alt',1.25],['',6.25],['Alt',1.25],['Win',1.25],['Menu',1.25],['Ctrl',1.25]].reduce((x,[l,w])=>{add(x,5.25,w,l);return x+w},0);
+ add(15.25,5.25,1,'←','Left');add(16.25,5.25,1,'↓','Down');add(17.25,5.25,1,'→','Right');
+ $('#kb').innerHTML=K.map(q=>`<button class="kk" tabindex="-1" ${q.k?`data-k="${q.k}"`:''} style="left:calc(var(--u)*${q.x+.35} + 1px);top:calc(var(--u)*${q.y+.35} + 1px);width:calc(var(--u)*${q.w} - 3px);height:calc(var(--u) - 3px)">${esc(q.l)}${q.c&&/[A-Z]/.test(q.l)||q.c&&q.c?`<small>${q.c}</small>`:''}</button>`).join('');
+}
+function renderDesk(){
+ $('#tower').innerHTML=towerHTML();
+ {const on=S.pc==='A'?!S.aOff:S.bOn;$('#monLed').classList.toggle('on',on);$('#monLed').classList.toggle('sb',!on)}
+ $('#dflash').innerHTML=S.flash==='hand'?`<button class="dflash" data-dev="flash" title="Флешка KINGSTON — вставити в системний блок" aria-label="Флешка KINGSTON">${FLASH_SVG}</button>`:'';
+ const keys=['Esc','F1','F2','F8','F9','F10','F12','Del','Left','Up','Down','Right','Enter'],kl={Left:'←',Up:'↑',Down:'↓',Right:'→'};
+ let h='';
+ if(S.pc==='A'){
+  h+=`<span class="pclabel">Робочий ПК · з інтернетом</span>`;
+  h+=`<button class="port ${S.flash==='A'?'on':''}" data-dev="flash"><svg class="ic"><use href="#ic-usb"/></svg>${S.flash==='A'?'Вийняти флешку KINGSTON':'Вставити флешку KINGSTON'}</button>`;
+  h+=`<button class="port fixed" data-dev="proj"><svg class="ic"><use href="#ic-usb"/></svg>${S.projLost?'SanDisk (порожня)':'ПРОЄКТИ 9-Б'}</button>`;
+  h+=`<button class="port pw ${S.aOff?'':'on'}" data-dev="powerA"><svg class="ic"><use href="#ic-power"/></svg>${S.aOff?'Увімкнути':'Живлення'}</button>`;
+ }else{
+  h+=`<span class="pclabel">Новий ПК · кабінет ${S.m.room}</span>`;
+  h+=`<button class="port ${S.flash==='B'?'on':''}" data-dev="flash"><svg class="ic"><use href="#ic-usb"/></svg>${S.flash==='B'?'Вийняти флешку':'Вставити флешку'}</button>`;
+  h+=`<button class="port pw ${S.bOn?'on':''}" data-dev="power"><svg class="ic"><use href="#ic-power"/></svg>${S.bOn?'Вимкнути':'Увімкнути'}</button>`;
+ }
+ h+=`<div class="keys">${keys.map(k=>`<button class="key" data-k="${k}">${kl[k]||k}</button>`).join('')}</div>`;
+ $('#desk').innerHTML=h;
+}
+function renderSide(){
+ const sc=SC[S.scr],st=sc?sc.st:0,t=curTask(),m=S.m,exam=S.mode==='exam',names=['Флешка','Запуск і UEFI','Інсталяція','Налаштування'];
+ const showT=!exam||S.hinted[S.scr];
+ let h=`<div class="panel"><div class="stname">${S.pc==='A'?'Робочий ПК':'Новий ПК · каб. '+m.room} · етап ${st+1} з 4: ${names[st]}</div><div class="stages">${names.map((n,i)=>`<div class="stg ${i<st?'done':i===st?'now':''}"></div>`).join('')}</div></div>`;
+ if(t&&!S.done){
+  h+=`<div class="panel task">${showT?`<h3>${t[0]}</h3><p>${t[1]}</p>${t[3]&&!exam?`<p class="why">${t[3]}</p>`:''}`:`<h3>Твій хід</h3><p>Діяй за нарядом. Застряг — візьми підказку.</p><div style="margin-top:10px"><button class="btn sm" id="hintBtn"><svg class="ic"><use href="#ic-bulb"/></svg>Підказка (−1 бал)</button></div>`}</div>`;
+ }
+ h+=`<div class="panel mission"><h3><svg class="ic"><use href="#ic-doc"/></svg>Наряд на роботу</h3><dl>
+ <dt>Флешка</dt><dd>KINGSTON 16 ГБ (порожня)</dd>
+ <dt>Не чіпати</dt><dd>флешку «ПРОЄКТИ», старий HDD з архівом</dd>
+ <dt>Систему</dt><dd>на новий SSD</dd>
+ <dt>Випуск</dt><dd>${m.edition}</dd>
+ <dt>Ключ</dt><dd>активують пізніше</dd>
+ <dt>Розкладки</dt><dd>українська + англійська (США)</dd>
+ <dt>Wi‑Fi</dt><dd>Shkola_WiFi · <code>${esc(m.wifi)}</code></dd>
+ <dt>Ім’я ПК</dt><dd><code>${m.pcName}</code></dd>
+ <dt>Пошта</dt><dd><code>${m.email}</code></dd>
+ <dt>Пароль</dt><dd><code>${esc(m.pass)}</code></dd>
+ <dt>PIN</dt><dd><code>${m.pin}</code></dd>
+ <dt>Вимкнути</dt><dd>${m.off.map(k=>PRIVN[k]).join(', ')}</dd></dl></div>`;
+ h+=`<div class="panel score">${exam?`<span>Поточна оцінка</span><b>${Math.max(1,12-S.pen-S.hints)}</b>`:`<span>Помилок</span><b>${S.mistakes.length}</b>`}</div>`;
+ $('#side').innerHTML=h;
+ const hb=$('#hintBtn');if(hb)hb.onclick=()=>{S.hints++;S.hinted[S.scr]=true;sfx.click();render()};
+}
+
+/* ---------- події ---------- */
+$('#sim').addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const f=A[el.dataset.a];if(f)f(el.dataset.v,el)});
+$('#sim').addEventListener('input',e=>{const f=e.target.dataset.f;if(f)S.form[f]=e.target.value});
+$('#sim').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.f){e.preventDefault();e.stopPropagation();const map={wpw:'wpw',pcname:'pcname',email:'email',apass:'apass',pin1:'pin',pin2:'pin',key:'keynext'};const a=map[e.target.dataset.f];if(a)A[a]()}});
+document.addEventListener('click',e=>{
+ if(e.target.closest('#sim'))return;
+ const k=e.target.closest('[data-k]');if(k&&k.closest('.rig')){pressKey(k.dataset.k);return}
+ const d=e.target.closest('[data-dev]');if(!d)return;
+ const t=d.dataset.dev;
+ if(t==='flash')flashBtn();else if(t==='power')powerB();else if(t==='powerA')powerA();else if(t==='proj')toast('Це флешка з роботами учнів 9-Б — її не чіпаємо');
+});
+function pressKey(k){
+ if(document.querySelector('dialog[open]'))return;
+ document.querySelectorAll(`.rig [data-k="${k}"]`).forEach(b=>{b.classList.add('press');setTimeout(()=>b.classList.remove('press'),130)});
+ const sc=SC[S.scr];if(sc&&sc.key){sfx.key();sc.key(k)}
+}
+const KMAP={Escape:'Esc',Delete:'Del',ArrowUp:'Up',ArrowDown:'Down',ArrowLeft:'Left',ArrowRight:'Right',Enter:'Enter'};
+document.addEventListener('keydown',e=>{
+ let k=KMAP[e.key]||(/^F\d{1,2}$/.test(e.key)?e.key:null);if(!k)return;
+ const inInput=e.target.matches&&e.target.matches('input');
+ if(inInput&&!/^F/.test(k))return;
+ if(/^F\d/.test(k)&&k!=='F11')e.preventDefault();
+ if(k==='Enter'&&!SC[S.scr].key)return;
+ if((k==='Up'||k==='Down'||k==='Left'||k==='Right')&&SC[S.scr].key)e.preventDefault();
+ pressKey(k);
+});
+
+/* ---------- масштаб ---------- */
+function fit(){
+ const rig=$('#rig'),mon=$('#monitor');
+ if(innerWidth>=900){
+  const W=rig.clientWidth,H=rig.clientHeight;
+  // ширина: монітор + проміжок + системний блок; висота: екран + рамка + ніжка + клавіатура
+  let M=Math.min(W/1.19,(H-58)/(0.5625+0.03*6.95));
+  M=Math.max(420,Math.floor(M));
+  rig.style.setProperty('--M',M+'px');rig.style.setProperty('--T',Math.round(M*.165)+'px');rig.style.setProperty('--g',Math.round(M*.025)+'px');
+  $('#kb').style.setProperty('--u',(M*.03).toFixed(2)+'px');rig.style.setProperty('--u',(M*.03).toFixed(2)+'px');
+  mon.style.width='';
+  const bz=$('#bezel');$('#tower').style.height=bz.offsetHeight+'px';
+ }else{mon.style.width='100%'}
+ const s=$('#screen').clientWidth/1280;$('#sim').style.transform=`scale(${s})`;
+}
+new ResizeObserver(fit).observe(document.body);addEventListener('resize',fit);
+
+/* ---------- меню, старт ---------- */
+let startMode='learn';
+function segSync(seg,mode){seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))}
+$('#startSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;startMode=b.dataset.mode;segSync($('#startSeg'),startMode)});
+function startGame(full){$('#startDlg').close();if(full){const r=document.documentElement.requestFullscreen;if(r)r.call(document.documentElement).catch(()=>{})}newGame(startMode);setTimeout(fit,300)}
+$('#goFull').onclick=()=>startGame(true);
+$('#goWin').onclick=()=>startGame(false);
+$('#startDlg').addEventListener('cancel',e=>{e.preventDefault()});
+$('#menuBtn').onclick=()=>{segSync($('#menuSeg'),S.mode);$('#sndTgl').setAttribute('aria-checked',snd);$('#menuDlg').showModal()};
+$('#menuDlg').addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===e.currentTarget)$('#menuDlg').close()});
+$('#menuSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.mode===S.mode)return;$('#menuDlg').close();newGame(b.dataset.mode);toast(b.dataset.mode==='exam'?'Іспит: новий ПК, підказки коштують бал':'Навчання: підказки на кожному кроці')});
+$('#sndTgl').onclick=()=>{snd=!snd;ls.set('wi-sound',snd?'1':'0');$('#sndTgl').setAttribute('aria-checked',snd);if(snd)sfx.ok()};
+$('#fullBtn').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})};
+$('#restartBtn').onclick=()=>{$('#menuDlg').close();newGame(S.mode)};
+document.addEventListener('fullscreenchange',()=>setTimeout(fit,100));
+
+buildKb();
+newGame('learn');
+fit();
+$('#startDlg').showModal();
+</script>
+</body>
+</html>
