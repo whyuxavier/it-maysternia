@@ -517,6 +517,40 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 body.dragging,body.dragging *{cursor:grabbing!important}
 @media (max-width:899px){.station{width:100%;padding:0}.station::before{display:none}.deskwrap{display:none}.pcrow{justify-content:center}}
 
+/* ===== 3D-предмети ===== */
+.tower{overflow:visible}
+.tower::before{content:"";position:absolute;top:0;bottom:0;right:100%;width:calc(var(--T)*.09);background:linear-gradient(90deg,#15151a,#26262d);clip-path:polygon(0 2.5%,100% 0,100% 100%,0 98%);border-radius:4px 0 0 4px}
+.tower::after{content:"";position:absolute;left:-3%;right:-3%;bottom:-6px;height:12px;border-radius:50%;background:rgba(30,25,40,.35);filter:blur(6px);z-index:-1}
+.pwr{transition:transform .08s,box-shadow .2s}
+.pwr:active,.pwr.push{transform:translateX(-50%) scale(.92);box-shadow:0 0 0 2px #0d0d11,0 0 0 4px #34343e,inset 0 3px 8px rgba(0,0,0,.6)}
+.tleds{position:absolute;left:50%;top:47%;transform:translateX(-50%);display:flex;gap:calc(var(--T)*.06);align-items:center}
+.tleds i{width:calc(var(--T)*.035);height:calc(var(--T)*.035);border-radius:50%;background:#26262c;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+.tleds .lp.on{background:#5aa9ff;box-shadow:0 0 6px #5aa9ff}
+.tleds .lh.act{animation:hdd 1.1s steps(1) infinite}
+@keyframes hdd{0%,18%,46%,60%{background:#ffb02e;box-shadow:0 0 6px #ffb02e}10%,30%,52%,80%,100%{background:#3a2a10;box-shadow:none}}
+.slot{box-shadow:inset 0 0 0 2px #3a3a44,inset 0 3px 6px rgba(0,0,0,.8)}
+.slot .fl{box-shadow:0 3px 0 rgba(0,0,0,.45),0 6px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.25)}
+.slot .fl.plug{animation:plug .32s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes plug{0%{transform:scale(1.35) translateY(-10%);opacity:.4}70%{transform:scale(.97)}100%{transform:none;opacity:1}}
+/* клавіатура: корпус з товщиною, клавіші-ковпачки */
+.kb{transform-style:preserve-3d;background:linear-gradient(#3a3a43,#25252b);box-shadow:0 calc(var(--u)*.6) calc(var(--u)*.9) rgba(30,25,45,.38),inset 0 1px 0 rgba(255,255,255,.1)}
+.kb::after{content:"";position:absolute;left:0;right:0;top:100%;height:calc(var(--u)*.55);background:linear-gradient(#1b1b20,#2a2a31);transform-origin:50% 0;transform:rotateX(-90deg);border-radius:0 0 6px 6px}
+.kk{transform:translateZ(calc(var(--u)*.16));background:linear-gradient(#ffffff,#ececf2 55%,#dcdce5);box-shadow:0 calc(var(--u)*.14) 0 #9d9dac,0 calc(var(--u)*.2) calc(var(--u)*.18) rgba(0,0,0,.45);transition:transform .06s,box-shadow .06s}
+.kk.press,.kk.down{transform:translateZ(calc(var(--u)*.03)) translateY(calc(var(--u)*.1));box-shadow:0 calc(var(--u)*.03) 0 #9d9dac,0 calc(var(--u)*.06) calc(var(--u)*.08) rgba(0,0,0,.4);background:linear-gradient(#f1f1f6,#dedee7)}
+/* килимок і мишка */
+.mpad{position:relative;flex:none;width:calc(var(--u)*7.2);height:calc(var(--u)*6.9);border-radius:calc(var(--u)*.6);background:radial-gradient(ellipse at 30% 20%,#3d4352,#272b35 70%);box-shadow:0 calc(var(--u)*.12) 0 #16181e,0 calc(var(--u)*.4) calc(var(--u)*.7) rgba(30,25,45,.35)}
+.mouse3d{position:absolute;left:50%;top:50%;width:calc(var(--u)*2.9);height:calc(var(--u)*4.7);margin:calc(var(--u)*-2.35) 0 0 calc(var(--u)*-1.45);border-radius:48% 48% 44% 44%/40% 40% 60% 60%;background:radial-gradient(ellipse at 42% 28%,#5c5c68 0,#34343d 45%,#1e1e24 100%);box-shadow:0 calc(var(--u)*.16) 0 #121216,0 calc(var(--u)*.45) calc(var(--u)*.5) rgba(0,0,0,.5),inset 0 calc(var(--u)*-.3) calc(var(--u)*.4) rgba(0,0,0,.35);transition:transform .07s linear;will-change:transform}
+.mouse3d .mb{position:absolute;top:0;height:40%;width:50%;transition:background .08s}
+.mouse3d .mb.l{left:0;border-radius:100% 0 0 0/90% 0 0 0;border-right:1px solid #141418}
+.mouse3d .mb.r{right:0;border-radius:0 100% 0 0/0 90% 0 0}
+.mouse3d .mb.down{background:rgba(0,0,0,.35);box-shadow:inset 0 2px 4px rgba(0,0,0,.5)}
+.mouse3d .wh{position:absolute;left:50%;top:12%;width:calc(var(--u)*.34);height:calc(var(--u)*.75);margin-left:calc(var(--u)*-.17);border-radius:6px;background:repeating-linear-gradient(#0f0f13 0 2px,#3a3a44 2px 4px);box-shadow:0 0 0 1px #0c0c10}
+.mouse3d .gl{position:absolute;left:22%;top:8%;width:30%;height:22%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.22),transparent 70%)}
+.mouse::before,.mouse::after{display:none}
+/* флешки на столі */
+.dflash svg{filter:drop-shadow(0 calc(var(--u)*.25) calc(var(--u)*.2) rgba(30,25,45,.4))}
+.fghost.fly{transition:left .26s cubic-bezier(.3,.7,.3,1),top .26s cubic-bezier(.3,.7,.3,1),width .26s,transform .26s}
+
 </style>
 </head>
 <body>
@@ -552,7 +586,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     </div>
     <div class="tower" id="tower"></div>
    </div>
-   <div class="deskwrap" id="deskwrap"><div class="plane"><div class="dflashes" id="dflash"></div><div class="kb" id="kb"></div><div class="mouse"></div></div></div>
+   <div class="deskwrap" id="deskwrap"><div class="plane"><div class="dflashes" id="dflash"></div><div class="kb" id="kb"></div><div class="mpad" id="mpad"><div class="mouse3d" id="mouse"><i class="mb l"></i><i class="mb r"></i><i class="wh"></i><i class="gl"></i></div></div></div></div>
   </div>
   <div class="desk" id="desk"></div>
  </section>
@@ -1164,14 +1198,15 @@ function render(){
  const t=curTask();
  if(t&&t[2]&&(S.mode==='learn'||S.hinted[S.scr])){document.querySelectorAll(t[2]).forEach(el=>el.classList.add('hl'))}
 }
-const FLASH_SVG=(c1,c2,label,tape)=>`<svg viewBox="0 0 124 44"><rect x="0" y="12" width="28" height="20" rx="2" fill="#cfd2da"/><rect x="0" y="12" width="28" height="4" fill="#e6e8ee"/><rect x="7" y="18" width="5" height="4" fill="#6b6f7a"/><rect x="16" y="18" width="5" height="4" fill="#6b6f7a"/><rect x="26" y="4" width="94" height="36" rx="9" fill="${c1}"/><rect x="26" y="4" width="94" height="13" rx="9" fill="#fff" opacity=".22"/>${tape?`<rect x="31" y="11" width="74" height="22" rx="2" fill="#fbf6e6" transform="rotate(-3 68 22)"/><text x="68" y="23" font-family="Nunito,sans-serif" font-weight="800" font-size="10.5" fill="#2f2a4a" text-anchor="middle" dominant-baseline="central" transform="rotate(-3 69 22)">${label}</text>`:`<text x="70" y="23" font-family="Nunito,sans-serif" font-weight="800" font-size="12.5" fill="#fff" text-anchor="middle" dominant-baseline="central">${label}</text>`}<rect x="104" y="17" width="10" height="10" rx="5" fill="none" stroke="${c2}" stroke-width="3"/></svg>`;
+const FLASH_SVG=(c1,c2,label,tape)=>`<svg viewBox="0 0 124 50"><rect x="0" y="16" width="28" height="20" rx="2" fill="#8f939e"/><rect x="26" y="10" width="94" height="36" rx="9" fill="${c2}"/><rect x="0" y="12" width="28" height="20" rx="2" fill="#cfd2da"/><rect x="0" y="12" width="28" height="4" fill="#e6e8ee"/><rect x="7" y="18" width="5" height="4" fill="#6b6f7a"/><rect x="16" y="18" width="5" height="4" fill="#6b6f7a"/><rect x="26" y="4" width="94" height="36" rx="9" fill="${c1}"/><rect x="26" y="4" width="94" height="13" rx="9" fill="#fff" opacity=".22"/>${tape?`<rect x="31" y="11" width="74" height="22" rx="2" fill="#fbf6e6" transform="rotate(-3 68 22)"/><text x="68" y="23" font-family="Nunito,sans-serif" font-weight="800" font-size="10.5" fill="#2f2a4a" text-anchor="middle" dominant-baseline="central" transform="rotate(-3 69 22)">${label}</text>`:`<text x="70" y="23" font-family="Nunito,sans-serif" font-weight="800" font-size="12.5" fill="#fff" text-anchor="middle" dominant-baseline="central">${label}</text>`}<rect x="104" y="17" width="10" height="10" rx="5" fill="none" stroke="${c2}" stroke-width="3"/></svg>`;
 const FK=FLASH_SVG('#2f6fd6','#1d4fa8','KINGSTON'),FP=()=>FLASH_SVG('#d9463d','#9e2a24',S.projLost?'SanDisk':'ПРОЄКТИ 9-Б',!S.projLost);
 function slotOf(i){if(S.pc==='A'){if(S.flash==='A'&&S.kPort===i)return'k';if(S.pflash==='A'&&S.pPort===i)return'p'}else if(S.flash==='B'&&S.kPort===i)return'k';return null}
+const BUSY=['m5','inst','post','winboot','a-shut','o5','hello','pxe','s1'];
 function towerHTML(){
  const A=S.pc==='A',on=A?!S.aOff:S.bOn;
- const slot=i=>{const f=slotOf(i);return `<div class="slot" data-dev="slot" data-port="${i}" title="USB-порт">${f==='k'?'<span class="fl k" data-drag="k" data-dev="flash" title="Флешка KINGSTON — перетягни, щоб вийняти">KINGSTON</span>':f==='p'?`<span class="fl p" data-drag="p" data-dev="proj" title="Флешка ПРОЄКТИ 9-Б">${S.projLost?'SanDisk':'ПРОЄКТИ'}</span>`:''}</div>`};
+ const slot=i=>{const f=slotOf(i);return `<div class="slot" data-dev="slot" data-port="${i}" title="USB-порт">${f==='k'?'<span class="fl k'+(S.plugAnim==='k'?' plug':'')+'" data-drag="k" data-dev="flash" title="Флешка KINGSTON — перетягни, щоб вийняти">KINGSTON</span>':f==='p'?`<span class="fl p${S.plugAnim==='p'?' plug':''}" data-drag="p" data-dev="proj" title="Флешка ПРОЄКТИ 9-Б">${S.projLost?'SanDisk':'ПРОЄКТИ'}</span>`:''}</div>`};
  return `<div class="tw-face"></div><button class="pwr ${on?'on':''}" data-dev="${A?'powerA':'power'}" aria-label="Кнопка живлення" title="Кнопка живлення"><svg viewBox="0 0 24 24"><path d="M12 3v8M7 6.3a7.5 7.5 0 1 0 10 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></button>
- <div class="tports">${slot(0)}${slot(1)}</div><div class="jacks"><i></i><i></i></div><div class="vents"></div><div class="tlabel">${A?'OFFICE':v().n}</div>`;
+ <div class="tports">${slot(0)}${slot(1)}</div><div class="tleds"><i class="lp ${on?'on':''}"></i><i class="lh ${on&&BUSY.includes(S.scr)?'act':''}"></i></div><div class="jacks" style="top:53%"><i></i><i></i></div><div class="vents"></div><div class="tlabel">${A?'OFFICE':v().n}</div>`;
 }
 function buildKb(){
  const K=[],add=(x,y,w,l,k,c)=>K.push({x,y,w:w||1,l,k,c});
@@ -1185,9 +1220,10 @@ function buildKb(){
  [['Ctrl',1.25],['Win',1.25],['Alt',1.25],['',6.25],['Alt',1.25],['Win',1.25],['Menu',1.25],['Ctrl',1.25]].reduce((x,[l,w])=>{add(x,5.25,w,l);return x+w},0);
  add(15.25,5.25,1,'←','Left');add(16.25,5.25,1,'↓','Down');add(17.25,5.25,1,'→','Right');
  $('#kb').innerHTML=K.map(q=>`<button class="kk" tabindex="-1" ${q.k?`data-k="${q.k}"`:''} style="left:calc(var(--u)*${q.x+.35} + 1px);top:calc(var(--u)*${q.y+.35} + 1px);width:calc(var(--u)*${q.w} - 3px);height:calc(var(--u) - 3px)">${esc(q.l)}${q.c?`<small>${q.c}</small>`:''}</button>`).join('');
+ assignCodes();
 }
 function renderDesk(){
- $('#tower').innerHTML=towerHTML();
+ $('#tower').innerHTML=towerHTML();S.plugAnim=null;
  {const on=S.pc==='A'?!S.aOff:S.bOn;$('#monLed').classList.toggle('on',on);$('#monLed').classList.toggle('sb',!on)}
  const kd=S.flash==='hand',pd=S.pc==='A'&&S.pflash==='desk';
  $('#dflash').innerHTML=`<button class="dflash ${kd?'':'gone'}" data-drag="k" data-dev="flash" title="Флешка KINGSTON — перетягни до USB-порту" aria-label="Флешка KINGSTON">${FK}</button><button class="dflash p ${pd?'':'gone'}" data-drag="p" data-dev="proj" title="Флешка ПРОЄКТИ 9-Б" aria-label="Флешка ПРОЄКТИ 9-Б">${FP()}</button>`;
@@ -1206,11 +1242,50 @@ function renderDesk(){
  h+=`<div class="keys">${keys.map(k=>`<button class="key" data-k="${k}">${kl[k]||k}</button>`).join('')}</div>`;
  $('#desk').innerHTML=h;
 }
+/* ===== 3D: коди клавіш, мишка, анімації флешок ===== */
+function assignCodes(){
+ const map={'Esc':'Escape','`':'Backquote','-':'Minus','=':'Equal','Backspace':'Backspace','Tab':'Tab','[':'BracketLeft',']':'BracketRight','\\':'Backslash','Caps':'CapsLock',';':'Semicolon',"'":'Quote','Enter':'Enter',',':'Comma','.':'Period','/':'Slash','':'Space','Ins':'Insert','Home':'Home','PgUp':'PageUp','Del':'Delete','End':'End','PgDn':'PageDown','PrtSc':'PrintScreen','ScrLk':'ScrollLock','Pause':'Pause','↑':'ArrowUp','↓':'ArrowDown','←':'ArrowLeft','→':'ArrowRight','Menu':'ContextMenu'};
+ const seen={};
+ document.querySelectorAll('#kb .kk').forEach(k=>{const l=k.childNodes[0]?k.childNodes[0].textContent:'';let c;
+  if(/^F\d+$/.test(l))c=l;else if(/^[A-Z]$/.test(l))c='Key'+l;else if(/^\d$/.test(l))c='Digit'+l;
+  else if(['Shift','Ctrl','Alt','Win'].includes(l)){seen[l]=(seen[l]||0)+1;c={Shift:'Shift',Ctrl:'Control',Alt:'Alt',Win:'Meta'}[l]+(seen[l]===1?'Left':'Right')}
+  else c=map[l];if(c)k.dataset.code=c});
+}
+document.addEventListener('keydown',e=>{const k=document.querySelector(`#kb [data-code="${e.code}"]`);if(k)k.classList.add('down')});
+document.addEventListener('keyup',e=>{const k=document.querySelector(`#kb [data-code="${e.code}"]`);if(k)k.classList.remove('down')});
+addEventListener('blur',()=>document.querySelectorAll('#kb .down').forEach(k=>k.classList.remove('down')));
+document.addEventListener('pointerdown',e=>{const k=e.target.closest('#kb .kk');if(k){k.classList.add('down');const up=()=>{k.classList.remove('down');removeEventListener('pointerup',up)};addEventListener('pointerup',up)}});
+/* мишка йде за курсором по екрану */
+let mRaf=0,mX=.5,mY=.5;
+function placeMouse(){mRaf=0;const m=$('#mouse'),pad=$('#mpad');if(!m||!pad||innerWidth<900)return;
+ const pw=pad.clientWidth,ph=pad.clientHeight,mw=m.offsetWidth,mh=m.offsetHeight;
+ const dx=(mX-.5)*(pw-mw-pw*.08),dy=(mY-.5)*(ph-mh-ph*.08);m.style.transform=`translate(${dx}px,${dy}px) rotate(${(mX-.5)*8}deg)`}
+document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=$('#screen').getBoundingClientRect();
+ mX=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));mY=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));if(!mRaf)mRaf=requestAnimationFrame(placeMouse)});
+function mBtn(b,on){const el=document.querySelector(`#mouse .mb.${b}`);if(el)el.classList.toggle('down',on)}
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;mBtn(e.button===2?'r':'l',true)});
+document.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')return;mBtn('l',false);mBtn('r',false)});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('#sim'))e.preventDefault()});
+/* політ флешки між столом і портом */
+let flying=false,flyUntil=0;
+const busyFly=()=>flying||Date.now()<flyUntil;
+function rectOfDesk(id){const e=document.querySelector(`.dflash[data-drag="${id}"]`);return e?e.getBoundingClientRect():null}
+function rectOfSlot(i){const e=document.querySelector(`#tower .slot[data-port="${i}"]`);return e?e.getBoundingClientRect():null}
+function fly(id,from,to,cb,ghost){
+ if(!from||!to||innerWidth<900){cb();return}
+ flying=true;const g=ghost||document.createElement('div');if(!ghost){g.className='fghost';g.innerHTML=id==='k'?FK:FP();document.body.appendChild(g)}
+ g.style.left=(from.left+from.width/2)+'px';g.style.top=(from.top+from.height/2)+'px';g.style.width=Math.max(60,from.width)+'px';
+ g.getBoundingClientRect();g.classList.add('fly');
+ const toSlot=to.height<to.width/3;
+ g.style.left=(to.left+to.width/2)+'px';g.style.top=(to.top+to.height/2)+'px';g.style.width=(toSlot?to.width*1.25:to.width)+'px';g.style.transform=`translate(-50%,-50%) rotate(0deg) ${toSlot?'scale(1,.9)':''}`;
+ setTimeout(()=>{g.remove();flying=false;flyUntil=Date.now()+450;cb()},270);
+}
+
 /* ---------- флешки: вставити / вийняти ---------- */
 const freePort=()=>[0,1].find(i=>!slotOf(i));
 function kIn(port){
  if(port==null){toast('Немає вільного USB-порту');return}
- sfx.click();S.kPort=port;
+ sfx.click();S.kPort=port;S.plugAnim='k';
  if(S.pc==='A'){S.flash='A';S.toastW=['USB-накопичувач (D:)','Виберіть, що робити зі знімними дисками.'];later(()=>{S.toastW=null;if(S.scr[0]==='a'||S.scr[0]==='m')render()},3500);render();return}
  S.flash='B';toast('Флешку вставлено в новий ПК');render();
 }
@@ -1223,10 +1298,10 @@ function kOut(){
   render();return}
  S.flash='hand';toast('Флешку вийнято');render();
 }
-function pIn(port){if(S.pc!=='A')return;if(port==null){toast('Немає вільного USB-порту');return}sfx.click();S.pflash='A';S.pPort=port;S.toastW=['USB-накопичувач (E:)','Виберіть, що робити зі знімними дисками.'];later(()=>{S.toastW=null;if(S.scr[0]==='a'||S.scr[0]==='m')render()},3500);render()}
+function pIn(port){if(S.pc!=='A')return;if(port==null){toast('Немає вільного USB-порту');return}sfx.click();S.pflash='A';S.pPort=port;S.plugAnim='p';S.toastW=['USB-накопичувач (E:)','Виберіть, що робити зі знімними дисками.'];later(()=>{S.toastW=null;if(S.scr[0]==='a'||S.scr[0]==='m')render()},3500);render()}
 function pOut(){sfx.click();S.pflash='desk';S.mlistE=false;if(S.drive==='E')S.drive=null;render()}
-function flashBtn(){if(S.flash==='hand')kIn(freePort());else kOut()}
-function projBtn(){if(S.pc!=='A')return;if(S.pflash==='desk')pIn(freePort());else pOut()}
+function flashBtn(){if(busyFly())return;if(S.flash==='hand'){const p=freePort();if(p==null){toast('Немає вільного USB-порту');return}fly('k',rectOfDesk('k'),rectOfSlot(p),()=>kIn(p))}else fly('k',rectOfSlot(S.kPort),rectOfDesk('k'),kOut)}
+function projBtn(){if(S.pc!=='A'||busyFly())return;if(S.pflash==='desk'){const p=freePort();if(p==null){toast('Немає вільного USB-порту');return}fly('p',rectOfDesk('p'),rectOfSlot(p),()=>pIn(p))}else fly('p',rectOfSlot(S.pPort),rectOfDesk('p'),pOut)}
 function dropFlash(id,port){
  const inPort=id==='k'?(S.flash!=='hand'):(S.pflash==='A');
  if(port==null){if(inPort)(id==='k'?kOut():pOut());return}
@@ -1238,7 +1313,7 @@ function dropFlash(id,port){
 }
 let drag=null,noClick=false;
 document.addEventListener('pointerdown',e=>{
- const el=e.target.closest('[data-drag]');if(!el||e.button>0||el.closest('#desk'))return;
+ const el=e.target.closest('[data-drag]');if(!el||e.button>0||el.closest('#desk')||flying)return;
  if(el.dataset.drag==='p'&&S.pc!=='A')return;
  drag={id:el.dataset.drag,el,x0:e.clientX,y0:e.clientY,moved:false,w:Math.max(90,el.getBoundingClientRect().width*1.1)};
 });
@@ -1253,10 +1328,13 @@ document.addEventListener('pointermove',e=>{
 document.addEventListener('pointerup',e=>{
  if(!drag)return;const d=drag;drag=null;
  if(!d.moved)return;
- d.g.remove();d.el.style.opacity='';document.body.classList.remove('dragging');document.querySelectorAll('.slot.over').forEach(x=>x.classList.remove('over'));
+ d.el.style.opacity='';document.body.classList.remove('dragging');document.querySelectorAll('.slot.over').forEach(x=>x.classList.remove('over'));
  const s=document.elementFromPoint(e.clientX,e.clientY);const sl=s&&s.closest('#tower .slot');
  noClick=true;setTimeout(()=>noClick=false,50);
- dropFlash(d.id,sl?+sl.dataset.port:null);
+ const port=sl?+sl.dataset.port:null,inPort=d.id==='k'?S.flash!=='hand':S.pflash==='A',gr=d.g.getBoundingClientRect();
+ if(port!=null&&!slotOf(port))fly(d.id,gr,rectOfSlot(port),()=>dropFlash(d.id,port),d.g);
+ else if(port==null&&inPort)fly(d.id,gr,rectOfDesk(d.id),()=>dropFlash(d.id,null),d.g);
+ else{d.g.remove();dropFlash(d.id,port)}
 });
 document.addEventListener('pointercancel',()=>{if(drag&&drag.g){drag.g.remove();drag.el.style.opacity='';document.body.classList.remove('dragging')}drag=null});
 function renderSide(){
@@ -1317,9 +1395,9 @@ function fit(){
  if(innerWidth>=900){
   const W=rig.clientWidth,H=rig.clientHeight;
   // ширина: монітор + проміжок + системний блок (0.3M) + поля столу; висота: монітор з ніжкою (~0.65M) + клавіатура в перспективі (~0.19M)
-  let M=Math.min((W-50)/1.33,(H-40)/0.86);
+  let M=Math.min((W-50)/1.4,(H-40)/0.86);
   M=Math.max(420,Math.floor(M));
-  const u=M*.66/18.95,T=Math.round(M*.3),g=Math.round(M*.03),pad=Math.round(M*.035);
+  const u=M*.66/18.95,T=Math.round(M*.3),g=Math.round(M*.065),pad=Math.round(M*.035);
   [['--M',M],['--T',T],['--g',g],['--u',u.toFixed(2)],['--pad',pad]].forEach(([k,x])=>rig.style.setProperty(k,x+'px'));
   $('#kb').style.setProperty('--u',u.toFixed(2)+'px');
   const ph=u*6.95+u*.8;rig.style.setProperty('--ph',ph+'px');rig.style.setProperty('--dh',Math.round(ph*.82)+'px');
