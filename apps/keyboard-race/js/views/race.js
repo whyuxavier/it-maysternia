@@ -5,7 +5,7 @@ import { createTypingBlock } from '../core/typing.js';
 import { checkAchievements, totalStars, activity } from '../core/stats.js';
 import { TRACKS, GROUPS, RIVALS, BOTS } from '../content/tracks.js';
 import { CARS, COLORS, STAR_COLORS, EXCL_COLORS, COLOR_PRICE, carEl } from '../core/cars.js';
-import { fuel, hasCar, hasColor, myCar, myColor, buyCar, buyColor, fuelWord } from '../core/fuel.js';
+import { fuel, hasCar, hasColor, myCar, myColor, buyCar, buyColor, fuelWord, grantLegacy } from '../core/fuel.js';
 import { vergeHTML, mountScenery } from '../core/scenery.js';
 import { setLast } from '../core/nav.js';
 
@@ -71,6 +71,7 @@ function renderList(el) {
 /* ---------- гараж ---------- */
 function renderGarage(el) {
   setLast('Гараж');
+  grantLegacy();
   const stars = totalStars();
   const cur = myCar(), col = myColor();
   const fl = fuel();
@@ -90,18 +91,17 @@ function renderGarage(el) {
     <div class="garage-show card"><div data-preview></div><b>${esc(cur.name)}</b></div>
     <h2>Машинки</h2>
     <div class="car-grid">${regular.map(card).join('')}</div>
-    <div class="excl-head"><h2>Ексклюзиви</h2><p>${icon('fuel')} Купуй за каністри</p></div>
+    <h2>Ексклюзиви</h2>
     <div class="car-grid">${excl.map(card).join('')}</div>
     <h2>Колір</h2>
-    ${cur.paintable ? `<p class="muted" style="margin-top:-.4rem">Червоний, зелений і синій — одразу. Інші кольори відкриваються зірочками з заїздів, а ексклюзивні купуються за каністри.</p>
-      <div class="swatches">${COLORS.map(c => ({ c, name: { '#e03131': 'Червоний', '#2f9e44': 'Зелений', '#1c7ed6': 'Синій' }[c] })).concat(STAR_COLORS).map(x => {
+    ${cur.paintable ? `<div class="swatches">${COLORS.map(c => ({ c, name: { '#e03131': 'Червоний', '#2f9e44': 'Зелений', '#1c7ed6': 'Синій' }[c] })).concat(STAR_COLORS).map(x => {
         const own = hasColor(x.c);
-        return `<span class="sw-wrap"><button type="button" class="sw${x.c === col ? ' sel' : ''}${own ? '' : ' locked'}" data-color="${x.c}" ${own ? '' : 'disabled'} style="background:${x.c}" aria-label="${esc(x.name)}${own ? '' : `: потрібно ${x.stars} зірочок`}" aria-pressed="${x.c === col}" title="${esc(x.name)}"></button><span class="sw-price">${own ? esc(x.name) : `${icon('lock')}${icon('star')} ${x.stars}`}</span></span>`;
+        return `<span class="sw-wrap"><button type="button" class="sw${x.c === col ? ' sel' : ''}${own ? '' : ' locked'}" data-color="${x.c}" ${own ? '' : 'disabled'} style="background:${x.c}" aria-label="${esc(x.name)}${own ? '' : `: потрібно ${x.stars} зірочок`}" aria-pressed="${x.c === col}" title="${esc(x.name)}"></button>${own ? '' : `<span class="sw-price">${icon('star')} ${x.stars}</span>`}</span>`;
       }).join('')}</div>
-      <div class="excl-head" style="margin-top:1.2rem"><h3 style="margin:0">Ексклюзивні кольори</h3><p>${icon('fuel')} ${COLOR_PRICE} за колір</p></div>
+      <h3 style="margin:1.2rem 0 0">Ексклюзивні кольори</h3>
       <div class="swatches" style="margin-top:.6rem">${EXCL_COLORS.map(x => {
         const own = hasColor(x.c);
-        return `<span class="sw-wrap"><button type="button" class="sw${x.c === col ? ' sel' : ''}${own ? '' : ' locked'}" data-color="${x.c}" data-excl="${own ? '' : 1}" style="background:${x.c}" aria-label="${esc(x.name)}${own ? '' : `: купити за ${COLOR_PRICE} каністр`}" aria-pressed="${x.c === col}" title="${esc(x.name)}"></button>${own ? `<span class="sw-price">${esc(x.name)}</span>` : `<span class="sw-price">${icon('fuel')} ${COLOR_PRICE}</span>`}</span>`;
+        return `<span class="sw-wrap"><button type="button" class="sw${x.c === col ? ' sel' : ''}${own ? '' : ' locked'}" data-color="${x.c}" data-excl="${own ? '' : 1}" style="background:${x.c}" aria-label="${esc(x.name)}${own ? '' : `: купити за ${COLOR_PRICE} каністр`}" aria-pressed="${x.c === col}" title="${esc(x.name)}"></button>${own ? '' : `<span class="sw-price">${icon('fuel')} ${COLOR_PRICE}</span>`}</span>`;
       }).join('')}</div>`
       : `<p class="muted">У машинки «${esc(cur.name)}» свій фірмовий колір.</p>`}
   </div>`;

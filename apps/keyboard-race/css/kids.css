@@ -270,7 +270,7 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 .cc-price{display:inline-flex;align-items:center;gap:.2rem;font-size:.85rem;font-weight:800;color:#c2410c}
 .cc-price .ico{width:1.05em;height:1.05em}
 .car-card.cant .cc-price{color:var(--muted)}
-.sw-wrap{display:flex;flex-direction:column;align-items:center;gap:.2rem;width:62px;text-align:center}
+.sw-wrap{display:flex;flex-direction:column;align-items:center;gap:.2rem;width:46px;text-align:center}
 .sw.locked{position:relative;opacity:.55}
 .sw[disabled]{cursor:not-allowed}
 .sw-dot{display:inline-block;width:18px;height:18px;border-radius:6px;box-shadow:0 0 0 2px #fbfbfa}

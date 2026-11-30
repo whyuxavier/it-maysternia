@@ -11,6 +11,14 @@ export const hasCar = c => (c.price ? R().owned.includes(c.id) : totalStars() >=
 export const hasColor = col => COLORS.includes(col) || R().paints.includes(col) || STAR_COLORS.some(x => x.c === col && totalStars() >= x.stars);
 export const isExclColor = col => EXCL_COLORS.some(x => x.c === col);
 
+// Службові машини раніше відкривалися зірочками — хто вже мав їх, лишає собі.
+const LEGACY = { police: 23, ambulance: 28, fire: 40 };
+export function grantLegacy() {
+  const st = totalStars();
+  let changed = false;
+  for (const [id, need] of Object.entries(LEGACY)) if (st >= need && !R().owned.includes(id)) { R().owned.push(id); changed = true; }
+  if (changed) store.save();
+}
 export function myCar() { const c = carById(R().car); return hasCar(c) ? c : CARS[0]; }
 export function myColor() { return hasColor(R().color) ? R().color : COLORS[0]; }
 

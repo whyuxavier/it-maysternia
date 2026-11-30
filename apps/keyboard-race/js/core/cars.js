@@ -98,19 +98,21 @@ const PAINT = {
 
 // Порядок = порядок відкриття в гаражі. stars — скільки зірочок потрібно; price — ціна в каністрах (ексклюзиви).
 export const CARS = [
+  // звичайні — від маленьких до великих, відкриваються зірочками
   { id: 'sedan', name: 'Легковик', w: 12, h: 21, paint: 'car', hood: 6, trunk: 4, stars: 0, paintable: true },
   { id: 'mini', name: 'Міні', w: 11, h: 17, paint: 'car', hood: 4, trunk: 3, stars: 3, paintable: true },
-  { id: 'taxi', name: 'Таксі', w: 12, h: 21, paint: 'taxi', hood: 5, trunk: 4, stars: 6, color: '#ffc800' },
-  { id: 'sport', name: 'Купе', w: 12, h: 20, paint: 'sport', hood: 7, trunk: 3, stars: 10, paintable: true },
-  { id: 'minivan', name: 'Мінівен', w: 12, h: 23, paint: 'minivan', hood: 4, trunk: 2, stars: 14, paintable: true },
-  { id: 'van', name: 'Фургон', w: 13, h: 26, paint: 'van', stars: 18, paintable: true },
-  { id: 'police', name: 'Поліція', w: 12, h: 21, paint: 'police', stars: 23 },
-  { id: 'ambulance', name: 'Швидка', w: 13, h: 27, paint: 'ambulance', stars: 28 },
-  { id: 'bus', name: 'Автобус', w: 14, h: 42, paint: 'bus', stars: 34, paintable: true },
-  { id: 'fire', name: 'Пожежна', w: 14, h: 36, paint: 'fire', stars: 40 },
+  { id: 'sport', name: 'Купе', w: 12, h: 20, paint: 'sport', hood: 7, trunk: 3, stars: 6, paintable: true },
+  { id: 'taxi', name: 'Таксі', w: 12, h: 21, paint: 'taxi', hood: 5, trunk: 4, stars: 10, color: '#ffc800' },
+  { id: 'minivan', name: 'Мінівен', w: 12, h: 23, paint: 'minivan', hood: 4, trunk: 2, stars: 15, paintable: true },
+  { id: 'van', name: 'Фургон', w: 13, h: 26, paint: 'van', stars: 21, paintable: true },
+  { id: 'bus', name: 'Автобус', w: 14, h: 42, paint: 'bus', stars: 28, paintable: true },
+  // ексклюзиви за каністри: швидкісні, службові, танк
+  { id: 'moto', name: 'Мотоцикл', w: 7, h: 18, paint: 'moto', price: 10, paintable: true },
   { id: 'supercar', name: 'Спорткар', w: 13, h: 22, paint: 'supercar', price: 15, paintable: true },
-  { id: 'moto', name: 'Мотоцикл', w: 7, h: 18, paint: 'moto', price: 20, paintable: true },
-  { id: 'f1', name: 'Болід', w: 15, h: 28, paint: 'f1', price: 30, paintable: true },
+  { id: 'f1', name: 'Болід', w: 15, h: 28, paint: 'f1', price: 20, paintable: true },
+  { id: 'police', name: 'Поліція', w: 12, h: 21, paint: 'police', price: 25 },
+  { id: 'ambulance', name: 'Швидка', w: 13, h: 27, paint: 'ambulance', price: 30 },
+  { id: 'fire', name: 'Пожежна', w: 14, h: 36, paint: 'fire', price: 35 },
   { id: 'tank', name: 'Танк', w: 14, h: 26, paint: 'tank', price: 40, paintable: true },
 ];
 // Ексклюзивні кольори за каністри.
