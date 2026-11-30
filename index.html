@@ -719,6 +719,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <label class="fbt"><input type="radio" name="fbType" value="Помилка" checked><span>Помилка</span></label>
       <label class="fbt"><input type="radio" name="fbType" value="Ідея"><span>Ідея</span></label>
       <label class="fbt"><input type="radio" name="fbType" value="Відгук"><span>Відгук</span></label>
+      <label class="fbt"><input type="radio" name="fbType" value="Інше"><span>Інше</span></label>
     </fieldset>
     <label for="fbMsg">Повідомлення</label><textarea id="fbMsg" required minlength="5" maxlength="1500"></textarea>
     <label for="fbWho">Ім'я та клас (необов'язково)</label><input id="fbWho" maxlength="60" autocomplete="off">
@@ -1644,7 +1645,7 @@ document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.close
 
 /* «Знайшли помилку?» — надсилання в Google Форму.
    Щоб увімкнути: вставте адресу formResponse і номери полів entry.* своєї форми. */
-const GFORM={action:'',app:'',type:'',msg:'',who:''};
+const GFORM={action:'https://docs.google.com/forms/d/e/1FAIpQLSeNfIYCOWeUUnGLJJc8C31ho82AhC_XwnydcsjWqF3jC9A3lw/formResponse',app:'entry.1977837128',type:'entry.1552473497',msg:'entry.2035344319',who:'entry.140839272'};
 const fbDlg=document.getElementById('fbDlg'),fbBody=document.getElementById('fbBody'),fbHTML=fbBody.innerHTML,mFb=document.getElementById('mFb');
 mFb.hidden=!GFORM.action;
 function fbInit(){const sel=document.getElementById('fbApp');
