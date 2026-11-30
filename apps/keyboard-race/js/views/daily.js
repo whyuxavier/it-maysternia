@@ -7,6 +7,10 @@ import { weakChars, checkAchievements, dailyFlame, activity } from '../core/stat
 import { MINI_TASKS } from '../content/scenarios.js';
 import { setLast } from '../core/nav.js';
 import { LANG_NAMES } from '../core/layouts.js';
+import { addFuel, fuel, fuelWord } from '../core/fuel.js';
+
+// Каністри за щоденне тренування: 2 + бонус за вогник (+1 за кожен день серії після першого, до +5). Лише раз на день.
+export const dailyReward = n => 2 + Math.min(5, Math.max(0, n - 1));
 
 const days = n => `${n} ${plural(n, 'день', 'дні', 'днів')} поспіль`;
 const FLAME_TEXT = {
@@ -55,7 +59,7 @@ export function render(el) {
   host.innerHTML = `<div class="card done-screen">
     <div class="big-ico" style="background:var(--blue-soft);color:var(--blue)">${icon('calendar')}</div>
     <h2>${doneToday ? 'Сьогодні ви вже тренувалися' : 'Готові до тренування?'}</h2>
-    <p class="muted">${doneToday ? 'Чудово! Можна пройти ще раз — зайвим не буде.' : 'Три короткі кроки. Між ними можна перепочити.'}</p>
+    <p class="muted">${doneToday ? 'Чудово! Можна пройти ще раз — зайвим не буде (каністри за сьогодні вже отримано).' : `Три короткі кроки. Між ними можна перепочити. Нагорода: ${dailyReward(dailyFlame().n + 1)} ${fuelWord(dailyReward(dailyFlame().n + 1))} бензину — що довше горить вогник, то більше.`}</p>
     <div class="btn-row"><button class="btn primary" type="button" data-go>${icon('play')} ${doneToday ? 'Пройти ще раз' : 'Почати'}</button></div></div>`;
   host.querySelector('[data-go]').addEventListener('click', next);
 
@@ -112,8 +116,10 @@ export function render(el) {
     }
   }
   function finish() {
+    const first = !store.data.daily[dayKey()];
     store.data.daily[dayKey()] = true;
     store.save();
+    const earned = first ? addFuel(dailyReward(dailyFlame().n)) : 0;
     checkAchievements();
     sound('finish');
     host.innerHTML = `<div class="card done-screen" tabindex="-1"><div class="big-ico">${icon('check')}</div>
@@ -124,6 +130,7 @@ export function render(el) {
         ${results.speed ? `<div class="tile accent"><b>${results.speed.wpm}</b><span>сл/хв</span></div>` : ''}
       </div>
       <div class="flame-done">${flameCard()}</div>
+      ${earned ? `<p class="fuel-note" style="justify-content:center">${icon('fuel')} +${earned} ${fuelWord(earned)} бензину за вогник! Усього: ${fuel()}. <a href="#/race/garage">До гаража</a></p>` : ''}
       <div class="btn-row"><a class="btn primary" href="#/progress">Мій прогрес</a><a class="btn" href="#/home">На головну</a></div></div>`;
     el.querySelector('[data-flame]').innerHTML = flameCard();
     host.firstElementChild.focus();

@@ -110,14 +110,6 @@ export const GROUPS = [
 ];
 export const TRACKS = GROUPS.flatMap(g => g.tracks);
 
-// Режим рекорду: 60 секунд, текст не закінчується.
-export const RECORD_SEC = 60;
-export const RECORD_KINDS = [
-  { id: 'syll', name: 'Склади', gen: l => words(W[l].sAll.concat(W[l].sClosed), 40) },
-  { id: 'words', name: 'Слова', gen: l => words(W[l].w3.concat(W[l].w4, W[l].w5, W[l].wAnimals, W[l].wPc), 30) },
-  { id: 'sent', name: 'Речення', gen: l => take(W[l].s1.concat(W[l].sSchool, W[l].sNature, W[l].sAsk), 8).join(' ') },
-];
-
 // Сила суперників: множник швидкості ботів.
 export const RIVALS = [
   { id: 'calm', name: 'Спокійні', k: 0.7 },

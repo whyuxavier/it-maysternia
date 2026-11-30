@@ -32,7 +32,9 @@ export function defaultData() {
     records: {},          // { uk: {wpm, cpm, acc, at}, en: ... }
     chars: { uk: {}, en: {} }, // статистика символів { "ж": {h: спроби, e: помилки} }
     shortcuts: {},        // { copy: {ok: n, at} }
-    race: { tracks: {}, ghosts: {}, records: {}, car: 'sedan', color: '#e03131', rival: 'normal', wins: 0, races: 0 },
+    race: { tracks: {}, ghosts: {}, records: {}, car: 'sedan', color: '#e03131', rival: 'normal', wins: 0, races: 0, owned: [], paints: [] },
+    fuel: 0,              // каністри бензину (валюта гаража)
+    fuelEarned: 0,        // усього зароблено
     keys: [],             // вивчені в «Знайомстві з клавіатурою» клавіші
     practice: { total: 0, days: {} }, // секунди практики
     achievements: {},     // { id: "дата" }
@@ -79,12 +81,16 @@ export function sanitize(raw) {
     const r = raw.race, dr = d.race;
     if (isObj(r.tracks)) for (const [k, v] of Object.entries(r.tracks)) if (/^(uk|en):\w+$/.test(k) && isObj(v)) dr.tracks[k] = { stars: Math.min(3, num(v.stars)), bestCpm: num(v.bestCpm), bestMs: num(v.bestMs), place: num(v.place) };
     if (isObj(r.ghosts)) for (const [k, v] of Object.entries(r.ghosts)) if (/^(uk|en):\w+$/.test(k) && isObj(v) && Array.isArray(v.s)) dr.ghosts[k] = { ms: num(v.ms), s: v.s.slice(0, 1500).map(x => Math.min(1, Math.max(0, num(x)))) };
-    if (isObj(r.records)) for (const [k, v] of Object.entries(r.records)) if (/^(uk|en):\w+$/.test(k) && isObj(v) && Array.isArray(v.s)) dr.records[k] = { chars: num(v.chars), acc: num(v.acc), s: v.s.slice(0, 400).map(x => Math.max(0, num(x))) };
+    if (isObj(r.records)) for (const [k, v] of Object.entries(r.records)) if (/^(uk|en):\w+$/.test(k) && isObj(v) && Array.isArray(v.s)) dr.records[k] = { chars: num(v.chars), acc: num(v.acc), s: v.s.slice(0, 800).map(x => Math.max(0, num(x))) };
     if (typeof r.car === 'string') dr.car = r.car.slice(0, 20);
     if (typeof r.color === 'string' && /^#[0-9a-f]{6}$/i.test(r.color)) dr.color = r.color;
     if (['calm', 'normal', 'fast'].includes(r.rival)) dr.rival = r.rival;
     dr.wins = num(r.wins); dr.races = num(r.races);
+    if (Array.isArray(r.owned)) dr.owned = [...new Set(r.owned.filter(x => typeof x === 'string' && x.length < 20))];
+    if (Array.isArray(r.paints)) dr.paints = [...new Set(r.paints.filter(x => typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x)))];
   }
+  d.fuel = Math.max(0, Math.floor(num(raw.fuel)));
+  d.fuelEarned = Math.max(d.fuel, Math.floor(num(raw.fuelEarned)));
   if (Array.isArray(raw.keys)) d.keys = [...new Set(raw.keys.filter(k => typeof k === 'string' && k.length < 30))];
   if (isObj(raw.practice)) {
     d.practice.total = num(raw.practice.total);
