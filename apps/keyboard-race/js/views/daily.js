@@ -133,6 +133,7 @@ export function render(el) {
       ${earned ? `<p class="fuel-note" style="justify-content:center">${icon('fuel')} +${earned} ${fuelWord(earned)} бензину за вогник! Усього: ${fuel()}. <a href="#/race/garage">До гаража</a></p>` : ''}
       <div class="btn-row"><a class="btn primary" href="#/progress">Мій прогрес</a><a class="btn" href="#/home">На головну</a></div></div>`;
     el.querySelector('[data-flame]').innerHTML = flameCard();
+    window.dispatchEvent(new Event('ka:flame'));
     host.firstElementChild.focus();
     announce('Тренування завершено');
   }

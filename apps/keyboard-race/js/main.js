@@ -1,7 +1,7 @@
 // Точка входу: налаштування, навігація, маршрутизація, PWA.
 import { store } from './core/store.js';
-import { $, $$, hydrateIcons, icon, modal, toast, stopSpeech, esc, sound } from './core/ui.js';
-import { checkAchievements } from './core/stats.js';
+import { $, $$, hydrateIcons, icon, modal, toast, stopSpeech, esc, sound, flameArt, plural } from './core/ui.js';
+import { checkAchievements, dailyFlame } from './core/stats.js';
 import { initPWA } from './core/pwa.js';
 import { REPO_URL } from './core/nav.js';
 import * as home from './views/home.js';
@@ -127,7 +127,25 @@ function parse() {
   const query = Object.fromEntries(new URLSearchParams(qs || ''));
   return { name: parts[0] || 'home', parts: parts.slice(1), query };
 }
+/* ---------- вогник у шапці: стимул тренуватися щодня ---------- */
+const FLAME_TIP = {
+  lit: n => `Вогник горить ${n} ${plural(n, 'день', 'дні', 'днів')} поспіль. Повертайся завтра!`,
+  risk: n => `Вогник горить ${n} ${plural(n, 'день', 'дні', 'днів')}. Пройди щоденне тренування сьогодні, інакше він згасне!`,
+  out: () => 'Вогник згас. Пройди щоденне тренування — і запали його знову.',
+  new: () => 'Запали вогник: проходь щоденне тренування щодня.',
+};
+export function renderFlame() {
+  const b = $('#flameBtn');
+  if (!b) return;
+  const f = dailyFlame();
+  b.className = `flame-chip fl-${f.state}`;
+  b.title = FLAME_TIP[f.state](f.n);
+  b.setAttribute('aria-label', b.title);
+  b.innerHTML = `${flameArt(f.state)}<b>${f.n}</b>${f.state === 'risk' ? '<span class="fc-dot" aria-hidden="true"></span>' : ''}`;
+}
+
 function route() {
+  renderFlame();
   const { name, parts, query } = parse();
   const view = ROUTES[name] || home;
   const navName = name === 'race' && parts[0] === 'garage' ? 'garage' : name;
@@ -151,6 +169,7 @@ function route() {
   if (!main.contains(document.activeElement)) main.focus({ preventScroll: true });
 }
 window.addEventListener('hashchange', route);
+window.addEventListener('ka:flame', renderFlame);
 
 window.addEventListener('ka:storage-error', () => toast('Не вдається зберегти прогрес: браузер обмежив сховище. Звільніть місце або вимкніть режим «інкогніто».', { duration: 8000, icon: 'warn' }));
 

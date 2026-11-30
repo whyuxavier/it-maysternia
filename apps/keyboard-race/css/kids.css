@@ -291,3 +291,13 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 .track.compact .lane-name{font-size:.72rem}
 .track.compact .road{padding:4px 0}
 .track.compact .verge{height:20px;background-size:19px 3px,320px 20px}
+/* вогник у шапці */
+.flame-chip{position:relative;display:inline-flex;align-items:center;gap:.3rem;height:44px;padding:0 .8rem 0 .6rem;border-radius:14px;background:var(--surface);color:var(--text);text-decoration:none;box-shadow:0 3px 0 var(--shadow-c),0 0 0 1px var(--line);font-family:var(--head);font-weight:800;font-size:1.15rem}
+.flame-chip:hover{transform:translateY(-1px)}
+.flame-chip .flame-art{width:22px;height:26px}
+.flame-chip.fl-lit{background:#ffe3c2;color:#8a3b17;box-shadow:0 3px 0 var(--shadow-c),0 0 0 2px #f6a35c}
+.flame-chip.fl-risk{box-shadow:0 3px 0 var(--shadow-c),0 0 0 2px #f6a35c}
+.flame-chip.fl-out b,.flame-chip.fl-new b{color:var(--muted)}
+.fc-dot{position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:#e8590c;box-shadow:0 0 0 2px var(--surface)}
+[data-theme="dark"] .flame-chip.fl-lit{background:#4a3020;color:#ffd8b0}
+@media (max-width:640px){.flame-chip{height:40px;padding:0 .6rem 0 .45rem;font-size:1.05rem}}
