@@ -123,7 +123,18 @@ export const EXCL_COLORS = [
   { c: '#c77dff', name: 'Бузковий' },
   { c: '#ff6b1a', name: 'Вогняний' },
 ];
-export const COLORS = ['#e03131', '#1c7ed6', '#2f9e44', '#f08c00', '#7048e8', '#e64980', '#0ca678', '#ffd60a', '#495057', '#74c0fc', '#5c7a3a'];
+// Кольори: три основні (RGB) — одразу; решта відкривається зірочками з заїздів.
+export const COLORS = ['#e03131', '#2f9e44', '#1c7ed6'];
+export const STAR_COLORS = [
+  { c: '#ffd60a', name: 'Жовтий', stars: 2 },
+  { c: '#f08c00', name: 'Помаранчевий', stars: 4 },
+  { c: '#74c0fc', name: 'Блакитний', stars: 7 },
+  { c: '#e64980', name: 'Рожевий', stars: 10 },
+  { c: '#7048e8', name: 'Фіолетовий', stars: 14 },
+  { c: '#0ca678', name: 'Смарагдовий', stars: 18 },
+  { c: '#5c7a3a', name: 'Хакі', stars: 22 },
+  { c: '#495057', name: 'Графітовий', stars: 27 },
+];
 export const carById = id => CARS.find(c => c.id === id) || CARS[0];
 
 const cache = new Map();

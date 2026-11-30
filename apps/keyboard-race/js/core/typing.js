@@ -6,6 +6,13 @@ import { esc, sound, fmtTime, icon } from './ui.js';
 import { store } from './store.js';
 
 const SENT = '​';
+// Межа слів у тексті зі складами (en space): друкується як звичайний пробіл, але показується ширшим проміжком.
+export const WORD_GAP = '\u2002';
+function takeGaps(str, offset, gaps) {
+  let out = '';
+  for (let i = 0; i < str.length; i++) { if (str[i] === WORD_GAP) { gaps.add(offset + i); out += ' '; } else out += str[i]; }
+  return out;
+}
 
 export function layoutHelp(lang) {
   return lang === 'uk'
@@ -72,7 +79,8 @@ export function createTypingBlock(root, opts) {
   const s = store.data.settings;
   const kbLang = s.kbLayout === 'auto' ? o.lang : s.kbLayout;
 
-  let text = o.text;
+  const gaps = new Set();
+  let text = takeGaps(o.text, 0, gaps);
   let pos = 0, states = [], keystrokes = 0, errors = 0, startedAt = 0, endedAt = 0, tried = 0;
   let finished = false, timer = null, samples = [], session = {};
   let spans = [];
@@ -118,7 +126,7 @@ export function createTypingBlock(root, opts) {
     for (let i = from; i < text.length; i++) {
       const sp = document.createElement('span');
       const ch = text[i];
-      sp.className = 'ch' + (ch === ' ' ? ' sp' : '');
+      sp.className = 'ch' + (ch === ' ' ? ' sp' : '') + (gaps.has(i) ? ' gap' : '');
       sp.textContent = ch;
       spans.push(sp);
       frag.appendChild(sp);
@@ -127,7 +135,7 @@ export function createTypingBlock(root, opts) {
   }
   function paint(i) {
     const sp = spans[i]; if (!sp) return;
-    let c = 'ch' + (text[i] === ' ' ? ' sp' : '');
+    let c = 'ch' + (text[i] === ' ' ? ' sp' : '') + (gaps.has(i) ? ' gap' : '');
     if (i < pos) c += states[i] === 'err' ? ' err' : ' done';
     else if (i === pos) c += ' cur' + (tried ? ' tried' : '');
     else c += ' todo';
@@ -263,7 +271,7 @@ export function createTypingBlock(root, opts) {
     }
     if (o.extend && pos > text.length - 80) {
       const more = o.extend();
-      if (more) { const from = text.length; text += more; appendSpans(from); paintAll(); }
+      if (more) { const from = text.length; text += takeGaps(more, from, gaps); appendSpans(from); paintAll(); }
     }
     o.onProgress && o.onProgress(pos, text.length);
     scrollToCur();

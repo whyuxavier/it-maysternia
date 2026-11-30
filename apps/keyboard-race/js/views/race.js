@@ -4,7 +4,7 @@ import { icon, esc, sound, announce, toast, confirmDialog } from '../core/ui.js'
 import { createTypingBlock } from '../core/typing.js';
 import { checkAchievements, totalStars, activity } from '../core/stats.js';
 import { TRACKS, GROUPS, RIVALS, BOTS } from '../content/tracks.js';
-import { CARS, COLORS, EXCL_COLORS, COLOR_PRICE, carEl } from '../core/cars.js';
+import { CARS, COLORS, STAR_COLORS, EXCL_COLORS, COLOR_PRICE, carEl } from '../core/cars.js';
 import { fuel, hasCar, hasColor, myCar, myColor, buyCar, buyColor, fuelWord } from '../core/fuel.js';
 import { vergeHTML, mountScenery } from '../core/scenery.js';
 import { setLast } from '../core/nav.js';
@@ -93,7 +93,11 @@ function renderGarage(el) {
     <div class="excl-head"><h2>Ексклюзиви</h2><p>${icon('fuel')} Купуй за каністри</p></div>
     <div class="car-grid">${excl.map(card).join('')}</div>
     <h2>Колір</h2>
-    ${cur.paintable ? `<div class="swatches">${COLORS.map(c => `<button type="button" class="sw${c === col ? ' sel' : ''}" data-color="${c}" style="background:${c}" aria-label="Колір ${c}" aria-pressed="${c === col}"></button>`).join('')}</div>
+    ${cur.paintable ? `<p class="muted" style="margin-top:-.4rem">Червоний, зелений і синій — одразу. Інші кольори відкриваються зірочками з заїздів, а ексклюзивні купуються за каністри.</p>
+      <div class="swatches">${COLORS.map(c => ({ c, name: { '#e03131': 'Червоний', '#2f9e44': 'Зелений', '#1c7ed6': 'Синій' }[c] })).concat(STAR_COLORS).map(x => {
+        const own = hasColor(x.c);
+        return `<span class="sw-wrap"><button type="button" class="sw${x.c === col ? ' sel' : ''}${own ? '' : ' locked'}" data-color="${x.c}" ${own ? '' : 'disabled'} style="background:${x.c}" aria-label="${esc(x.name)}${own ? '' : `: потрібно ${x.stars} зірочок`}" aria-pressed="${x.c === col}" title="${esc(x.name)}"></button><span class="sw-price">${own ? esc(x.name) : `${icon('lock')}${icon('star')} ${x.stars}`}</span></span>`;
+      }).join('')}</div>
       <div class="excl-head" style="margin-top:1.2rem"><h3 style="margin:0">Ексклюзивні кольори</h3><p>${icon('fuel')} ${COLOR_PRICE} за колір</p></div>
       <div class="swatches" style="margin-top:.6rem">${EXCL_COLORS.map(x => {
         const own = hasColor(x.c);
@@ -114,7 +118,7 @@ function renderGarage(el) {
     } else { R().car = c.id; store.save(); sound('key'); }
     renderGarage(el);
   }));
-  el.querySelectorAll('[data-color]').forEach(b => b.addEventListener('click', async () => {
+  el.querySelectorAll('[data-color]:not([disabled])').forEach(b => b.addEventListener('click', async () => {
     const c = b.dataset.color;
     if (b.dataset.excl) {
       const name = EXCL_COLORS.find(x => x.c === c).name;
@@ -246,9 +250,10 @@ function renderRace(el, track, restart) {
     store.save();
     const after = totalStars();
     const unlocked = CARS.filter(c => !c.price && c.stars > before && c.stars <= after);
+    const newColors = STAR_COLORS.filter(x => x.stars > before && x.stars <= after);
     checkAchievements();
     sound(pl === 1 ? 'finish' : 'success');
-    timers.push(setTimeout(() => showResult({ pl, acc, cpm: st.cpm, ms, stars, newRecord: newRecord && !!ghost, firstGhost: !ghost, unlocked }), 700));
+    timers.push(setTimeout(() => showResult({ pl, acc, cpm: st.cpm, ms, stars, newRecord: newRecord && !!ghost, firstGhost: !ghost, unlocked, newColors }), 700));
   }
 
   function showResult(res) {
@@ -267,11 +272,12 @@ function renderRace(el, track, restart) {
       <div class="res-nums"><span><b>${res.cpm}</b> знаків за хвилину</span><span><b>${res.acc}%</b> точність</span><span><b>${(res.ms / 1000).toFixed(1)} с</b> час</span></div>
       ${res.newRecord ? `<p class="res-note">${icon('sparkle')} Новий рекорд! Тепер «привид» їздитиме з твоїм найкращим часом.</p>` : res.firstGhost ? `<p class="res-note">${icon('sparkle')} Наступного разу з тобою поїде «привид» цього заїзду — спробуй його обігнати.</p>` : ''}
       ${res.unlocked.length ? `<p class="res-note unlock" data-unlock>У гаражі нова машинка: ${res.unlocked.map(c => esc(c.name)).join(', ')}!</p>` : ''}
+      ${res.newColors.length ? `<p class="res-note unlock">${res.newColors.map(x => `<span class="sw-dot" style="background:${x.c}"></span>`).join('')} Новий колір: ${res.newColors.map(x => esc(x.name.toLowerCase())).join(', ')}!</p>` : ''}
       <div class="btn-row">
         <button class="btn primary" type="button" data-again>${icon('repeat')} Ще раз</button>
         ${next ? `<a class="btn" href="#/race/${next.id}">${icon('right')} ${esc(next.name)}</a>` : ''}
         <a class="btn" href="#/race">${icon('flag')} Усі траси</a>
-        ${res.unlocked.length ? `<a class="btn soft" href="#/race/garage">${icon('car')} Гараж</a>` : ''}
+        ${res.unlocked.length || res.newColors.length ? `<a class="btn soft" href="#/race/garage">${icon('car')} Гараж</a>` : ''}
       </div>
     </div>`;
     if (res.unlocked.length) host.querySelector('[data-unlock]').prepend(carEl(res.unlocked[0].id, color, 2, 'pcar mini'));
