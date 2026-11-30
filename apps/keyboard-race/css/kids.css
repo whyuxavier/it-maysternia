@@ -172,7 +172,11 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 .race-stats{display:flex;gap:.5rem;margin-left:auto}
 .race-stats > span{padding:.35rem .75rem;border-radius:12px;background:var(--surface);box-shadow:0 3px 0 var(--shadow-c),0 0 0 1px var(--line);font-weight:700;color:var(--muted);white-space:nowrap}
 .race-stats b{color:var(--text);font-family:var(--head);font-size:1.1rem}
-.track{position:relative;border-radius:22px;background:#cfd3e2;box-shadow:0 5px 0 var(--shadow-c);padding:8px 0;margin-bottom:1rem;overflow:hidden}
+.track{position:relative;border-radius:22px;background:#9da2b3;box-shadow:0 5px 0 var(--shadow-c);margin-bottom:1rem;overflow:hidden}
+.road{position:relative;padding:8px 0;background:#b9bdcc}
+[data-theme="dark"] .road{background:#4a4559}
+.verge{height:30px;background-repeat:repeat-x;background-size:28px 5px,480px 30px;image-rendering:pixelated;image-rendering:crisp-edges}
+[data-theme="dark"] .verge{filter:brightness(.72) saturate(.85)}
 [data-theme="dark"] .track{background:#3f3a4f}
 .lane{position:relative;height:52px;display:flex;align-items:center;padding-left:6px}
 .lane + .lane{border-top:4px dashed rgba(255,255,255,.75)}
@@ -224,6 +228,7 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
   .race-stats{margin-left:0}
   .lane{height:44px}
   .runner{margin-left:58px}
+  .verge{height:24px;background-size:22px 4px,384px 24px}
   .tb-preview,.race-page .tb-text{font-size:1.2rem}
 }
 .result h2:focus{outline:none}
@@ -252,3 +257,37 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 .rec-btn small{font-weight:700;color:#6f6787}
 .group-title{margin:1.6rem 0 .7rem;font-size:1.3rem}
 @media (max-width:640px){.rec-btn{flex:1;min-width:0}}
+
+/* каністри й ексклюзиви */
+.fuel-pill{display:inline-flex;align-items:center;gap:.3rem;padding:.35rem .8rem;border-radius:999px;background:#ffe3d6;color:#8a3b17;font-weight:800}
+.fuel-pill .ico{color:#e8590c}
+.garage-btn small .ico.fuel-i{color:#e8590c}
+.balance{display:flex;flex-wrap:wrap;gap:.5rem}
+.car-card.excl{background:linear-gradient(160deg,var(--surface) 60%,#fff1e8)}
+[data-theme="dark"] .car-card.excl{background:linear-gradient(160deg,var(--surface) 60%,#4a3428)}
+.car-card.excl.locked{cursor:pointer}
+.car-card.excl.locked .cc-art{filter:none;opacity:1}
+.cc-price{display:inline-flex;align-items:center;gap:.2rem;font-size:.85rem;font-weight:800;color:#c2410c}
+.cc-price .ico{width:1.05em;height:1.05em}
+.car-card.cant .cc-price{color:var(--muted)}
+.sw-wrap{display:flex;flex-direction:column;align-items:center;gap:.2rem;width:62px;text-align:center}
+.sw.locked{position:relative;opacity:.55}
+.sw[disabled]{cursor:not-allowed}
+.sw-dot{display:inline-block;width:18px;height:18px;border-radius:6px;box-shadow:0 0 0 2px #fbfbfa}
+.sw.locked::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.35) 6px 9px)}
+.sw-price{display:inline-flex;align-items:center;gap:.1rem;font-size:.75rem;font-weight:800;color:var(--muted)}
+.sw-price .ico{width:1em;height:1em}
+.fuel-note{display:flex;align-items:center;gap:.5rem;margin:0;padding:.5rem .9rem;border-radius:14px;background:#ffe3d6;color:#8a3b17;font-weight:800}
+.fuel-note .ico{color:#e8590c}
+.excl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem}
+.excl-head p{margin:0;color:var(--muted);font-weight:700}
+.speed-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.5rem;padding:1.1rem 1.3rem;border-radius:22px;background:var(--butter);box-shadow:0 5px 0 var(--shadow-c),0 0 0 1px var(--line);color:#3b3450;margin-bottom:.4rem}
+.speed-banner h2{display:flex;align-items:center;gap:.5rem;margin:0 0 .2rem;font-size:1.35rem}
+.speed-banner p{margin:0;font-weight:700;opacity:.8}
+.speed-track{margin-bottom:1rem}
+.speed-track .track{margin-bottom:0}
+.tile.place b{display:flex;align-items:center;gap:.3rem}
+.track.compact .lane{height:38px}
+.track.compact .lane-name{font-size:.72rem}
+.track.compact .road{padding:4px 0}
+.track.compact .verge{height:20px;background-size:19px 3px,320px 20px}

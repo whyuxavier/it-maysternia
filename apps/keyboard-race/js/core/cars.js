@@ -47,22 +47,94 @@ const PAINT = {
     g.fillStyle = '#dee2e6'; g.fillRect(5, 12, 1, h - 16); g.fillRect(w - 6, 12, 1, h - 16); for (let y = 13; y < h - 5; y += 3) g.fillRect(5, y, w - 10, 1);
     g.fillStyle = '#868e96'; g.fillRect(4, h - 4, w - 8, 2); lights(g, w, h);
   },
+  // ---- ексклюзиви за каністри ----
+  supercar(g, w, h, c) {
+    g.fillStyle = K; g.fillRect(1, 0, w - 2, h); g.fillRect(0, 3, w, 5); g.fillRect(0, h - 8, w, 5);
+    g.fillStyle = c; g.fillRect(2, 1, w - 4, h - 2);
+    g.fillStyle = shade(c, 40); g.fillRect(3, 2, w - 6, 5);
+    g.fillStyle = shade(c, -40); g.fillRect(2, 1, 1, h - 2); g.fillRect(w - 3, 1, 1, h - 2);
+    g.fillStyle = GL; g.fillRect(3, 7, w - 6, 3); g.fillRect(4, 10, w - 8, 1);
+    g.fillStyle = K; for (let y = 12; y < h - 5; y += 2) g.fillRect(4, y, w - 8, 1);
+    g.fillStyle = K; g.fillRect(2, 9, 1, 3); g.fillRect(w - 3, 9, 1, 3);
+    g.fillStyle = K; g.fillRect(0, h - 3, w, 3); g.fillStyle = shade(c, -20); g.fillRect(1, h - 2, w - 2, 1);
+    g.fillStyle = '#ffe45c'; g.fillRect(2, 1, 2, 1); g.fillRect(w - 4, 1, 2, 1);
+  },
+  moto(g, w, h, c) {
+    const m = w >> 1;
+    g.fillStyle = K; g.fillRect(m - 1, 0, 3, 5); g.fillRect(m - 1, h - 5, 3, 5);
+    g.fillStyle = '#5c5f66'; g.fillRect(m, 1, 1, 3); g.fillRect(m, h - 4, 1, 3);
+    g.fillStyle = K; g.fillRect(0, 5, w, 1); g.fillRect(m - 2, 3, 5, h - 7);
+    g.fillStyle = c; g.fillRect(m - 1, 3, 3, h - 7); g.fillRect(m - 2, 6, 5, 3);
+    g.fillStyle = shade(c, 40); g.fillRect(m, 4, 1, 4);
+    g.fillStyle = '#343a40'; g.fillRect(m - 2, 10, 5, 3);
+    g.fillStyle = K; g.fillRect(m - 1, 8, 3, 3); g.fillStyle = '#f8f9fa'; g.fillRect(m - 1, 8, 3, 2); g.fillStyle = GL; g.fillRect(m - 1, 8, 3, 1);
+    g.fillStyle = '#ffe45c'; g.fillRect(m, 2, 1, 1); g.fillStyle = '#ff3b3b'; g.fillRect(m, h - 6, 1, 1);
+  },
+  f1(g, w, h, c) {
+    const m = w >> 1;
+    g.fillStyle = K; g.fillRect(0, 3, 3, 6); g.fillRect(w - 3, 3, 3, 6); g.fillRect(0, h - 10, 4, 7); g.fillRect(w - 4, h - 10, 4, 7);
+    g.fillStyle = '#5c5f66'; g.fillRect(1, 4, 1, 4); g.fillRect(w - 2, 4, 1, 4); g.fillRect(1, h - 9, 2, 5); g.fillRect(w - 3, h - 9, 2, 5);
+    g.fillStyle = K; g.fillRect(1, 0, w - 2, 3); g.fillRect(m - 2, 2, 5, 11); g.fillRect(m - 4, 11, 9, h - 15);
+    g.fillStyle = c; g.fillRect(2, 1, w - 4, 1); g.fillRect(m - 1, 2, 3, 11); g.fillRect(m - 3, 12, 7, h - 17);
+    g.fillStyle = shade(c, 45); g.fillRect(m, 3, 1, 8);
+    g.fillStyle = K; g.fillRect(m - 1, 12, 3, 5); g.fillStyle = '#ffd60a'; g.fillRect(m - 1, 13, 3, 2); g.fillStyle = GL; g.fillRect(m - 1, 13, 3, 1);
+    g.fillStyle = shade(c, -45); g.fillRect(m - 3, 18, 1, h - 23); g.fillRect(m + 3, 18, 1, h - 23);
+    g.fillStyle = K; g.fillRect(1, h - 3, w - 2, 3); g.fillStyle = c; g.fillRect(2, h - 2, w - 4, 1);
+    g.fillStyle = '#ff3b3b'; g.fillRect(m, h - 4, 1, 1);
+  },
+  tank(g, w, h, c) {
+    const m = w >> 1, top = 6;
+    g.fillStyle = K; g.fillRect(0, top, 4, h - top); g.fillRect(w - 4, top, 4, h - top);
+    g.fillStyle = '#5c5f66'; for (let y = top + 1; y < h - 1; y += 2) { g.fillRect(1, y, 2, 1); g.fillRect(w - 3, y, 2, 1); }
+    g.fillStyle = K; g.fillRect(3, top + 1, w - 6, h - top - 1);
+    g.fillStyle = c; g.fillRect(4, top + 1, w - 8, h - top - 2);
+    g.fillStyle = shade(c, -35); g.fillRect(4, h - 4, w - 8, 3);
+    g.fillStyle = K; g.fillRect(3, top + 6, w - 6, 9);
+    g.fillStyle = shade(c, 28); g.fillRect(4, top + 7, w - 8, 7);
+    g.fillStyle = shade(c, -30); g.fillRect(m - 1, top + 9, 2, 2);
+    g.fillStyle = K; g.fillRect(m - 1, 0, 2, top + 7); g.fillRect(m - 2, 0, 4, 2);
+  },
 };
 
-// Порядок = порядок відкриття в гаражі. stars — скільки зірочок потрібно.
+// Порядок = порядок відкриття в гаражі. stars — скільки зірочок потрібно; price — ціна в каністрах (ексклюзиви).
 export const CARS = [
   { id: 'sedan', name: 'Легковик', w: 12, h: 21, paint: 'car', hood: 6, trunk: 4, stars: 0, paintable: true },
-  { id: 'mini', name: 'Малятко', w: 11, h: 17, paint: 'car', hood: 4, trunk: 3, stars: 3, paintable: true },
+  { id: 'mini', name: 'Міні', w: 11, h: 17, paint: 'car', hood: 4, trunk: 3, stars: 3, paintable: true },
   { id: 'taxi', name: 'Таксі', w: 12, h: 21, paint: 'taxi', hood: 5, trunk: 4, stars: 6, color: '#ffc800' },
-  { id: 'sport', name: 'Спорткар', w: 12, h: 20, paint: 'sport', hood: 7, trunk: 3, stars: 10, paintable: true },
+  { id: 'sport', name: 'Купе', w: 12, h: 20, paint: 'sport', hood: 7, trunk: 3, stars: 10, paintable: true },
   { id: 'minivan', name: 'Мінівен', w: 12, h: 23, paint: 'minivan', hood: 4, trunk: 2, stars: 14, paintable: true },
   { id: 'van', name: 'Фургон', w: 13, h: 26, paint: 'van', stars: 18, paintable: true },
   { id: 'police', name: 'Поліція', w: 12, h: 21, paint: 'police', stars: 23 },
   { id: 'ambulance', name: 'Швидка', w: 13, h: 27, paint: 'ambulance', stars: 28 },
   { id: 'bus', name: 'Автобус', w: 14, h: 42, paint: 'bus', stars: 34, paintable: true },
   { id: 'fire', name: 'Пожежна', w: 14, h: 36, paint: 'fire', stars: 40 },
+  { id: 'supercar', name: 'Спорткар', w: 13, h: 22, paint: 'supercar', price: 15, paintable: true },
+  { id: 'moto', name: 'Мотоцикл', w: 7, h: 18, paint: 'moto', price: 20, paintable: true },
+  { id: 'f1', name: 'Болід', w: 15, h: 28, paint: 'f1', price: 30, paintable: true },
+  { id: 'tank', name: 'Танк', w: 14, h: 26, paint: 'tank', price: 40, paintable: true },
 ];
-export const COLORS = ['#e03131', '#1c7ed6', '#2f9e44', '#f08c00', '#7048e8', '#e64980', '#0ca678', '#ffd60a', '#495057', '#74c0fc'];
+// Ексклюзивні кольори за каністри.
+export const COLOR_PRICE = 5;
+export const EXCL_COLORS = [
+  { c: '#e8b923', name: 'Золотий' },
+  { c: '#c3cad3', name: 'Срібний' },
+  { c: '#2bd96b', name: 'Неоновий' },
+  { c: '#2b2b33', name: 'Вугільний' },
+  { c: '#c77dff', name: 'Бузковий' },
+  { c: '#ff6b1a', name: 'Вогняний' },
+];
+// Кольори: три основні (RGB) — одразу; решта відкривається зірочками з заїздів.
+export const COLORS = ['#e03131', '#2f9e44', '#1c7ed6'];
+export const STAR_COLORS = [
+  { c: '#ffd60a', name: 'Жовтий', stars: 2 },
+  { c: '#f08c00', name: 'Помаранчевий', stars: 4 },
+  { c: '#74c0fc', name: 'Блакитний', stars: 7 },
+  { c: '#e64980', name: 'Рожевий', stars: 10 },
+  { c: '#7048e8', name: 'Фіолетовий', stars: 14 },
+  { c: '#0ca678', name: 'Смарагдовий', stars: 18 },
+  { c: '#5c7a3a', name: 'Хакі', stars: 22 },
+  { c: '#495057', name: 'Графітовий', stars: 27 },
+];
 export const carById = id => CARS.find(c => c.id === id) || CARS[0];
 
 const cache = new Map();
