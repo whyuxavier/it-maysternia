@@ -17,7 +17,8 @@
   }
 }
 *{box-sizing:border-box}
-html,body{margin:0}
+html,body{margin:0;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
 body{
   min-height:100dvh;font-family:var(--font);font-size:16px;color:var(--ink);background:var(--bg);
   -webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;
@@ -44,7 +45,7 @@ body.in-game .seg{display:none}
 .icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .icon-btn:hover{border-color:var(--line2)}
 
-main{flex:1;display:flex;width:100%;max-width:1080px;margin:0 auto;padding:0 16px 24px}
+main{flex:1;display:flex;overflow-x:clip;width:100%;max-width:1080px;margin:0 auto;padding:0 16px 24px}
 .screen{flex:1}
 
 /* ---------- buttons ---------- */
