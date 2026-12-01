@@ -1,27 +1,29 @@
-# ІТ-Майстерня з Олександром Васильовичем
+# IT-Maysternia with Oleksandr Vasylovych
 
-Навчальні ігри, квести й тренажери з інформатики для 1–12 класу — все на одному сайті.
+**English** | [Українська](README.uk.md)
 
-**[Відкрити ІТ-Майстерню →](https://whyuxavier.github.io/it-maysternia/)**
+Educational games, quests and trainers in computer science for grades 1–12 — all on one website.
 
-![Головна сторінка ІТ-Майстерні](docs/screenshots/home.webp)
+**[Open IT-Maysternia →](https://whyuxavier.github.io/it-maysternia/)**
 
-## Каталог
+![IT-Maysternia home page](docs/screenshots/home.webp)
 
-![Каталог ресурсів](docs/screenshots/catalog.webp)
+## Catalog
 
-Ресурси згруповані за темами, а фільтр класу (1–4, 5–9, 10–12) показує те, що підходить саме вам:
+![Resource catalog](docs/screenshots/catalog.webp)
 
-- **Цифрова грамотність** — мишка, клавіатура, перші кроки з комп'ютером
-- **Алгоритми і програмування** — курси Python і веб-програмування, квести, Робот-кур'єр
-- **Дані та безпека** — документи, таблиці, фішинг і перевірка фактів
-- **Тести** — підсумкові квести з оцінкою
-- **Ігри для перерви** — для відпочинку з користю
-- **Для вчителя** — Колесо уроку, таймер, матеріали на [Всеосвіті](https://vseosvita.ua/user/id2306166/library)
+Resources are grouped by topic, and the grade filter (1–4, 5–9, 10–12) shows what fits you:
 
-Працює в браузері без реєстрації — на комп'ютері, планшеті й телефоні.
+- **Digital literacy** — mouse, keyboard, first steps with a computer
+- **Algorithms and programming** — Python and web programming courses, quests, Robot Courier
+- **Data and safety** — documents, spreadsheets, phishing and fact-checking
+- **Tests** — final quests with a grade
+- **Break games** — rest with a purpose
+- **For teachers** — Lesson Wheel, timer, materials on [Vseosvita](https://vseosvita.ua/user/id2306166/library)
 
-## Автор
+Works in the browser without registration — on a computer, tablet or phone. The website interface is in Ukrainian.
 
-Олександр Мрочко, вчитель інформатики Бориспільського ліцею «Лідер».
-Знайшли помилку? Повідомте через меню на сайті.
+## Author
+
+Oleksandr Mrochko, computer science teacher at Boryspil Lyceum "Lider", Ukraine.
+Found a bug? Report it via the menu on the website.
