@@ -5,225 +5,168 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WordShaker</title>
-<meta name="description" content="Гра у слова на дошці 4×4 у стилі кібер-необруталізму. Українська та англійська.">
-<meta name="theme-color" content="#0a0a0f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0f'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' fill='none' stroke='%23c6ff00' stroke-width='3'/%3E%3Crect x='7' y='7' width='8' height='8' fill='%23ff2bd6'/%3E%3Crect x='18' y='7' width='8' height='8' fill='%23ededf2'/%3E%3Crect x='7' y='18' width='8' height='8' fill='%23ededf2'/%3E%3Crect x='18' y='18' width='8' height='8' fill='%23c6ff00'/%3E%3Cpath d='M11 11L22 22' stroke='%2300e5ff' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="description" content="Гра у слова на дошці 4×4: знайди якомога більше слів за 3 хвилини. Щоденне завдання, українська та англійська.">
+<meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234c6ef5'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2.5' fill='%23fff'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2.5' fill='%23fff' fill-opacity='.45'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2.5' fill='%23fff' fill-opacity='.45'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2.5' fill='%23fff'/%3E%3Cpath d='M10.5 10.5L21.5 21.5' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Unbounded:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="desktop" id="desktop">
 
-  <!-- ===== MAIN MENU ===== -->
-  <section class="window screen" id="scr-menu" data-screen="menu">
-    <div class="titlebar">
-      <span class="tb-icon"></span>
-      <span class="tb-title" data-i18n="app_name">WordShaker</span>
-      <span class="tb-btns">
-        <button class="tb-btn" id="btn-about" data-i18n-title="about" title="Про гру"><span class="ico-info">i</span></button>
-      </span>
+<header class="top">
+  <div class="brand">
+    <svg class="brand-ico" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="b-bg"/><rect x="6" y="6" width="9" height="9" rx="2.5" class="b-t"/><rect x="17" y="6" width="9" height="9" rx="2.5" class="b-t dim"/><rect x="6" y="17" width="9" height="9" rx="2.5" class="b-t dim"/><rect x="17" y="17" width="9" height="9" rx="2.5" class="b-t"/><path d="M10.5 10.5L21.5 21.5" class="b-l"/></svg>
+    <span>WordShaker</span>
+  </div>
+  <div class="top-r">
+    <div class="seg" id="lang-seg" role="radiogroup" aria-label="Мова гри">
+      <button role="radio" data-lang="uk">UA</button>
+      <button role="radio" data-lang="en">EN</button>
     </div>
-    <div class="win-body menu-body">
-      <div class="menu-left">
-        <p class="kicker" data-i18n="kicker">// гра у слова · 4×4 · 3:00</p>
-        <h1 class="logo"><span data-i18n="app_name">WordShaker</span></h1>
-        <p class="tagline" data-i18n="tagline">Знайди якомога більше слів на дошці 4×4 за три хвилини.</p>
+    <button class="icon-btn" id="btn-menu" data-i18n-title="menu" title="Меню" aria-label="Меню">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
 
-        <fieldset class="group">
-          <legend data-i18n="lang">Мова гри</legend>
-          <label class="radio"><input type="radio" name="lang" value="uk"><span class="rad"></span><span>Українська</span></label>
-          <label class="radio"><input type="radio" name="lang" value="en"><span class="rad"></span><span>English</span></label>
-        </fieldset>
-
-        <div class="menu-btns">
-          <button class="btn primary big" id="btn-play"><span class="pi pi-play"></span><span data-i18n="play">Грати</span></button>
-          <button class="btn" id="btn-how"><svg class="pi" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.75" y="0.75" width="10.5" height="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.3 4.6a1.7 1.7 0 1 1 2.5 1.5c-.6.3-.8.6-.8 1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="5.3" y="8.2" width="1.4" height="1.4" fill="currentColor"/></svg><span data-i18n="how">Як грати</span></button>
-          <button class="btn" id="btn-stats"><span class="pi pi-stats"></span><span data-i18n="stats">Статистика</span></button>
-        </div>
-        <label class="check"><input type="checkbox" id="chk-sound"><span class="box"></span><span data-i18n="sound">Звук</span></label>
-      </div>
-
-      <div class="menu-right">
-        <div class="hero" id="hero">
-          <svg class="hero-svg" viewBox="0 0 320 348" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <pattern id="h-scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" class="h-scanline"/></pattern>
-            </defs>
-            <!-- terminal frame with hard offset shadow -->
-            <g class="h-win">
-              <rect x="30" y="38" width="276" height="306" class="h-shadow"/>
-              <rect x="22" y="30" width="276" height="306" class="h-frame"/>
-              <rect x="22" y="30" width="276" height="306" fill="url(#h-scan)"/>
-              <rect x="22" y="30" width="276" height="24" class="h-bar"/>
-              <line x1="22" y1="54" x2="298" y2="54" class="h-rule"/>
-              <rect x="30" y="37" width="10" height="10" class="h-mark"/>
-              <text x="48" y="47" class="h-tbtext" id="hero-title">WordShaker</text>
-              <rect x="256" y="37" width="10" height="10" class="h-dot-m"/>
-              <rect x="272" y="37" width="10" height="10" class="h-dot-c"/>
-            </g>
-            <!-- timer + current word -->
-            <g class="h-panel">
-              <rect x="34" y="62" width="86" height="24" class="h-box"/>
-              <text x="44" y="79" class="h-lcd">3:00</text>
-              <rect x="128" y="62" width="158" height="24" class="h-box h-box-word"/>
-              <text x="136" y="79" class="h-word" id="hero-word">СЛОВО</text>
-            </g>
-            <!-- path (under tiles: visible in the gaps) -->
-            <polyline class="h-path" id="hero-path" fill="none" stroke-width="10" stroke-linejoin="miter" stroke-linecap="square" points=""/>
-            <!-- 4x4 tiles -->
-            <g class="h-grid" id="hero-grid"></g>
-          </svg>
-          <span class="badge badge-a">3:00</span>
-          <span class="badge badge-b">4×4</span>
-          <span class="badge badge-c"><span class="pi pi-star"></span><span id="hero-best">0</span></span>
-        </div>
+<main>
+  <!-- ===== MENU ===== -->
+  <section class="screen menu" id="scr-menu" data-screen="menu">
+    <div class="menu-text">
+      <h1>WordShaker</h1>
+      <p class="tagline" data-i18n="tagline">Знайди якомога більше слів на дошці 4×4 за три хвилини.</p>
+      <div class="cta">
+        <button class="btn primary big" id="btn-daily">
+          <svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          <span class="btn-txt"><span id="daily-label">Щоденне завдання</span><small id="daily-sub"></small></span>
+        </button>
+        <button class="btn big" id="btn-play">
+          <svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          <span data-i18n="free">Вільна гра</span>
+        </button>
       </div>
     </div>
-    <div class="statusbar"><span class="sb-cell" id="menu-status" data-i18n="st_ready">Готово</span><span class="sb-cell sb-small" id="menu-lang">UA</span></div>
-  </section>
-
-  <!-- ===== HOW TO PLAY ===== -->
-  <section class="window screen dialog" id="scr-how" data-screen="how" hidden>
-    <div class="titlebar"><span class="tb-icon"></span><span class="tb-title" data-i18n="how">Як грати</span>
-      <span class="tb-btns"><button class="tb-btn tb-close close-dialog"><span class="ico-x"></span></button></span></div>
-    <div class="win-body">
-      <div class="tabs" role="tablist">
-        <button class="tab active" data-tab="rules" role="tab" data-i18n="tab_rules">Правила</button>
-        <button class="tab" data-tab="score" role="tab" data-i18n="tab_score">Бали</button>
-      </div>
-      <div class="tabpanel" id="tab-rules">
-        <ol class="rules" id="rules-list"></ol>
-        <svg class="dirs" viewBox="0 0 120 120" aria-hidden="true">
-          <g class="d-tile"><rect x="5" y="5" width="34" height="34"/><rect x="43" y="5" width="34" height="34"/><rect x="81" y="5" width="34" height="34"/><rect x="5" y="43" width="34" height="34"/><rect x="81" y="43" width="34" height="34"/><rect x="5" y="81" width="34" height="34"/><rect x="43" y="81" width="34" height="34"/><rect x="81" y="81" width="34" height="34"/></g>
-          <rect x="43" y="43" width="34" height="34" class="d-on"/>
-          <g class="d-ray" stroke-width="3" stroke-linecap="square"><line x1="60" y1="60" x2="60" y2="22"/><line x1="60" y1="60" x2="60" y2="98"/><line x1="60" y1="60" x2="22" y2="60"/><line x1="60" y1="60" x2="98" y2="60"/><line x1="60" y1="60" x2="22" y2="22"/><line x1="60" y1="60" x2="98" y2="22"/><line x1="60" y1="60" x2="22" y2="98"/><line x1="60" y1="60" x2="98" y2="98"/></g>
-          <rect x="54" y="54" width="12" height="12" class="d-core"/>
-        </svg>
-      </div>
-      <div class="tabpanel" id="tab-score" hidden>
-        <table class="tbl" id="score-table"></table>
-        <p class="hint" data-i18n="score_hint">Чим довше слово, тим більше балів.</p>
-      </div>
-      <div class="dlg-btns"><button class="btn close-dialog" data-i18n="ok">OK</button></div>
-    </div>
-  </section>
-
-  <!-- ===== STATISTICS ===== -->
-  <section class="window screen dialog" id="scr-stats" data-screen="stats" hidden>
-    <div class="titlebar"><span class="tb-icon"></span><span class="tb-title" data-i18n="stats">Статистика</span>
-      <span class="tb-btns"><button class="tb-btn tb-close close-dialog"><span class="ico-x"></span></button></span></div>
-    <div class="win-body">
-      <table class="tbl stats-tbl" id="stats-table"></table>
-      <div class="dlg-btns"><button class="btn close-dialog" data-i18n="ok">OK</button></div>
-    </div>
-  </section>
-
-  <!-- ===== ABOUT [i] ===== -->
-  <section class="window screen dialog" id="scr-about" data-screen="about" hidden>
-    <div class="titlebar"><span class="tb-icon"></span><span class="tb-title" data-i18n="about">Про гру</span>
-      <span class="tb-btns"><button class="tb-btn tb-close close-dialog"><span class="ico-x"></span></button></span></div>
-    <div class="win-body about-body">
-      <p id="about-desc"></p>
-      <h3 data-i18n="controls">Керування</h3>
-      <ul id="about-controls"></ul>
-      <p class="small" id="about-dict"></p>
-      <p><a class="gh" href="https://github.com/whyuxavier/it-maysternia/tree/main/apps/wordshaker" target="_blank" rel="noopener"><span class="pi pi-star"></span> GitHub · whyuxavier/wordshaker</a></p>
-      <p class="small ai-note" id="about-ai">Гру створено за допомогою ШІ (Claude).</p>
-      <div class="dlg-btns"><button class="btn close-dialog" data-i18n="ok">OK</button></div>
+    <div class="hero" id="hero">
+      <svg class="hero-svg" viewBox="0 0 360 430" aria-hidden="true">
+        <g class="h-word">
+          <rect x="60" y="14" width="240" height="56" rx="28" class="h-pill"/>
+          <text x="164" y="43" class="h-word-t" id="hero-word">СЛОВО</text>
+          <text x="262" y="43" class="h-plus">+3</text>
+        </g>
+        <rect x="18" y="94" width="324" height="324" rx="28" class="h-card"/>
+        <g id="hero-tiles"></g>
+        <polyline class="h-path" id="hero-path" points=""/>
+        <g id="hero-letters"></g>
+      </svg>
     </div>
   </section>
 
   <!-- ===== GAME ===== -->
-  <section class="window screen" id="scr-game" data-screen="game" hidden>
-    <div class="titlebar">
-      <span class="tb-icon"></span>
-      <span class="tb-title"><span data-i18n="app_name">WordShaker</span> — <span id="game-lang-title">UA</span></span>
-      <span class="tb-btns">
-        <button class="tb-btn" id="btn-about2" data-i18n-title="about" title="Про гру"><span class="ico-info">i</span></button>
-        <button class="tb-btn tb-close" id="btn-game-close" data-i18n-title="to_menu" title="У меню"><span class="ico-x"></span></button>
-      </span>
+  <section class="screen game" id="scr-game" data-screen="game" hidden>
+    <div class="hud">
+      <div class="hud-stat"><b id="hud-score">0</b><span id="hud-score-l">балів</span></div>
+      <div class="timer" id="hud-time">3:00</div>
+      <button class="icon-btn" id="btn-pause" data-i18n-title="pause" title="Пауза" aria-label="Пауза">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+      </button>
     </div>
-    <div class="toolbar">
-      <span class="lcd" id="hud-time">3:00</span>
-      <span class="hud"><span class="hud-l" data-i18n="score">Бали</span><span class="hud-v" id="hud-score">0</span></span>
-      <span class="hud"><span class="hud-l" data-i18n="words">Слова</span><span class="hud-v" id="hud-words">0</span></span>
-      <span class="spacer"></span>
-      <span class="hud-lang" id="hud-lang">UA</span>
-      <button class="btn icon" id="btn-sound" data-i18n-title="sound" title="Звук" aria-pressed="false"><svg class="ico-snd" viewBox="0 0 20 20" aria-hidden="true"><path class="spk" d="M2 7h4l5-4v14l-5-4H2z"/><path class="wave" d="M13.5 7.5q1.5 2.5 0 5M15.5 5q3 5 0 10" fill="none" stroke-width="2" stroke-linecap="square"/><path class="mute" d="M13 7l6 6M19 7l-6 6" fill="none" stroke-width="2.4" stroke-linecap="square"/></svg></button>
-      <button class="btn icon" id="btn-pause" data-i18n-title="pause" title="Пауза"><span class="pi pi-pause"></span></button>
-    </div>
-    <div class="win-body game-body">
-      <div class="game-left">
-        <div class="word-field" id="word-field"><span id="cur-word"></span><span class="caret"></span></div>
+    <div class="play">
+      <div class="board-col">
+        <div class="word-field" id="word-field"><span id="cur-word"></span><span class="toast" id="toast"></span></div>
         <div class="grid-wrap" id="grid-wrap">
+          <svg class="path-svg" id="path-svg" aria-hidden="true"><polyline id="path-line" points=""/></svg>
           <div class="grid" id="grid"></div>
-          <svg class="path-svg" id="path-svg" aria-hidden="true"><polyline id="path-line" fill="none" stroke-linejoin="round" stroke-linecap="round" points=""/></svg>
         </div>
         <div class="word-btns">
-          <button class="btn" id="btn-clear"><span class="pi pi-clear"></span><span data-i18n="clear">Очистити</span></button>
-          <button class="btn primary" id="btn-submit"><span class="pi pi-ok"></span><span data-i18n="submit">Готово</span></button>
+          <button class="btn" id="btn-clear" data-i18n="clear">Очистити</button>
+          <button class="btn primary" id="btn-submit" data-i18n="submit">Готово</button>
         </div>
       </div>
-      <div class="game-right">
-        <div class="list-head"><span data-i18n="found">Знайдені слова</span></div>
-        <ul class="listbox" id="found-list"></ul>
-      </div>
-    </div>
-    <div class="statusbar"><span class="sb-cell" id="game-status"></span></div>
-  </section>
-
-  <!-- ===== PAUSE ===== -->
-  <section class="window screen dialog small" id="scr-pause" data-screen="pause" hidden>
-    <div class="titlebar"><span class="tb-icon"></span><span class="tb-title" data-i18n="pause">Пауза</span></div>
-    <div class="win-body pause-body">
-      <div class="pause-ico"><span class="pi pi-pause big"></span></div>
-      <div class="dlg-col">
-        <button class="btn primary" id="btn-resume"><span class="pi pi-play"></span><span data-i18n="resume">Продовжити</span></button>
-        <button class="btn" id="btn-restart"><span class="pi pi-restart"></span><span data-i18n="restart">Заново</span></button>
-        <button class="btn" id="btn-pause-menu"><span class="pi pi-menu"></span><span data-i18n="to_menu">У меню</span></button>
-      </div>
+      <aside class="found">
+        <div class="found-head"><span data-i18n="found">Знайдені слова</span><b id="hud-words">0</b></div>
+        <ul class="chips" id="found-list"></ul>
+      </aside>
     </div>
   </section>
+</main>
 
-  <!-- ===== RESULTS ===== -->
-  <section class="window screen dialog" id="scr-results" data-screen="results" hidden>
-    <div class="titlebar"><span class="tb-icon"></span><span class="tb-title" data-i18n="times_up">Час вийшов!</span></div>
-    <div class="win-body results-body">
-      <div class="res-top">
-        <div class="res-score"><span class="res-num" id="res-score">0</span><span class="res-lbl" data-i18n="score">Бали</span></div>
-        <div class="res-cells">
-          <div><span class="res-lbl" data-i18n="words">Слова</span><b id="res-words">0</b></div>
-          <div><span class="res-lbl" data-i18n="longest">Найдовше</span><b id="res-longest">—</b></div>
-          <div><span class="res-lbl" data-i18n="best">Рекорд</span><b id="res-best">0</b></div>
-        </div>
-      </div>
-      <div class="res-new" id="res-new" hidden data-i18n="new_best">Новий рекорд!</div>
-      <div class="res-groups listbox" id="res-groups"></div>
-      <div class="dlg-btns">
-        <button class="btn primary" id="btn-again"><span class="pi pi-restart"></span><span data-i18n="again">Ще раз</span></button>
-        <button class="btn" id="btn-res-menu"><span class="pi pi-menu"></span><span data-i18n="to_menu">У меню</span></button>
-      </div>
+<!-- ===== CONTROL PANEL ===== -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel" id="panel" hidden aria-label="Панель керування">
+  <div class="panel-head">
+    <b data-i18n="menu">Меню</b>
+    <button class="icon-btn" id="btn-panel-close" aria-label="Закрити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="panel-body">
+    <p class="p-desc" id="about-desc"></p>
+
+    <div class="p-row">
+      <span data-i18n="sound">Звук</span>
+      <label class="switch"><input type="checkbox" id="chk-sound"><span></span></label>
     </div>
-  </section>
 
-  <!-- ===== LOADING ===== -->
-  <section class="window screen dialog small" id="scr-loading" data-screen="loading" hidden>
-    <div class="titlebar"><span class="tb-icon"></span><span class="tb-title" data-i18n="loading">Завантаження словника…</span></div>
-    <div class="win-body"><div class="progress"><div class="progress-bar"></div></div></div>
-  </section>
+    <h3 data-i18n="stats">Статистика</h3>
+    <div class="stat-grid" id="stats-grid"></div>
 
-  <div class="overlay" id="overlay" hidden></div>
+    <h3 data-i18n="tab_rules">Правила</h3>
+    <ol class="rules" id="rules-list"></ol>
 
-  <div class="taskbar">
-    <button class="btn start" id="btn-start"><span class="start-logo"></span><span data-i18n="app_name">WordShaker</span></button>
-    <span class="task-sep"></span>
-    <span class="task-btn" id="task-cur"></span>
-    <span class="spacer"></span>
-    <span class="tray"><span class="tray-snd" id="tray-snd"><svg class="ico-snd" viewBox="0 0 20 20" aria-hidden="true"><path class="spk" d="M2 7h4l5-4v14l-5-4H2z"/><path class="wave" d="M13.5 7.5q1.5 2.5 0 5M15.5 5q3 5 0 10" fill="none" stroke-width="2" stroke-linecap="square"/><path class="mute" d="M13 7l6 6M19 7l-6 6" fill="none" stroke-width="2.4" stroke-linecap="square"/></svg></span><span id="clock">00:00</span></span>
+    <h3 data-i18n="tab_score">Бали</h3>
+    <div class="score-row" id="score-row"></div>
+
+    <h3 data-i18n="controls">Керування</h3>
+    <ul class="ctrl" id="about-controls"></ul>
+
+    <a class="gh" href="https://github.com/whyuxavier/it-maysternia/tree/main/apps/wordshaker" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+      <span>GitHub</span>
+    </a>
+    <p class="small" id="about-dict"></p>
+  </div>
+</aside>
+
+<!-- ===== PAUSE ===== -->
+<div class="modal" id="dlg-pause" hidden>
+  <div class="sheet small">
+    <h2 data-i18n="pause">Пауза</h2>
+    <div class="col">
+      <button class="btn primary" id="btn-resume" data-i18n="resume">Продовжити</button>
+      <button class="btn" id="btn-restart" data-i18n="restart">Заново</button>
+      <button class="btn ghost" id="btn-pause-menu" data-i18n="to_menu">У меню</button>
+    </div>
   </div>
 </div>
+
+<!-- ===== RESULTS ===== -->
+<div class="modal" id="dlg-results" hidden>
+  <div class="sheet">
+    <img class="card-img" id="card-img" alt="">
+    <div class="res-btns">
+      <button class="btn primary" id="btn-share">
+        <svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>
+        <span data-i18n="share">Поділитися</span>
+      </button>
+      <button class="btn" id="btn-again" data-i18n="again">Ще раз</button>
+    </div>
+    <p class="next-in" id="next-in" hidden></p>
+    <details class="res-words" id="res-details">
+      <summary data-i18n="details">Усі слова</summary>
+      <div id="res-groups"></div>
+    </details>
+    <button class="btn ghost wide" id="btn-res-menu" data-i18n="to_menu">У меню</button>
+  </div>
+</div>
+
+<!-- ===== LOADING ===== -->
+<div class="modal" id="dlg-loading" hidden>
+  <div class="sheet small center"><div class="spinner"></div><p data-i18n="loading">Завантаження словника…</p></div>
+</div>
+
+<div class="snack" id="snack" hidden></div>
+
 <script src="game.js"></script>
 </body>
 </html>

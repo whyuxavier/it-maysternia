@@ -1,7 +1,7 @@
 /* ================================================================
    WordShaker — word game on a 4×4 board (uk / en)
-   Sections: CONFIG · I18N · STORAGE · DICT · LETTERS · SOUND ·
-             BOARD · INPUT · GAME · UI · INIT
+   Sections: CONFIG · I18N · STORAGE · DICT · RNG · LETTERS · SOUND ·
+             BOARD · INPUT · GAME · CARD · UI · INIT
    ================================================================ */
 'use strict';
 
@@ -18,102 +18,122 @@ const CONFIG = {
   GITHUB: 'https://github.com/whyuxavier/it-maysternia/tree/main/apps/wordshaker',
   STORAGE_KEY: 'wordshaker98'
 };
-// Debug: ?time=20 shortens the round (for testing only)
+// Debug: ?time=20 shortens the round, ?day=2026-12-24 fakes the daily date (testing only)
 const _q = new URLSearchParams(location.search);
 if (_q.get('time')) CONFIG.ROUND_SEC = Math.max(3, parseInt(_q.get('time'), 10) || 180);
 
 /* ---------------- I18N ---------------- */
 const T = {
   uk: {
-    app_name: 'WordShaker',
-    kicker: '// гра у слова · 4×4 · 3:00',
     tagline: 'Знайди якомога більше слів на дошці 4×4 за три хвилини.',
-    lang: 'Мова гри', play: 'Грати', how: 'Як грати', stats: 'Статистика', sound: 'Звук',
-    about: 'Про гру', ok: 'OK', mb_game: 'Гра', mb_help: 'Довідка',
-    st_ready: 'Готово', st_loading: 'Завантаження словника…', st_loaded: 'Словник: {n} слів',
-    st_error: 'Не вдалося завантажити словник',
-    tab_rules: 'Правила', tab_score: 'Бали',
+    menu: 'Меню', sound: 'Звук', stats: 'Статистика',
+    daily: 'Щоденне завдання', daily_sub: 'Одна дошка на день для всіх', daily_done: 'Сьогодні: {s}',
+    daily_again: 'Переглянути результат', free: 'Вільна гра',
+    tab_rules: 'Правила', tab_score: 'Бали', controls: 'Керування',
     rules: [
-      'На дошці 16 літер, серед яких завжди сховано щонайменше 10 звичних слів. Складай слова, з’єднуючи сусідні літери.',
-      'Сусідні — по горизонталі, вертикалі та діагоналі.',
+      'Складай слова, проводячи пальцем або мишею по сусідніх літерах — по горизонталі, вертикалі й діагоналі.',
       'Кожну плитку можна використати лише раз в одному слові.',
-      'Слово має містити від 3 до 7 літер і бути у словнику в початковій формі: «липа», «кіт», «читати» — так; «лип», «кота», «читав» — ні.',
-      'Те саме слово двічі не зараховується. Власні назви, скорочення й слова через дефіс не приймаються.',
-      'Раунд триває 3 хвилини. Чим довше слово — тим більше балів. Після раунду гра покаже, які слова ти пропустив.'
+      'Слово — від 3 до 7 літер, у словнику в початковій формі: «липа», «кіт», «читати» — так; «лип», «кота», «читав» — ні.',
+      'Власні назви, скорочення й слова через дефіс не приймаються.',
+      'Раунд триває 3 хвилини. Чим довше слово — тим більше балів.',
+      'Щоденне завдання — одна дошка на день для всіх гравців і одна спроба. Порівнюйте результати з друзями.'
     ],
-    len: 'Довжина слова', pts: 'Бали', letters_n: '{n} літер', letters_3: '3 літери', letters_4: '4 літери',
-    score_hint: 'Чим довше слово, тим більше балів.',
-    score: 'Бали', words: 'Слова', found: 'Знайдені слова', clear: 'Очистити', submit: 'Готово',
-    pause: 'Пауза', resume: 'Продовжити', restart: 'Заново', to_menu: 'У меню',
-    generating: 'Генерую літери…', st_play: 'Тягни по сусідніх літерах, відпусти — слово зараховано',
-    msg_ok: '«{w}» +{n}', msg_short: 'Замало літер — мінімум 3', msg_long: 'Забагато літер — максимум 7',
-    msg_nodict: '«{w}» — немає у словнику', msg_dup: '«{w}» вже знайдено',
-    times_up: 'Час вийшов!', longest: 'Найдовше', best: 'Рекорд', new_best: 'Новий рекорд!', again: 'Ще раз',
-    missed: 'Можна було скласти', no_words: 'Жодного слова', loading: 'Завантаження словника…',
-    s_lang: 'Мова', s_games: 'Ігор зіграно', s_best: 'Рекорд', s_words: 'Слів знайдено', s_longest: 'Найдовше слово',
-    controls: 'Керування',
-    about_desc: 'Гра у слова в стилі кібер-необруталізму. На дошці 4×4 — випадкові літери; за 3 хвилини склади якнайбільше слів, з’єднуючи сусідні плитки. Українська та англійська — окремі режими зі своїми словниками.',
-    about_ai: 'Гру створено за допомогою ШІ (Claude).',
     about_controls: [
-      'Миша: затисни на літері й тягни по сусідніх плитках, відпусти — слово перевіряється.',
-      'Сенсор: так само пальцем; або торкайся плиток по одній, а потім «Готово» чи ще раз остання плитка.',
-      'Клавіатура: Backspace — прибрати останню літеру, Enter — здати слово, Esc — пауза.'
+      'Миша або палець: затисни на літері й веди по сусідніх плитках, відпусти — слово перевіряється.',
+      'Можна торкатися плиток по одній, а потім натиснути «Готово» або ще раз останню плитку.',
+      'Клавіатура: Backspace — прибрати літеру, Enter — здати слово, Esc — пауза.'
     ],
-    about_dict: 'Словники: ВЕСУМ (brown-uk/dict_uk, CC BY-NC-SA 4.0; лише початкові форми слів) та ENABLE (public domain). Працює офлайн.'
+    about_desc: 'Гра у слова: на дошці 4×4 — 16 літер, серед яких завжди сховано звичні слова. За 3 хвилини склади якнайбільше. Українська та англійська — окремі режими зі своїми словниками.',
+    about_dict: 'Словники: ВЕСУМ (brown-uk/dict_uk, CC BY-NC-SA 4.0; лише початкові форми слів) та ENABLE (public domain).',
+    letters_short: '{n} літ.',
+    s_games: 'Ігор зіграно', s_best: 'Рекорд', s_words: 'Слів знайдено', s_longest: 'Найдовше слово', s_streak: 'Серія днів', s_daily: 'Щоденних',
+    found: 'Знайдені слова', clear: 'Очистити', submit: 'Готово',
+    pause: 'Пауза', resume: 'Продовжити', restart: 'Заново', to_menu: 'У меню', finish: 'Завершити',
+    generating: 'Перемішую літери…', st_play: 'Веди по сусідніх літерах',
+    msg_ok: '+{n}', msg_short: 'Мінімум 3 літери', msg_long: 'Максимум 7 літер',
+    msg_nodict: 'Немає у словнику', msg_dup: 'Вже знайдено',
+    share: 'Поділитися', again: 'Ще раз', details: 'Усі слова', missed: 'Можна було скласти', no_words: 'Жодного слова',
+    next_in: 'Нове завдання через {t}', h: 'год', m: 'хв',
+    shared_dl: 'Картинку збережено, текст скопійовано', shared_copy: 'Текст скопійовано',
+    loading: 'Завантаження словника…', load_error: 'Не вдалося завантажити словник',
+    card_daily: 'Щоденне завдання', card_free: 'Вільна гра', card_longest: 'найдовше', card_best: 'Новий рекорд',
+    pts: ['бал', 'бали', 'балів'], wordsF: ['слово', 'слова', 'слів'], daysF: ['день', 'дні', 'днів'],
+    streak: 'Серія: {n}'
   },
   en: {
-    app_name: 'WordShaker',
-    kicker: '// word game · 4×4 · 3:00',
     tagline: 'Find as many words as you can on a 4×4 board in three minutes.',
-    lang: 'Game language', play: 'Play', how: 'How to play', stats: 'Statistics', sound: 'Sound',
-    about: 'About', ok: 'OK', mb_game: 'Game', mb_help: 'Help',
-    st_ready: 'Ready', st_loading: 'Loading dictionary…', st_loaded: 'Dictionary: {n} words',
-    st_error: 'Could not load the dictionary',
-    tab_rules: 'Rules', tab_score: 'Scoring',
+    menu: 'Menu', sound: 'Sound', stats: 'Statistics',
+    daily: 'Daily puzzle', daily_sub: 'One board a day for everyone', daily_done: 'Today: {s}',
+    daily_again: 'View result', free: 'Free play',
+    tab_rules: 'Rules', tab_score: 'Scoring', controls: 'Controls',
     rules: [
-      'The board has 16 letters that always hide at least 14 everyday words. Build words by connecting adjacent tiles.',
-      'Adjacent means horizontally, vertically or diagonally.',
+      'Build words by swiping across adjacent letters — horizontally, vertically or diagonally.',
       'Each tile can be used only once in a word.',
       'Words must be 3 to 7 letters long and present in the dictionary.',
-      'The same word does not count twice. Proper names, abbreviations and hyphenated words are not accepted.',
-      'A round lasts 3 minutes. Longer words earn more points. After the round you will see the words you missed.'
+      'Proper names, abbreviations and hyphenated words are not accepted.',
+      'A round lasts 3 minutes. Longer words earn more points.',
+      'Daily puzzle — the same board for every player, one try per day. Compare results with friends.'
     ],
-    len: 'Word length', pts: 'Points', letters_n: '{n} letters', letters_3: '3 letters', letters_4: '4 letters',
-    score_hint: 'The longer the word, the more points.',
-    score: 'Score', words: 'Words', found: 'Found words', clear: 'Clear', submit: 'Submit',
-    pause: 'Pause', resume: 'Resume', restart: 'Restart', to_menu: 'Menu',
-    generating: 'Shaking letters…', st_play: 'Drag across adjacent letters, release to submit',
-    msg_ok: '“{w}” +{n}', msg_short: 'Too short — at least 3 letters', msg_long: 'Too long — at most 7 letters',
-    msg_nodict: '“{w}” is not in the dictionary', msg_dup: '“{w}” already found',
-    times_up: "Time's up!", longest: 'Longest', best: 'Best', new_best: 'New personal best!', again: 'Play again',
-    missed: 'You could have found', no_words: 'No words', loading: 'Loading dictionary…',
-    s_lang: 'Language', s_games: 'Games played', s_best: 'Best score', s_words: 'Words found', s_longest: 'Longest word',
-    controls: 'Controls',
-    about_desc: 'A word game in a cyber neo-brutalist style. The 4×4 board shows random letters; you have 3 minutes to build as many words as possible by connecting adjacent tiles. Ukrainian and English are separate modes with their own dictionaries.',
-    about_ai: 'Made with the help of AI (Claude).',
     about_controls: [
-      'Mouse: press on a letter and drag across adjacent tiles, release to submit.',
-      'Touch: the same with a finger; or tap tiles one by one, then “Submit” or tap the last tile again.',
-      'Keyboard: Backspace removes the last letter, Enter submits, Esc pauses.'
+      'Mouse or finger: press on a letter and drag across adjacent tiles, release to submit.',
+      'You can also tap tiles one by one, then “Submit” or tap the last tile again.',
+      'Keyboard: Backspace removes a letter, Enter submits, Esc pauses.'
     ],
-    about_dict: 'Dictionaries: VESUM (brown-uk/dict_uk, CC BY-NC-SA 4.0; base forms only) and ENABLE (public domain). Works offline.'
+    about_desc: 'A word game: a 4×4 board of 16 letters that always hides everyday words. Build as many as you can in 3 minutes. Ukrainian and English are separate modes with their own dictionaries.',
+    about_dict: 'Dictionaries: VESUM (brown-uk/dict_uk, CC BY-NC-SA 4.0; base forms only) and ENABLE (public domain).',
+    letters_short: '{n} let.',
+    s_games: 'Games played', s_best: 'Best score', s_words: 'Words found', s_longest: 'Longest word', s_streak: 'Day streak', s_daily: 'Dailies',
+    found: 'Found words', clear: 'Clear', submit: 'Submit',
+    pause: 'Pause', resume: 'Resume', restart: 'Restart', to_menu: 'Menu', finish: 'Finish',
+    generating: 'Shaking letters…', st_play: 'Swipe across adjacent letters',
+    msg_ok: '+{n}', msg_short: 'At least 3 letters', msg_long: 'At most 7 letters',
+    msg_nodict: 'Not in the dictionary', msg_dup: 'Already found',
+    share: 'Share', again: 'Play again', details: 'All words', missed: 'You could have found', no_words: 'No words',
+    next_in: 'Next puzzle in {t}', h: 'h', m: 'min',
+    shared_dl: 'Image saved, text copied', shared_copy: 'Text copied',
+    loading: 'Loading dictionary…', load_error: 'Could not load the dictionary',
+    card_daily: 'Daily puzzle', card_free: 'Free play', card_longest: 'longest', card_best: 'New best',
+    pts: ['point', 'points', 'points'], wordsF: ['word', 'words', 'words'], daysF: ['day', 'days', 'days'],
+    streak: 'Streak: {n}'
   }
 };
-const LANG_NAME = { uk: 'Українська', en: 'English' };
-const LANG_SHORT = { uk: 'UA', en: 'EN' };
 let UI_LANG = 'uk';
 function t(key, vars) {
   let s = (T[UI_LANG] && T[UI_LANG][key]) ?? T.uk[key] ?? key;
   if (typeof s === 'string' && vars) for (const k in vars) s = s.replace('{' + k + '}', vars[k]);
   return s;
 }
+function plural(n, key) {
+  const f = t(key);
+  if (UI_LANG !== 'uk') return n === 1 ? f[0] : f[2];
+  const a = n % 10, b = n % 100;
+  if (a === 1 && b !== 11) return f[0];
+  if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return f[1];
+  return f[2];
+}
+
+/* ---------------- DATES ---------------- */
+const fmtKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+function dayKey() {
+  const q = _q.get('day');
+  return q && /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : fmtKey(new Date());
+}
+function prevDayKey(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  return fmtKey(new Date(y, m - 1, d - 1));
+}
+function dayLabel(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(UI_LANG === 'uk' ? 'uk-UA' : 'en-GB', { day: 'numeric', month: 'long' });
+}
 
 /* ---------------- STORAGE ---------------- */
 const STORAGE = {
   data: null,
   defaults() {
-    return { sound: false, lang: 'uk',
-      stats: { uk: { games: 0, best: 0, words: 0, longest: '' }, en: { games: 0, best: 0, words: 0, longest: '' } } };
+    const st = () => ({ games: 0, best: 0, words: 0, longest: '' });
+    const dl = () => ({ last: null, streak: 0, bestStreak: 0, played: 0 });
+    return { sound: false, lang: 'uk', stats: { uk: st(), en: st() }, daily: { uk: dl(), en: dl() } };
   },
   load() {
     const d = this.defaults();
@@ -128,6 +148,13 @@ const STORAGE = {
           d.stats[l].best = Math.max(0, s.best | 0);
           d.stats[l].words = Math.max(0, s.words | 0);
           d.stats[l].longest = typeof s.longest === 'string' ? s.longest : '';
+        }
+        const y = raw.daily && raw.daily[l];
+        if (y && typeof y === 'object') {
+          d.daily[l].streak = Math.max(0, y.streak | 0);
+          d.daily[l].bestStreak = Math.max(0, y.bestStreak | 0);
+          d.daily[l].played = Math.max(0, y.played | 0);
+          if (y.last && typeof y.last === 'object' && typeof y.last.date === 'string') d.daily[l].last = y.last;
         }
       }
     } catch (e) { /* ignore */ }
@@ -181,6 +208,30 @@ const DICT = {
   }
 };
 
+/* ---------------- RNG ----------------
+   Board generation uses rand(); the daily puzzle swaps in a seeded generator so that
+   every player gets the same board for the same date and language. */
+const RNG = {
+  fn: Math.random,
+  seed(str) {
+    let h = 1779033703 ^ str.length;
+    for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+    let a = h >>> 0;
+    this.fn = () => {   // mulberry32
+      a = (a + 0x6D2B79F5) | 0;
+      let r = Math.imul(a ^ (a >>> 15), 1 | a);
+      r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+      return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+    };
+  },
+  reset() { this.fn = Math.random; }
+};
+const rand = () => RNG.fn();
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = (rand() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
 /* ---------------- LETTERS ----------------
    Frequency weights derived from the bundled dictionaries (per mille). */
 const LETTERS = {
@@ -197,11 +248,10 @@ const LETTERS = {
     return (this._table[lang] = { keys, cum, total });
   },
   random(lang) {
-    const tb = this.table(lang), r = Math.random() * tb.total;
+    const tb = this.table(lang), r = rand() * tb.total;
     for (let i = 0; i < tb.cum.length; i++) if (r < tb.cum[i]) return tb.keys[i];
     return tb.keys[tb.keys.length - 1];
-  },
-  setWeights(lang, weights) { this[lang].weights = weights; delete this._table[lang]; }
+  }
 };
 
 /* ---------------- COMMON WORDS ----------------
@@ -316,7 +366,7 @@ const Sound = {
 
 /* ---------------- BOARD ---------------- */
 const Board = {
-  letters: [], lang: 'uk', ready: false, count: 0,
+  letters: [], lang: 'uk', ready: false, count: 0, all: null, common: [],
   neighbors(i) {
     const r = (i / 4) | 0, c = i % 4, out = [];
     for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
@@ -337,12 +387,10 @@ const Board = {
       if (cells[i] && cells[i] !== word[k]) return null;
       const next = used.concat(i);
       if (k === word.length - 1) return next;
-      const ns = this.neighbors(i).sort(() => Math.random() - .5);
-      for (const n of ns) { const r = tryFrom(n, k + 1, next); if (r) return r; }
+      for (const n of shuffle(this.neighbors(i))) { const r = tryFrom(n, k + 1, next); if (r) return r; }
       return null;
     };
-    const starts = [...Array(16).keys()].sort(() => Math.random() - .5);
-    for (const s of starts) {
+    for (const s of shuffle([...Array(16).keys()])) {
       const path = tryFrom(s, 0, []);
       if (path) { path.forEach((c, k) => { cells[c] = word[k]; }); return true; }
     }
@@ -350,9 +398,9 @@ const Board = {
   },
   pick(list, minLen, maxLen) {
     const pool = list.filter(w => w.length >= minLen && w.length <= maxLen);
-    return pool[(Math.random() * pool.length) | 0];
+    return pool[(rand() * pool.length) | 0];
   },
-  // plant 3–4 everyday words, then fill the gaps with frequent letters
+  // plant 3–5 everyday words, then fill the gaps with frequent letters
   seededLetters(lang) {
     const L = LETTERS[lang], list = COMMON[lang], cells = new Array(16).fill(null);
     const plan = [[5, 6], [4, 5], [3, 4], [3, 4], [3, 5]];
@@ -368,7 +416,7 @@ const Board = {
         ch = LETTERS.random(lang);
         const isV = L.vowels.includes(ch);
         if (v >= 8 && isV) continue;
-        if (v < 5 && !isV && Math.random() < .6) continue;
+        if (v < 5 && !isV && rand() < .6) continue;
         if (cells.filter(c => c === ch).length >= 2) continue;
         break;
       }
@@ -392,7 +440,6 @@ const Board = {
     for (let i = 0; i < 16; i++) dfs(i, '');
     return found;
   },
-  countWords(letters, lang) { return this.findWords(letters, lang).size; },
   rate(letters, lang) {
     const all = this.findWords(letters, lang), cs = COMMON.set(lang);
     const common = [...all].filter(w => cs.has(w));
@@ -400,15 +447,20 @@ const Board = {
     return { letters, all, common, count: all.size,
       score: common.length * 4 + long * 6 + Math.min(all.size, 120) / 6 };
   },
-  generate(lang) {
+  // seed: string for the daily puzzle (deterministic, no time limit), or null for free play
+  generate(lang, seed) {
     let best = null;
     const t0 = Date.now();
-    for (let tr = 0; tr < CONFIG.GEN_TRIES; tr++) {
-      const r = this.rate(this.seededLetters(lang), lang);
-      if (!best || r.score > best.score) best = r;
-      const good = best.common.length >= CONFIG.MIN_COMMON[lang] && best.count >= CONFIG.MIN_WORDS[lang];
-      if ((good && tr >= 5) || Date.now() - t0 > 600) break;
-    }
+    if (seed) RNG.seed(seed);
+    try {
+      for (let tr = 0; tr < CONFIG.GEN_TRIES; tr++) {
+        const r = this.rate(this.seededLetters(lang), lang);
+        if (!best || r.score > best.score) best = r;
+        const good = best.common.length >= CONFIG.MIN_COMMON[lang] && best.count >= CONFIG.MIN_WORDS[lang];
+        if (good && tr >= 5) break;
+        if (!seed && Date.now() - t0 > 600) break;
+      }
+    } finally { RNG.reset(); }
     this.letters = best.letters; this.lang = lang; this.count = best.count;
     this.all = best.all; this.common = best.common; this.ready = false;
     return best;
@@ -417,10 +469,11 @@ const Board = {
 
 /* ---------------- GAME STATE ---------------- */
 const Game = {
-  lang: 'uk', running: false, paused: false, endAt: 0, remaining: 0, timer: null,
-  score: 0, words: [], wordSet: new Set(), sel: [], lastTick: -1,
-  reset(lang) {
-    this.lang = lang; this.score = 0; this.words = []; this.wordSet = new Set(); this.sel = [];
+  lang: 'uk', mode: 'free', date: '', running: false, paused: false, endAt: 0, remaining: 0, timer: null,
+  score: 0, words: [], wordSet: new Set(), paths: {}, sel: [], lastTick: -1,
+  reset(lang, mode) {
+    this.lang = lang; this.mode = mode; this.date = dayKey();
+    this.score = 0; this.words = []; this.wordSet = new Set(); this.paths = {}; this.sel = [];
     this.running = false; this.paused = false; this.remaining = CONFIG.ROUND_SEC * 1000; this.lastTick = -1;
   },
   currentWord() { return this.sel.map(i => Board.letters[i]).join(''); },
@@ -434,109 +487,191 @@ const Game = {
   },
   accept(w) {
     const pts = this.points(w);
-    this.score += pts; this.words.push(w); this.wordSet.add(w);
+    this.score += pts; this.words.push(w); this.wordSet.add(w); this.paths[w] = this.sel.slice();
     return pts;
   },
   longest() { return this.words.reduce((a, b) => b.length > a.length ? b : a, ''); }
 };
 
+/* ---------------- RESULT CARD ----------------
+   A square PNG for sharing. The daily card hides the letters (no spoilers):
+   it shows only the shape of the longest word on an empty board. */
+const Card = {
+  rr(x, X, Y, W, H, R) { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); },
+  async draw(r) {
+    try { await Promise.all([document.fonts.load('800 100px Onest'), document.fonts.load('600 40px Onest')]); } catch (e) { /* ignore */ }
+    const S = 1080, c = document.createElement('canvas'); c.width = c.height = S;
+    const x = c.getContext('2d'), F = '"Onest", system-ui, sans-serif';
+    const C = { bg: '#eef1fe', card: '#ffffff', ink: '#18181b', muted: '#71717a', line: '#e4e4e7', tile: '#f4f4f2', acc: '#4c6ef5', soft: '#e8edff', ok: '#2b9348' };
+    const daily = r.mode === 'daily';
+    x.fillStyle = C.bg; x.fillRect(0, 0, S, S);
+    x.fillStyle = C.card; this.rr(x, 60, 60, 960, 960, 56); x.fill();
+
+    // header: logo + name, mode + date on the right
+    x.fillStyle = C.acc; this.rr(x, 120, 120, 60, 60, 16); x.fill();
+    x.fillStyle = '#fff';
+    [[131, 131, 1], [153, 131, .45], [131, 153, .45], [153, 153, 1]].forEach(([a, b, o]) => { x.globalAlpha = o; this.rr(x, a, b, 16, 16, 5); x.fill(); });
+    x.globalAlpha = 1;
+    x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = C.ink; x.font = `700 46px ${F}`;
+    x.fillText('WordShaker', 200, 152);
+    x.textAlign = 'right'; x.fillStyle = C.muted; x.font = `500 32px ${F}`;
+    x.fillText(daily ? t('card_daily') : t('card_free'), 960, 134);
+    x.fillStyle = C.ink; x.font = `600 32px ${F}`;
+    x.fillText(dayLabel(r.date) + (r.lang === 'en' ? ' · EN' : ''), 960, 176);
+    x.fillStyle = C.line; x.fillRect(120, 236, 840, 2);
+
+    // score + stats (left column)
+    x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+    x.fillStyle = C.ink; x.font = `800 ${r.score >= 100 ? 190 : 230}px ${F}`;
+    x.fillText(String(r.score), 112, 500);
+    x.fillStyle = C.muted; x.font = `500 44px ${F}`;
+    x.fillText(plural(r.score, 'pts'), 120, 566);
+    x.fillStyle = C.ink; x.font = `700 48px ${F}`;
+    x.fillText(`${r.words.length} ${plural(r.words.length, 'wordsF')}`, 120, 690);
+    if (r.longest) {
+      x.fillStyle = C.muted; x.font = `500 34px ${F}`;
+      x.fillText(t('card_longest'), 120, 756);
+      x.fillStyle = C.ink; x.font = `800 48px ${F}`;
+      const lw = daily ? `${r.longest.length} ${plural(r.longest.length, 'lettersF')}` : r.longest.toUpperCase();
+      x.fillText(lw, 120, 814);
+    }
+
+    // mini board (right column)
+    const ts = 88, g = 12, bx = 960 - (ts * 4 + g * 3), by = 290;
+    const ctr = i => [bx + (i % 4) * (ts + g) + ts / 2, by + ((i / 4) | 0) * (ts + g) + ts / 2];
+    const path = r.path || [];
+    for (let i = 0; i < 16; i++) {
+      if (path.includes(i)) continue;
+      const [cx, cy] = ctr(i);
+      x.fillStyle = C.tile; this.rr(x, cx - ts / 2, cy - ts / 2, ts, ts, 20); x.fill();
+    }
+    if (path.length > 1) {
+      x.strokeStyle = C.acc; x.lineWidth = 18; x.lineCap = 'round'; x.lineJoin = 'round';
+      x.beginPath(); path.forEach((p, k) => { const [cx, cy] = ctr(p); k ? x.lineTo(cx, cy) : x.moveTo(cx, cy); }); x.stroke();
+    }
+    path.forEach(p => { const [cx, cy] = ctr(p); x.fillStyle = C.acc; this.rr(x, cx - ts / 2, cy - ts / 2, ts, ts, 20); x.fill(); });
+    if (!daily && r.letters) {
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 44px ${F}`;
+      for (let i = 0; i < 16; i++) { const [cx, cy] = ctr(i); x.fillStyle = path.includes(i) ? '#fff' : C.ink; x.fillText(r.letters[i].toUpperCase(), cx, cy + 2); }
+    }
+
+    // footer: streak / new best pill + address
+    const pill = daily && r.streak ? `${t('streak', { n: r.streak })} ${plural(r.streak, 'daysF')}` : (r.newBest ? t('card_best') : '');
+    x.textBaseline = 'middle'; x.textAlign = 'left';
+    if (pill) {
+      x.font = `700 32px ${F}`;
+      const w = x.measureText(pill).width + 56;
+      x.fillStyle = C.soft; this.rr(x, 120, 900, w, 64, 32); x.fill();
+      x.fillStyle = C.acc; x.fillText(pill, 148, 933);
+    }
+    x.textAlign = 'right'; x.fillStyle = C.muted; x.font = `500 28px ${F}`;
+    x.fillText(location.host || 'whyuxavier.github.io', 960, 933);
+    return c;
+  },
+  text(r) {
+    const daily = r.mode === 'daily';
+    const lw = r.longest ? ` · ${t('card_longest')}: ${daily ? `${r.longest.length} ${plural(r.longest.length, 'lettersF')}` : r.longest.toUpperCase()}` : '';
+    const lines = [
+      `WordShaker — ${daily ? t('card_daily') : t('card_free')}, ${dayLabel(r.date)}`,
+      `${r.score} ${plural(r.score, 'pts')} · ${r.words.length} ${plural(r.words.length, 'wordsF')}${lw}`
+    ];
+    if (daily && r.streak > 1) lines.push(`${t('streak', { n: r.streak })} ${plural(r.streak, 'daysF')}`);
+    lines.push(location.origin + location.pathname);
+    return lines.join('\n');
+  }
+};
+T.uk.lettersF = ['літера', 'літери', 'літер'];
+T.en.lettersF = ['letter', 'letters', 'letters'];
+
 /* ---------------- UI ---------------- */
 const $ = id => document.getElementById(id);
 const UI = {
-  screens: {}, cur: 'menu', prev: 'menu',
-  init() {
-    document.querySelectorAll('.screen').forEach(s => this.screens[s.dataset.screen] = s);
-  },
+  screens: {}, cur: 'menu', result: null, cardBlob: null,
+  init() { document.querySelectorAll('.screen').forEach(s => this.screens[s.dataset.screen] = s); },
   show(name) {
     for (const k in this.screens) this.screens[k].hidden = (k !== name);
-    $('overlay').hidden = true;
     this.cur = name;
-    $('task-cur').textContent = t(name === 'game' ? 'play' : name === 'results' ? 'times_up' : 'app_name');
+    document.body.classList.toggle('in-game', name === 'game');
+    window.scrollTo(0, 0);
   },
-  dialog(name, open) {
-    const s = this.screens[name];
-    s.hidden = !open;
-    $('overlay').hidden = !open;
-    if (open) { const f = s.querySelector('.btn.primary, .btn, button'); f && f.focus({ preventScroll: true }); }
+  modal(id, open) {
+    const m = $('dlg-' + id); m.hidden = !open;
+    if (open) { const f = m.querySelector('.btn.primary, .btn'); f && f.focus({ preventScroll: true }); }
   },
-  anyDialogOpen() { return !$('overlay').hidden; },
+  modalOpen(id) { return !$('dlg-' + id).hidden; },
+  closeModals() { ['pause', 'results', 'loading'].forEach(id => { $('dlg-' + id).hidden = true; }); clearInterval(this._nextT); },
+  panel(open) {
+    $('panel').hidden = !open; $('scrim').hidden = !open;
+    if (open) { this.renderStats(); $('btn-panel-close').focus({ preventScroll: true }); }
+  },
+  panelOpen() { return !$('panel').hidden; },
   applyLang() {
     document.documentElement.lang = UI_LANG;
     document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
-    document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
-    document.title = t('app_name');
-    $('menu-lang').textContent = LANG_SHORT[UI_LANG];
-    $('hud-lang').textContent = LANG_SHORT[UI_LANG];
-    $('game-lang-title').textContent = LANG_NAME[UI_LANG];
-    // rules
+    document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); el.setAttribute('aria-label', el.title); });
+    document.querySelectorAll('#lang-seg button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.lang === UI_LANG)));
     const ol = $('rules-list'); ol.innerHTML = '';
     for (const r of t('rules')) { const li = document.createElement('li'); li.textContent = r; ol.appendChild(li); }
-    // scoring table
-    const st = $('score-table');
-    let h = `<tr><th>${t('len')}</th><th>${t('pts')}</th></tr>`;
-    for (let n = CONFIG.MIN_LEN; n <= CONFIG.MAX_LEN; n++) h += `<tr><td>${this.lettersLabel(n)}</td><td class="num">${CONFIG.POINTS[n]}</td></tr>`;
-    st.innerHTML = h;
-    // about
-    $('about-desc').textContent = t('about_desc');
     const ul = $('about-controls'); ul.innerHTML = '';
     for (const c of t('about_controls')) { const li = document.createElement('li'); li.textContent = c; ul.appendChild(li); }
+    let h = '';
+    for (let n = CONFIG.MIN_LEN; n <= CONFIG.MAX_LEN; n++) h += `<div><b>${CONFIG.POINTS[n]}</b>${t('letters_short', { n })}</div>`;
+    $('score-row').innerHTML = h;
+    $('about-desc').textContent = t('about_desc');
     $('about-dict').textContent = t('about_dict');
-    $('about-ai').textContent = t('about_ai');
-    const heroBest = $('hero-best');   // optional badge — may be removed from the markup
-    if (heroBest) heroBest.textContent = STORAGE.data.stats[UI_LANG].best;
-    this.renderHero();
+    this.renderDailyBtn();
     this.renderStats();
+    this.updateHud();
   },
-  lettersLabel(n) {
-    if (UI_LANG === 'uk') return n === 3 ? t('letters_3') : n === 4 ? t('letters_4') : t('letters_n', { n });
-    return t('letters_n', { n });
+  renderDailyBtn() {
+    const last = STORAGE.data.daily[UI_LANG].last, done = last && last.date === dayKey();
+    $('daily-label').textContent = t('daily');
+    $('daily-sub').textContent = done ? t('daily_done', { s: `${last.score} ${plural(last.score, 'pts')}` }) : t('daily_sub');
+    $('btn-daily').classList.toggle('primary', !done);
+    $('btn-play').classList.toggle('primary', !!done);
   },
   renderHero() {
     const preset = UI_LANG === 'uk'
-      ? { letters: 'слонавокерідимзу', path: [0, 1, 2, 5, 6], word: 'СЛОВО' }
-      : { letters: 'wordkesanltirsmp', path: [0, 1, 2, 3, 6], word: 'WORDS' };
-    const g = $('hero-grid'); g.innerHTML = '';
-    const x0 = 44, y0 = 92, sz = 52, gap = 8;
-    const pts = [];
+      ? { letters: 'слонавокерідимзу', path: [0, 1, 2, 5, 6], word: 'СЛОВО', plus: 3 }
+      : { letters: 'wordkesanltirsmp', path: [0, 1, 2, 3, 6], word: 'WORDS', plus: 3 };
+    const tiles = $('hero-tiles'), lets = $('hero-letters');
+    tiles.innerHTML = ''; lets.innerHTML = '';
+    const x0 = 38, y0 = 114, sz = 62, gap = 12, NS = 'http://www.w3.org/2000/svg';
+    const ctr = i => [x0 + (i % 4) * (sz + gap) + sz / 2, y0 + ((i / 4) | 0) * (sz + gap) + sz / 2];
     preset.letters.split('').forEach((ch, i) => {
-      const r = (i / 4) | 0, c = i % 4, x = x0 + c * (sz + gap), y = y0 + r * (sz + gap);
-      const on = preset.path.includes(i);
-      const grp = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      grp.setAttribute('class', 'h-cell'); grp.style.setProperty('--i', i);
-      grp.innerHTML = (on ? '' : `<rect class="h-sh" x="${x + 4}" y="${y + 4}" width="${sz}" height="${sz}"/>`) +
-        `<rect class="h-tile${on ? ' on' : ''}" x="${x}" y="${y}" width="${sz}" height="${sz}"/>` +
-        `<text class="h-let" x="${x + sz / 2}" y="${y + sz / 2 + 1}">${ch.toUpperCase()}</text>`;
-      g.appendChild(grp);
+      const [cx, cy] = ctr(i), k = preset.path.indexOf(i), on = k >= 0 ? ' on' : '';
+      const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'h-cell'); g.style.setProperty('--i', i);
+      g.innerHTML = `<rect class="h-tile${on}" style="--k:${k}" x="${cx - sz / 2}" y="${cy - sz / 2}" width="${sz}" height="${sz}" rx="15"/>`;
+      tiles.appendChild(g);
+      const tg = document.createElementNS(NS, 'g'); tg.setAttribute('class', 'h-cell'); tg.style.setProperty('--i', i);
+      tg.innerHTML = `<text class="h-let${on}" style="--k:${k}" x="${cx}" y="${cy + 1}">${ch.toUpperCase()}</text>`;
+      lets.appendChild(tg);
     });
-    for (const i of preset.path) { const r = (i / 4) | 0, c = i % 4; pts.push((x0 + c * (sz + gap) + sz / 2) + ',' + (y0 + r * (sz + gap) + sz / 2)); }
-    $('hero-path').setAttribute('points', pts.join(' '));
+    let len = 0, prev = null;
+    const pts = preset.path.map(i => { const p = ctr(i); if (prev) len += Math.hypot(p[0] - prev[0], p[1] - prev[1]); prev = p; return p.join(','); });
+    const pl = $('hero-path'); pl.setAttribute('points', pts.join(' ')); pl.style.setProperty('--len', Math.ceil(len));
     $('hero-word').textContent = preset.word;
-    $('hero-title').textContent = t('app_name');
-    const hero = $('hero');
-    hero.classList.remove('done');
-    // after the one-shot animation, freeze final state
-    clearTimeout(this._heroT);
-    this._heroT = setTimeout(() => hero.classList.add('done'), 2300);
+    // replay the one-shot animation when the language changes
+    const hero = $('hero'); hero.style.display = 'none'; void hero.offsetWidth; hero.style.display = '';
   },
   renderStats() {
-    const s = STORAGE.data.stats;
-    const rows = [['s_games', 'games'], ['s_best', 'best'], ['s_words', 'words'], ['s_longest', 'longest']];
-    let h = `<tr><th>${t('s_lang')}</th><th>${LANG_NAME.uk}</th><th>${LANG_NAME.en}</th></tr>`;
-    for (const [k, f] of rows) {
-      const v = l => (f === 'longest' ? (s[l].longest ? s[l].longest.toUpperCase() : '—') : s[l][f]);
-      h += `<tr><td>${t(k)}</td><td>${v('uk')}</td><td>${v('en')}</td></tr>`;
-    }
-    $('stats-table').innerHTML = h;
+    const s = STORAGE.data.stats[UI_LANG], d = STORAGE.data.daily[UI_LANG];
+    const cells = [['s_games', s.games], ['s_best', s.best], ['s_words', s.words], ['s_longest', s.longest ? s.longest : '—'],
+      ['s_daily', d.played], ['s_streak', d.last && (d.last.date === dayKey() || d.last.date === prevDayKey(dayKey())) ? d.streak : 0]];
+    $('stats-grid').innerHTML = cells.map(([k, v]) => `<div><b>${v}</b><span>${t(k)}</span></div>`).join('');
   },
   setSound(on) {
     Sound.on = on; STORAGE.data.sound = on; STORAGE.persist();
     $('chk-sound').checked = on;
-    document.body.classList.toggle('snd-off', !on);
-    $('tray-snd').classList.toggle('off', !on);
-    $('btn-sound').setAttribute('aria-pressed', String(on));
   },
-  status(msg, cls) {
-    const el = $('game-status'); el.textContent = msg; el.className = 'sb-cell' + (cls ? ' toast ' + cls : '');
+  toast(msg, cls) {
+    const el = $('toast'); el.textContent = msg; el.className = 'toast show' + (cls ? ' ' + cls : '');
+    clearTimeout(this._toastT);
+    this._toastT = setTimeout(() => { el.classList.remove('show'); }, cls ? 900 : 1600);
+  },
+  snack(msg) {
+    const el = $('snack'); el.textContent = msg; el.hidden = false;
+    clearTimeout(this._snackT); this._snackT = setTimeout(() => { el.hidden = true; }, 2600);
   },
   fmtTime(ms) {
     const s = Math.max(0, Math.ceil(ms / 1000));
@@ -548,14 +683,13 @@ const UI = {
     const g = $('grid'); g.innerHTML = ''; this.tiles = [];
     for (let i = 0; i < 16; i++) {
       const d = document.createElement('div');
-      d.className = 'tile'; d.dataset.i = i; d.textContent = '';
+      d.className = 'tile'; d.dataset.i = i;
       g.appendChild(d); this.tiles.push(d);
     }
   },
   drawPath() {
     const wrap = $('grid-wrap'), svg = $('path-svg');
-    const W = wrap.clientWidth, H = wrap.clientHeight;
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('viewBox', `0 0 ${wrap.clientWidth} ${wrap.clientHeight}`);
     const wr = wrap.getBoundingClientRect();
     const pts = Game.sel.map(i => {
       const r = this.tiles[i].getBoundingClientRect();
@@ -566,6 +700,7 @@ const UI = {
   refreshSel() {
     this.tiles.forEach((el, i) => el.classList.toggle('on', Game.sel.includes(i)));
     $('cur-word').textContent = Game.currentWord();
+    if (Game.sel.length) $('toast').classList.remove('show');
     this.drawPath();
   },
   flash(cls) {
@@ -576,30 +711,25 @@ const UI = {
   },
   updateHud() {
     $('hud-score').textContent = Game.score;
+    $('hud-score-l').textContent = plural(Game.score, 'pts');
     $('hud-words').textContent = Game.words.length;
   },
   addFoundWord(w, pts) {
-    const ul = $('found-list');
     const li = document.createElement('li');
-    li.innerHTML = `<span>${w}</span><span class="pts">+${pts}</span>`;
+    li.innerHTML = `${w}<sup>+${pts}</sup>`;
     li.classList.add('new');
-    ul.prepend(li);
-    setTimeout(() => li.classList.remove('new'), 600);
-    ul.scrollTop = 0;
+    $('found-list').prepend(li);
+    setTimeout(() => li.classList.remove('new'), 700);
   },
   /* ---- letter generation animation ---- */
   async animateBoard() {
-    const L = LETTERS[Board.lang].alphabet;
-    const tiles = this.tiles;
+    const L = LETTERS[Board.lang].alphabet, tiles = this.tiles;
     Board.ready = false;
     tiles.forEach(el => { el.className = 'tile spin'; el.textContent = ''; });
     const order = [...Array(16).keys()].sort(() => Math.random() - .5);
     const stopAt = new Array(16);
-    const base = 650, step = 55;
-    order.forEach((idx, k) => { stopAt[idx] = base + k * step + Math.random() * 180; });
-    const total = Math.max(...stopAt);
-    const t0 = performance.now();
-    const stopped = new Array(16).fill(false);
+    order.forEach((idx, k) => { stopAt[idx] = 500 + k * 45 + Math.random() * 150; });
+    const total = Math.max(...stopAt), t0 = performance.now(), stopped = new Array(16).fill(false);
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     await new Promise(resolve => {
       let lastFrame = 0;
@@ -610,13 +740,8 @@ const UI = {
           for (let i = 0; i < 16; i++) {
             if (stopped[i]) continue;
             if (el >= stopAt[i] || reduced) {
-              stopped[i] = true;
-              tiles[i].textContent = Board.letters[i];
-              tiles[i].className = 'tile stop';
-              Sound.tileStop();
-            } else {
-              tiles[i].textContent = L[(Math.random() * L.length) | 0];
-            }
+              stopped[i] = true; tiles[i].textContent = Board.letters[i]; tiles[i].className = 'tile stop'; Sound.tileStop();
+            } else tiles[i].textContent = L[(Math.random() * L.length) | 0];
           }
         }
         if (stopped.every(Boolean) || el > total + 100) {
@@ -630,43 +755,59 @@ const UI = {
     Board.ready = true;
   },
   /* ---- results ---- */
-  renderResults(newBest) {
-    $('res-score').textContent = Game.score;
-    $('res-words').textContent = Game.words.length;
-    const lw = Game.longest();
-    $('res-longest').textContent = lw || '—';
-    $('res-best').textContent = STORAGE.data.stats[Game.lang].best;
-    $('res-new').hidden = !newBest;
+  async showResults(r) {
+    this.result = r; this.cardBlob = null;
+    const img = $('card-img'); img.removeAttribute('src');
+    img.alt = Card.text(r);
+    $('btn-again').textContent = r.mode === 'daily' ? t('free') : t('again');
+    // word groups
     const box = $('res-groups'); box.innerHTML = '';
-    this.renderMissed(box);
-    if (!Game.words.length) { box.insertAdjacentHTML('afterbegin', `<li class="empty">${t('no_words')}</li>`); return; }
+    const add = (title, words, cls) => {
+      box.insertAdjacentHTML('beforeend', `<div class="g-title">${title}</div><div class="g-words ${cls || ''}">${words.map(w => `<span>${w}</span>`).join('')}</div>`);
+    };
+    if (!r.words.length) box.insertAdjacentHTML('beforeend', `<div class="g-title">${t('no_words')}</div>`);
     const groups = {};
-    for (const w of Game.words) (groups[w.length] = groups[w.length] || []).push(w);
-    const lens = Object.keys(groups).map(Number).sort((a, b) => b - a);
-    for (const n of lens) {
-      const g = document.createElement('li'); g.className = 'group';
-      g.textContent = `${this.lettersLabel(n)} — ${groups[n].length} × ${CONFIG.POINTS[n]}`;
-      const ws = document.createElement('div'); ws.className = 'words';
-      ws.textContent = groups[n].sort().join('  ·  ');
-      box.insertBefore(ws, box.querySelector('.missed'));
-      box.insertBefore(g, ws);
-    }
+    for (const w of r.words) (groups[w.length] = groups[w.length] || []).push(w);
+    Object.keys(groups).map(Number).sort((a, b) => b - a).forEach(n =>
+      add(`${n} ${plural(n, 'lettersF')} · +${CONFIG.POINTS[n]}`, groups[n].sort()));
+    if (r.missed && r.missed.length) add(t('missed'), r.missed, 'missed');
+    $('res-details').open = false;
+    // countdown to the next daily
+    const ni = $('next-in'); clearInterval(this._nextT);
+    if (r.mode === 'daily') {
+      const upd = () => {
+        const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        const m = Math.max(1, Math.ceil((next - now) / 60000));
+        ni.textContent = t('next_in', { t: `${(m / 60) | 0} ${t('h')} ${m % 60} ${t('m')}` });
+      };
+      upd(); this._nextT = setInterval(upd, 30000); ni.hidden = false;
+    } else ni.hidden = true;
+    this.modal('results', true);
+    const canvas = await Card.draw(r);
+    if (this.result !== r) return;
+    canvas.toBlob(b => { if (this.result !== r) return; this.cardBlob = b; img.src = URL.createObjectURL(b); }, 'image/png');
   },
-  // everyday words that were on the board but not found
-  renderMissed(box) {
-    const missed = (Board.common || []).filter(w => !Game.wordSet.has(w))
-      .sort((a, b) => b.length - a.length || a.localeCompare(b)).slice(0, 12);
-    if (!missed.length) return;
-    const g = document.createElement('li'); g.className = 'group missed'; g.textContent = t('missed');
-    const ws = document.createElement('div'); ws.className = 'words missed-words';
-    ws.textContent = missed.join('  ·  ');
-    box.appendChild(g); box.appendChild(ws);
+  async share() {
+    const r = this.result; if (!r) return;
+    const text = Card.text(r);
+    const file = this.cardBlob ? new File([this.cardBlob], `wordshaker-${r.date}.png`, { type: 'image/png' }) : null;
+    try {
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
+      if (navigator.share && !file) { await navigator.share({ text }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    let copied = false;
+    try { await navigator.clipboard.writeText(text); copied = true; } catch (e) { /* ignore */ }
+    if (file) {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      this.snack(t('shared_dl'));
+    } else if (copied) this.snack(t('shared_copy'));
   }
 };
 
 /* ---------------- INPUT ---------------- */
 const Input = {
-  down: false, dragged: false, startTile: -1, startWasLast: false, lastHover: -1,
+  down: false, dragged: false, startWasLast: false, lastHover: -1,
   init() {
     const wrap = $('grid-wrap');
     wrap.addEventListener('pointerdown', e => this.onDown(e));
@@ -675,7 +816,6 @@ const Input = {
     wrap.addEventListener('pointercancel', () => { this.down = false; });
     wrap.addEventListener('contextmenu', e => e.preventDefault());
     wrap.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
-    document.addEventListener('selectstart', e => { if (UI.cur === 'game') e.preventDefault(); });
     document.addEventListener('keydown', e => this.onKey(e));
   },
   tileAt(x, y) {
@@ -702,7 +842,7 @@ const Input = {
     if (i < 0) return;
     e.preventDefault();
     try { $('grid-wrap').setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-    this.down = true; this.dragged = false; this.startTile = i; this.lastHover = i;
+    this.down = true; this.dragged = false; this.lastHover = i;
     const s = Game.sel, last = s[s.length - 1];
     this.startWasLast = (last === i);
     if (s.includes(i)) {
@@ -722,18 +862,17 @@ const Input = {
     }
     if (this.add(i)) this.dragged = true;
   },
-  onUp(e) {
+  onUp() {
     if (!this.down) return;
     this.down = false;
     if (!this.canPlay()) return;
     if (this.dragged) { Round.submit(); return; }
-    // tap: tapping the last selected tile again submits
-    if (this.startWasLast && Game.sel.length >= 2) Round.submit();
+    if (this.startWasLast && Game.sel.length >= 2) Round.submit();   // tap the last tile again = submit
   },
   onKey(e) {
     if (e.key === 'Escape') {
+      if (UI.panelOpen()) { closePanel(); e.preventDefault(); return; }
       if (UI.cur === 'game' && Game.running) { if (Game.paused) Round.resume(); else Round.pause(); e.preventDefault(); }
-      else if (UI.anyDialogOpen() && !['pause', 'results', 'loading'].some(n => !UI.screens[n].hidden)) { closeDialogs(); }
       return;
     }
     if (UI.cur !== 'game' || !this.canPlay()) return;
@@ -744,18 +883,23 @@ const Input = {
 
 /* ---------------- ROUND FLOW ---------------- */
 const Round = {
-  async start(lang) {
-    UI_LANG = lang; UI.applyLang();
-    Game.reset(lang);
+  async start(lang, mode) {
+    UI_LANG = lang;
+    UI.closeModals();
+    Game.reset(lang, mode);
+    UI.applyLang();
     UI.show('game');
     UI.buildGrid();
     $('found-list').innerHTML = '';
-    UI.updateHud(); UI.refreshSel();
+    UI.refreshSel();
     $('hud-time').textContent = UI.fmtTime(Game.remaining); $('hud-time').classList.remove('warn');
-    UI.status(t('generating'));
-    Board.generate(lang);
+    $('btn-restart').hidden = mode === 'daily';
+    $('btn-pause-menu').textContent = mode === 'daily' ? t('finish') : t('to_menu');
+    UI.toast(t('generating'));
+    await new Promise(r => setTimeout(r, 30));   // let the screen paint before the (possibly heavy) generation
+    Board.generate(lang, mode === 'daily' ? `wordshaker:${Game.date}:${lang}` : null);
     await UI.animateBoard();
-    UI.status(t('st_play'));
+    UI.toast(t('st_play'));
     Game.running = true; Game.paused = false;
     Game.endAt = performance.now() + Game.remaining;
     this.startTimer();
@@ -782,73 +926,86 @@ const Round = {
     const v = Game.validate(w);
     if (v.ok) {
       const pts = Game.accept(w);
-      UI.flash('ok'); UI.updateHud(); UI.addFoundWord(w, pts); UI.status(t('msg_ok', { w: w.toUpperCase(), n: pts }), 'good');
-      Sound.valid(w.length);
+      UI.flash('ok'); UI.updateHud(); UI.addFoundWord(w, pts); Sound.valid(w.length);
+      setTimeout(() => UI.toast(t('msg_ok', { n: pts }), 'good'), 130);
     } else {
-      UI.flash('bad'); UI.status(t(v.msg, { w: w.toUpperCase() }), 'bad'); Sound.invalid();
+      UI.flash('bad'); Sound.invalid();
+      setTimeout(() => UI.toast(t(v.msg), 'bad'), 210);
     }
     setTimeout(() => { Game.sel = []; UI.refreshSel(); }, v.ok ? 120 : 200);
   },
   pause() {
     if (!Game.running || Game.paused) return;
     Game.paused = true; Game.remaining = Game.endAt - performance.now();
-    UI.dialog('pause', true);
+    if (!UI.panelOpen()) UI.modal('pause', true);
   },
   resume() {
     if (!Game.running || !Game.paused) return;
     Game.paused = false; Game.endAt = performance.now() + Game.remaining;
-    UI.dialog('pause', false);
+    UI.modal('pause', false);
     this.tick();
   },
   end() {
     clearInterval(Game.timer); Game.running = false; Game.paused = false;
+    UI.closeModals();
     Game.sel = []; UI.refreshSel();
     $('hud-time').textContent = '0:00';
     Sound.end();
-    const st = STORAGE.data.stats[Game.lang];
+    const lang = Game.lang, st = STORAGE.data.stats[lang], lw = Game.longest();
     st.games += 1; st.words += Game.words.length;
-    const lw = Game.longest();
     if (lw.length > (st.longest || '').length) st.longest = lw;
     const newBest = Game.score > st.best;
     if (newBest) st.best = Game.score;
+    const missed = (Board.common || []).filter(w => !Game.wordSet.has(w))
+      .sort((a, b) => b.length - a.length || a.localeCompare(b)).slice(0, 12);
+    const r = { mode: Game.mode, date: Game.date, lang, score: Game.score, words: Game.words.slice(), longest: lw,
+      path: lw ? Game.paths[lw] : [], letters: Board.letters.slice(), missed, newBest, streak: 0 };
+    if (Game.mode === 'daily') {
+      const d = STORAGE.data.daily[lang];
+      const cont = d.last && d.last.date === prevDayKey(Game.date);
+      d.streak = cont ? d.streak + 1 : 1;
+      d.bestStreak = Math.max(d.bestStreak, d.streak);
+      d.played += 1;
+      r.streak = d.streak;
+      d.last = r;
+    }
     STORAGE.persist();
-    UI.renderResults(newBest);
-    UI.dialog('results', true);
-    UI.cur = 'results';
-    $('task-cur').textContent = t('times_up');
+    UI.showResults(r);
   },
-  stop() {
-    clearInterval(Game.timer); Game.running = false; Game.paused = false;
-  }
+  stop() { clearInterval(Game.timer); Game.running = false; Game.paused = false; }
 };
 
 /* ---------------- NAVIGATION / INIT ---------------- */
-function closeDialogs() {
-  for (const n of ['how', 'stats', 'about', 'pause', 'results', 'loading']) UI.screens[n].hidden = true;
-  $('overlay').hidden = true;
-}
 function toMenu() {
-  Round.stop(); closeDialogs();
-  UI.show('menu'); UI.applyLang();
+  Round.stop(); UI.closeModals();
+  UI.show('menu'); UI.applyLang(); UI.renderHero();
+}
+function closePanel() {
+  UI.panel(false);
+  if (UI.cur === 'game' && Game.running && Game.paused) UI.modal('pause', true);
 }
 async function ensureDict(lang) {
   if (DICT.words[lang]) return true;
-  UI.dialog('loading', true);
-  try {
-    await DICT.load(lang);
-    UI.dialog('loading', false);
-    return true;
-  } catch (e) {
-    UI.dialog('loading', false);
-    $('menu-status').textContent = t('st_error');
-    return false;
-  }
+  UI.modal('loading', true);
+  try { await DICT.load(lang); return true; }
+  catch (e) { UI.snack(t('load_error')); return false; }
+  finally { UI.modal('loading', false); }
 }
-async function play() {
+async function play(mode) {
   Sound.unlock();
   const lang = STORAGE.data.lang;
+  if (mode === 'daily') {
+    const last = STORAGE.data.daily[lang].last;
+    if (last && last.date === dayKey()) { UI.showResults(last); return; }
+  }
   if (!(await ensureDict(lang))) return;
-  Round.start(lang);
+  Round.start(lang, mode);
+}
+function setLang(lang) {
+  if (lang === UI_LANG) return;
+  STORAGE.data.lang = lang; STORAGE.persist();
+  UI_LANG = lang; UI.applyLang(); UI.renderHero(); Sound.click();
+  DICT.load(lang).catch(() => {});
 }
 
 function init() {
@@ -857,59 +1014,38 @@ function init() {
   Input.init();
   UI_LANG = STORAGE.data.lang;
   UI.setSound(STORAGE.data.sound);
-  document.querySelector(`input[name=lang][value=${UI_LANG}]`).checked = true;
   UI.applyLang();
+  UI.renderHero();
   UI.show('menu');
 
-  // language selector
-  document.querySelectorAll('input[name=lang]').forEach(r => r.addEventListener('change', e => {
-    STORAGE.data.lang = e.target.value; STORAGE.persist();
-    UI_LANG = e.target.value; UI.applyLang(); Sound.click();
-    DICT.load(UI_LANG).then(arr => { if (UI.cur === 'menu') $('menu-status').textContent = t('st_loaded', { n: arr.length }); }).catch(() => {});
-  }));
+  document.querySelectorAll('#lang-seg button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
   $('chk-sound').addEventListener('change', e => { Sound.unlock(); UI.setSound(e.target.checked); Sound.click(); });
-  $('btn-sound').addEventListener('click', () => { Sound.unlock(); UI.setSound(!Sound.on); Sound.click(); });
-  $('btn-play').addEventListener('click', play);
-  $('btn-how').addEventListener('click', () => { Sound.click(); UI.dialog('how', true); });
-  $('btn-stats').addEventListener('click', () => { Sound.click(); UI.renderStats(); UI.dialog('stats', true); });
-  $('btn-about').addEventListener('click', () => { Sound.click(); UI.dialog('about', true); });
-  $('btn-about2').addEventListener('click', () => { if (Game.running && !Game.paused) Round.pause(); UI.screens.pause.hidden = true; UI.dialog('about', true); });
-  document.querySelectorAll('.close-dialog').forEach(b => b.addEventListener('click', () => {
-    Sound.click(); closeDialogs();
-    if (UI.cur === 'game' && Game.running && Game.paused) UI.dialog('pause', true);
-  }));
-  document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === tab));
-    $('tab-rules').hidden = tab.dataset.tab !== 'rules'; $('tab-score').hidden = tab.dataset.tab !== 'score';
-  }));
+  $('btn-daily').addEventListener('click', () => play('daily'));
+  $('btn-play').addEventListener('click', () => play('free'));
+  $('btn-menu').addEventListener('click', () => { Sound.click(); if (UI.cur === 'game' && Game.running) { Round.pause(); UI.modal('pause', false); } UI.panel(true); });
+  $('btn-panel-close').addEventListener('click', closePanel);
+  $('scrim').addEventListener('click', closePanel);
   $('btn-clear').addEventListener('click', () => { Game.sel = []; UI.refreshSel(); Sound.click(); });
   $('btn-submit').addEventListener('click', () => Round.submit());
   $('btn-pause').addEventListener('click', () => { Sound.click(); Round.pause(); });
   $('btn-resume').addEventListener('click', () => { Sound.click(); Round.resume(); });
-  $('btn-restart').addEventListener('click', () => { Sound.click(); Round.stop(); closeDialogs(); Round.start(Game.lang); });
-  $('btn-pause-menu').addEventListener('click', toMenu);
-  $('btn-game-close').addEventListener('click', () => { if (Game.running) Round.pause(); else toMenu(); });
-  $('btn-again').addEventListener('click', () => { Sound.click(); closeDialogs(); Round.start(Game.lang); });
+  $('btn-restart').addEventListener('click', () => { Sound.click(); Round.stop(); Round.start(Game.lang, 'free'); });
+  $('btn-pause-menu').addEventListener('click', () => { if (Game.mode === 'daily' && Game.running) Round.end(); else toMenu(); });
+  $('btn-share').addEventListener('click', () => UI.share());
+  $('btn-again').addEventListener('click', () => { Sound.click(); play('free'); });
   $('btn-res-menu').addEventListener('click', toMenu);
-  $('btn-start').addEventListener('click', () => { Sound.click(); if (UI.cur === 'game' && Game.running) Round.pause(); else if (UI.cur !== 'game') UI.dialog('about', true); });
+  $('dlg-results').addEventListener('click', e => { if (e.target.id === 'dlg-results') toMenu(); });
 
   document.addEventListener('visibilitychange', () => { if (document.hidden) Round.pause(); });
   window.addEventListener('blur', () => Round.pause());
   window.addEventListener('resize', () => { if (UI.cur === 'game') UI.drawPath(); });
   document.addEventListener('pointerdown', () => Sound.unlock(), { once: true, capture: true });
 
-  // clock in the taskbar
-  const clock = () => { const d = new Date(); $('clock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
-  clock(); setInterval(clock, 15000);
-
-  // preload current dictionary
-  $('menu-status').textContent = t('st_loading');
-  DICT.load(UI_LANG).then(arr => { if (UI.cur === 'menu') $('menu-status').textContent = t('st_loaded', { n: arr.length }); })
-    .catch(() => { $('menu-status').textContent = t('st_error'); });
-
-  // PWA
+  // refresh the daily button after midnight
+  setInterval(() => { if (UI.cur === 'menu') UI.renderDailyBtn(); }, 60000);
+  DICT.load(UI_LANG).catch(() => {});
 }
 document.addEventListener('DOMContentLoaded', init);
 
 // exposed for tests
-window.WS = { CONFIG, DICT, Board, Game, Round, UI, Input, LETTERS, COMMON };
+window.WS = { CONFIG, DICT, Board, Game, Round, UI, Input, LETTERS, COMMON, Card, RNG, STORAGE };
