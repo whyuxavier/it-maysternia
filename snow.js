@@ -25,7 +25,7 @@ export function mount(el, opt = {}) {
     const s = [2, 3, 3, 4, 4, 5, 6][Math.floor(Math.random() * 7)];
     return {
       x: Math.random() * W, y: y ?? Math.random() * H,
-      s, v: 18 + s * 9 + Math.random() * 30,            // більші — швидші
+      s, v: 18 + s * 9 + Math.random() * 25,            // більші — швидші
       ph: Math.random() * 6.28, sw: 6 + Math.random() * 14,
       c: colors[Math.floor(Math.random() * colors.length)],
       a: alpha * (0.55 + Math.random() * 0.45)
