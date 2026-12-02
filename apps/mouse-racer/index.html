@@ -187,6 +187,10 @@ h2{font-size:clamp(28px,6vw,44px);font-weight:700;line-height:1;margin-bottom:22
 /* ---------- car ---------- */
 .garage{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start}
 .gstars{display:flex;align-items:center;gap:8px;font-size:20px;margin:-6px 0 14px}
+.gpv .buy{margin-top:4px;display:inline-flex;align-items:center;gap:8px}
+.gpv .buy img{width:18px;height:18px}
+.gpv .buy:disabled{opacity:.5;cursor:not-allowed}
+.gpv .buy[hidden]{display:none}
 .gstars img{width:22px;height:22px}
 .gpv{display:flex;flex-direction:column;align-items:center;gap:10px}
 .gpv canvas{width:200px;height:200px;border:4px solid var(--k);box-shadow:4px 4px 0 var(--k);background:#3b3f4a}
@@ -197,10 +201,11 @@ h2{font-size:clamp(28px,6vw,44px);font-weight:700;line-height:1;margin-bottom:22
 .car{background:#fff;border:4px solid var(--k);box-shadow:4px 4px 0 var(--k);padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;font-weight:700;min-height:124px;justify-content:space-between}
 .car img{image-rendering:pixelated;display:block}
 .car.on{background:var(--y)}
-.car:disabled{background:#e9ecef;cursor:not-allowed;color:#6b7280}
-.car:disabled img{filter:grayscale(1);opacity:.45}
+.car.locked{background:#e9ecef;color:#6b7280}
+.car.locked img{filter:grayscale(1);opacity:.45}
 .car .lk{display:inline-flex;align-items:center;gap:4px;font-size:13px}
 .car .lk img{width:14px;height:14px}
+.car.on{outline:none}
 .pal.off{opacity:.35;pointer-events:none}
 .sw:disabled{cursor:not-allowed}
 .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:12px;max-width:460px;margin-bottom:20px}
@@ -325,7 +330,6 @@ h2{font-size:clamp(28px,6vw,44px);font-weight:700;line-height:1;margin-bottom:22
   <div class="wrap hero">
     <div class="hero-l">
       <h1 class="logo"><span>MOUSE</span><span>RACER</span></h1>
-      <p class="lead" data-t="lead"></p>
       <nav class="menu">
         <button class="btn y big" data-go="modes"><img class="pi" data-pix="play" alt=""><span data-t="play"></span></button>
         <button class="btn" data-go="car"><img class="pi" data-pix="car" alt=""><span data-t="car"></span></button>
@@ -397,13 +401,10 @@ h2{font-size:clamp(28px,6vw,44px);font-weight:700;line-height:1;margin-bottom:22
     <h2 data-t="car"></h2>
     <p class="gstars" id="garStars"></p>
     <div class="garage">
-      <div class="gpv"><canvas id="pv" width="200" height="200"></canvas><b id="pvName"></b></div>
+      <div class="gpv"><canvas id="pv" width="200" height="200"></canvas><b id="pvName"></b><button class="btn y buy" id="buyBtn" hidden></button></div>
       <div>
-        <h3 class="sub" data-t="gCar"></h3>
         <div class="cars" id="cars"></div>
-        <h3 class="sub" data-t="gColor"></h3>
         <div class="pal" id="pal"></div>
-        <p class="hint" id="colHint"></p>
       </div>
     </div>
   </div>
@@ -474,7 +475,7 @@ h2{font-size:clamp(28px,6vw,44px);font-weight:700;line-height:1;margin-bottom:22
       <rect x="0" y="0" width="150" height="200" fill="#5c5f6e"/>
       <path d="M50 0v200M100 0v200" stroke="#fff" stroke-width="4" stroke-dasharray="16 14"/>
       <rect x="0" y="0" width="6" height="200" fill="#ffd60a"/><rect x="144" y="0" width="6" height="200" fill="#ffd60a"/>
-      <g id="tutCar" style="transform:translateX(50px)"><rect x="10" y="118" width="30" height="50" rx="6" fill="var(--car)" stroke="#16161d" stroke-width="4"/><rect x="15" y="128" width="20" height="11" fill="#bfe9ff" stroke="#16161d" stroke-width="3"/></g>
+      <g id="tutCar" style="transform:translateX(50px)"><image id="tutCarImg" x="0" y="0" width="0" height="0" preserveAspectRatio="none" style="image-rendering:pixelated"/></g>
       <g id="tutMouse" transform="translate(175 18)">
         <path d="M55 0C25 0 8 22 8 55v55c0 33 20 54 47 54s47-21 47-54V55C102 22 85 0 55 0z" fill="#fff" stroke="#16161d" stroke-width="5"/>
         <path id="tutBL" d="M53 3C27 5 11 25 11 55v14h42z" fill="#fff"/>
@@ -500,7 +501,6 @@ h2{font-size:clamp(28px,6vw,44px);font-weight:700;line-height:1;margin-bottom:22
     <div class="rec" id="oRec" data-t="newRec" hidden></div>
     <div class="res">
       <div class="tile c2"><small data-t="score"></small><b id="oScore">0</b></div>
-      <div class="tile"><small data-t="gotStars"></small><b id="oStars">+0</b></div>
       <div class="tile"><small data-t="coins"></small><b id="oCoins">0</b></div>
       <div class="tile c1"><small data-t="level"></small><b id="oLvl">1</b></div>
     </div>
@@ -522,7 +522,6 @@ const CONFIG={
   laneMax:112,           // макс. ширина смуги (ігрові одиниці)
   playerY:.72,           // позиція машини по вертикалі (частка екрана)
   scorePerUnit:.02, coinScore:5,
-  starScore:250,         // очок за одну зірочку (досвід для гаража)
   invuln:1.6, slowTo:.5,
   nitro:{unlockLevel:3,dur:3.5,mul:1.6,charge:1/18,pickup:.4},
   extraLevelStep:1200,   // очок на кожен рівень після останнього в таблиці
@@ -553,11 +552,14 @@ const rand=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0], cl
    2. STORAGE
    ===================================================================== */
 const KEY='mouse-racer-v1';
-const DEF=()=>({color:'#ff3b3b',car:'sedan',stars:0,sound:true,lang:'uk',best:{endless:0,survival:0,hardcore:0},
+const DEF=()=>({color:'#ff3b3b',car:'sedan',owned:['sedan'],coins:0,sound:true,lang:'uk',best:{endless:0,survival:0,hardcore:0},
   stats:{games:0,byMode:{endless:0,survival:0,hardcore:0},coins:0,left:0,right:0,nitro:0,maxLevel:1,hits:0,dist:0,time:0},ach:{}});
 function load(){const d=DEF();try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){
   if(typeof s.color==='string'&&/^#[0-9a-f]{6}$/i.test(s.color))d.color=s.color;
-  if(typeof s.sound==='boolean')d.sound=s.sound;if(s.lang==='uk'||s.lang==='en')d.lang=s.lang;if(typeof s.car==='string')d.car=s.car.slice(0,20);if(typeof s.stars==='number'&&s.stars>=0)d.stars=Math.floor(s.stars);
+  if(typeof s.sound==='boolean')d.sound=s.sound;if(s.lang==='uk'||s.lang==='en')d.lang=s.lang;if(typeof s.car==='string')d.car=s.car.slice(0,20);
+  d.owned=Array.isArray(s.owned)?['sedan',...s.owned.filter(x=>typeof x==='string'&&x.length<20)]:['sedan'];
+  d.owned=[...new Set(d.owned)];
+  d.coins=typeof s.coins==='number'&&s.coins>=0?Math.floor(s.coins):Math.max(0,Math.floor(d.stats.coins||0));
   Object.assign(d.best,s.best||{});const bm=d.stats.byMode;Object.assign(d.stats,s.stats||{});d.stats.byMode=Object.assign(bm,(s.stats||{}).byMode||{});
   d.ach=s.ach||{};}}catch(e){}return d;}
 let save=load();
@@ -568,12 +570,11 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){
    ===================================================================== */
 const T={
 uk:{tutT:'Як керувати',tutL:'Натисни ЛІВУ кнопку миші',tutR:'Тепер — ПРАВУ кнопку',tutLt:'Торкнись ЛІВОЇ половини екрана',tutRt:'Тепер — ПРАВОЇ половини',tutDone:'Машина їде сама — ти лише перемикаєш смуги. Обидві кнопки разом — НІТРО (з 3 рівня).',tutGo:'Поїхали!',tutSkip:'Я вже вмію',
-lead:'Аркадні перегони, де комп’ютерна миша — це твоє кермо. Перестроюйся, збирай монети, тисни нітро!',
- play:'Грати',car:'Гараж',gCar:'Машина',gColor:'Колір',gotStars:'Зірочок',fixedCol:'У цієї машини свій колір.',ach:'Досягнення',stats:'Статистика',set:'Налаштування',back:'← Назад',
+ play:'Грати',car:'Гараж',buy:'Купити',need:'Замало монет',ach:'Досягнення',stats:'Статистика',set:'Налаштування',back:'Назад',
  modeT:'Обери режим',m_endless:'Безкінечний',d_endless:'Їдь без кінця. Зіткнення лише гальмують.',
  m_survival:'Виживання',d_survival:'Сердець: {s}. Удар — мінус серце, але серця можна підбирати.',
  m_hardcore:'Хардкор',d_hardcore:'Сердець: {h}, без відновлення. Швидше й тісніше.',
- best:'Рекорд',lvl:'Рів',custom:'Свій колір',carHint:'Колір — лише вигляд. Великі машини займають більше місця на дорозі.',
+ best:'Рекорд',lvl:'Рів',custom:'Свій колір',
  achProg:'ДОСЯГНЕННЯ: {a} / {b}',achUnl:'ДОСЯГНЕННЯ!',
  c_start:'Перші кроки',c_skill:'Майстерність',c_speed:'Швидкість',c_rec:'Рекорди',c_secret:'Секретні',
  st_games:'Ігор зіграно',st_coins:'Монет зібрано',st_left:'Ліворуч',st_right:'Праворуч',st_nitro:'Нітро увімкнено',st_lvl:'Найвищий рівень',st_hits:'Зіткнень',st_dist:'Проїхано, км',st_time:'Час у грі',
@@ -583,12 +584,11 @@ lead:'Аркадні перегони, де комп’ютерна миша —
  nLock:'РІВ {n}',nReady:'ОБИДВІ!',bLvl:'РІВЕНЬ {n}',bLane:'+1 СМУГА',bNitro:'НІТРО: ОБИДВІ КНОПКИ РАЗОМ',bMax:'МАКСИМАЛЬНА ШВИДКІСТЬ',
  info:'<p>Аркадні перегони на заміському шосе: улітку — зелені луки, узимку (20.11–01.03) — сніг. Машина їде сама — ти лише перестроюєшся.</p><h3>Правила</h3><ul><li>Оминай машини та збирай монети.</li><li>Що вищий рівень — то швидше; на 3 і 5 рівнях додається смуга.</li><li>Нітро відкривається на 3 рівні й вмикається, коли шкала повна.</li><li>Безкінечний — без програшу. Виживання — сердець: {s}. Хардкор — сердець: {h}, без відновлення.</li></ul><h3>Керування</h3><ul><li><b>Миша:</b> ліва кнопка — смуга ліворуч, права — праворуч, обидві разом — нітро.</li><li><b>Сенсор:</b> тап по лівій або правій половині екрана; обидві половини двома пальцями — нітро.</li><li>Клавіатура не потрібна.</li></ul>'},
 en:{tutT:'How to drive',tutL:'Press the LEFT mouse button',tutR:'Now the RIGHT button',tutLt:'Tap the LEFT half of the screen',tutRt:'Now the RIGHT half',tutDone:'The car drives itself — you only switch lanes. Both buttons together — NITRO (from level 3).',tutGo:'Go!',tutSkip:'I know how',
-lead:'An arcade racer where your mouse is the steering wheel. Switch lanes, grab coins, hit Nitro!',
- play:'Play',car:'Garage',gCar:'Car',gColor:'Color',gotStars:'Stars',fixedCol:'This car has its own color.',ach:'Achievements',stats:'Statistics',set:'Settings',back:'← Back',
+ play:'Play',car:'Garage',buy:'Buy',need:'Not enough coins',ach:'Achievements',stats:'Statistics',set:'Settings',back:'Back',
  modeT:'Choose a mode',m_endless:'Endless',d_endless:'Drive forever. Crashes only slow you down.',
  m_survival:'Survival',d_survival:'Hearts: {s}. A crash costs one, but hearts can be picked up.',
  m_hardcore:'Hardcore',d_hardcore:'Hearts: {h}, no recovery. Faster and tighter.',
- best:'Best',lvl:'Lvl',custom:'Custom color',carHint:'Color is cosmetic only. Big vehicles take up more road.',
+ best:'Best',lvl:'Lvl',custom:'Custom color',
  achProg:'ACHIEVEMENTS: {a} / {b}',achUnl:'ACHIEVEMENT!',
  c_start:'First steps',c_skill:'Driving skills',c_speed:'Speed',c_rec:'Records',c_secret:'Secret',
  st_games:'Games played',st_coins:'Coins collected',st_left:'Moves left',st_right:'Moves right',st_nitro:'Nitro activations',st_lvl:'Highest level',st_hits:'Collisions',st_dist:'Distance, km',st_time:'Time played',
@@ -747,25 +747,25 @@ const sprCache=new Map();
 function carSprite(type){const d=VT[type],c=pick(d.colors),key=type+c;let s=sprCache.get(key);
   if(!s){s=mk(d.w,d.h,g=>PAINT[d.paint](g,d.w,d.h,c,d));sprCache.set(key,s);}return s;}
 const PW=12,PH=22;
-// Гараж: машини, які можна обрати. stars — скільки зірочок (досвіду) треба, щоб відкрити.
+// Гараж: машини, які можна купити за монети, зібрані на дорозі. price — ціна в монетах.
 const GARAGE=[
- {id:'sedan',n:{uk:'Легковик',en:'Sedan'},w:12,h:21,paint:'car',hood:6,trunk:4,stars:0,paintable:true},
- {id:'mini',n:{uk:'Міні',en:'Mini'},w:11,h:17,paint:'car',hood:4,trunk:3,stars:3,paintable:true},
- {id:'sport',n:{uk:'Купе',en:'Coupe'},w:12,h:20,paint:'sport',hood:7,trunk:3,stars:6,paintable:true},
- {id:'taxi',n:{uk:'Таксі',en:'Taxi'},w:12,h:21,paint:'taxi',hood:5,trunk:4,stars:10,fixed:'#ffc800'},
- {id:'minivan',n:{uk:'Мінівен',en:'Minivan'},w:12,h:23,paint:'minivan',hood:4,trunk:2,stars:15,paintable:true},
- {id:'van',n:{uk:'Фургон',en:'Van'},w:13,h:26,paint:'van',stars:21,paintable:true},
- {id:'truck',n:{uk:'Вантажівка',en:'Truck'},w:14,h:38,paint:'truck',stars:26,paintable:true},
- {id:'bus',n:{uk:'Автобус',en:'Bus'},w:14,h:42,paint:'bus',stars:32,paintable:true},
- {id:'moto',n:{uk:'Мотоцикл',en:'Motorbike'},w:7,h:18,paint:'moto',stars:38,paintable:true},
- {id:'supercar',n:{uk:'Спорткар',en:'Supercar'},w:13,h:22,paint:'supercar',stars:44,paintable:true},
- {id:'f1',n:{uk:'Болід',en:'F1 racer'},w:15,h:28,paint:'f1',stars:50,paintable:true},
- {id:'police',n:{uk:'Поліція',en:'Police'},w:12,h:21,paint:'police',stars:56},
- {id:'ambulance',n:{uk:'Швидка',en:'Ambulance'},w:13,h:27,paint:'ambulance',stars:62},
- {id:'fire',n:{uk:'Пожежна',en:'Fire truck'},w:14,h:36,paint:'fire',stars:68},
- {id:'tank',n:{uk:'Танк',en:'Tank'},w:14,h:26,paint:'tank',stars:76,paintable:true},
+ {id:'sedan',n:{uk:'Легковик',en:'Sedan'},w:12,h:21,paint:'car',hood:6,trunk:4,price:0,paintable:true},
+ {id:'mini',n:{uk:'Міні',en:'Mini'},w:11,h:17,paint:'car',hood:4,trunk:3,price:100,paintable:true},
+ {id:'sport',n:{uk:'Купе',en:'Coupe'},w:12,h:20,paint:'sport',hood:7,trunk:3,price:200,paintable:true},
+ {id:'taxi',n:{uk:'Таксі',en:'Taxi'},w:12,h:21,paint:'taxi',hood:5,trunk:4,price:250,fixed:'#ffc800'},
+ {id:'minivan',n:{uk:'Мінівен',en:'Minivan'},w:12,h:23,paint:'minivan',hood:4,trunk:2,price:300,paintable:true},
+ {id:'van',n:{uk:'Фургон',en:'Van'},w:13,h:26,paint:'van',price:400,paintable:true},
+ {id:'truck',n:{uk:'Вантажівка',en:'Truck'},w:14,h:38,paint:'truck',price:500,paintable:true},
+ {id:'bus',n:{uk:'Автобус',en:'Bus'},w:14,h:42,paint:'bus',price:600,paintable:true},
+ {id:'moto',n:{uk:'Мотоцикл',en:'Motorbike'},w:7,h:18,paint:'moto',price:700,paintable:true},
+ {id:'supercar',n:{uk:'Спорткар',en:'Supercar'},w:13,h:22,paint:'supercar',price:800,paintable:true},
+ {id:'f1',n:{uk:'Болід',en:'F1 racer'},w:15,h:28,paint:'f1',price:1000,paintable:true},
+ {id:'police',n:{uk:'Поліція',en:'Police'},w:12,h:21,paint:'police',price:1200},
+ {id:'ambulance',n:{uk:'Швидка',en:'Ambulance'},w:13,h:27,paint:'ambulance',price:1300},
+ {id:'fire',n:{uk:'Пожежна',en:'Fire truck'},w:14,h:36,paint:'fire',price:1400},
+ {id:'tank',n:{uk:'Танк',en:'Tank'},w:14,h:26,paint:'tank',price:2000,paintable:true},
 ];
-const gDef=id=>{const d=GARAGE.find(x=>x.id===id)||GARAGE[0];return (save.stars||0)>=d.stars?d:GARAGE[0];};
+const gDef=id=>{const d=GARAGE.find(x=>x.id===id);return d&&save.owned.includes(d.id)?d:GARAGE[0];};
 const carColor=d=>d.paintable?save.color:(d.fixed||'#ffffff');
 function vehSprite(d,c){return mk(d.w,d.h,g=>PAINT[d.paint](g,d.w,d.h,c,d));}
 let pdef,playerSpr;
@@ -1003,7 +1003,7 @@ const Game={
     burst(px,PY-PH*k/2,16,['#ffd60a','#ff8c2b','#fff','#ff3b3b'],420);Sound.hit();
     if(r.M.hearts){r.hearts--;if(r.hearts<=0){r.dead=true;r.deadT=1;burst(px,PY,40,['#ffd60a','#ff8c2b','#fff','#ff3b3b','#16161d'],620);Sound.over();}}},
   collect(it){const r=run,x=laneX(it.lane);
-    if(it.kind==='coin'){r.coins++;save.stats.coins++;Sound.coin();burst(x,it.y,6,['#ffd60a','#fff3a0'],220);}
+    if(it.kind==='coin'){r.coins++;save.stats.coins++;save.coins++;Sound.coin();burst(x,it.y,6,['#ffd60a','#fff3a0'],220);}
     else if(it.kind==='nitro'){if(r.nitroT>0)r.nitroT=Math.min(CONFIG.nitro.dur,r.nitroT+CONFIG.nitro.dur*CONFIG.nitro.pickup);else r.energy=Math.min(1,r.energy+CONFIG.nitro.pickup);Sound.pickup();burst(x,it.y,10,['#22d3ee','#fff'],260);}
     else{r.hearts=Math.min(r.M.hearts,r.hearts+1);Sound.pickup();burst(x,it.y,10,['#ff3b3b','#ff5c8a','#fff'],260);}},
   levelUp(){const r=run,oldL=geo.lanes;r.level++;r.cfg=lvlCfg(r.level);geo.lanes=r.cfg.lanes;
@@ -1161,7 +1161,10 @@ function tutDone(){try{return localStorage.getItem('mr-tut')==='1'}catch(e){retu
 function tutOrRun(mode){if(tutDone())return startRun(mode);Tut.mode=mode;Tut.step=0;
   Tut.touch=matchMedia('(pointer:coarse)').matches&&!matchMedia('(pointer:fine)').matches;
   $('tutMouse').toggleAttribute('hidden',Tut.touch);$('tutPhone').toggleAttribute('hidden',!Tut.touch);
-  $('tutCar').style.transform='translateX(50px)';$('tutGo').hidden=true;tutShow();$('m-tut').hidden=false;}
+  tutCarSprite();$('tutCar').style.transform='translateX(50px)';$('tutGo').hidden=true;tutShow();$('m-tut').hidden=false;}
+// Учнівська машинка в навчанні — та сама, що в гаражі.
+function tutCarSprite(){const d=gDef(save.car),c=carColor(d),sc=Math.min(3,Math.floor(150/d.h)),img=$('tutCarImg');
+  img.setAttribute('href',vehSprite(d,c).toDataURL());img.setAttribute('x',25-d.w*sc/2);img.setAttribute('y',143-d.h*sc/2);img.setAttribute('width',d.w*sc);img.setAttribute('height',d.h*sc);}
 function tutShow(){const L=Tut.touch?'tutTL':'tutBL',R=Tut.touch?'tutTR':'tutBR';
   $(L).classList.toggle('on',Tut.step===0);$(R).classList.toggle('on',Tut.step===1);
   $('tutMsg').textContent=t(Tut.step===0?(Tut.touch?'tutLt':'tutL'):Tut.step===1?(Tut.touch?'tutRt':'tutR'):'tutDone');
@@ -1185,7 +1188,6 @@ function endRun(reason){
   const r=run;if(!r||r.ended)return;r.ended=true;stopLoop();
   const st=save.stats;st.games++;st.byMode[r.mode]=(st.byMode[r.mode]||0)+1;st.dist+=r.dist;st.time+=r.time;st.maxLevel=Math.max(st.maxLevel,r.level);
   const prev=save.best[r.mode]||0;if(r.score>prev){save.best[r.mode]=r.score;r.isBest=true;r.newRecord=prev>0;}
-  r.stars=Math.max(1,Math.floor(r.score/CONFIG.starScore));save.stars=(save.stars||0)+r.stars;
   Ach.check(true);persist();
   if(reason==='over'){state='over';render();hud();showOver();}
 }
@@ -1193,7 +1195,7 @@ function pause(){if(state!=='play')return;state='pause';stopLoop();Input.reset()
 function resume(){if(state!=='pause')return;$('m-pause').hidden=true;state='play';Input.reset();startLoop();}
 function toMenu(){stopLoop();if(run&&!run.ended)endRun('quit');run=null;state='menu';closeModals();show('menu');}
 function showOver(){
-  const r=run;$('oStars').textContent='+'+(r.stars||0);$('oScore').textContent=r.score;$('oCoins').textContent=r.coins;$('oLvl').textContent=r.level;$('oRec').hidden=!r.isBest;
+  const r=run;$('oScore').textContent=r.score;$('oCoins').textContent=r.coins;$('oLvl').textContent=r.level;$('oRec').hidden=!r.isBest;
   $('oAch').innerHTML=r.unlocked.map(id=>{const a=ACH.find(x=>x.id===id);return '<div><img class="pi" src="'+achURL[id]+'" alt="">'+L(a.n)+'</div>';}).join('');
   $('m-over').hidden=false;
 }
@@ -1255,26 +1257,31 @@ function toggleSound(){save.sound=!save.sound;persist();syncSound();Sound.unlock
 function renderModes(){document.querySelectorAll('.mode').forEach(b=>b.querySelector('small').textContent=t('best')+': '+(save.best[b.dataset.mode]||0));}
 const PALETTE=['#ff3b3b','#3a86ff','#38d16a','#ffd60a','#ff8c2b','#9b5de5','#ff5c8a','#16161d','#ffffff','#22d3ee','#0ca678','#8d5524','#adb5bd','#b5179e'];
 function setColor(c){save.color=c;persist();refreshPlayer();document.documentElement.style.setProperty('--car',c);renderCar();}
-function setCar(id){const d=GARAGE.find(x=>x.id===id);if(!d||(save.stars||0)<d.stars)return;save.car=id;persist();refreshPlayer();renderCar();}
+let viewId=null;
+function setCar(id){const d=GARAGE.find(x=>x.id===id);if(!d||!save.owned.includes(id))return;save.car=id;viewId=null;persist();refreshPlayer();renderCar();}
+function buyCar(id){const d=GARAGE.find(x=>x.id===id);if(!d||save.owned.includes(id)||save.coins<d.price)return;save.coins-=d.price;save.owned.push(id);persist();setCar(id);}
 const thumbs=new Map();
 function carURL(d,c,box){const k=d.id+'|'+c+'|'+box;if(!thumbs.has(k)){const sc=Math.max(1,Math.floor(box/Math.max(d.w,d.h)));thumbs.set(k,mk(d.w*sc,d.h*sc,g=>{g.imageSmoothingEnabled=false;g.drawImage(vehSprite(d,c),0,0,d.w*sc,d.h*sc);}).toDataURL());}return thumbs.get(k);}
 function renderCar(){
-  const def=gDef(save.car), col=carColor(def);
-  $('garStars').innerHTML='<img class="pi" src="'+IURL.star+'" alt=""><b>'+(save.stars||0)+'</b>';
+  const shown=GARAGE.find(x=>x.id===(viewId||save.car))||GARAGE[0];
+  const owned=save.owned.includes(shown.id), col=carColor(shown);
+  $('garStars').innerHTML='<img class="pi" src="'+IURL.coin+'" alt=""><b>'+save.coins+'</b>';
   const pal=$('pal');
   if(!pal.children.length)PALETTE.forEach(c=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.dataset.c=c;b.setAttribute('aria-label',c);b.onclick=()=>setColor(c);pal.appendChild(b);});
-  pal.classList.toggle('off',!def.paintable);
-  [...pal.children].forEach(b=>{b.disabled=!def.paintable;b.classList.toggle('on',def.paintable&&b.dataset.c===save.color.toLowerCase());});
-  $('colHint').textContent=t(def.paintable?'carHint':'fixedCol');
-  $('pvName').textContent=L(def.n);
-  $('cars').innerHTML=GARAGE.map(d=>{const open=(save.stars||0)>=d.stars;
-    return '<button type="button" class="car'+(d.id===def.id?' on':'')+'" data-car="'+d.id+'"'+(open?'':' disabled')+' aria-pressed="'+(d.id===def.id)+'"><img class="pi" src="'+carURL(d,carColor(d),88)+'" alt=""><span>'+L(d.n)+'</span>'+(open?'':'<span class="lk"><img class="pi" src="'+IURL.lock+'" alt="">'+d.stars+'</span>')+'</button>';}).join('');
+  pal.classList.toggle('off',!shown.paintable);
+  [...pal.children].forEach(b=>{b.disabled=!shown.paintable;b.classList.toggle('on',shown.paintable&&b.dataset.c===save.color.toLowerCase());});
+  $('pvName').textContent=L(shown.n);
+  const buy=$('buyBtn');
+  buy.hidden=owned;
+  if(!owned){const can=save.coins>=shown.price;buy.disabled=!can;buy.innerHTML=can?'<img class="pi" src="'+IURL.coin+'" alt="">'+shown.price+' · '+t('buy'):'<img class="pi" src="'+IURL.coin+'" alt="">'+shown.price+' · '+t('need');}
+  $('cars').innerHTML=GARAGE.map(d=>{const own=save.owned.includes(d.id);
+    return '<button type="button" class="car'+(d.id===shown.id?' on':'')+(own?'':' locked')+'" data-car="'+d.id+'" aria-pressed="'+(d.id===shown.id)+'"><img class="pi" src="'+carURL(d,carColor(d),88)+'" alt=""><span>'+L(d.n)+'</span>'+(own?'':'<span class="lk"><img class="pi" src="'+IURL.coin+'" alt="">'+d.price+'</span>')+'</button>';}).join('');
   const p=$('pv'),g=p.getContext('2d');g.imageSmoothingEnabled=false;
   g.fillStyle='#3b3f4a';g.fillRect(0,0,200,200);g.fillStyle='#f5f5f5';
   for(let y=4;y<200;y+=28){g.fillRect(8,y,3,14);g.fillRect(189,y,3,14);}
-  const sc=Math.max(1,Math.floor(170/Math.max(def.w,def.h))),x0=100-def.w*sc/2,y0=100-def.h*sc/2;
-  g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x0+sc,y0+sc,def.w*sc,def.h*sc);
-  g.drawImage(vehSprite(def,col),0,0,def.w,def.h,x0,y0,def.w*sc,def.h*sc);
+  const sc=Math.max(1,Math.floor(170/Math.max(shown.w,shown.h))),x0=100-shown.w*sc/2,y0=100-shown.h*sc/2;
+  g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x0+sc,y0+sc,shown.w*sc,shown.h*sc);
+  g.drawImage(vehSprite(shown,col),0,0,shown.w,shown.h,x0,y0,shown.w*sc,shown.h*sc);
 }
 function renderAch(){
   const n=Ach.count();$('achProg').textContent=t('achProg',{a:n,b:ACH.length});$('achBar').style.width=(n/ACH.length*100)+'%';
@@ -1307,7 +1314,9 @@ $('bSound').onclick=toggleSound;$('setSound').onclick=toggleSound;$('pSound').on
 $('setLang').onclick=()=>{save.lang=save.lang==='uk'?'en':'uk';persist();applyLang();renderSet();};
 $('setReset').onclick=()=>{if(!resetArm){resetArm=true;$('setReset').textContent=t('reset2');return;}
   const keep={sound:save.sound,lang:save.lang};save=Object.assign(DEF(),keep);persist();setColor(save.color);resetArm=false;$('setReset').textContent=t('resetOk');};
-$('cars').addEventListener('click',e=>{const b=e.target.closest('.car');if(b&&!b.disabled)setCar(b.dataset.car);});
+$('cars').addEventListener('click',e=>{const b=e.target.closest('.car');if(!b)return;const id=b.dataset.car;
+  if(save.owned.includes(id))setCar(id);else{viewId=id;renderCar();}});
+$('buyBtn').addEventListener('click',()=>buyCar(viewId||save.car));
 $('bPause').onclick=pause;
 $('pResume').onclick=resume;
 $('pRestart').onclick=()=>startRun(run.mode);
