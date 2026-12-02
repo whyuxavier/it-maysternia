@@ -488,6 +488,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .hsteps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;color:var(--ink)!important;font-size:16px!important;line-height:1.45}
 .hsteps b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--hc,var(--lilac));color:#2e2638;font:800 16px Rubik,sans-serif;box-shadow:0 2px 0 var(--shadow)}
 #fbDlg{max-width:480px}
+.ptabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap;padding-right:44px}
+.ptabs button{border:0;border-radius:14px;padding:9px 14px;font:800 15px Nunito,sans-serif;background:var(--bg2);color:var(--ink);cursor:pointer}
+.ptabs button[aria-selected="true"]{background:var(--ink);color:var(--card)}
+.ptabs button[hidden]{display:none}
 .fbf{display:grid;gap:6px;margin-top:8px}
 .fbf label,.fbf legend{font:800 14px Nunito,sans-serif;padding:0}
 .fbf select,.fbf textarea,.fbf input{padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Nunito,sans-serif;width:100%}
@@ -565,10 +569,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div class="wrap"><div class="mnav-sheet">
       <button type="button" class="mwho" id="whoBtn" style="--dot:var(--mint)"><span class="av" id="whoAv"></span><span class="nm" id="whoNm">Увійти</span></button><hr class="mhr">
       <div class="side mside" id="mside"></div><hr class="mhr">
-      <button type="button" id="mAbout" style="--dot:var(--lilac)"><span class="dot"></span>Про сайт</button>
       <a href="#updates" id="mUpd" style="--dot:var(--mint)"><span class="dot"></span>Оновлення<span class="newtag" id="newTag" hidden>нове</span></a>
-      <button type="button" id="mFb" style="--dot:var(--coral)" hidden><span class="dot"></span>Знайшли помилку?</button>
       <button type="button" id="mSet" style="--dot:var(--butter)"><span class="dot"></span>Налаштування</button>
+      <button type="button" id="mAbout" style="--dot:var(--lilac)"><span class="dot"></span>Про сайт</button>
     </div></div>
   </nav>
 </header>
@@ -709,28 +712,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <button class="pout" type="button" id="pOut" hidden>Вийти</button>
 </div></dialog>
 <dialog id="hlpDlg" aria-labelledby="hlpT"><div class="dlg tip" id="hlpBody"></div></dialog>
-<dialog id="fbDlg" aria-labelledby="fbT"><div class="dlg" id="fbBody">
-  <button class="x" type="button" data-x aria-label="Закрити">×</button>
-  <h2 id="fbT">Знайшли помилку?</h2>
-  <p>Напиши, що сталося або що можна покращити — це допоможе зробити Майстерню кращою.</p>
-  <form class="fbf" id="fbForm">
-    <label for="fbApp">Де саме?</label><select id="fbApp" required></select>
-    <fieldset><legend>Що це?</legend>
-      <label class="fbt"><input type="radio" name="fbType" value="Помилка" checked><span>Помилка</span></label>
-      <label class="fbt"><input type="radio" name="fbType" value="Ідея"><span>Ідея</span></label>
-      <label class="fbt"><input type="radio" name="fbType" value="Відгук"><span>Відгук</span></label>
-      <label class="fbt"><input type="radio" name="fbType" value="Інше"><span>Інше</span></label>
-    </fieldset>
-    <label for="fbMsg">Повідомлення</label><textarea id="fbMsg" required minlength="5" maxlength="1500"></textarea>
-    <label for="fbWho">Ім'я та клас (необов'язково)</label><input id="fbWho" maxlength="60" autocomplete="off">
-    <input class="hp" id="fbHp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="btn main" type="submit">Надіслати</button>
-  </form>
-</div></dialog>
 <dialog id="tipDlg" aria-labelledby="tipT"><div class="dlg tip" id="tipBody"></div></dialog>
 <dialog id="info" aria-labelledby="infoTitle">
   <div class="dlg">
     <button class="x" type="button" id="infoClose" aria-label="Закрити">×</button>
+    <div class="ptabs" role="tablist" aria-label="Про сайт">
+      <button type="button" role="tab" data-ptab="about" aria-selected="true">Про сайт</button>
+      <button type="button" role="tab" data-ptab="fb" id="ptabFb" aria-selected="false" hidden>Знайшли помилку?</button>
+    </div>
+    <div id="pAbout">
     <h2 id="infoTitle">ІТ-Майстерня</h2>
     <p>Усі навчальні ігри, квести й тренажери з інформатики в одному місці — для учнів 1–12 класу та вчителів.</p>
     <p style="margin-top:8px">Автор — Олександр Васильович Мрочко, вчитель інформатики.</p>
@@ -745,6 +735,23 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       GitHub
     </a>
     <p class="ai">Створено з використанням ШІ.</p>
+    </div>
+    <div id="pFb" hidden>
+      <p>Напиши, що сталося або що можна покращити — це допоможе зробити Майстерню кращою.</p>
+      <form class="fbf" id="fbForm">
+        <label for="fbApp">Де саме?</label><select id="fbApp" required></select>
+        <fieldset><legend>Що це?</legend>
+          <label class="fbt"><input type="radio" name="fbType" value="Помилка" checked><span>Помилка</span></label>
+          <label class="fbt"><input type="radio" name="fbType" value="Ідея"><span>Ідея</span></label>
+          <label class="fbt"><input type="radio" name="fbType" value="Відгук"><span>Відгук</span></label>
+          <label class="fbt"><input type="radio" name="fbType" value="Інше"><span>Інше</span></label>
+        </fieldset>
+        <label for="fbMsg">Повідомлення</label><textarea id="fbMsg" required minlength="5" maxlength="1500"></textarea>
+        <label for="fbWho">Ім'я та клас (необов'язково)</label><input id="fbWho" maxlength="60" autocomplete="off">
+        <input class="hp" id="fbHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn main" type="submit">Надіслати</button>
+      </form>
+    </div>
   </div>
 </dialog>
 
@@ -1590,7 +1597,16 @@ function confirmDel(b){if(b.classList.contains('sure'))return true;b.classList.a
 const menuBtn=document.getElementById('menuBtn'), mnav=document.getElementById('mnav');
 function setMenu(open){menuBtn.setAttribute('aria-expanded',String(open));mnav.hidden=!open}
 menuBtn.addEventListener('click',()=>setMenu(mnav.hidden));
-document.getElementById('mAbout').addEventListener('click',()=>{setMenu(false);info.showModal()});
+// Панель «Про сайт»: вкладки «Про сайт» і «Знайшли помилку?» (форма надсилається в Google Форму)
+function infoTab(name){
+  document.querySelectorAll('[data-ptab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.ptab===name)));
+  document.getElementById('pAbout').hidden=name!=='about';document.getElementById('pFb').hidden=name!=='fb';
+  if(name==='fb'){fbBody.innerHTML=fbHTML;fbInit()}
+}
+function openInfo(tab='about'){infoTab(tab);info.showModal()}
+document.querySelectorAll('[data-ptab]').forEach(b=>b.addEventListener('click',()=>infoTab(b.dataset.ptab)));
+info.addEventListener('click',e=>{if(e.target.closest('[data-x]'))info.close()});
+document.getElementById('mAbout').addEventListener('click',()=>{setMenu(false);openInfo('about')});
 document.getElementById('mUpd').addEventListener('click',()=>setMenu(false));
 document.getElementById('mside').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 document.addEventListener('click',e=>{if(!mnav.hidden&&!e.target.closest('#mnav,#menuBtn'))setMenu(false)});
@@ -1649,8 +1665,8 @@ document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.close
 /* «Знайшли помилку?» — надсилання в Google Форму.
    Щоб увімкнути: вставте адресу formResponse і номери полів entry.* своєї форми. */
 const GFORM={action:'https://docs.google.com/forms/d/e/1FAIpQLSeNfIYCOWeUUnGLJJc8C31ho82AhC_XwnydcsjWqF3jC9A3lw/formResponse',app:'entry.1977837128',type:'entry.1552473497',msg:'entry.2035344319',who:'entry.140839272'};
-const fbDlg=document.getElementById('fbDlg'),fbBody=document.getElementById('fbBody'),fbHTML=fbBody.innerHTML,mFb=document.getElementById('mFb');
-mFb.hidden=!GFORM.action;
+const fbBody=document.getElementById('pFb'),fbHTML=fbBody.innerHTML;
+document.getElementById('ptabFb').hidden=!GFORM.action;
 function fbInit(){const sel=document.getElementById('fbApp');
   sel.innerHTML='<option value="Увесь сайт">Увесь сайт (каталог)</option>'+APPS.filter(a=>!a.pin).map(a=>{const k=KEY(a).replace(/"/g,'&quot;');return `<option value="${k}">${KEY(a)}</option>`}).join('');
   const p=ME&&PROF[ME];if(p)document.getElementById('fbWho').value=p.name+', '+p.cls;
@@ -1660,10 +1676,8 @@ function fbSend(e){e.preventDefault();const f=e.target,btn=f.querySelector('butt
   const d=new FormData();d.append(GFORM.app,f.fbApp.value);d.append(GFORM.type,f.fbType.value);d.append(GFORM.msg,f.fbMsg.value.trim());d.append(GFORM.who,f.fbWho.value.trim());
   btn.disabled=true;btn.textContent='Надсилаю…';
   fetch(GFORM.action,{method:'POST',mode:'no-cors',body:d}).then(()=>{gcEv('feedback',location.href);
-    fbBody.innerHTML=`<button class="x" type="button" data-x aria-label="Закрити">×</button><div class="fbok"><h2>Дякую!</h2><p>Повідомлення надіслано. Олександр Васильович його прочитає.</p><button class="btn main" type="button" data-x>Закрити</button></div>`},
+    fbBody.innerHTML=`<div class="fbok"><h2>Дякую!</h2><p>Повідомлення надіслано. Олександр Васильович його прочитає.</p><button class="btn main" type="button" data-x>Закрити</button></div>`},
   ()=>{btn.disabled=false;btn.textContent='Надіслати';cpyTip('Не вдалося надіслати. Перевір інтернет')})}
-mFb.addEventListener('click',()=>{setMenu(false);fbBody.innerHTML=fbHTML;fbInit();fbDlg.showModal()});
-fbDlg.addEventListener('click',e=>{if(e.target===fbDlg||e.target.closest('[data-x]'))fbDlg.close()});
 function gcCard(e){if(e.type==='auxclick'&&e.button!==1)return;const c=e.target.closest&&e.target.closest('a.card');if(!c||e.target.closest('.cpy,.hlp'))return;gcEv('open',c.href)}
 document.addEventListener('click',gcCard);document.addEventListener('auxclick',gcCard);
 (()=>{const v=document.getElementById('visits'),n=x=>+String(x).replace(/\D/g,''),get=q=>fetch(GC+'/counter/TOTAL.json'+q).then(r=>r.ok?r.json():null).then(d=>d?n(d.count_unique||d.count):null).catch(()=>null);
