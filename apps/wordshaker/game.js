@@ -27,7 +27,7 @@ const T = {
   uk: {
     tagline: 'Знайди якомога більше слів на дошці 4×4 за три хвилини.',
     menu: 'Меню', sound: 'Звук', stats: 'Статистика',
-    daily: 'Щоденне завдання', daily_sub: 'Одна дошка на день для всіх', daily_done: 'Сьогодні: {s}',
+    daily: 'Щоденне завдання', daily_sub: 'Нова дошка о 3 ночі і о 3 дня для всіх', daily_done: 'Сьогодні: {s}',
     daily_again: 'Переглянути результат', free: 'Вільна гра',
     tab_rules: 'Правила', tab_score: 'Бали', controls: 'Керування',
     rules: [
@@ -63,7 +63,7 @@ const T = {
   en: {
     tagline: 'Find as many words as you can on a 4×4 board in three minutes.',
     menu: 'Menu', sound: 'Sound', stats: 'Statistics',
-    daily: 'Daily puzzle', daily_sub: 'One board a day for everyone', daily_done: 'Today: {s}',
+    daily: 'Daily puzzle', daily_sub: 'New board at 3 a.m. and 3 p.m. for everyone', daily_done: 'Today: {s}',
     daily_again: 'View result', free: 'Free play',
     tab_rules: 'Rules', tab_score: 'Scoring', controls: 'Controls',
     rules: [
@@ -114,16 +114,31 @@ function plural(n, key) {
 
 /* ---------------- DATES ---------------- */
 const fmtKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+/* Щоденна дошка оновлюється двічі на добу: о 03:00 і о 15:00 (локальний час).
+   Ключ періоду: «YYYY-MM-DD» + «a» (03:00–14:59) або «p» (15:00–02:59 наступного дня). */
+const SHIFT = 3 * 3600e3;               // зсув: день «починається» о 03:00
+function periodKey(ms = Date.now()) {
+  const s = new Date(ms - SHIFT);
+  return fmtKey(s) + (s.getHours() >= 12 ? 'p' : 'a');
+}
 function dayKey() {
   const q = _q.get('day');
-  return q && /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : fmtKey(new Date());
+  return q && /^\d{4}-\d{2}-\d{2}[ap]?$/.test(q) ? (q.length === 10 ? q + 'a' : q) : periodKey();
 }
 function prevDayKey(key) {
-  const [y, m, d] = key.split('-').map(Number);
-  return fmtKey(new Date(y, m - 1, d - 1));
+  const date = key.slice(0, 10), half = key.slice(10);
+  if (half === 'p') return date + 'a';
+  const [y, m, d] = date.split('-').map(Number);
+  return fmtKey(new Date(y, m - 1, d - 1)) + 'p';
+}
+// наступна зміна дошки (03:00 або 15:00)
+function nextBoundary(now = new Date()) {
+  const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+  const cands = [new Date(y, m, d, 3), new Date(y, m, d, 15), new Date(y, m, d + 1, 3)];
+  return cands.find(c => c > now);
 }
 function dayLabel(key) {
-  const [y, m, d] = key.split('-').map(Number);
+  const [y, m, d] = key.slice(0, 10).split('-').map(Number);
   return new Date(y, m - 1, d).toLocaleDateString(UI_LANG === 'uk' ? 'uk-UA' : 'en-GB', { day: 'numeric', month: 'long' });
 }
 
@@ -776,7 +791,7 @@ const UI = {
     const ni = $('next-in'); clearInterval(this._nextT);
     if (r.mode === 'daily') {
       const upd = () => {
-        const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        const now = new Date(), next = nextBoundary(now);
         const m = Math.max(1, Math.ceil((next - now) / 60000));
         ni.textContent = t('next_in', { t: `${(m / 60) | 0} ${t('h')} ${m % 60} ${t('m')}` });
       };
@@ -1041,7 +1056,7 @@ function init() {
   window.addEventListener('resize', () => { if (UI.cur === 'game') UI.drawPath(); });
   document.addEventListener('pointerdown', () => Sound.unlock(), { once: true, capture: true });
 
-  // refresh the daily button after midnight
+  // refresh the daily button at each 03:00 / 15:00 change
   setInterval(() => { if (UI.cur === 'menu') UI.renderDailyBtn(); }, 60000);
   DICT.load(UI_LANG).catch(() => {});
 }
