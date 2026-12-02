@@ -113,6 +113,10 @@ body.home .hero-grid{width:100%}
 @keyframes tick{50%{transform:translateX(-50%) rotate(-12deg)}}
 .hub{position:absolute;left:50%;top:50%;width:18%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:var(--card);box-shadow:0 4px 0 var(--shadow),0 0 0 4px var(--ink);font:800 clamp(13px,2.2vw,18px) Rubik;cursor:pointer}
 .wopts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+#p-tasks.fs{position:fixed;inset:0;z-index:90;background:var(--card);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+#p-tasks.fs .wheelbox{gap:18px}
+#p-tasks.fs .wheelwrap{width:min(88vmin,920px)}
+#p-tasks.fs .wopts .btn.sm,#p-tasks.fs .wopts .sw{font-size:17px}
 .sw{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;cursor:pointer}
 .sw input{appearance:none;width:42px;height:24px;border-radius:12px;background:var(--bg2);position:relative;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line);transition:background .2s;margin:0}
 .sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px var(--shadow);transition:left .2s}
@@ -323,7 +327,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <button class="tab" role="tab" data-tab="lesson" style="--tc:var(--peach)"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"/><path fill="currentColor" d="M12 12V3a9 9 0 0 1 7.8 13.5z"/></svg>Колесо уроку</button>
       <button class="tab" role="tab" data-tab="wheel" style="--tc:var(--butter)"><svg viewBox="0 0 24 24"><use href="#i-wheel"/></svg>Колесо імен</button>
       <button class="tab" role="tab" data-tab="tasks" style="--tc:var(--lilac)"><svg viewBox="0 0 24 24"><use href="#i-task"/></svg>Колесо завдань</button>
-      <button class="tab" role="tab" data-tab="teams" style="--tc:var(--mint)"><svg viewBox="0 0 24 24"><use href="#i-team"/></svg>Колесо команд</button>
       <button class="tab" role="tab" data-tab="timer" style="--tc:var(--sky)"><svg viewBox="0 0 24 24"><use href="#i-timer"/></svg>Таймер</button>
     </div>
     <div class="tool" id="tool">
@@ -391,25 +394,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
             </div>
             <div class="wopts">
               <button class="btn main" id="tSpinBtn"><svg viewBox="0 0 24 24"><use href="#i-wheel"/></svg>Крутити</button>
+              <button class="btn sm" id="tFs" type="button">На весь екран</button>
               <label class="sw" title="Спершу випадає учень із колеса імен, потім — завдання"><input type="checkbox" id="tWithName">Учень + завдання</label>
               <label class="sw"><input type="checkbox" id="tNoRep">Без повторів</label>
               <button class="btn sm" id="tResetPicked" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-swap"/></svg>Повернути всі (<span id="tPickedN">0</span>)</button>
             </div>
           </div>
-        </div>
-
-        <!-- TEAMS -->
-        <div class="panel" id="p-teams" hidden>
-          <div class="tctrl">
-            <div class="seg" role="group" aria-label="Як ділити">
-              <button id="byCount" aria-pressed="true">Кількість команд</button>
-              <button id="bySize" aria-pressed="false">Учнів у команді</button>
-            </div>
-            <div class="stepper"><button id="tMinus" aria-label="Менше">−</button><b id="tN">2</b><button id="tPlus" aria-label="Більше">+</button></div>
-            <button class="btn main" id="makeTeams"><svg viewBox="0 0 24 24"><use href="#i-team"/></svg>Поділити</button>
-            <button class="btn sm" id="copyTeams" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-paper"/></svg>Скопіювати</button>
-          </div>
-          <div class="teams" id="teams"><p class="empty">Обери, як ділити, і натисни «Поділити».</p></div>
         </div>
 
         <!-- TIMER -->
@@ -793,29 +783,13 @@ function showTask(it,who){
 }
 $('winDlg').addEventListener('close',()=>{if(tab==='tasks'){updTaskInfo();drawTaskWheel()}});
 $('tSpinBtn').onclick=tSpin;$('tHub').onclick=tSpin;
-
-/* ===================== КОМАНДИ ===================== */
-const TEAMS=[['Байти','#f2d06b'],['Піксели','#86cfa8'],['Курсори','#8ec5ee'],['Роутери','#ee8f80'],['Алгоритми','#bba8ee'],['Кодери','#f4ad86'],['Сервери','#7fd0c8'],['Біти','#f4a3c4'],['Процесори','#f2d06b'],['Хмаринки','#8ec5ee'],['Вайфайчики','#86cfa8'],['Флешки','#ee8f80']];
-const TICON=['<path d="M5 6h14v12H5z" fill="#2f2a40"/><path d="M8 9h3v3H8zM13 12h3v3h-3z" fill="#fff"/>','<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="#2f2a40"/>','<path d="M6 3l12 9-6 1 3 7-2 1-3-7-4 4z" fill="#2f2a40"/>','<rect x="3" y="12" width="18" height="8" rx="2" fill="#2f2a40"/><path d="M8 12V6M16 12V6" stroke="#2f2a40" stroke-width="2.4"/>','<path d="M12 3l9 9-9 9-9-9z" fill="#2f2a40"/>','<path d="M8 7l-5 5 5 5M16 7l5 5-5 5" class="stk" style="stroke-width:3"/>','<rect x="4" y="3" width="16" height="7" rx="2" fill="#2f2a40"/><rect x="4" y="14" width="16" height="7" rx="2" fill="#2f2a40"/>','<text x="12" y="17" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="12" fill="#2f2a40">01</text>'];
-let lastTeams=null;
-function setTMode(m){S.tMode=m;persist();$('byCount').setAttribute('aria-pressed',m==='count');$('bySize').setAttribute('aria-pressed',m==='size');clampTN()}
-function clampTN(){const max=S.tMode==='count'?12:20;S.tN=Math.max(2,Math.min(max,S.tN));$('tN').textContent=S.tN;persist()}
-$('byCount').onclick=()=>setTMode('count');$('bySize').onclick=()=>setTMode('size');
-$('tMinus').onclick=()=>{S.tN--;clampTN()};$('tPlus').onclick=()=>{S.tN++;clampTN()};
-function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-$('makeTeams').onclick=()=>{
-  const P=shuffle(cls().st.filter(s=>!s.away));
-  if(P.length<2){toast('Потрібно хоча б 2 присутніх учні');return}
-  const k=S.tMode==='count'?Math.min(S.tN,P.length):Math.max(1,Math.ceil(P.length/S.tN));
-  const names=shuffle(TEAMS.map((t,i)=>[...t,i])).slice(0,k);
-  const teams=names.map(t=>({name:t[0],color:t[1],icon:TICON[t[2]%TICON.length],m:[]}));
-  P.forEach((s,i)=>teams[i%k].m.push(s.n));
-  lastTeams=teams;Sound.win();
-  $('teams').innerHTML=teams.map((t,i)=>`<div class="team" style="background:${t.color};animation-delay:${i*.07}s"><h3><svg viewBox="0 0 24 24">${t.icon}</svg>${t.name}</h3><ol>${t.m.map(n=>`<li>${esc(n)}</li>`).join('')}</ol></div>`).join('');
-  $('copyTeams').hidden=false;
-  if(innerWidth<900)$('teams').scrollIntoView({behavior:'smooth',block:'start'});
-};
-$('copyTeams').onclick=()=>{if(!lastTeams)return;const t=lastTeams.map(t=>`${t.name}: ${t.m.join(', ')}`).join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Команди скопійовано'),()=>toast('Не вдалося скопіювати'))};
+// колесо завдань на весь екран: панель накриває сторінку, стрілка й колесо великі
+function tFsSet(on){$('p-tasks').classList.toggle('fs',on);$('tFs').textContent=on?'Згорнути':'На весь екран';
+  if(on&&document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
+  if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});drawTaskWheel()}
+$('tFs').onclick=()=>tFsSet(!$('p-tasks').classList.contains('fs'));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('p-tasks').classList.contains('fs'))tFsSet(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('p-tasks').classList.contains('fs'))tFsSet(false)});
 
 /* ===================== ТАЙМЕР ===================== */
 const THEMES={
@@ -1139,15 +1113,15 @@ $('tFull').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().
 
 /* ===================== ВКЛАДКИ ===================== */
 let tab='wheel';
-const TABS=['lesson','wheel','tasks','teams','timer'];
+const TABS=['lesson','wheel','tasks','timer'];
 function setTab(t){
   tab=t;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
   TABS.forEach(k=>$('p-'+k).hidden=k!==t);
-  $('listPanel').hidden=t!=='wheel'&&t!=='tasks'&&t!=='teams';$('taskPanel').hidden=t!=='tasks';$('tool').classList.toggle('single',t==='timer'||t==='lesson');
+  $('listPanel').hidden=t!=='wheel';$('taskPanel').hidden=t!=='tasks';$('tool').classList.toggle('single',t==='timer'||t==='lesson');
   if(t==='lesson')lwRender();if(t==='wheel')drawWheel();if(t==='tasks')renderTasks();if(t==='timer')renderTimerSetup();
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.tab);setTab(b.dataset.tab)});
-/* відкриваємо одразу інструмент: #lesson (за замовчуванням), #wheel, #tasks, #teams, #timer */
+/* відкриваємо одразу інструмент: #lesson (за замовчуванням), #wheel, #tasks, #timer */
 function route(){const h=location.hash.slice(1),t=TABS.includes(h)?h:'lesson';setTab(t);scrollTo(0,0)}
 addEventListener('hashchange',route);
 
@@ -1303,7 +1277,7 @@ $('lwNext').onclick=()=>{if(LW.done)return;lwAdvance(false)};
 addEventListener('keydown',e=>{const st=$('lwStage');if(!st||st.hidden)return;if(e.key==='Escape')lwClose();else if(e.key===' '){e.preventDefault();$('lwPause').click()}else if(e.key==='ArrowRight'){$('lwNext').click()}});
 
 // запуск після всіх оголошень
-setTMode(S.tMode);refresh();route();
+refresh();route();
 </script>
 </body>
 </html>
