@@ -189,8 +189,9 @@ main{flex:1;display:flex;overflow-x:clip;width:100%;max-width:1080px;margin:0 au
 .sheet.center{text-align:center}
 .sheet h2{margin:0 0 16px;font-size:22px;text-align:center}
 .col{display:flex;flex-direction:column;gap:10px}
-.card-img{display:block;width:100%;aspect-ratio:1;border-radius:16px;background:var(--bg)}
-.res-btns{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:14px}
+.card-img{display:block;width:100%;aspect-ratio:9/16;max-height:62dvh;object-fit:contain;margin:0 auto;border-radius:16px;background:var(--bg)}
+.res-btns{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+.res-btns .btn{width:100%}
 .next-in{text-align:center;color:var(--muted);font-size:14px;margin:12px 0 0}
 .res-words{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 .res-words summary{cursor:pointer;font-weight:600;color:var(--muted);list-style:none;text-align:center}

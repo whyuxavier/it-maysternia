@@ -48,11 +48,11 @@ const T = {
     letters_short: '{n} літ.',
     s_games: 'Ігор зіграно', s_best: 'Рекорд', s_words: 'Слів знайдено', s_longest: 'Найдовше слово', s_streak: 'Серія днів', s_daily: 'Щоденних',
     found: 'Знайдені слова', clear: 'Очистити', submit: 'Готово',
-    pause: 'Пауза', resume: 'Продовжити', restart: 'Заново', to_menu: 'У меню', finish: 'Завершити',
+    pause: 'Пауза', resume: 'Продовжити', restart: 'Заново', to_menu: 'Вийти в меню', finish: 'Завершити',
     generating: 'Перемішую літери…', st_play: 'Веди по сусідніх літерах',
     msg_ok: '+{n}', msg_short: 'Мінімум 3 літери', msg_long: 'Максимум 7 літер',
     msg_nodict: 'Немає у словнику', msg_dup: 'Вже знайдено',
-    share: 'Поділитися', again: 'Ще раз', details: 'Усі слова', missed: 'Можна було скласти', no_words: 'Жодного слова',
+    share: 'Поділитися', again: 'Зіграти ще раз', play_here: 'Грай тут:', details: 'Усі слова', missed: 'Можна було скласти', no_words: 'Жодного слова',
     next_in: 'Нове завдання через {t}', h: 'год', m: 'хв',
     shared_dl: 'Картинку збережено, текст скопійовано', shared_copy: 'Текст скопійовано',
     loading: 'Завантаження словника…', load_error: 'Не вдалося завантажити словник',
@@ -84,11 +84,11 @@ const T = {
     letters_short: '{n} let.',
     s_games: 'Games played', s_best: 'Best score', s_words: 'Words found', s_longest: 'Longest word', s_streak: 'Day streak', s_daily: 'Dailies',
     found: 'Found words', clear: 'Clear', submit: 'Submit',
-    pause: 'Pause', resume: 'Resume', restart: 'Restart', to_menu: 'Menu', finish: 'Finish',
+    pause: 'Pause', resume: 'Resume', restart: 'Restart', to_menu: 'Exit to menu', finish: 'Finish',
     generating: 'Shaking letters…', st_play: 'Swipe across adjacent letters',
     msg_ok: '+{n}', msg_short: 'At least 3 letters', msg_long: 'At most 7 letters',
     msg_nodict: 'Not in the dictionary', msg_dup: 'Already found',
-    share: 'Share', again: 'Play again', details: 'All words', missed: 'You could have found', no_words: 'No words',
+    share: 'Share', again: 'Play again', play_here: 'Play here:', details: 'All words', missed: 'You could have found', no_words: 'No words',
     next_in: 'Next puzzle in {t}', h: 'h', m: 'min',
     shared_dl: 'Image saved, text copied', shared_copy: 'Text copied',
     loading: 'Loading dictionary…', load_error: 'Could not load the dictionary',
@@ -509,78 +509,87 @@ const Game = {
 };
 
 /* ---------------- RESULT CARD ----------------
-   A square PNG for sharing. The daily card hides the letters (no spoilers):
+   A vertical 9:16 PNG for sharing (with a place for the game link). The daily card hides the letters (no spoilers):
    it shows only the shape of the longest word on an empty board. */
 const Card = {
   rr(x, X, Y, W, H, R) { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); },
   async draw(r) {
     try { await Promise.all([document.fonts.load('800 100px Onest'), document.fonts.load('600 40px Onest')]); } catch (e) { /* ignore */ }
-    const S = 1080, c = document.createElement('canvas'); c.width = c.height = S;
+    const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d'), F = '"Onest", system-ui, sans-serif';
-    const C = { bg: '#eef1fe', card: '#ffffff', ink: '#18181b', muted: '#71717a', line: '#e4e4e7', tile: '#f4f4f2', acc: '#4c6ef5', soft: '#e8edff', ok: '#2b9348' };
+    const C = { bg: '#eef1fe', card: '#ffffff', ink: '#18181b', muted: '#71717a', line: '#e4e4e7', tile: '#f4f4f2', acc: '#4c6ef5', soft: '#e8edff' };
     const daily = r.mode === 'daily';
-    x.fillStyle = C.bg; x.fillRect(0, 0, S, S);
-    x.fillStyle = C.card; this.rr(x, 60, 60, 960, 960, 56); x.fill();
+    x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
+    x.fillStyle = C.card; this.rr(x, 60, 60, 960, 1800, 56); x.fill();
 
-    // header: logo + name, mode + date on the right
-    x.fillStyle = C.acc; this.rr(x, 120, 120, 60, 60, 16); x.fill();
+    // шапка: логотип, назва, режим і дата
+    x.fillStyle = C.acc; this.rr(x, 120, 120, 72, 72, 18); x.fill();
     x.fillStyle = '#fff';
-    [[131, 131, 1], [153, 131, .45], [131, 153, .45], [153, 153, 1]].forEach(([a, b, o]) => { x.globalAlpha = o; this.rr(x, a, b, 16, 16, 5); x.fill(); });
+    [[134, 134, 1], [166, 134, .45], [134, 166, .45], [166, 166, 1]].forEach(([a, b, o]) => { x.globalAlpha = o; this.rr(x, a, b, 22, 22, 6); x.fill(); });
     x.globalAlpha = 1;
-    x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = C.ink; x.font = `700 46px ${F}`;
-    x.fillText('WordShaker', 200, 152);
-    x.textAlign = 'right'; x.fillStyle = C.muted; x.font = `500 32px ${F}`;
-    x.fillText(daily ? t('card_daily') : t('card_free'), 960, 134);
-    x.fillStyle = C.ink; x.font = `600 32px ${F}`;
-    x.fillText(dayLabel(r.date) + (r.lang === 'en' ? ' · EN' : ''), 960, 176);
-    x.fillStyle = C.line; x.fillRect(120, 236, 840, 2);
+    x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = C.ink; x.font = `700 50px ${F}`;
+    x.fillText('WordShaker', 220, 156);
+    x.textAlign = 'left'; x.fillStyle = C.muted; x.font = `500 34px ${F}`;
+    x.fillText(daily ? t('card_daily') : t('card_free'), 120, 252);
+    x.textAlign = 'right'; x.fillStyle = C.ink; x.font = `600 34px ${F}`;
+    x.fillText(dayLabel(r.date) + (r.lang === 'en' ? ' · EN' : ''), 960, 252);
+    x.fillStyle = C.line; x.fillRect(120, 300, 840, 2);
 
-    // score + stats (left column)
-    x.textAlign = 'left'; x.textBaseline = 'alphabetic';
-    x.fillStyle = C.ink; x.font = `800 ${r.score >= 100 ? 190 : 230}px ${F}`;
-    x.fillText(String(r.score), 112, 500);
-    x.fillStyle = C.muted; x.font = `500 44px ${F}`;
-    x.fillText(plural(r.score, 'pts'), 120, 566);
-    x.fillStyle = C.ink; x.font = `700 48px ${F}`;
-    x.fillText(`${r.words.length} ${plural(r.words.length, 'wordsF')}`, 120, 690);
+    // рахунок у центрі
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    x.fillStyle = C.ink; x.font = `800 ${r.score >= 1000 ? 210 : r.score >= 100 ? 260 : 330}px ${F}`;
+    x.fillText(String(r.score), 540, 612);
+    x.fillStyle = C.muted; x.font = `500 48px ${F}`;
+    x.fillText(plural(r.score, 'pts'), 540, 682);
+
+    // слова і найдовше слово
+    x.fillStyle = C.ink; x.font = `700 50px ${F}`;
+    x.fillText(`${r.words.length} ${plural(r.words.length, 'wordsF')}`, 540, 762);
     if (r.longest) {
-      x.fillStyle = C.muted; x.font = `500 34px ${F}`;
-      x.fillText(t('card_longest'), 120, 756);
-      x.fillStyle = C.ink; x.font = `800 48px ${F}`;
-      const lw = daily ? `${r.longest.length} ${plural(r.longest.length, 'lettersF')}` : r.longest.toUpperCase();
-      x.fillText(lw, 120, 814);
+      x.fillStyle = C.muted; x.font = `500 36px ${F}`;
+      x.fillText(t('card_longest'), 540, 828);
+      x.fillStyle = C.ink; x.font = `800 50px ${F}`;
+      x.fillText(daily ? `${r.longest.length} ${plural(r.longest.length, 'lettersF')}` : r.longest.toUpperCase(), 540, 882);
+    }
+    // серія або новий рекорд
+    const pill = daily && r.streak ? `${t('streak', { n: r.streak })} ${plural(r.streak, 'daysF')}` : (r.newBest ? t('card_best') : '');
+    if (pill) {
+      x.font = `700 34px ${F}`;
+      const w = x.measureText(pill).width + 60;
+      x.fillStyle = C.soft; this.rr(x, 540 - w / 2, 908, w, 70, 35); x.fill();
+      x.fillStyle = C.acc; x.textBaseline = 'middle'; x.fillText(pill, 540, 943);
+      x.textBaseline = 'alphabetic';
     }
 
-    // mini board (right column)
-    const ts = 88, g = 12, bx = 960 - (ts * 4 + g * 3), by = 290;
+    // дошка 4×4
+    const ts = 140, g = 16, bx = 540 - (ts * 4 + g * 3) / 2, by = 1010;
     const ctr = i => [bx + (i % 4) * (ts + g) + ts / 2, by + ((i / 4) | 0) * (ts + g) + ts / 2];
     const path = r.path || [];
     for (let i = 0; i < 16; i++) {
       if (path.includes(i)) continue;
       const [cx, cy] = ctr(i);
-      x.fillStyle = C.tile; this.rr(x, cx - ts / 2, cy - ts / 2, ts, ts, 20); x.fill();
+      x.fillStyle = C.tile; this.rr(x, cx - ts / 2, cy - ts / 2, ts, ts, 28); x.fill();
     }
     if (path.length > 1) {
-      x.strokeStyle = C.acc; x.lineWidth = 18; x.lineCap = 'round'; x.lineJoin = 'round';
+      x.strokeStyle = C.acc; x.lineWidth = 26; x.lineCap = 'round'; x.lineJoin = 'round';
       x.beginPath(); path.forEach((p, k) => { const [cx, cy] = ctr(p); k ? x.lineTo(cx, cy) : x.moveTo(cx, cy); }); x.stroke();
     }
-    path.forEach(p => { const [cx, cy] = ctr(p); x.fillStyle = C.acc; this.rr(x, cx - ts / 2, cy - ts / 2, ts, ts, 20); x.fill(); });
+    path.forEach(p => { const [cx, cy] = ctr(p); x.fillStyle = C.acc; this.rr(x, cx - ts / 2, cy - ts / 2, ts, ts, 28); x.fill(); });
     if (!daily && r.letters) {
-      x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 44px ${F}`;
-      for (let i = 0; i < 16; i++) { const [cx, cy] = ctr(i); x.fillStyle = path.includes(i) ? '#fff' : C.ink; x.fillText(r.letters[i].toUpperCase(), cx, cy + 2); }
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 84px ${F}`;
+      for (let i = 0; i < 16; i++) { const [cx, cy] = ctr(i); x.fillStyle = path.includes(i) ? '#fff' : C.ink; x.fillText(r.letters[i].toUpperCase(), cx, cy + 4); }
     }
 
-    // footer: streak / new best pill + address
-    const pill = daily && r.streak ? `${t('streak', { n: r.streak })} ${plural(r.streak, 'daysF')}` : (r.newBest ? t('card_best') : '');
-    x.textBaseline = 'middle'; x.textAlign = 'left';
-    if (pill) {
-      x.font = `700 32px ${F}`;
-      const w = x.measureText(pill).width + 56;
-      x.fillStyle = C.soft; this.rr(x, 120, 900, w, 64, 32); x.fill();
-      x.fillStyle = C.acc; x.fillText(pill, 148, 933);
-    }
-    x.textAlign = 'right'; x.fillStyle = C.muted; x.font = `500 28px ${F}`;
-    x.fillText(location.host || 'whyuxavier.github.io', 960, 933);
+    // місце для посилання на гру
+    const url = (location.origin + location.pathname).replace(/^https?:\/\//, '');
+    x.fillStyle = C.line; x.fillRect(120, 1668, 840, 2);
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    x.fillStyle = C.muted; x.font = `500 40px ${F}`;
+    x.fillText(t('play_here'), 540, 1728);
+    x.fillStyle = C.acc; this.rr(x, 120, 1750, 840, 84, 28); x.fill();
+    x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.font = `700 38px ${F}`;
+    let shown = url; while (x.measureText(shown).width > 780 && shown.length > 4) shown = shown.slice(0, -2) + '…';
+    x.fillText(shown, 540, 1792);
     return c;
   },
   text(r) {
