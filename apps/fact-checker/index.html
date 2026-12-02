@@ -1445,7 +1445,7 @@ document.addEventListener('click', e => {
   const cx = t.closest('[data-ctx]'); if (cx) { const x = CTX[+cx.dataset.ctx]; hideCtx(); sfx.click(); x[2](); return; }
   if (INFECTED) return;
   const o = t.closest('[data-open]'); if (o) { openWin(o.dataset.open); return; }
-  const g = t.closest('[data-go]'); if (g && !g.closest('.sb-page,.sb-bms')) { e.preventDefault(); browse(g.dataset.go); return; }
+  const g = t.closest('[data-go]'); if (g && !g.closest('.sb-page,.sb-bms,.sx-tool,.sx-main')) { e.preventDefault(); browse(g.dataset.go); return; }
   const chEl = t.closest('[data-chat]'); if (chEl) { curChat = chEl.dataset.chat || null; renderMsg(); return; }
   const fl = t.closest('[data-flag]'); if (fl) { flag(fl); return; }
   const tb = t.closest('[data-tab]'); if (tb) { toolTab = tb.dataset.tab; renderTools(); return; }
