@@ -643,11 +643,9 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   <h2>Встановлення Windows 11</h2>
   <p>Підготуй флешку, налаштуй UEFI й встанови систему на новий ПК кабінету.</p>
   <div class="tiles" id="startSeg">
-   <button data-mode="learn" aria-pressed="true"><span class="ti"><svg class="ic"><use href="#ic-bulb"/></svg></span><b>Навчання</b><span>з підказками</span></button>
-   <button data-mode="exam" aria-pressed="false"><span class="ti"><svg class="ic"><use href="#ic-star"/></svg></span><b>Іспит</b><span>оцінка з 12</span></button>
+   <button data-mode="learn" autofocus><span class="ti"><svg class="ic"><use href="#ic-bulb"/></svg></span><b>Навчання</b><span>з підказками</span></button>
+   <button data-mode="exam"><span class="ti"><svg class="ic"><use href="#ic-star"/></svg></span><b>Іспит</b><span>оцінка з 12</span></button>
   </div>
-  <div class="sw fsrow"><span>На весь екран</span><button class="tgl" id="fsTgl" role="switch" aria-checked="true" aria-label="На весь екран"></button></div>
-  <div class="row" style="justify-content:flex-end"><button class="btn main" id="goStart" autofocus><svg class="ic"><use href="#ic-play"/></svg>Почати</button></div>
  </div>
 </dialog>
 
@@ -1464,19 +1462,18 @@ function fit(){
 new ResizeObserver(fit).observe(document.body);addEventListener('resize',fit);
 
 /* ---------- меню, старт ---------- */
-let startMode='learn';
 function segSync(seg,mode){seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))}
-$('#startSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;startMode=b.dataset.mode;segSync($('#startSeg'),startMode)});
-function startGame(full){$('#startDlg').close();if(full){const r=document.documentElement.requestFullscreen;if(r)r.call(document.documentElement).catch(()=>{})}newGame(startMode);setTimeout(fit,300)}
-let fsPref=ls.get('wi-fs','1')==='1';$('#fsTgl').setAttribute('aria-checked',fsPref);
-$('#fsTgl').onclick=()=>{fsPref=!fsPref;ls.set('wi-fs',fsPref?'1':'0');$('#fsTgl').setAttribute('aria-checked',fsPref)};
-$('#goStart').onclick=()=>startGame(fsPref);
+// Клік по картці одразу відкриває відповідний режим; повний екран — у панелі керування.
+function startGame(mode){$('#startDlg').close();newGame(mode);setTimeout(fit,300)}
+$('#startSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)startGame(b.dataset.mode)});
 $('#startDlg').addEventListener('cancel',e=>{e.preventDefault()});
 $('#menuBtn').onclick=()=>{segSync($('#menuSeg'),S.mode);$('#sndTgl').setAttribute('aria-checked',snd);$('#menuDlg').showModal()};
 $('#menuDlg').addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===e.currentTarget)$('#menuDlg').close()});
 $('#menuSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.mode===S.mode)return;$('#menuDlg').close();newGame(b.dataset.mode);toast(b.dataset.mode==='exam'?'Іспит: новий ПК, підказки коштують бал':'Навчання: підказки на кожному кроці')});
 $('#sndTgl').onclick=()=>{snd=!snd;ls.set('wi-sound',snd?'1':'0');$('#sndTgl').setAttribute('aria-checked',snd);if(snd)sfx.ok()};
 $('#fullBtn').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})};
+$('#fullBtn').setAttribute('aria-pressed','false');
+document.addEventListener('fullscreenchange',()=>$('#fullBtn').setAttribute('aria-pressed',String(!!document.fullscreenElement)));
 $('#restartBtn').onclick=()=>{$('#menuDlg').close();newGame(S.mode)};
 document.addEventListener('fullscreenchange',()=>setTimeout(fit,100));
 
