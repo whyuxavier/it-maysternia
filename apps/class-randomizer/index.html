@@ -242,7 +242,6 @@ body.home .hero-grid{width:100%}
 .t-lesson{background:var(--card);color:var(--ink)}
 .lw-box{position:relative;z-index:3;width:min(74vmin,620px);aspect-ratio:1}
 .lw-box svg{width:100%;height:100%;overflow:visible;display:block}
-.lw-hand{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
 .lw-center{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:46%;height:46%;border-radius:50%;background:var(--card);box-shadow:0 0 0 6px rgba(47,42,64,.08),0 8px 0 rgba(47,42,64,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px}
 .lw-emo{font-size:clamp(28px,5.5vmin,52px);line-height:1.1}
 .lw-name{font:800 clamp(16px,3.2vmin,28px) Rubik;margin-top:4px;line-height:1.15}
@@ -450,7 +449,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 <div class="stage t-lesson" id="lwStage" hidden>
   <div class="lw-box"><svg id="lwSvg" viewBox="-112 -112 224 224" aria-hidden="true"></svg>
-    <svg id="lwHandSvg" class="lw-hand" viewBox="-112 -112 224 224" aria-hidden="true"></svg>
     <div class="lw-center"><div class="lw-emo" id="lwEmo"></div><div class="lw-name" id="lwName"></div><div class="lw-time" id="lwTime">00:00</div></div>
   </div>
   <div class="cap" id="lwCap"></div>
@@ -1237,7 +1235,7 @@ function lwWedge(t1,t2,tot){
   return `M0 0L${x1} ${y1}A${LW_R} ${LW_R} 0 ${(t2-t1)/tot>.5?1:0} 1 ${x2} ${y2}Z`;
 }
 function lwBuild(acts){
-  const tot=LW.total;let start=0,g='',ticks='';LW.segs=[];
+  const tot=LW.total;let start=0,g='';LW.segs=[];
   acts.forEach((a,i)=>{
     const end=start+a.m*60,col=LW_COL[i%LW_COL.length],mid=lwPtS(lwAng((start+end)/2,tot),64),big=a.m>=3;
     LW.segs.push({start,end,d:null,op:1});
@@ -1245,20 +1243,9 @@ function lwBuild(acts){
     g+=`<text id="lwe${i}" x="${mid[0]}" y="${mid[1]}" text-anchor="middle" dominant-baseline="central" font-size="${big?22:15}" class="lw-emj">${esc(a.e)}</text>`;
     start=end;
   });
-  const stepMin=tot/60<=60?1:5;
-  for(let m=0;m*60<tot;m+=stepMin){
-    const [x1,y1]=lwPtS(lwAng(m*60,tot),LW_R-1),major=m%5===0,len=major?13:7,[x2,y2]=lwPtS(lwAng(m*60,tot),LW_R-1-len);
-    ticks+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2f2a40" stroke-width="${major?2.4:1.4}" stroke-linecap="round" opacity="${major?.6:.35}"/>`;
-  }
-  $('lwSvg').innerHTML=`<circle r="${LW_R+9}" fill="rgba(47,42,64,.10)" transform="translate(0 5)"/>
-    <circle r="${LW_R+6}" fill="#2f2a40"/>
-    <circle r="${LW_R}" fill="#fffcf5"/>
-    ${g}${ticks}
-    <path d="M-9 -112L9 -112L0 -98Z" fill="#ee8f80" stroke="#2f2a40" stroke-width="3" stroke-linejoin="round"/>`;
-  $('lwHandSvg').innerHTML=`<g id="lwHandG"><path d="M0 18L-5 0L0 -88L5 0Z" fill="#2f2a40" opacity=".2" transform="translate(2 3)"/>
-      <path d="M0 16L-4.5 0L0 -88L4.5 0Z" fill="#2f2a40"/><path d="M0 -6L0 -80" stroke="#ee8f80" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
-      <circle cx="0" cy="0" r="9" fill="#2f2a40"/><circle cx="0" cy="0" r="4" fill="#ee8f80"/></g>`;
-  LW.hand=$('lwHandG');
+  $('lwSvg').innerHTML=`<circle r="${LW_R}" fill="#fffcf5"/>
+    ${g}`;
+  LW.hand=null;
 }
 // малює стан на момент elapsed (сек.): клин поточного етапу скорочується, пройдені етапи зникають
 function lwPaint(elapsed){
@@ -1270,7 +1257,6 @@ function lwPaint(elapsed){
     const op=elapsed>=sg.end?0:1;
     if(op!==sg.op){sg.op=op;const e=document.getElementById('lwe'+i);if(e)e.style.opacity=op}
   });
-  if(LW.hand)LW.hand.setAttribute('transform',`rotate(${(elapsed/tot*360).toFixed(3)})`);
 }
 function lwStart(){
   Sound.unlock();
