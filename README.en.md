@@ -1,4 +1,4 @@
-# IT-Maysternia with Oleksandr Vasylovych
+# IT-Maysternia with Mr. Oleksandr
 
 **English** | [Українська](README.md)
 
