@@ -71,7 +71,9 @@ body.home .hero-grid{width:100%}
 
 /* tabs */
 .tabs{display:flex;gap:8px;border-bottom:3px solid var(--line);margin:10px 0 18px;flex-wrap:wrap}
-.tab{position:relative;bottom:-3px;display:flex;align-items:center;gap:8px;padding:11px 18px 9px;border:0;border-radius:16px 16px 0 0;cursor:pointer;font:700 16px Rubik;background:color-mix(in srgb,var(--tc) 40%,var(--bg))}
+.tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;position:relative;bottom:-3px;display:flex;align-items:center;gap:8px;padding:11px 18px 9px;border:0;border-radius:16px 16px 0 0;cursor:pointer;font:700 16px Rubik;background:color-mix(in srgb,var(--tc) 40%,var(--bg))}
 .tab svg{width:20px;height:20px}
 .tab[aria-selected="true"]{background:var(--tc);box-shadow:0 -2px 4px var(--shadow)}
 .tool{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start;padding-bottom:60px}
@@ -240,11 +242,13 @@ body.home .hero-grid{width:100%}
 .t-lesson{background:var(--card);color:var(--ink)}
 .lw-box{position:relative;z-index:3;width:min(74vmin,620px);aspect-ratio:1}
 .lw-box svg{width:100%;height:100%;overflow:visible;display:block}
-.lw-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46%;height:46%;border-radius:50%;background:var(--card);box-shadow:0 0 0 6px rgba(47,42,64,.08),0 8px 0 rgba(47,42,64,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px}
+.lw-hand{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
+.lw-center{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:46%;height:46%;border-radius:50%;background:var(--card);box-shadow:0 0 0 6px rgba(47,42,64,.08),0 8px 0 rgba(47,42,64,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px}
 .lw-emo{font-size:clamp(28px,5.5vmin,52px);line-height:1.1}
 .lw-name{font:800 clamp(16px,3.2vmin,28px) Rubik;margin-top:4px;line-height:1.15}
 .lw-time{font:800 clamp(30px,8.4vmin,84px) Rubik;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;margin-top:2px}
 .lw-time.last{color:var(--bad)}
+.lw-emj{transition:opacity .6s ease}
 #lwStage .cap{margin-top:14px;text-align:center;padding:0 12px}
 #lwStage.done .lw-time{animation:blink .5s 6}
 @media (max-width:560px){.lesson-top{flex-direction:column;gap:12px}.lw-prev{align-self:center;width:min(250px,80vw)}.lw-side{min-width:0;width:100%}.lw-nm{min-width:0;padding:9px 8px;font-size:15px}.lw-mn{width:54px}.lw-em{width:40px;height:40px;font-size:20px}.lw-row{gap:5px}}
@@ -294,7 +298,7 @@ body{background-attachment:scroll!important}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:inherit;background-attachment:scroll}
 </style>
 </head>
-<body class="home">
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <filter id="paper" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#2f2a40" flood-opacity=".25"/></filter>
   <symbol id="ic-edit" viewBox="0 0 24 24"><path fill="currentColor" d="M15.3 4.3a2.3 2.3 0 0 1 3.3 0l1.1 1.1a2.3 2.3 0 0 1 0 3.3L9.4 19 4 20l1-5.4z"/></symbol><symbol id="ic-del" viewBox="0 0 24 24"><rect fill="currentColor" x="4" y="5" width="16" height="3" rx="1.2"/><rect fill="currentColor" x="9" y="2.5" width="6" height="3" rx="1"/><path fill="currentColor" d="M6 9.5h12l-1 10.2a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8z"/></symbol><symbol id="ic-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.2c0-.8.9-1.3 1.6-.9l11 7a1.1 1.1 0 0 1 0 1.8l-11 7c-.7.4-1.6-.1-1.6-.9z"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M12 5v14M5 12h14"/></symbol><symbol id="ic-tick" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 12.5l4.5 4.5L19 7"/></symbol><symbol id="ic-paper" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" x="8" y="3" width="12" height="14" rx="2.5"/><rect fill="currentColor" x="4" y="7" width="12" height="14" rx="2.5"/></symbol><symbol id="ic-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="ic-hide" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle fill="currentColor" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M4 20L20 4"/></symbol><symbol id="ic-video" viewBox="0 0 24 24"><rect fill="currentColor" x="2.5" y="6" width="13" height="12" rx="3"/><path fill="currentColor" d="M16.5 10.5l5-3v9l-5-3z"/></symbol><symbol id="ic-scan" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/></symbol><symbol id="ic-swap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M4.5 12a7.5 7.5 0 1 0 2.6-5.7"/><path fill="currentColor" d="M3 3.6v6h6z"/></symbol><symbol id="ic-volu" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.6-3.6c.7-.5 1.6 0 1.6.8v13.6c0 .8-.9 1.3-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.5a7.6 7.6 0 0 1 0 11"/></symbol><symbol id="ic-voloff" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.6-3.6c.7-.5 1.6 0 1.6.8v13.6c0 .8-.9 1.3-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M16 9.5l5 5M21 9.5l-5 5"/></symbol><symbol id="ic-users" viewBox="0 0 24 24"><circle fill="currentColor" cx="9" cy="8" r="3.6"/><path fill="currentColor" d="M2.5 20a6.5 6.5 0 0 1 13 0z"/><circle fill="currentColor" cx="17" cy="9" r="2.8"/><path fill="currentColor" d="M16.2 13.3A5.3 5.3 0 0 1 21.5 20h-4.3a8 8 0 0 0-1-6.7z"/></symbol><symbol id="ic-time" viewBox="0 0 24 24"><circle fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" cx="12" cy="12.5" r="8.3"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 8.5v4.3l2.8 1.8"/></symbol><symbol id="ic-pause" viewBox="0 0 24 24"><rect fill="currentColor" x="5.5" y="4" width="4.6" height="16" rx="1.6"/><rect fill="currentColor" x="13.9" y="4" width="4.6" height="16" rx="1.6"/></symbol><symbol id="i-task" viewBox="0 0 24 24"><rect fill="currentColor" x="4" y="2.5" width="16" height="19" rx="3"/><path fill="none" stroke="var(--card,#fffcf5)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 8.5l1.5 1.5 3-3M8 15l1.5 1.5 3-3M15 9h1.5M15 15.5h1.5"/></symbol><symbol id="i-wheel" viewBox="0 0 24 24"><circle fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" cx="12" cy="12" r="9"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/><circle fill="currentColor" cx="12" cy="12" r="2.8"/></symbol>
@@ -305,7 +309,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#" id="homeLink" title="На головну"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="27" fill="#fffcf5"/><path d="M32 34V7a27 27 0 0 1 25.7 18.7z" fill="#ee8f80"/><path d="M32 34l25.7-8.3A27 27 0 0 1 48 56z" fill="#f2d06b"/><path d="M32 34l16 22a27 27 0 0 1-32 0z" fill="#86cfa8"/><path d="M32 34L16 56A27 27 0 0 1 6.3 25.7z" fill="#8ec5ee"/><path d="M32 34L6.3 25.7A27 27 0 0 1 32 7z" fill="#bba8ee"/><circle cx="32" cy="34" r="6" fill="#2f2a40"/><path d="M26 2h12l-6 10z" fill="#2f2a40"/></svg><span>Колесо уроку</span></a>
+    <a class="logo" href="#lesson" id="homeLink" title="Колесо уроку"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="27" fill="#fffcf5"/><path d="M32 34V7a27 27 0 0 1 25.7 18.7z" fill="#ee8f80"/><path d="M32 34l25.7-8.3A27 27 0 0 1 48 56z" fill="#f2d06b"/><path d="M32 34l16 22a27 27 0 0 1-32 0z" fill="#86cfa8"/><path d="M32 34L16 56A27 27 0 0 1 6.3 25.7z" fill="#8ec5ee"/><path d="M32 34L6.3 25.7A27 27 0 0 1 32 7z" fill="#bba8ee"/><circle cx="32" cy="34" r="6" fill="#2f2a40"/><path d="M26 2h12l-6 10z" fill="#2f2a40"/></svg><span>Колесо уроку</span></a>
     <div class="tools">
       <button class="ib" id="snd" type="button" aria-label="Звук"></button>
       <button class="ib i" id="infoBtn" type="button" aria-label="Про інструмент">i</button>
@@ -314,41 +318,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1>Колесо <span>уроку</span></h1>
-        <p class="lead">Колесо імен і колесо завдань, чесний поділ на команди й таймер для уроку — бомба, Різдво чи Геловін. Імена можна просто надиктувати.</p>
-        <div class="hbtns">
-          <button class="btn main" data-goto="wheel"><svg viewBox="0 0 24 24"><use href="#i-wheel"/></svg>Колесо імен</button>
-          <button class="btn" data-goto="tasks"><svg viewBox="0 0 24 24"><use href="#i-task"/></svg>Завдання</button>
-          <button class="btn" data-goto="teams"><svg viewBox="0 0 24 24"><use href="#i-team"/></svg>Команди</button>
-          <button class="btn" data-goto="timer"><svg viewBox="0 0 24 24"><use href="#i-timer"/></svg>Таймер</button>
-        </div>
-      </div>
-      <div class="art">
-        <svg viewBox="0 0 420 360" role="img" aria-label="Колесо імен і таймер">
-          <g filter="url(#paper)"><circle cx="190" cy="186" r="150" fill="#fffcf5"/></g>
-          <g class="hwheel" id="heroWheel"></g>
-          <g filter="url(#paper)"><circle cx="190" cy="186" r="24" fill="#fffcf5"/><circle cx="190" cy="186" r="24" fill="none" stroke="#2f2a40" stroke-width="4"/></g>
-          <g filter="url(#paper)"><path d="M172 18h36l-18 34z" fill="#2f2a40"/></g>
-          <g filter="url(#paper)" transform="translate(318 236) rotate(8)">
-            <circle cx="40" cy="44" r="38" fill="#fffcf5"/><circle cx="40" cy="44" r="30" fill="none" stroke="#ebe4d6" stroke-width="7"/>
-            <path d="M40 14a30 30 0 0 1 26 45" fill="none" stroke="#86cfa8" stroke-width="7" stroke-linecap="round"/>
-            <rect x="32" y="0" width="16" height="8" rx="3" fill="#2f2a40"/><path d="M40 44V28" stroke="#2f2a40" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="44" r="4" fill="#2f2a40"/>
-          </g>
-        </svg>
-        <span class="chip c1">Голосове введення</span>
-        <span class="chip c2">4 теми таймера</span>
-      </div>
-    </div>
-  </section>
 
   <section class="wrap" id="toolSec">
     <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="lesson" style="--tc:var(--peach)"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"/><path fill="currentColor" d="M12 12V3a9 9 0 0 1 7.8 13.5z"/></svg>Колесо уроку</button>
       <button class="tab" role="tab" data-tab="wheel" style="--tc:var(--butter)"><svg viewBox="0 0 24 24"><use href="#i-wheel"/></svg>Колесо імен</button>
-      <button class="tab" role="tab" data-tab="tasks" style="--tc:var(--lilac)"><svg viewBox="0 0 24 24"><use href="#i-task"/></svg>Завдання</button>
-      <button class="tab" role="tab" data-tab="teams" style="--tc:var(--mint)"><svg viewBox="0 0 24 24"><use href="#i-team"/></svg>Команди</button>
+      <button class="tab" role="tab" data-tab="tasks" style="--tc:var(--lilac)"><svg viewBox="0 0 24 24"><use href="#i-task"/></svg>Колесо завдань</button>
+      <button class="tab" role="tab" data-tab="teams" style="--tc:var(--mint)"><svg viewBox="0 0 24 24"><use href="#i-team"/></svg>Колесо команд</button>
       <button class="tab" role="tab" data-tab="timer" style="--tc:var(--sky)"><svg viewBox="0 0 24 24"><use href="#i-timer"/></svg>Таймер</button>
     </div>
     <div class="tool" id="tool">
@@ -438,22 +414,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         </div>
 
         <!-- TIMER -->
-        <div class="panel" id="p-timer" hidden>
-          <div class="presets" id="tModes">
-            <button data-tm="quick" aria-pressed="true">Таймер з темою</button>
-            <button data-tm="lesson" aria-pressed="false">Колесо уроку</button>
-          </div>
-          <div id="tQuick">
-            <h3>Тема</h3>
-            <div class="themes" id="themes"></div>
-            <h3>Час</h3>
-            <div class="tset">
-              <div class="presets" id="presets"></div>
-              <span class="custom"><input id="tMin" type="number" min="0" max="99" value="5" aria-label="Хвилини">:<input id="tSec" type="number" min="0" max="59" value="00" aria-label="Секунди"></span>
-              <button class="btn main" id="startTimer"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg>Почати на весь екран</button>
-              </div>
-          </div>
-          <div id="tLesson" hidden>
+        <div class="panel" id="p-lesson" hidden>
+          <h3>Етапи уроку</h3>
+          <div id="pLessonBody">
             <div class="lesson-top">
               <svg id="lwPrev" class="lw-prev" viewBox="-112 -112 224 224" aria-label="Колесо уроку: перетягни білі крапки, щоб змінити час етапів"></svg>
               <div class="lw-side">
@@ -468,6 +431,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
             <div class="btn-row" style="margin-top:14px"><button class="btn main" id="lwStart"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg>Почати урок на весь екран</button></div>
           </div>
         </div>
+        <div class="panel" id="p-timer" hidden>
+          <div id="tQuick">
+            <h3>Тема</h3>
+            <div class="themes" id="themes"></div>
+            <h3>Час</h3>
+            <div class="tset">
+              <div class="presets" id="presets"></div>
+              <span class="custom"><input id="tMin" type="number" min="0" max="99" value="5" aria-label="Хвилини">:<input id="tSec" type="number" min="0" max="59" value="00" aria-label="Секунди"></span>
+              <button class="btn main" id="startTimer"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg>Почати на весь екран</button>
+              </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -475,6 +450,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 <div class="stage t-lesson" id="lwStage" hidden>
   <div class="lw-box"><svg id="lwSvg" viewBox="-112 -112 224 224" aria-hidden="true"></svg>
+    <svg id="lwHandSvg" class="lw-hand" viewBox="-112 -112 224 224" aria-hidden="true"></svg>
     <div class="lw-center"><div class="lw-emo" id="lwEmo"></div><div class="lw-name" id="lwName"></div><div class="lw-time" id="lwTime">00:00</div></div>
   </div>
   <div class="cap" id="lwCap"></div>
@@ -573,11 +549,7 @@ function drawSnd(){sndBtn.innerHTML=S.snd?'<svg viewBox="0 0 24 24" aria-hidden=
 sndBtn.onclick=()=>{S.snd=!S.snd;persist();drawSnd();Sound.unlock();Sound.add()};drawSnd();
 
 /* ===================== HERO-КОЛЕСО ===================== */
-(()=>{const n=8,r=146,cx=190,cy=186;let s='';
-  for(let i=0;i<n;i++){const a0=(i/n)*Math.PI*2-Math.PI/2,a1=((i+1)/n)*Math.PI*2-Math.PI/2;
-    s+=`<path d="M${cx} ${cy}L${cx+r*Math.cos(a0)} ${cy+r*Math.sin(a0)}A${r} ${r} 0 0 1 ${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)}Z" fill="${COLORS[i]}"/>`;
-    const am=(a0+a1)/2;s+=`<rect x="${cx+60}" y="${cy-5}" width="64" height="10" rx="5" fill="#fffcf5" opacity=".75" transform="rotate(${am*180/Math.PI} ${cx} ${cy})"/>`}
-  $('heroWheel').innerHTML=s;})();
+
 
 /* ===================== КЛАСИ І УЧНІ ===================== */
 function renderClasses(){$('classSel').innerHTML=S.classes.map(c=>`<option value="${c.id}" ${c.id===S.cur?'selected':''}>${esc(c.name)} (${c.st.length})</option>`).join('')}
@@ -1169,19 +1141,16 @@ $('tFull').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().
 
 /* ===================== ВКЛАДКИ ===================== */
 let tab='wheel';
+const TABS=['lesson','wheel','tasks','teams','timer'];
 function setTab(t){
   tab=t;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
-  ['wheel','tasks','teams','timer'].forEach(k=>$('p-'+k).hidden=k!==t);
-  $('listPanel').hidden=t==='timer'||t==='tasks';$('taskPanel').hidden=t!=='tasks';$('tool').classList.toggle('single',t==='timer');
-  if(t==='wheel')drawWheel();if(t==='tasks')renderTasks();if(t==='timer')renderTimerSetup();
+  TABS.forEach(k=>$('p-'+k).hidden=k!==t);
+  $('listPanel').hidden=t!=='wheel'&&t!=='tasks'&&t!=='teams';$('taskPanel').hidden=t!=='tasks';$('tool').classList.toggle('single',t==='timer'||t==='lesson');
+  if(t==='lesson')lwRender();if(t==='wheel')drawWheel();if(t==='tasks')renderTasks();if(t==='timer')renderTimerSetup();
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.tab);setTab(b.dataset.tab)});
-document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.goto});
-/* головна (hero) і окремий екран інструментів: #wheel, #tasks, #teams, #timer */
-function route(){const t=location.hash.slice(1);
-  if(['wheel','tasks','teams','timer'].includes(t)){document.body.classList.remove('home');setTab(t)}
-  else document.body.classList.add('home');
-  scrollTo(0,0)}
+/* відкриваємо одразу інструмент: #lesson (за замовчуванням), #wheel, #tasks, #teams, #timer */
+function route(){const h=location.hash.slice(1),t=TABS.includes(h)?h:'lesson';setTab(t);scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* ===================== КЛАВІАТУРА ===================== */
@@ -1189,8 +1158,8 @@ document.addEventListener('keydown',e=>{
   if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;
   if(!$('stage').hidden){if(e.key==='Escape'){closeTimer()}else if(e.key===' '){e.preventDefault();$('tPause').click()}return}
   if($('info').open||$('winDlg').open)return;
-  if(e.key===' '&&tab==='tasks'&&!document.body.classList.contains('home')&&e.target.tagName!=='BUTTON'){e.preventDefault();tSpin();return}
-  if(e.key===' '&&tab==='wheel'&&!document.body.classList.contains('home')&&e.target.tagName!=='BUTTON'){e.preventDefault();spin()}
+  if(e.key===' '&&tab==='tasks'&&e.target.tagName!=='BUTTON'){e.preventDefault();tSpin();return}
+  if(e.key===' '&&tab==='wheel'&&e.target.tagName!=='BUTTON'){e.preventDefault();spin()}
 });
 
 /* ===================== [i] ===================== */
@@ -1199,7 +1168,7 @@ info.addEventListener('click',e=>{if(e.target===info||e.target.closest('[data-cl
 $('winDlg').addEventListener('click',e=>{if(e.target===$('winDlg'))$('winDlg').close()});
 
 function refresh(){renderClasses();renderNames();drawWheel();updPicked()}
-setTMode(S.tMode);refresh();setTab('wheel');route();
+
 
 /* ---------- Колесо уроку: розклад із таймером ---------- */
 const LW_EMO=['👋','👥','✏️','🧹','⭐','📖','🧮','🎨','🎵','🏃','🧠','💬','📝','🤔','🍎','🎲'];
@@ -1253,18 +1222,62 @@ $('lwAuto').onchange=e=>{S.lesson.auto=e.target.checked;persist()};
   const end=()=>{if(drag==null)return;drag=null;persist()};
   svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
 })();
-function setTM(kind){S.tkind=kind;persist();$('tQuick').hidden=kind!=='quick';$('tLesson').hidden=kind!=='lesson';
-  document.querySelectorAll('#tModes [data-tm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tm===kind)));if(kind==='lesson')lwRender()}
-$('tModes').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(b)setTM(b.dataset.tm)});
+
 
 /* --- показ уроку на весь екран --- */
-const LW={acts:[],idx:0,left:0,elapsedBase:0,total:0,paused:false,waiting:false,done:false,last:0,raf:0,shown:-1,auto:true};
+const LW={acts:[],idx:0,left:0,elapsedBase:0,total:0,paused:false,waiting:false,done:false,last:0,raf:0,shown:-1,auto:true,segs:[],hand:null};
+/* Сцена уроку: сектори, що згасають, плавна стрілка, смайли, які зникають після свого етапу */
+const lwAng=(sec,tot)=>sec/tot*2*Math.PI;
+const lwPtS=(th,r)=>[+(r*Math.sin(th)).toFixed(2),+(-r*Math.cos(th)).toFixed(2)];
+// клин між двома моментами часу (у секундах від початку уроку)
+function lwWedge(t1,t2,tot){
+  if(t2<=t1)return '';
+  if(t2-t1>=tot-1e-6)return `M0 ${-LW_R}A${LW_R} ${LW_R} 0 1 1 0 ${LW_R}A${LW_R} ${LW_R} 0 1 1 0 ${-LW_R}Z`;
+  const [x1,y1]=lwPtS(lwAng(t1,tot),LW_R),[x2,y2]=lwPtS(lwAng(t2,tot),LW_R);
+  return `M0 0L${x1} ${y1}A${LW_R} ${LW_R} 0 ${(t2-t1)/tot>.5?1:0} 1 ${x2} ${y2}Z`;
+}
+function lwBuild(acts){
+  const tot=LW.total;let start=0,g='',ticks='';LW.segs=[];
+  acts.forEach((a,i)=>{
+    const end=start+a.m*60,col=LW_COL[i%LW_COL.length],mid=lwPtS(lwAng((start+end)/2,tot),64),big=a.m>=3;
+    LW.segs.push({start,end,d:null,op:1});
+    g+=`<path id="lwp${i}" fill="${col}" stroke="#fffcf5" stroke-width="2.5" stroke-linejoin="round"/>`;
+    g+=`<text id="lwe${i}" x="${mid[0]}" y="${mid[1]}" text-anchor="middle" dominant-baseline="central" font-size="${big?22:15}" class="lw-emj">${esc(a.e)}</text>`;
+    start=end;
+  });
+  const stepMin=tot/60<=60?1:5;
+  for(let m=0;m*60<tot;m+=stepMin){
+    const [x1,y1]=lwPtS(lwAng(m*60,tot),LW_R-1),major=m%5===0,len=major?13:7,[x2,y2]=lwPtS(lwAng(m*60,tot),LW_R-1-len);
+    ticks+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2f2a40" stroke-width="${major?2.4:1.4}" stroke-linecap="round" opacity="${major?.6:.35}"/>`;
+  }
+  $('lwSvg').innerHTML=`<circle r="${LW_R+9}" fill="rgba(47,42,64,.10)" transform="translate(0 5)"/>
+    <circle r="${LW_R+6}" fill="#2f2a40"/>
+    <circle r="${LW_R}" fill="#fffcf5"/>
+    ${g}${ticks}
+    <path d="M-9 -112L9 -112L0 -98Z" fill="#ee8f80" stroke="#2f2a40" stroke-width="3" stroke-linejoin="round"/>`;
+  $('lwHandSvg').innerHTML=`<g id="lwHandG"><path d="M0 18L-5 0L0 -88L5 0Z" fill="#2f2a40" opacity=".2" transform="translate(2 3)"/>
+      <path d="M0 16L-4.5 0L0 -88L4.5 0Z" fill="#2f2a40"/><path d="M0 -6L0 -80" stroke="#ee8f80" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+      <circle cx="0" cy="0" r="9" fill="#2f2a40"/><circle cx="0" cy="0" r="4" fill="#ee8f80"/></g>`;
+  LW.hand=$('lwHandG');
+}
+// малює стан на момент elapsed (сек.): клин поточного етапу скорочується, пройдені етапи зникають
+function lwPaint(elapsed){
+  const tot=LW.total;
+  LW.segs.forEach((sg,i)=>{
+    let d;
+    if(elapsed>=sg.end)d='';else if(elapsed<=sg.start)d=lwWedge(sg.start,sg.end,tot);else d=lwWedge(elapsed,sg.end,tot);
+    if(d!==sg.d){sg.d=d;const p=document.getElementById('lwp'+i);if(p)p.setAttribute('d',d)}
+    const op=elapsed>=sg.end?0:1;
+    if(op!==sg.op){sg.op=op;const e=document.getElementById('lwe'+i);if(e)e.style.opacity=op}
+  });
+  if(LW.hand)LW.hand.setAttribute('transform',`rotate(${(elapsed/tot*360).toFixed(3)})`);
+}
 function lwStart(){
   Sound.unlock();
   LW.acts=S.lesson.acts.map(a=>({...a}));LW.total=lwTotal(LW.acts)*60;LW.idx=0;LW.left=LW.acts[0].m*60;LW.elapsedBase=0;
   LW.paused=false;LW.waiting=false;LW.done=false;LW.last=performance.now();LW.shown=-1;LW.auto=!!S.lesson.auto;
   $('lwStage').hidden=false;$('lwStage').classList.remove('done');document.body.style.overflow='hidden';
-  lwDraw(true);$('lwPause').querySelector('span').textContent='Пауза';Sound.add();
+  lwBuild(LW.acts);lwDraw(true);$('lwPause').querySelector('span').textContent='Пауза';Sound.add();
   if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
   cancelAnimationFrame(LW.raf);LW.raf=requestAnimationFrame(lwLoop);
 }
@@ -1284,7 +1297,7 @@ function lwAdvance(byTime){
 }
 function lwDraw(force){
   if(LW.done){$('lwName').textContent='Урок завершено';$('lwEmo').textContent='🎉';$('lwTime').textContent='00:00';$('lwTime').classList.remove('last');
-    $('lwCap').textContent='Молодці! Урок завершено.';lwPie($('lwSvg'),LW.acts,{elapsed:LW.total});return}
+    $('lwCap').textContent='Молодці! Урок завершено.';lwPaint(LW.total);return}
   const a=LW.acts[LW.idx],sec=Math.max(0,Math.ceil(LW.left));
   if(force||sec!==LW.shown){
     LW.shown=sec;
@@ -1293,7 +1306,7 @@ function lwDraw(force){
     const nx=LW.acts[LW.idx+1];
     $('lwCap').textContent=LW.waiting?'Натисни «Далі», щоб почати наступний етап':(nx?`Далі: ${nx.e} ${nx.n}`:'Останній етап');
   }
-  lwPie($('lwSvg'),LW.acts,{elapsed:LW.elapsedBase+(a.m*60-LW.left)});
+  lwPaint(LW.elapsedBase+(a.m*60-LW.left));
   $('lwPause').querySelector('span').textContent=LW.paused&&!LW.waiting?'Продовжити':'Пауза';
 }
 function lwClose(){cancelAnimationFrame(LW.raf);$('lwStage').hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
@@ -1302,6 +1315,9 @@ $('lwClose').onclick=lwClose;
 $('lwPause').onclick=()=>{if(LW.done||LW.waiting)return;LW.paused=!LW.paused;LW.last=performance.now();lwDraw(true)};
 $('lwNext').onclick=()=>{if(LW.done)return;lwAdvance(false)};
 addEventListener('keydown',e=>{const st=$('lwStage');if(!st||st.hidden)return;if(e.key==='Escape')lwClose();else if(e.key===' '){e.preventDefault();$('lwPause').click()}else if(e.key==='ArrowRight'){$('lwNext').click()}});
+
+// запуск після всіх оголошень
+setTMode(S.tMode);refresh();route();
 </script>
 </body>
 </html>
