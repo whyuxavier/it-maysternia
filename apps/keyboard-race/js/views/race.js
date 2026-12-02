@@ -2,10 +2,10 @@
 import { store } from '../core/store.js';
 import { icon, esc, sound, announce, toast, confirmDialog } from '../core/ui.js';
 import { createTypingBlock } from '../core/typing.js';
-import { checkAchievements, totalStars, activity } from '../core/stats.js';
+import { checkAchievements, totalStars, raceStars, activity } from '../core/stats.js';
 import { TRACKS, GROUPS, RIVALS, BOTS } from '../content/tracks.js';
 import { CARS, COLORS, STAR_COLORS, EXCL_COLORS, COLOR_PRICE, carEl } from '../core/cars.js';
-import { fuel, hasCar, hasColor, myCar, myColor, buyCar, buyColor, fuelWord, grantLegacy } from '../core/fuel.js';
+import { fuel, hasCar, hasColor, myCar, myColor, buyCar, buyColor, fuelWord, grantLegacy, syncStarFuel } from '../core/fuel.js';
 import { vergeHTML, mountScenery } from '../core/scenery.js';
 import { setLast } from '../core/nav.js';
 
@@ -72,7 +72,7 @@ function renderList(el) {
 function renderGarage(el) {
   setLast('Гараж');
   grantLegacy();
-  const stars = totalStars();
+  const stars = raceStars();
   const cur = myCar(), col = myColor();
   const fl = fuel();
   const regular = CARS.filter(c => !c.price), excl = CARS.filter(c => c.price);
@@ -86,7 +86,7 @@ function renderGarage(el) {
   };
   el.innerHTML = `<div class="page">
     <a class="back" href="#/race">${icon('left')} Перегони</a>
-    <div class="page-head"><div><h1>Гараж</h1><p>Зірочки з перегонів і уроків відкривають звичайні машинки. Каністри бензину зі «Швидкості друку» та щоденного тренування — ексклюзиви.</p></div>
+    <div class="page-head"><div><h1>Гараж</h1><p>Зірочки з перегонів відкривають машинки й фарби. Каністри бензину — за кожні 3 зірочки, «Швидкість друку» й щоденне тренування; за них — ексклюзиви.</p></div>
       <div class="balance"><span class="pill amber">${icon('star')} ${stars} зірочок</span><span class="fuel-pill">${icon('fuel')} ${fl} ${fuelWord(fl)}</span></div></div>
     <div class="garage-show card"><div data-preview></div><b>${esc(cur.name)}</b></div>
     <h2>Машинки</h2>
@@ -240,7 +240,7 @@ function renderRace(el, track, restart) {
     const pl = ahead + 1;
     const acc = Math.round(st.acc);
     const stars = 1 + (acc >= 90 ? 1 : 0) + (pl === 1 ? 1 : 0);
-    const before = totalStars();
+    const before = raceStars();
     const rec = R().tracks[key] || { stars: 0, bestCpm: 0, bestMs: 0, place: 0 };
     const newRecord = !ghost || ms < ghost.ms;
     R().tracks[key] = { stars: Math.max(rec.stars, stars), bestCpm: Math.max(rec.bestCpm, st.cpm), bestMs: rec.bestMs ? Math.min(rec.bestMs, Math.round(ms)) : Math.round(ms), place: rec.place ? Math.min(rec.place, pl) : pl };
@@ -248,10 +248,12 @@ function renderRace(el, track, restart) {
     R().races++;
     if (pl === 1) R().wins++;
     store.save();
-    const after = totalStars();
+    const after = raceStars();
     const unlocked = CARS.filter(c => !c.price && c.stars > before && c.stars <= after);
     const newColors = STAR_COLORS.filter(x => x.stars > before && x.stars <= after);
     checkAchievements();
+    const sf = syncStarFuel();
+    if (sf) timers.push(setTimeout(() => toast(`+${sf} ${fuelWord(sf)} бензину за зірочки`), 1600));
     sound(pl === 1 ? 'finish' : 'success');
     timers.push(setTimeout(() => showResult({ pl, acc, cpm: st.cpm, ms, stars, newRecord: newRecord && !!ghost, firstGhost: !ghost, unlocked, newColors }), 700));
   }

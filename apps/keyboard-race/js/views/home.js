@@ -4,7 +4,7 @@ import { icon, esc, dayKey, plural } from '../core/ui.js';
 import { CARS, carDataURL } from '../core/cars.js';
 import { COURSES } from '../content/lessons.js';
 import { SHORTCUTS } from '../content/shortcuts.js';
-import { lessonsDone, mastered, dailyFlame, totalStars } from '../core/stats.js';
+import { lessonsDone, mastered, dailyFlame, totalStars, raceStars } from '../core/stats.js';
 
 export function nextLessonIndex(lang) {
   const c = COURSES[lang];
@@ -45,7 +45,7 @@ function heroArt() {
   </svg>`;
 }
 
-const myCarId = () => { const c = CARS.find(x => x.id === store.data.race.car); return c && totalStars() >= c.stars ? c.id : 'sedan'; };
+const myCarId = () => { const c = CARS.find(x => x.id === store.data.race.car); return c && (c.price ? store.data.race.owned.includes(c.id) : raceStars() >= c.stars) ? c.id : 'sedan'; };
 
 export function render(el) {
   const d = store.data;

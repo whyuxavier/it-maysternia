@@ -35,6 +35,7 @@ export function defaultData() {
     race: { tracks: {}, ghosts: {}, records: {}, car: 'sedan', color: '#e03131', rival: 'normal', wins: 0, races: 0, owned: [], paints: [] },
     fuel: 0,              // каністри бензину (валюта гаража)
     fuelEarned: 0,        // усього зароблено
+    starFuel: 0,          // скільки каністр уже видано за зірочки (1 за кожні 3)
     keys: [],             // вивчені в «Знайомстві з клавіатурою» клавіші
     practice: { total: 0, days: {} }, // секунди практики
     achievements: {},     // { id: "дата" }
@@ -91,6 +92,7 @@ export function sanitize(raw) {
   }
   d.fuel = Math.max(0, Math.floor(num(raw.fuel)));
   d.fuelEarned = Math.max(d.fuel, Math.floor(num(raw.fuelEarned)));
+  d.starFuel = Math.max(0, Math.floor(num(raw.starFuel)));
   if (Array.isArray(raw.keys)) d.keys = [...new Set(raw.keys.filter(k => typeof k === 'string' && k.length < 30))];
   if (isObj(raw.practice)) {
     d.practice.total = num(raw.practice.total);

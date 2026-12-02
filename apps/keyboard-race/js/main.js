@@ -2,6 +2,7 @@
 import { store } from './core/store.js';
 import { $, $$, hydrateIcons, icon, modal, toast, stopSpeech, esc, sound, flameArt, plural } from './core/ui.js';
 import { checkAchievements, dailyFlame } from './core/stats.js';
+import { syncStarFuel } from './core/fuel.js';
 import { initPWA } from './core/pwa.js';
 import { REPO_URL } from './core/nav.js';
 import * as home from './views/home.js';
@@ -145,6 +146,7 @@ export function renderFlame() {
 }
 
 function route() {
+  syncStarFuel();
   renderFlame();
   const { name, parts, query } = parse();
   const view = ROUTES[name] || home;

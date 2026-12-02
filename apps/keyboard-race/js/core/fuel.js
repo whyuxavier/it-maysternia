@@ -1,14 +1,14 @@
 // Каністри бензину: заробляються в «Швидкості друку» та щоденному тренуванні, витрачаються в гаражі.
 import { store } from './store.js';
 import { CARS, COLORS, STAR_COLORS, EXCL_COLORS, COLOR_PRICE, carById } from './cars.js';
-import { totalStars } from './stats.js';
+import { totalStars, raceStars } from './stats.js';
 
 const R = () => store.data.race;
 export const fuel = () => store.data.fuel;
 export function addFuel(n) { if (n > 0) { store.data.fuel += n; store.data.fuelEarned += n; store.save(); } return n; }
 
-export const hasCar = c => (c.price ? R().owned.includes(c.id) : totalStars() >= (c.stars || 0));
-export const hasColor = col => COLORS.includes(col) || R().paints.includes(col) || STAR_COLORS.some(x => x.c === col && totalStars() >= x.stars);
+export const hasCar = c => (c.price ? R().owned.includes(c.id) : raceStars() >= (c.stars || 0));
+export const hasColor = col => COLORS.includes(col) || R().paints.includes(col) || STAR_COLORS.some(x => x.c === col && raceStars() >= x.stars);
 export const isExclColor = col => EXCL_COLORS.some(x => x.c === col);
 
 // Службові машини раніше відкривалися зірочками — хто вже мав їх, лишає собі.
@@ -32,6 +32,16 @@ export function buyColor(col) {
   if (hasColor(col) || fuel() < COLOR_PRICE) return false;
   store.data.fuel -= COLOR_PRICE; R().paints.push(col); R().color = col; store.save();
   return true;
+}
+// За кожні 3 зірочки (перегони й уроки) — 1 каністра. Повертає, скільки додано зараз.
+export function syncStarFuel() {
+  const d = store.data;
+  const target = Math.floor(totalStars() / 3);
+  const given = d.starFuel || 0;
+  if (target <= given) return 0;
+  d.starFuel = target;
+  addFuel(target - given);
+  return target - given;
 }
 export const fuelWord = n => {
   const a = n % 10, b = n % 100;

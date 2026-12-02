@@ -7,6 +7,7 @@ import { createKeyboard, createHands, capitalize } from '../core/keyboard.js';
 import { FINGER, FINGER_NAMES, FINGER_ORDER, LAYOUT_NAMES, LANG_NAMES, keyName } from '../core/layouts.js';
 import { computeStats, checkAchievements, activity } from '../core/stats.js';
 import { setLast } from '../core/nav.js';
+import { syncStarFuel, fuelWord } from '../core/fuel.js';
 
 const key = (lang, i) => `${lang}:${i}`;
 export function isUnlocked(lang, i) {
@@ -255,6 +256,7 @@ function renderLesson(el, lang, idx) {
     store.save();
     checkAchievements();
     sound('finish');
+    { const sf = syncStarFuel(); if (sf) setTimeout(() => toast(`+${sf} ${fuelWord(sf)} бензину за зірочки`), 1200); }
     const hasNext = idx + 1 < course.length;
     const msg = passed
       ? (stars === 3 ? 'Чудова точність! Ви готові до наступного кроку.' : stars === 2 ? 'Добре вийшло! Можна йти далі або повторити для кращого результату.' : 'Урок пройдено! Повторення допоможе пальцям запам’ятати клавіші.')

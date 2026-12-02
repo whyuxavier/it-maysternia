@@ -90,6 +90,12 @@ import { COURSES } from '../content/lessons.js';
 import { SHORTCUTS, CATEGORIES } from '../content/shortcuts.js';
 
 // Усі зірочки: перегони + уроки.
+// Зірочки лише з перегонів — ними відкриваються машинки й фарби в гаражі.
+export function raceStars() {
+  let n = 0;
+  for (const t of Object.values(store.data.race.tracks)) n += t.stars || 0;
+  return n;
+}
 export function totalStars() {
   const d = store.data;
   let n = 0;
@@ -118,7 +124,7 @@ export const ACHIEVEMENTS = [
   { id: 'race1', icon: 'flag', name: 'Перший заїзд', desc: 'Доїдь до фінішу в будь-яких перегонах.', test: d => d.race.races > 0 },
   { id: 'win1', icon: 'award', name: 'Перша перемога', desc: 'Прийди першим у перегонах.', test: d => d.race.wins > 0 },
   { id: 'stars12', icon: 'star', name: 'Зоряний гонщик', desc: 'Збери 12 зірочок.', test: () => totalStars() >= 12 },
-  { id: 'garage', icon: 'car', name: 'Новий гараж', desc: 'Відкрий п’ять машинок у гаражі.', test: () => totalStars() >= 14 },
+  { id: 'garage', icon: 'car', name: 'Новий гараж', desc: 'Відкрий п’ять машинок у гаражі.', test: () => raceStars() >= 18 },
   { id: 'daily_first', icon: 'calendar', name: 'Добра звичка', desc: 'Завершіть перше щоденне тренування.', test: d => Object.keys(d.daily).length > 0 },
   { id: 'hour', icon: 'clock', name: 'Година практики', desc: 'Наберіть загалом одну годину занять.', test: d => d.practice.total >= 3600 },
 ];

@@ -266,7 +266,7 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 .car-card.excl{background:linear-gradient(160deg,var(--surface) 60%,#fff1e8)}
 [data-theme="dark"] .car-card.excl{background:linear-gradient(160deg,var(--surface) 60%,#4a3428)}
 .car-card.excl.locked{cursor:pointer}
-.car-card.excl.locked .cc-art{filter:none;opacity:1}
+.car-card.excl.locked .cc-art{filter:grayscale(1) brightness(.35);opacity:.35}
 .cc-price{display:inline-flex;align-items:center;gap:.2rem;font-size:.85rem;font-weight:800;color:#c2410c}
 .cc-price .ico{width:1.05em;height:1.05em}
 .car-card.cant .cc-price{color:var(--muted)}

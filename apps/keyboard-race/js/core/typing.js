@@ -81,6 +81,7 @@ export function createTypingBlock(root, opts) {
 
   const gaps = new Set();
   let text = takeGaps(o.text, 0, gaps);
+  const dotted = gaps.size > 0;
   let pos = 0, states = [], keystrokes = 0, errors = 0, startedAt = 0, endedAt = 0, tried = 0;
   let finished = false, timer = null, samples = [], session = {};
   let spans = [];
@@ -108,6 +109,7 @@ export function createTypingBlock(root, opts) {
 
   const q = sel => el.querySelector(sel);
   const boxEl = q('.tb-text'), textEl = q('.tb-lines'), cap = q('.tb-capture'), overlay = q('.tb-overlay'), fb = q('.tb-feedback'), sr = q('[data-sr]');
+  boxEl.classList.toggle('dots', dotted);
   const layoutAlert = q('[data-layout]');
   const visual = q('.tb-visual');
   let kb = null, hands = null;

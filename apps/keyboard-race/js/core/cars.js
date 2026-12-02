@@ -102,10 +102,10 @@ export const CARS = [
   { id: 'sedan', name: 'Легковик', w: 12, h: 21, paint: 'car', hood: 6, trunk: 4, stars: 0, paintable: true },
   { id: 'mini', name: 'Міні', w: 11, h: 17, paint: 'car', hood: 4, trunk: 3, stars: 3, paintable: true },
   { id: 'sport', name: 'Купе', w: 12, h: 20, paint: 'sport', hood: 7, trunk: 3, stars: 6, paintable: true },
-  { id: 'taxi', name: 'Таксі', w: 12, h: 21, paint: 'taxi', hood: 5, trunk: 4, stars: 10, color: '#ffc800' },
-  { id: 'minivan', name: 'Мінівен', w: 12, h: 23, paint: 'minivan', hood: 4, trunk: 2, stars: 15, paintable: true },
-  { id: 'van', name: 'Фургон', w: 13, h: 26, paint: 'van', stars: 21, paintable: true },
-  { id: 'bus', name: 'Автобус', w: 14, h: 42, paint: 'bus', stars: 28, paintable: true },
+  { id: 'taxi', name: 'Таксі', w: 12, h: 21, paint: 'taxi', hood: 5, trunk: 4, stars: 9, color: '#ffc800' },
+  { id: 'minivan', name: 'Мінівен', w: 12, h: 23, paint: 'minivan', hood: 4, trunk: 2, stars: 18, paintable: true },
+  { id: 'van', name: 'Фургон', w: 13, h: 26, paint: 'van', stars: 27, paintable: true },
+  { id: 'bus', name: 'Автобус', w: 14, h: 42, paint: 'bus', stars: 42, paintable: true },
   // ексклюзиви за каністри: швидкісні, службові, танк
   { id: 'moto', name: 'Мотоцикл', w: 7, h: 18, paint: 'moto', price: 10, paintable: true },
   { id: 'supercar', name: 'Спорткар', w: 13, h: 22, paint: 'supercar', price: 15, paintable: true },
@@ -129,13 +129,13 @@ export const EXCL_COLORS = [
 export const COLORS = ['#e03131', '#2f9e44', '#1c7ed6'];
 export const STAR_COLORS = [
   { c: '#ffd60a', name: 'Жовтий', stars: 2 },
-  { c: '#f08c00', name: 'Помаранчевий', stars: 4 },
-  { c: '#74c0fc', name: 'Блакитний', stars: 7 },
-  { c: '#e64980', name: 'Рожевий', stars: 10 },
-  { c: '#7048e8', name: 'Фіолетовий', stars: 14 },
-  { c: '#0ca678', name: 'Смарагдовий', stars: 18 },
-  { c: '#5c7a3a', name: 'Хакі', stars: 22 },
-  { c: '#495057', name: 'Графітовий', stars: 27 },
+  { c: '#f08c00', name: 'Помаранчевий', stars: 5 },
+  { c: '#74c0fc', name: 'Блакитний', stars: 8 },
+  { c: '#e64980', name: 'Рожевий', stars: 12 },
+  { c: '#7048e8', name: 'Фіолетовий', stars: 16 },
+  { c: '#0ca678', name: 'Смарагдовий', stars: 21 },
+  { c: '#5c7a3a', name: 'Хакі', stars: 26 },
+  { c: '#495057', name: 'Графітовий', stars: 32 },
 ];
 export const carById = id => CARS.find(c => c.id === id) || CARS[0];
 
