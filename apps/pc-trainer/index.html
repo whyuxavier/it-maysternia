@@ -377,6 +377,41 @@ header{height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;backg
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
 }
+
+/* ===== мапа островів ===== */
+#s-map{overflow:auto;-webkit-overflow-scrolling:touch}
+.mapbox{position:relative;margin:0 auto;width:min(100%,calc((100dvh - 64px) * 16 / 9));aspect-ratio:16/9;user-select:none}
+.mapzoom{position:absolute;inset:0;transform-origin:50% 50%;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.mapzoom.in .mpt:not(.cur){opacity:.35;transition:opacity .3s}
+.waves path{animation:wave 6s ease-in-out infinite alternate}
+.waves path:nth-child(2n){animation-duration:8s;animation-delay:-3s}
+.waves path:nth-child(3n){animation-duration:7s;animation-delay:-5s}
+@keyframes wave{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@media (prefers-reduced-motion:reduce){.mapzoom{transition:none}.waves path{animation:none}}
+.mapbg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;border-radius:0}
+.mapsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mpt{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:#3b3450}
+.mpt .mc{width:clamp(40px,3.9vw,58px);height:clamp(40px,3.9vw,58px);border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 5px 0 rgba(59,52,80,.22),0 0 0 4px rgba(255,255,255,.7);transition:transform .15s}
+.mpt .mc>*{width:62%;height:62%}.mpt .mc svg{width:100%;height:100%}
+.mpt .mc .cap{font:800 clamp(16px,2vw,26px) Rubik,Nunito,sans-serif}
+.mpt:hover .mc{transform:translateY(-3px)}.mpt:hover .ml,.mpt:focus-visible .ml{opacity:1}
+.mpt .ml{position:absolute;bottom:100%;margin-bottom:6px;opacity:0;pointer-events:none;transition:opacity .15s;background:rgba(255,255,255,.92);border-radius:12px;padding:3px 9px;font:800 clamp(11px,1.05vw,15px) Nunito,sans-serif;white-space:nowrap;box-shadow:0 2px 0 rgba(59,52,80,.12)}
+.mpt .ms{display:flex;align-items:center;gap:2px;margin-top:-6px;background:rgba(255,255,255,.92);border-radius:10px;padding:1px 6px;font:800 11px Nunito,sans-serif;box-shadow:0 2px 0 rgba(59,52,80,.12)}.mpt .ms svg{width:12px;height:12px}
+.mpt.done .mc{box-shadow:0 5px 0 rgba(59,52,80,.22),0 0 0 4px #f3cf6b}
+.mpt.cur .mc{animation:mpPop .5s 1}
+@keyframes mpPop{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.mpt.cur .mc{animation:none}}
+.mhint{position:sticky;left:0;bottom:0;display:none}
+@media (max-width:760px){.mapbox{width:auto;height:calc(100dvh - 64px);aspect-ratio:16/9}}
+/* картка району */
+.dsheet{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(30,25,45,.42);padding:16px}
+.dsheet.show{display:grid}
+.dcard{background:#fff;border-radius:24px;padding:20px 22px 24px;max-width:560px;width:100%;box-shadow:0 8px 0 rgba(59,52,80,.18);position:relative;color:#3b3450}
+.dcard h2{margin:0 44px 4px 0;font:800 24px Rubik,Nunito,sans-serif}
+.dcard p{margin:0 0 16px;color:#6f6787;font:600 16px Nunito,sans-serif}
+.dcard .dx{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#f1eef9;cursor:pointer;font:800 20px Nunito;color:#3b3450}
+.dpath{display:flex;flex-wrap:wrap;gap:14px 10px;align-items:flex-start}
+.dpath .lvb{width:74px}
 /* ===== screens & menus ===== */
 :root{--head:#3b3450;--sub:#6f6787;--grid:rgba(79,168,255,.13);
   --h-mon:#fff;--h-scr:#f1eadf;--h-line:#c8bba8;--h-key:#fff;--h-path:#6fa6d6;
@@ -993,6 +1028,7 @@ header{background:color-mix(in srgb,var(--page) 82%,transparent);border-bottom:1
   </div>
 </header>
 
+<div class="dsheet" id="dSheet"><div class="dcard" id="dCard"></div></div>
 <main id="screens">
   <section class="screen show" id="s-home">
     <div class="hero">
@@ -1000,14 +1036,12 @@ header{background:color-mix(in srgb,var(--page) 82%,transparent);border-bottom:1
       <div class="hero-text">
         <span class="badge">Фіфіклік · для дітей 6–10 років</span>
         <h1 id="heroTitle">Тренажер мишки та клавіатури</h1>
-        <div class="modes">
-          <button class="mode mouse" data-go="mouse"><span class="mico" id="icoMouse"></span><span><b>Мишка</b><small id="mStat"></small></span></button>
-          <button class="mode keys" data-go="keys"><span class="mico" id="icoKeys"></span><span><b>Клавіатура</b><small id="kStat"></small></span></button>
-        </div>
+        <div class="modes"><button class="mode mouse start" data-go="map"><span class="mico" id="icoMouse"></span><span><b>Почати</b><small id="mStat"></small></span></button></div>
       </div>
       <div class="hero-art" id="heroArt"></div>
     </div>
   </section>
+  <section class="screen" id="s-map"><div class="mapbox" id="mapBox"></div></section>
   <section class="screen" id="s-mouse"><div class="menu"><h1><span class="mkit"></span>Мишка</h1><p>Обери вправу. Наступний рівень відкривається після проходження попереднього.</p><div class="mtools"><button class="repbtn" data-rep="1"><svg viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1" fill="#6fa6d6"/><rect x="10" y="7" width="4" height="13" rx="1" fill="#8fcfac"/><rect x="16" y="4" width="4" height="16" rx="1" fill="#ee9384"/></svg>Звіт для вчителя</button></div><div class="cats" id="mouseCats"></div></div></section>
   <section class="screen" id="s-keys"><div class="menu"><h1><span class="mkit"></span>Клавіатура</h1><p>Обери гру. Натискай справжні клавіші на клавіатурі.</p><div class="mtools"><button class="repbtn" data-rep="1"><svg viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1" fill="#6fa6d6"/><rect x="10" y="7" width="4" height="13" rx="1" fill="#8fcfac"/><rect x="16" y="4" width="4" height="16" rx="1" fill="#ee9384"/></svg>Звіт для вчителя</button><a class="repbtn" href="../key-puzzle/" target="_blank" rel="noopener"><span class="kchip kp">А</span>Окремий «Клавіатурний пазл»<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="#6fa6d6" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="cats" id="keyCats"></div></div></section>
   <section class="screen" id="s-game">
@@ -2352,7 +2386,7 @@ function swapLR(t){
 function setLefty(on){
   S.lefty=on;try{sessionStorage.setItem('kt_lefty',on?'1':'0')}catch(e){}
   renderLefty();
-  if(['mouse','keys','pc','home'].includes(S.screen))showScreen(S.screen);
+  if(['map','mouse','keys','pc','home'].includes(S.screen))showScreen(S.screen);
   else if(S.screen==='game'&&S.cur)startLevel(S.cur.m,S.cur.cid,S.cur.i);
 }
 function renderLefty(){
@@ -2939,6 +2973,47 @@ function DRAW_color(sample){return function(){
     if(n===N){S.busy=true;burst(CX,300,20);later(win,800);}
   });
 }}
+
+/* ================= мапа островів ================= */
+/* координати точок у % від картинки 16:9 (підлаштовуються під фон) */
+const MAPPOS={
+ mouse:{know:[20.0,64.3],left:[27.2,60.6],eyes:[36.8,51.0],right:[39.2,31.9],dbl:[31.6,44.6],drag:[42.9,45.5],move:[17.9,35.1],draw:[34.4,12.5],mix:[15.0,20.2]},
+ keys:{puzzle:[57.9,45.7],cat:[64.9,36.1],keys:[63.4,57.9],speed:[72.1,27.8],prace:[83.4,31.9],adv:[87.3,53.7]},
+};
+const MAPIMG='img/islands.webp';/* сюди — шлях до картинки островів, напр. 'img/islands.webp' */
+function mapPlaceholder(){return `<svg class="mapbg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="msea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ecfb"/><stop offset="1" stop-color="#bfdcf5"/></linearGradient></defs>
+ <rect width="1600" height="900" fill="url(#msea)"/>
+ <ellipse cx="470" cy="520" rx="430" ry="330" fill="#fff" opacity=".45"/><ellipse cx="470" cy="510" rx="410" ry="310" fill="#f3d9a4"/><ellipse cx="470" cy="495" rx="380" ry="280" fill="#bfe3cf"/>
+ <rect x="830" y="230" width="640" height="480" rx="120" fill="#fff" opacity=".45"/><rect x="845" y="240" width="610" height="455" rx="110" fill="#f3d9a4"/><rect x="870" y="255" width="560" height="410" rx="96" fill="#d5c7f1"/>
+ <path d="M820 540q30 -20 60 0" stroke="#c9a46a" stroke-width="10" fill="none" stroke-dasharray="14 10"/></svg>`;}
+function renderMap(focus){
+  const box=$('#mapBox');
+  const pts=m=>CATS[m].map(c=>{const p=MAPPOS[m][c.id]||[50,50];let got=0;c.levels.forEach((l,i)=>got+=starsOf(m,c.id,i));const tot=c.levels.length*3;
+    return {m,c,x:p[0],y:p[1],got,tot}});
+  const all=[...pts('mouse'),...pts('keys')];
+  const line=m=>{const P=all.filter(p=>p.m===m);return `<path d="${P.map((p,i)=>(i?'L':'M')+p.x*16+' '+p.y*9).join(' ')}" stroke="#fff" stroke-width="7" stroke-dasharray="2 16" stroke-linecap="round" fill="none" opacity=".95"/>`};
+  const W=[[90,110],[300,50],[720,60],[1480,90],[1180,850],[760,830],[140,840],[835,600],[1560,860]];
+  const waves=`<svg class="mapsvg waves" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${W.map(([x,y])=>`<path d="M${x-30} ${y}q15-10 30 0t30 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>`).join('')}</svg>`;
+  box.innerHTML='<div class="mapzoom" id="mapZoom">'+(MAPIMG?`<img class="mapbg" src="${MAPIMG}" alt="">`:mapPlaceholder())+
+   (MAPIMG?'':`<svg class="mapsvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${line('mouse')}${line('keys')}</svg>`)+
+   waves+all.map(p=>`<button class="mpt${p.got===p.tot?' done':''}${focus&&focus===p.c.id?' cur':''}" style="left:${p.x}%;top:${p.y}%" data-dm="${p.m}" data-dc="${p.c.id}" title="${tx(p.c.title)}"><span class="mc ${p.c.c}">${p.c.art()}</span><span class="ml">${tx(p.c.title)}</span><span class="ms">${starMini(true)}<small>${p.got}/${p.tot}</small></span></button>`).join('')+'</div>';
+  const sc=$('#s-map');if(focus){const b=box.querySelector(`.mpt[data-dc="${focus}"]`);if(b)sc.scrollLeft=Math.max(0,b.offsetLeft-sc.clientWidth/2);}
+  else if(sc.scrollWidth>sc.clientWidth)sc.scrollLeft=0;
+}
+function openDistrict(m,cid){
+  const c=CATS[m].find(x=>x.id===cid);
+  $('#dCard').innerHTML=`<button class="dx" id="dX" aria-label="Закрити">✕</button><h2>${tx(c.title)}</h2><p>${tx(c.desc)}</p>
+   <div class="dpath">${c.levels.map((l,i)=>{const u=unlocked(m,c.id,i),st=starsOf(m,c.id,i);return `<button class="lvb${u?'':' locked'}${st?' done':''}${st&&st<3?' part':''}" data-m="${m}" data-c="${c.id}" data-i="${i}" ${u?'':'disabled'} title="${i+1}. ${tx(l.name)}"><span class="n">${u?i+1:LOCK}</span><span class="st">${[0,1,2].map(k=>starMini(k<st)).join('')}</span></button>`}).join('')}</div>`;
+  $('#dSheet').classList.add('show');$('#dX').onclick=closeDistrict;
+}
+function zoomTo(cid,on){const z=$('#mapZoom');if(!z)return;const b=z.querySelector(`.mpt[data-dc="${cid}"]`);
+  z.querySelectorAll('.mpt').forEach(x=>x.classList.toggle('cur',on&&x===b));
+  if(on&&b){z.style.transformOrigin=`${b.style.left} ${b.style.top}`;z.style.transform='scale(1.9)';z.classList.add('in');}
+  else{z.style.transform='';z.classList.remove('in');}}
+function closeDistrict(){$('#dSheet').classList.remove('show');zoomTo(null,false);}
+$('#dSheet').addEventListener('click',e=>{if(e.target.id==='dSheet')closeDistrict();if(e.target.closest('.lvb'))closeDistrict();});
+$('#mapBox').addEventListener('click',e=>{const b=e.target.closest('.mpt');if(!b||$('#mapZoom').classList.contains('in'))return;sfx.click();
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;zoomTo(b.dataset.dc,true);setTimeout(()=>openDistrict(b.dataset.dm,b.dataset.dc),rm?0:500);});
 /* ================= catalog ================= */
 const MV='Рух мишки';
 const CATS={
@@ -3062,9 +3137,9 @@ const iconOf=ic=>ic==='K'?ICON.kbd:ic==='pL'||ic==='pR'?mouseIcon(ic[1],true):mo
 function modeStats(m){let got=0,tot=0;CATS[m].forEach(c=>c.levels.forEach((l,i)=>{tot+=3;got+=starsOf(m,c.id,i);}));return [got,tot];}
 function renderHome(){
   const [a,b]=modeStats('mouse'),[c,d]=modeStats('keys');
-  $('#mStat').innerHTML=`${starMini(true)} ${a} / ${b}`;$('#kStat').innerHTML=`${starMini(true)} ${c} / ${d}`;
+  $('#mStat').innerHTML=`${starMini(true)} ${a+c} / ${b+d}`;
   $('#heroTitle').innerHTML=WORDS[S.theme].title.replace(/(мишки|клавіатури)/g,'<span class="hl">$1</span>');
-  $('#icoMouse').innerHTML=mouseIcon('L');$('#icoKeys').innerHTML=ICON.kbd;
+  $('#icoMouse').innerHTML=mouseIcon('L');
   $('#heroArt').innerHTML=heroArt();
 }
 function renderMenu(m){
@@ -3080,7 +3155,7 @@ function updateHeader(){
   $('#bBack').hidden=n==='home';
   $('#bPause').hidden=$('#bRestart').hidden=n!=='game';
   let t='';
-  if(n==='mouse')t='Мишка';else if(n==='keys')t='Клавіатура';else if(n==='pc')t='Справжній комп’ютер';
+  if(n==='map')t='Мапа';else if(n==='mouse')t='Мишка';else if(n==='keys')t='Клавіатура';else if(n==='pc')t='Справжній комп’ютер';
   else if(n==='game'&&S.cur)t=`${tx(S.cur.cat.title)} · ${S.cur.i+1}. ${tx(S.cur.L.name)}`;
   $('#crumb').textContent=t;$('#crumb').hidden=!t;
 }
@@ -3090,9 +3165,9 @@ function showScreen(n){
   document.querySelectorAll('.mkit').forEach(e=>e.innerHTML=SK().hero());$('#s-keys .mkit').innerHTML=G.parrotT();
   if(n!=='game'){S.token++;clearLevel();['#ovPause','#ovWin'].forEach(s=>$(s).classList.remove('show'));S.overlay=true;S.paused=false;$('#instr').innerHTML='';try{speechSynthesis.cancel()}catch(e){}}
   S.screen=n;
-  ['home','mouse','keys','game'].forEach(k=>$('#s-'+k).classList.toggle('show',k===n));
+  ['home','map','mouse','keys','game'].forEach(k=>$('#s-'+k).classList.toggle('show',k===n));if(n!=='game')closeDistrict();
   document.body.dataset.screen=n;
-  if(n==='home')renderHome();if(n==='mouse'||n==='keys'||n==='pc')renderMenu(n);
+  if(n==='home')renderHome();if(n==='map')renderMap(S.cur&&S.cur.cid);if(n==='mouse'||n==='keys'||n==='pc')renderMenu(n);
   updateHeader();fit();
 }
 function startLevel(m,cid,i){
@@ -3118,7 +3193,7 @@ function win(st,extra){
     say(hasNext?'Ура! Рівень пройдено!':'Ура! Ти пройшов усі рівні!',true);
     $('#ovWin').classList.add('show');
     $('#bAgain').onclick=()=>{sfx.click();startLevel(m,cid,i)};
-    $('#bMenu').onclick=()=>{sfx.click();showScreen(m)};
+    $('#bMenu').onclick=()=>{sfx.click();showScreen(m==='pc'?m:'map');if(m!=='pc'){zoomTo(cid,true);openDistrict(m,cid)}};
     if(hasNext)$('#bNext').onclick=()=>{sfx.click();startLevel(m,cid,i+1)};
     if(nextCat)$('#bNextCat').onclick=()=>{sfx.click();startLevel(m,nextCat.id,0)};
     if(breakDue())setTimeout(()=>{if(tok===S.token&&$('#ovWin').classList.contains('show'))startBreak();},1800);
@@ -3136,7 +3211,7 @@ addEventListener('resize',fit);
 stage.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('dragstart',e=>e.preventDefault());
 
-$('#bBack').onclick=()=>{sfx.click();showScreen(S.screen==='game'?S.cur.m:'home');};
+$('#bBack').onclick=()=>{sfx.click();if(S.screen==='game'){const c=S.cur;showScreen(c.m==='pc'?c.m:'map');if(c.m!=='pc'){zoomTo(c.cid,true);openDistrict(c.m,c.cid);}}else showScreen('home');};
 $('#brandBtn').onclick=()=>{sfx.click();showScreen('home');};
 $('#bPause').onclick=()=>{
   if(S.screen!=='game'||$('#ovWin').classList.contains('show'))return;
@@ -3160,7 +3235,7 @@ $('#bReset').onclick=()=>{
   if(!resetArm){resetArm=true;lbl.innerHTML='Точно? Натисни ще раз<small>Зірочки на всіх рівнях зникнуть</small>';setTimeout(()=>{resetArm=false;lbl.innerHTML='Скинути прогрес<small>Зірочки на всіх рівнях зникнуть</small>'},3000);return;}
   S.best={};save();resetArm=false;lbl.innerHTML='Прогрес скинуто<small>Можна грати спочатку</small>';showScreen(S.screen==='game'?S.cur.m:S.screen);
 };
-$('#bTeacher').onclick=()=>{S.teacher=!S.teacher;try{localStorage.setItem('kt_teacher',S.teacher?'1':'0')}catch(e){}renderInfo();if(['mouse','keys','pc'].includes(S.screen))renderMenu(S.screen);};
+$('#bTeacher').onclick=()=>{S.teacher=!S.teacher;try{localStorage.setItem('kt_teacher',S.teacher?'1':'0')}catch(e){}renderInfo();if(['mouse','keys','pc'].includes(S.screen))renderMenu(S.screen);if(S.screen==='map')renderMap();};
 function renderInfo(){
   $('#teachLbl').innerHTML=S.teacher?'Усі рівні відкрито<small>Натисни, щоб знову відкривати рівні по черзі</small>':'Відкрити всі рівні<small>Режим учителя: без проходження по черзі</small>';
   $('#skillsList').innerHTML=['mouse','keys'].map(m=>CATS[m].map(c=>`<li><b>${tx(c.title)}</b> — ${c.levels.map(l=>l.skill.toLowerCase()).filter((v,i,a)=>a.indexOf(v)===i).join('; ')}</li>`).join('')).join('');
