@@ -581,6 +581,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         <li>Менше блоків — більше зірок і шестерень.</li>
       </ul>
     </details>
+    <style>
+.ktp-tdet{background:rgba(59,52,80,.06);border-radius:16px;padding:2px 14px;margin:8px 0 12px;text-align:left}
+.ktp-tdet>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800}
+.ktp-trow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;font-weight:700;padding-bottom:8px}
+.ktp-tsw{width:56px;height:32px;border-radius:16px;border:0;background:#d8d3e3;position:relative;cursor:pointer;flex:none;transition:background .2s;padding:0}
+.ktp-tsw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:left .2s}
+.ktp-tsw[aria-checked=true]{background:#7cc08d}
+.ktp-tsw[aria-checked=true]::after{left:28px}
+</style>
+<details class="ktp-tdet"><summary>Для вчителя</summary>
+      <div class="ktp-trow"><span>Відкрити всі рівні</span><button type="button" class="ktp-tsw" id="bTeacher" role="switch" aria-checked="false" aria-label="Відкрити всі рівні"></button></div>
+    </details>
     <a class="gh" href="https://github.com/whyuxavier/it-maysternia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6L2.5 9.3l6.6-.8z"/></svg>GitHub</a>
   </div>
 </dialog>
@@ -738,7 +750,9 @@ function setRobot(k,v){
 let cur='start';
 function show(id){stop();document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));cur=id;scrollTo(0,0)}
 const totalStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
-const unlocked=n=>n===1||S.stars[n-1]>0||S.stars[n]>0;
+function TEACHER_GET(){return !!S.teacher}
+function TEACHER_SET(v){S.teacher=!!v;persist()}
+const unlocked=n=>S.teacher||n===1||S.stars[n-1]>0||S.stars[n]>0;
 function updHome(){
   updGears();
   $('chipStars').textContent=`${totalStars()} з ${LEVELS.length*3} зірок`;
@@ -1131,6 +1145,17 @@ updHome();
 </script>
 <!-- KT-PANEL-START -->
 <script>window.KT_PANEL={btn:'#infoBtn',keepIcon:true,box:'#info .dlg',title:'#infoT',snd:'#snd',sndOn:()=>S.snd};</script>
+<script>
+(function(){
+  var tb=document.getElementById('bTeacher');
+  if(!tb)return;
+  var on=TEACHER_GET();tb.setAttribute('aria-checked',String(on));
+  tb.addEventListener('click',function(){
+    var v=!TEACHER_GET();TEACHER_SET(v);tb.setAttribute('aria-checked',String(v));
+    if(cur==='levels')openLevels();
+  });
+})();
+</script>
 <!-- KT-PANEL: шестерня + панель налаштувань -->
 <style>
 .ktp-grp{background:rgba(59,52,80,.06);border-radius:16px;padding:2px 14px;margin:8px 0 12px;text-align:left}
