@@ -378,6 +378,35 @@ header{height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;backg
   *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
 }
 
+
+/* ===== налаштування (спільний зразок ІТ-Майстерні) ===== */
+.mbox.set{max-width:440px;border-radius:24px}
+.s-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px}
+.s-head h2{margin:0;font:800 24px Rubik,Nunito,sans-serif;color:var(--ink)}
+.s-x{width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--ink);font:800 18px Nunito,sans-serif;display:grid;place-items:center}
+.s-body{padding:4px 20px 22px;display:flex;flex-direction:column;gap:14px}
+.s-group{background:var(--soft);border-radius:18px;padding:4px 14px}
+.s-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;font:700 16px Nunito,sans-serif;color:var(--ink)}
+.s-row+.s-row{border-top:1px solid rgba(59,52,80,.08)}
+.sw{flex:none;width:52px;height:30px;border-radius:999px;background:#d8d3e6;position:relative;transition:background .2s;padding:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
+.sw[aria-checked="true"]{background:#5fc796}.sw[aria-checked="true"]::after{transform:translateX(22px)}
+.seg{display:flex;background:#fff;border-radius:12px;padding:3px;gap:2px}
+.seg button{padding:6px 11px;white-space:nowrap;border-radius:9px;font:800 13px Nunito,sans-serif;color:#6f6787}
+.seg button.on{background:var(--accent);color:#fff}
+.s-btn{padding:8px 14px;border-radius:12px;background:#fff;font:800 14px Nunito,sans-serif;color:var(--ink);box-shadow:0 2px 0 rgba(59,52,80,.12)}
+.s-btn.danger{color:#c4453b}
+.s-teach summary{cursor:pointer;min-height:50px;display:flex;align-items:center;font:800 16px Nunito,sans-serif;color:var(--muted);list-style:none}
+.s-teach summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2.6px solid currentColor;border-bottom:2.6px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.s-teach[open] summary::after{transform:rotate(-135deg)}
+.s-teach summary::-webkit-details-marker{display:none}
+.s-about{text-align:center}.s-about p{margin:0 0 10px;font:600 14px Nunito,sans-serif;color:var(--muted)}
+.s-git{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:12px;background:var(--soft);color:var(--ink);font:800 14px Nunito,sans-serif;text-decoration:none}
+.s-git svg{width:18px;height:18px}
+/* фізхвилинка на мапі */
+.mapbreak{position:sticky;left:12px;top:calc(100% - 82px);float:left;margin:-78px 0 0 12px;z-index:3;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:#fff;box-shadow:0 4px 0 rgba(59,52,80,.18);font:800 15px Nunito,sans-serif;color:#3b3450;cursor:pointer}
+.mapbreak .mbk{width:40px;height:40px;border-radius:50%;background:#e3f3ea;display:grid;place-items:center;overflow:hidden}
+.mapbreak .mbk svg{width:30px;height:30px}
 /* ===== мапа островів ===== */
 #s-map{overflow:auto;-webkit-overflow-scrolling:touch}
 .mapbox{position:relative;margin:0 auto;width:min(100%,calc((100dvh - 64px) * 16 / 9));aspect-ratio:16/9;user-select:none}
@@ -1024,7 +1053,7 @@ header{background:color-mix(in srgb,var(--page) 82%,transparent);border-bottom:1
     <button class="ib" id="bRestart" title="Почати рівень заново" aria-label="Почати рівень заново"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18.5 3v5h-5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="ib lefty" id="bLefty" title="Режим для лівші" aria-label="Режим для лівші" hidden><svg viewBox="0 0 24 24"><path d="M9 11V5a1.6 1.6 0 0 1 3.2 0v5.5V3.6a1.6 1.6 0 0 1 3.2 0V11V5.2a1.6 1.6 0 0 1 3.2 0v8.3c0 4-2.6 7-6.6 7-2.6 0-4.3-1.3-5.6-3.4L3.3 12.4a1.5 1.5 0 0 1 2.4-1.8L9 14z" fill="currentColor" transform="translate(24 0) scale(-1 1)"/></svg></button>
     <button class="ib" id="bSound" title="Звук" aria-label="Звук"></button>
-    <button class="ib info" id="bInfo" title="Про гру" aria-label="Про гру">i</button>
+    <button class="ib" id="bInfo" title="Налаштування" aria-label="Налаштування"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(0 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(45 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(90 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(135 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(180 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(225 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(270 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(315 12 12)"/><circle cx="12" cy="12" r="7.2"/></g><circle cx="12" cy="12" r="3" fill="var(--chip,#fff)"/></svg></button>
   </div>
 </header>
 
@@ -1059,27 +1088,22 @@ header{background:color-mix(in srgb,var(--page) 82%,transparent);border-bottom:1
 </main>
 
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
-  <div class="mbox">
-    <div class="i-head"><div class="i-badge">i</div><div><h2 id="mt">Фіфіклік</h2><span id="mSub">Тренажер мишки та клавіатури</span></div></div>
-    <div class="i-body">
-      <p>Котик Фіфі й Папужка вчать дітей 6–10 років користуватися мишкою та клавіатурою.</p>
-      <ul>
-        <li>Рівні відкриваються по черзі, за кожен — до трьох зірочок.</li>
-        <li>Пройди всі рівні тренажера — і отримаєш іменний сертифікат: його можна завантажити або надрукувати.</li>
-        <li>Без програшів — помилку можна просто виправити. Час рахується лише в перегонах, з першої клавіші.</li>
-        <li>На планшеті довге натискання замінює праву кнопку.</li>
-        <li>Опанували мишку й клавіатуру? Далі — <a href="../sand-os/" target="_blank" rel="noopener">Мій перший ПК: віртуальний комп’ютер</a>.</li>
-      </ul>
-      <ul id="skillsList" hidden></ul>
-      <div class="i-links">
-        <button type="button" id="bTeacher"><i style="background:#f1eadf"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3" fill="#3b3450"/><path d="M8 10V8a4 4 0 0 1 7.5-2" stroke="#3b3450" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></i><span id="teachLbl"></span></button>
-        <button type="button" id="bBrkNow"><i style="background:#e3f3ea"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.6" fill="#3b3450"/><path d="M4 9.5l8 1.5 8-1.5M12 11v5l-4 6M12 16l4 6" stroke="#3b3450" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Фізкультхвилинка зараз<small>Хвилинка руху з Фіфі</small></span></button>
-        <button type="button" id="bBrkSet"><i style="background:#fbefc8"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5" fill="#fff" stroke="#3b3450" stroke-width="2.4"/><path d="M12 8.5V13l3 2" stroke="#3b3450" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M9 2.5h6" stroke="#3b3450" stroke-width="2.4" stroke-linecap="round"/></svg></i><span id="brkLbl"></span></button>
-        <button type="button" id="bLeftyT"><i style="background:#e3f3ea;color:#3b3450"><svg viewBox="0 0 24 24"><path d="M9 11V5a1.6 1.6 0 0 1 3.2 0v5.5V3.6a1.6 1.6 0 0 1 3.2 0V11V5.2a1.6 1.6 0 0 1 3.2 0v8.3c0 4-2.6 7-6.6 7-2.6 0-4.3-1.3-5.6-3.4L3.3 12.4a1.5 1.5 0 0 1 2.4-1.8L9 14z" fill="currentColor" transform="translate(24 0) scale(-1 1)"/></svg></i><span id="leftyLbl"></span></button>
-        <button type="button" id="bReset"><i style="background:#ffe0da"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95" stroke="#3b3450" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18.5 3v5h-5" stroke="#3b3450" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span id="resetLbl">Скинути прогрес<small>Зірочки на всіх рівнях зникнуть</small></span></button>
-        <a href="https://github.com/whyuxavier/it-maysternia/tree/main/apps/pc-trainer" target="_blank" rel="noopener"><i style="background:#f6dc8a"><svg viewBox="0 0 100 100"><polygon points="50,6 61,38 95,38 67,58 78,92 50,72 22,92 33,58 5,38 39,38" fill="#fff" stroke="#3b3450" stroke-width="6" stroke-linejoin="round"/></svg></i><span>Проєкт на GitHub<small>github.com/whyuxavier/it-maysternia/tree/main/apps/pc-trainer</small></span></a>
+  <div class="mbox set">
+    <div class="s-head"><h2 id="mt">Налаштування</h2><button class="s-x" id="bClose" type="button" aria-label="Закрити">✕</button></div>
+    <div class="s-body">
+      <div class="s-group">
+        <div class="s-row"><span>Звук</span><button type="button" class="sw" id="swSound" role="switch" aria-label="Звук"></button></div>
+        <div class="s-row"><span>Режим для лівші</span><button type="button" class="sw" id="bLeftyT" role="switch" aria-label="Режим для лівші"></button></div>
+        <div class="s-row"><span>Перерва для руху, хв</span><div class="seg" id="brkSeg"><button type="button" data-b="10">10</button><button type="button" data-b="15">15</button><button type="button" data-b="20">20</button><button type="button" data-b="0">Вимк</button></div></div>
       </div>
-      <button class="i-close" id="bClose" type="button">Зрозуміло</button>
+      <details class="s-group s-teach"><summary>Для вчителя</summary>
+        <div class="s-row"><span>Відкрити всі рівні</span><button type="button" class="sw" id="bTeacher" role="switch" aria-label="Відкрити всі рівні"></button></div>
+        <div class="s-row"><span>Звіт про прогрес</span><button type="button" class="s-btn" data-rep="1">Відкрити</button></div>
+        <div class="s-row"><span>Скинути прогрес</span><button type="button" class="s-btn danger" id="bReset"><span id="resetLbl">Скинути</span></button></div>
+      </details>
+      <div class="s-about"><p>Котик Фіфі й Папужка вчать дітей 6–10 років користуватися мишкою та клавіатурою.</p>
+        <a class="s-git" href="https://github.com/whyuxavier/it-maysternia/tree/main/apps/pc-trainer" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 61,38 95,38 67,58 78,92 50,72 22,92 33,58 5,38 39,38" fill="#f3cf6b" stroke="#d4a540" stroke-width="6" stroke-linejoin="round"/></svg>GitHub</a></div>
+      <ul id="skillsList" hidden></ul>
     </div>
   </div>
 </div>
@@ -2391,7 +2415,7 @@ function setLefty(on){
 }
 function renderLefty(){
   $('#bLefty').hidden=!S.lefty;
-  const l=$('#leftyLbl');if(l)l.innerHTML=S.lefty?'Режим для лівші увімкнено<small>Головна кнопка мишки — права. Натисни, щоб вимкнути</small>':'Режим для лівші<small>Якщо мишку налаштовано для лівої руки</small>';
+  const l=$('#bLeftyT');if(l)l.setAttribute('aria-checked',!!S.lefty);
 }
 
 /* ================= перегони «Фіфі проти Папужки» ================= */
@@ -2999,6 +3023,7 @@ function renderMap(focus){
   const line=m=>{const P=all.filter(p=>p.m===m);return `<path d="${P.map((p,i)=>(i?'L':'M')+p.x*16+' '+p.y*9).join(' ')}" stroke="#fff" stroke-width="7" stroke-dasharray="2 16" stroke-linecap="round" fill="none" opacity=".95"/>`};
   const W=[[90,110],[300,50],[720,60],[1480,90],[1180,850],[760,830],[140,840],[835,600],[1560,860]];
   const waves=`<svg class="mapsvg waves" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${W.map(([x,y])=>`<path d="M${x-30} ${y}q15-10 30 0t30 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>`).join('')}</svg>`;
+  if(!$('#bBrkMap'))$('#s-map').insertAdjacentHTML('beforeend',`<button class="mapbreak" id="bBrkMap" type="button"><span class="mbk">${SK().hero()}</span>Фізхвилинка</button>`);
   box.innerHTML='<div class="mapzoom" id="mapZoom">'+(MAPIMG?`<img class="mapbg" src="${MAPIMG}" alt="">`:mapPlaceholder())+
    (MAPIMG?'':`<svg class="mapsvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${line('mouse')}${line('keys')}</svg>`)+
    waves+all.map(p=>`<button class="mpt${p.got===p.tot?' done':''}${focus&&focus===p.c.id?' cur':''}" style="left:${p.x}%;top:${p.y}%" data-dm="${p.m}" data-dc="${p.c.id}" title="${tx(p.c.title)}"><span class="mc">${PLAT(p.got===p.tot?'done':p.got?'go':'new')}</span><span class="ml">${tx(p.c.title)}</span><span class="ms">${starMini(true)}<small>${p.got}/${p.tot}</small></span></button>`).join('')+'</div>';
@@ -3224,6 +3249,7 @@ $('#bPause').onclick=()=>{
 };
 $('#bResume').onclick=()=>{S.paused=false;$('#ovPause').classList.remove('show');};
 $('#bRestart').onclick=()=>{if(!S.cur)return;sfx.click();startLevel(S.cur.m,S.cur.cid,S.cur.i);toast('Почнімо знову!',true);};
+$('#swSound').onclick=()=>{$('#bSound').click();renderInfo();};
 $('#bSound').onclick=()=>{S.sound=!S.sound;try{localStorage.setItem('kt_sound',S.sound?'1':'0')}catch(e){}renderSound();sfx.click();if(!S.sound){try{speechSynthesis.cancel()}catch(e){}}};
 $('#bInfo').onclick=()=>{renderInfo();$('#modal').classList.add('show');};
 $('#bClose').onclick=()=>$('#modal').classList.remove('show');
@@ -3237,12 +3263,12 @@ $('#report').addEventListener('click',e=>{if(e.target.id==='report')e.currentTar
 let resetArm=false;
 $('#bReset').onclick=()=>{
   const lbl=$('#resetLbl');
-  if(!resetArm){resetArm=true;lbl.innerHTML='Точно? Натисни ще раз<small>Зірочки на всіх рівнях зникнуть</small>';setTimeout(()=>{resetArm=false;lbl.innerHTML='Скинути прогрес<small>Зірочки на всіх рівнях зникнуть</small>'},3000);return;}
-  S.best={};save();resetArm=false;lbl.innerHTML='Прогрес скинуто<small>Можна грати спочатку</small>';showScreen(S.screen==='game'?S.cur.m:S.screen);
+  if(!resetArm){resetArm=true;lbl.textContent='Точно? Ще раз';setTimeout(()=>{resetArm=false;lbl.textContent='Скинути'},3000);return;}
+  S.best={};save();resetArm=false;lbl.textContent='Скинуто';showScreen(S.screen==='game'?S.cur.m:S.screen);
 };
 $('#bTeacher').onclick=()=>{S.teacher=!S.teacher;try{localStorage.setItem('kt_teacher',S.teacher?'1':'0')}catch(e){}renderInfo();if(['mouse','keys','pc'].includes(S.screen))renderMenu(S.screen);if(S.screen==='map')renderMap();};
 function renderInfo(){
-  $('#teachLbl').innerHTML=S.teacher?'Усі рівні відкрито<small>Натисни, щоб знову відкривати рівні по черзі</small>':'Відкрити всі рівні<small>Режим учителя: без проходження по черзі</small>';
+  $('#bTeacher').setAttribute('aria-checked',S.teacher);$('#swSound').setAttribute('aria-checked',S.sound);$('#bLeftyT').setAttribute('aria-checked',!!S.lefty);renderBrkLbl();
   $('#skillsList').innerHTML=['mouse','keys'].map(m=>CATS[m].map(c=>`<li><b>${tx(c.title)}</b> — ${c.levels.map(l=>l.skill.toLowerCase()).filter((v,i,a)=>a.indexOf(v)===i).join('; ')}</li>`).join('')).join('');
 }
 
@@ -3264,7 +3290,7 @@ const BRK_BODY=[
 ];
 const BRK_EYES={t:'Стеж очима за метеликом. Голову не повертай!',d:12,a:'eyes'};
 const BRK_REST={t:'Заплющ очі й порахуй до 5',d:7,a:'rest',n:5};
-function renderBrkLbl(){const l=$('#brkLbl');if(l)l.innerHTML=brkMin?`Перерва кожні ${brkMin} хв гри<small>Натисни, щоб змінити: 10 / 15 / 20 хв або вимкнути</small>`:'Перерви вимкнено<small>Натисни, щоб увімкнути</small>';}
+function renderBrkLbl(){document.querySelectorAll('#brkSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.b===brkMin));}
 function startBreak(){
   if(brkOn)return;brkOn=true;const tok=++brkTok;
   brkWasPaused=S.paused;S.paused=true;
@@ -3308,8 +3334,8 @@ function endBreak(){
   S.paused=brkWasPaused;try{speechSynthesis.cancel()}catch(e){}
 }
 $('#bBrkSkip').onclick=()=>{sfx.click();endBreak();};
-$('#bBrkNow').onclick=()=>{$('#modal').classList.remove('show');startBreak();};
-$('#bBrkSet').onclick=()=>{brkMin=BRK_OPTS[(BRK_OPTS.indexOf(brkMin)+1)%BRK_OPTS.length];try{localStorage.setItem('kt_brk',brkMin)}catch(e){}renderBrkLbl();sfx.click();};
+document.addEventListener('click',e=>{if(e.target.closest('#bBrkMap')){sfx.click();startBreak();}});
+$('#brkSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;brkMin=+b.dataset.b;try{localStorage.setItem('kt_brk',brkMin)}catch(e){}renderBrkLbl();sfx.click();};
 renderBrkLbl();
 
 /* ================= hidden game: «Стрибунець Фіфі» (3 кліки на Фіфі на головній) ================= */
@@ -3449,7 +3475,7 @@ const FAV_H=$('#favicon').getAttribute('href');
 function applyTheme(){
   document.documentElement.dataset.theme=S.theme;
   const sk=SK(),w=WORDS[S.theme];
-  $('#logo').innerHTML=sk.logo;$('#brandName').textContent='Фіфіклік';document.title='Фіфіклік — тренажер мишки та клавіатури для дітей';$('#mSub').textContent=w.title;
+  $('#logo').innerHTML=sk.logo;$('#brandName').textContent='Фіфіклік';document.title='Фіфіклік — тренажер мишки та клавіатури для дітей';
   $('#pauseGhost').innerHTML=sk.hero();$('#pauseText').textContent=tx('{Hero} чекає на тебе!');
   $('#favicon').setAttribute('href','data:image/svg+xml,'+encodeURIComponent(sk.logo.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')));
 }
