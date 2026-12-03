@@ -377,6 +377,68 @@ header{height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;backg
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
 }
+/* ===== налаштування (спільний зразок ІТ-Майстерні) ===== */
+.mbox.set{max-width:440px;border-radius:24px}
+.s-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px}
+.s-head h2{margin:0;font:800 24px Rubik,Nunito,sans-serif;color:var(--ink)}
+.s-x{width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--ink);font:800 18px Nunito,sans-serif;display:grid;place-items:center}
+.s-body{padding:4px 20px 22px;display:flex;flex-direction:column;gap:14px}
+.s-group{background:var(--soft);border-radius:18px;padding:4px 14px}
+.s-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;font:700 16px Nunito,sans-serif;color:var(--ink)}
+.s-row+.s-row{border-top:1px solid rgba(59,52,80,.08)}
+.sw{flex:none;width:52px;height:30px;border-radius:999px;background:#d8d3e6;position:relative;transition:background .2s;padding:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
+.sw[aria-checked="true"]{background:#5fc796}.sw[aria-checked="true"]::after{transform:translateX(22px)}
+.seg{display:flex;background:#fff;border-radius:12px;padding:3px;gap:2px}
+.seg button{padding:6px 11px;white-space:nowrap;border-radius:9px;font:800 13px Nunito,sans-serif;color:#6f6787}
+.seg button.on{background:var(--accent);color:#fff}
+.s-btn{padding:8px 14px;border-radius:12px;background:#fff;font:800 14px Nunito,sans-serif;color:var(--ink);box-shadow:0 2px 0 rgba(59,52,80,.12)}
+.s-btn.danger{color:#c4453b}
+.s-teach summary{cursor:pointer;min-height:50px;display:flex;align-items:center;font:800 16px Nunito,sans-serif;color:var(--muted);list-style:none}
+.s-teach summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2.6px solid currentColor;border-bottom:2.6px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.s-teach[open] summary::after{transform:rotate(-135deg)}
+.s-teach summary::-webkit-details-marker{display:none}
+.s-about{text-align:center}.s-about p{margin:0 0 10px;font:600 14px Nunito,sans-serif;color:var(--muted)}
+.s-git{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:12px;background:var(--soft);color:var(--ink);font:800 14px Nunito,sans-serif;text-decoration:none}
+.s-git svg{width:18px;height:18px}
+/* фізхвилинка на мапі */
+.mapbreak{position:sticky;left:12px;top:calc(100% - 82px);float:left;margin:-78px 0 0 12px;z-index:3;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:#fff;box-shadow:0 4px 0 rgba(59,52,80,.18);font:800 15px Nunito,sans-serif;color:#3b3450;cursor:pointer}
+.mapbreak .mbk{width:40px;height:40px;border-radius:50%;background:#e3f3ea;display:grid;place-items:center;overflow:hidden}
+.mapbreak .mbk svg{width:30px;height:30px}
+/* ===== мапа островів ===== */
+#s-map{overflow:auto;-webkit-overflow-scrolling:touch;background:#ebf2fe}
+.mapbox{position:relative;margin:0 auto;width:min(100%,calc((100dvh - 64px) * 16 / 9));aspect-ratio:16/9;user-select:none}
+.mapzoom{position:absolute;inset:0;transform-origin:50% 50%;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.mapzoom.in .mpt:not(.cur){opacity:.35;transition:opacity .3s}
+.waves path{animation:wave 6s ease-in-out infinite alternate}
+.waves path:nth-child(2n){animation-duration:8s;animation-delay:-3s}
+.waves path:nth-child(3n){animation-duration:7s;animation-delay:-5s}
+@keyframes wave{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@media (prefers-reduced-motion:reduce){.mapzoom{transition:none}.waves path{animation:none}}
+.mapbg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;border-radius:0}
+.mapsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mpt{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:#3b3450}
+.mpt .mc{width:clamp(48px,4.6vw,72px);aspect-ratio:80/64;display:block;transition:transform .15s}
+.mpt .mc svg{width:100%;height:100%;display:block}
+.mpt .mc .cap{font:800 clamp(16px,2vw,26px) Rubik,Nunito,sans-serif}
+.mpt:hover .mc{transform:translateY(-3px)}.mpt:active .mc{transform:translateY(2px)}.mpt:hover .ml,.mpt:focus-visible .ml{opacity:1}
+.mpt .ml{position:absolute;bottom:100%;margin-bottom:6px;opacity:0;pointer-events:none;transition:opacity .15s;background:rgba(255,255,255,.92);border-radius:12px;padding:3px 9px;font:800 clamp(11px,1.05vw,15px) Nunito,sans-serif;white-space:nowrap;box-shadow:0 2px 0 rgba(59,52,80,.12)}
+.mpt .ms{display:flex;align-items:center;gap:2px;margin-top:-6px;background:rgba(255,255,255,.92);border-radius:10px;padding:1px 6px;font:800 11px Nunito,sans-serif;box-shadow:0 2px 0 rgba(59,52,80,.12)}.mpt .ms svg{width:12px;height:12px}
+
+.mpt.cur .mc{animation:mpPop .5s 1}
+@keyframes mpPop{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.mpt.cur .mc{animation:none}}
+.mhint{position:sticky;left:0;bottom:0;display:none}
+@media (max-width:760px){.mapbox{width:auto;height:calc(100dvh - 64px);aspect-ratio:16/9}}
+/* картка району */
+.dsheet{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(30,25,45,.42);padding:16px}
+.dsheet.show{display:grid}
+.dcard{background:#fff;border-radius:24px;padding:20px 22px 24px;max-width:560px;width:100%;box-shadow:0 8px 0 rgba(59,52,80,.18);position:relative;color:#3b3450}
+.dcard h2{margin:0 44px 4px 0;font:800 24px Rubik,Nunito,sans-serif}
+.dcard p{margin:0 0 16px;color:#6f6787;font:600 16px Nunito,sans-serif}
+.dcard .dx{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#f1eef9;cursor:pointer;font:800 20px Nunito;color:#3b3450}
+.dpath{display:flex;flex-wrap:wrap;gap:14px 10px;align-items:flex-start}
+.dpath .lvb{width:74px}
 /* ===== screens & menus ===== */
 :root{--head:#3b3450;--sub:#6f6787;--grid:rgba(79,168,255,.13);
   --h-mon:#fff;--h-scr:#f1eadf;--h-line:#c8bba8;--h-key:#fff;--h-path:#6fa6d6;
@@ -1020,10 +1082,11 @@ header{background:color-mix(in srgb,var(--page) 82%,transparent);border-bottom:1
     <button class="ib" id="bRestart" title="Почати рівень заново" aria-label="Почати рівень заново"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18.5 3v5h-5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="ib lefty" id="bLefty" title="Режим для лівші" aria-label="Режим для лівші" hidden><svg viewBox="0 0 24 24"><path d="M9 11V5a1.6 1.6 0 0 1 3.2 0v5.5V3.6a1.6 1.6 0 0 1 3.2 0V11V5.2a1.6 1.6 0 0 1 3.2 0v8.3c0 4-2.6 7-6.6 7-2.6 0-4.3-1.3-5.6-3.4L3.3 12.4a1.5 1.5 0 0 1 2.4-1.8L9 14z" fill="currentColor" transform="translate(24 0) scale(-1 1)"/></svg></button>
     <button class="ib" id="bSound" title="Звук" aria-label="Звук"></button>
-    <button class="ib info" id="bInfo" title="Про гру" aria-label="Про гру">i</button>
+    <button class="ib" id="bInfo" title="Налаштування" aria-label="Налаштування"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(0 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(45 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(90 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(135 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(180 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(225 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(270 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(315 12 12)"/><circle cx="12" cy="12" r="7.2"/></g><circle cx="12" cy="12" r="3" fill="var(--chip,#fff)"/></svg></button>
   </div>
 </header>
 
+<div class="dsheet" id="dSheet"><div class="dcard" id="dCard"></div></div>
 <main id="screens">
   <section class="screen show" id="s-home">
     <div class="hero">
@@ -1031,15 +1094,12 @@ header{background:color-mix(in srgb,var(--page) 82%,transparent);border-bottom:1
       <div class="hero-text">
         <span class="badge">ФіфіПК · для дітей 6–10 років</span>
         <h1 id="heroTitle">Тренажер мишки та клавіатури</h1>
-        <div class="modes">
-          <button class="mode keys" data-go="pc" data-cat="parts"><span class="mico" id="icoParts"></span><span><b>З чого складається комп’ютер</b><small id="ptStat"></small></span></button>
-          <button class="mode mouse" data-go="pc" data-cat="pcm"><span class="mico" id="icoMouse"></span><span><b>Мишка у Windows</b><small id="mStat"></small></span></button>
-          <button class="mode pc" data-go="pc" data-cat="pck"><span class="mico" id="icoKeys"></span><span><b>Клавіатура у Windows</b><small id="kStat"></small></span></button>
-        </div>
+        <div class="modes"><button class="mode mouse start" data-go="map"><span class="mico" id="icoMouse"></span><span><b>Почати</b><small id="mStat"></small></span></button></div>
       </div>
       <div class="hero-art" id="heroArt"></div>
     </div>
   </section>
+  <section class="screen" id="s-map"><div class="mapbox" id="mapBox"></div></section>
   <section class="screen" id="s-pc"><div class="menu"><h1><span class="mkit"></span>Мій перший комп’ютер</h1><p>Обери рівень. Наступний відкривається, коли пройдеш попередній.</p><div class="mtools"><button class="repbtn" data-rep="1"><svg viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1" fill="#6fa6d6"/><rect x="10" y="7" width="4" height="13" rx="1" fill="#8fcfac"/><rect x="16" y="4" width="4" height="16" rx="1" fill="#ee9384"/></svg>Звіт для вчителя</button></div><div class="cats" id="pcCats"></div></div></section>
   <section class="screen" id="s-game">
     <div id="wrap">
@@ -1056,28 +1116,22 @@ header{background:color-mix(in srgb,var(--page) 82%,transparent);border-bottom:1
 </main>
 
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
-  <div class="mbox">
-    <div class="i-head"><div class="i-badge">i</div><div><h2 id="mt">Фіфіклік</h2><span id="mSub">Тренажер мишки та клавіатури</span></div></div>
-    <div class="i-body">
-      <p>Котик Фіфі показує дітям 6–10 років, як працювати в Windows: папки, вікна, меню, браузер і клавіатура.</p>
-      <ul>
-        <li>Рівні відкриваються по черзі, за кожен — до трьох зірочок.</li>
-        <li>Пройди всі рівні тренажера — і отримаєш іменний сертифікат: його можна завантажити або надрукувати.</li>
-        <li>Без програшів — помилку можна просто виправити, а після трьох помилок Фіфі покаже ще раз.</li>
-        <li>На планшеті довге натискання замінює праву кнопку.</li>
-        <li>Вправи лише імітують Windows — нічого на комп’ютері не змінюється.</li>
-        <li>Тренуєш мишку й клавіатуру з нуля? Почни з <a href="../pc-trainer/" target="_blank" rel="noopener">Фіфікліку</a>.</li>
-      </ul>
-      <ul id="skillsList" hidden></ul>
-      <div class="i-links">
-        <button type="button" id="bTeacher"><i style="background:#f1eadf"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3" fill="#3b3450"/><path d="M8 10V8a4 4 0 0 1 7.5-2" stroke="#3b3450" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></i><span id="teachLbl"></span></button>
-        <button type="button" id="bBrkNow"><i style="background:#e3f3ea"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.6" fill="#3b3450"/><path d="M4 9.5l8 1.5 8-1.5M12 11v5l-4 6M12 16l4 6" stroke="#3b3450" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Фізкультхвилинка зараз<small>Хвилинка руху з Фіфі</small></span></button>
-        <button type="button" id="bBrkSet"><i style="background:#fbefc8"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5" fill="#fff" stroke="#3b3450" stroke-width="2.4"/><path d="M12 8.5V13l3 2" stroke="#3b3450" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M9 2.5h6" stroke="#3b3450" stroke-width="2.4" stroke-linecap="round"/></svg></i><span id="brkLbl"></span></button>
-        <button type="button" id="bLeftyT"><i style="background:#e3f3ea;color:#3b3450"><svg viewBox="0 0 24 24"><path d="M9 11V5a1.6 1.6 0 0 1 3.2 0v5.5V3.6a1.6 1.6 0 0 1 3.2 0V11V5.2a1.6 1.6 0 0 1 3.2 0v8.3c0 4-2.6 7-6.6 7-2.6 0-4.3-1.3-5.6-3.4L3.3 12.4a1.5 1.5 0 0 1 2.4-1.8L9 14z" fill="currentColor" transform="translate(24 0) scale(-1 1)"/></svg></i><span id="leftyLbl"></span></button>
-        <button type="button" id="bReset"><i style="background:#ffe0da"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95" stroke="#3b3450" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18.5 3v5h-5" stroke="#3b3450" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span id="resetLbl">Скинути прогрес<small>Зірочки на всіх рівнях зникнуть</small></span></button>
-        <a href="https://github.com/whyuxavier/it-maysternia/tree/main/apps/my-first-pc" target="_blank" rel="noopener"><i style="background:#f6dc8a"><svg viewBox="0 0 100 100"><polygon points="50,6 61,38 95,38 67,58 78,92 50,72 22,92 33,58 5,38 39,38" fill="#fff" stroke="#3b3450" stroke-width="6" stroke-linejoin="round"/></svg></i><span>Проєкт на GitHub<small>github.com/whyuxavier/it-maysternia/tree/main/apps/my-first-pc</small></span></a>
+  <div class="mbox set">
+    <div class="s-head"><h2 id="mt">Налаштування</h2><button class="s-x" id="bClose" type="button" aria-label="Закрити">✕</button></div>
+    <div class="s-body">
+      <div class="s-group">
+        <div class="s-row"><span>Звук</span><button type="button" class="sw" id="swSound" role="switch" aria-label="Звук"></button></div>
+        <div class="s-row"><span>Режим для лівші</span><button type="button" class="sw" id="bLeftyT" role="switch" aria-label="Режим для лівші"></button></div>
+        <div class="s-row"><span>Перерва для руху, хв</span><div class="seg" id="brkSeg"><button type="button" data-b="10">10</button><button type="button" data-b="15">15</button><button type="button" data-b="20">20</button><button type="button" data-b="0">Вимк</button></div></div>
       </div>
-      <button class="i-close" id="bClose" type="button">Зрозуміло</button>
+      <details class="s-group s-teach"><summary>Для вчителя</summary>
+        <div class="s-row"><span>Відкрити всі рівні</span><button type="button" class="sw" id="bTeacher" role="switch" aria-label="Відкрити всі рівні"></button></div>
+        <div class="s-row"><span>Звіт про прогрес</span><button type="button" class="s-btn" data-rep="1">Відкрити</button></div>
+        <div class="s-row"><span>Скинути прогрес</span><button type="button" class="s-btn danger" id="bReset"><span id="resetLbl">Скинути</span></button></div>
+      </details>
+      <div class="s-about"><p>Котик Фіфі показує дітям 6–10 років, як працювати з комп’ютером і Windows. Вправи лише імітують Windows — нічого на ПК не змінюється.</p>
+        <a class="s-git" href="https://github.com/whyuxavier/it-maysternia/tree/main/apps/my-first-pc" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 61,38 95,38 67,58 78,92 50,72 22,92 33,58 5,38 39,38" fill="#f3cf6b" stroke="#d4a540" stroke-width="6" stroke-linejoin="round"/></svg>GitHub</a></div>
+      <ul id="skillsList" hidden></ul>
     </div>
   </div>
 </div>
@@ -3124,12 +3178,12 @@ function swapLR(t){
 function setLefty(on){
   S.lefty=on;try{sessionStorage.setItem('kt_lefty',on?'1':'0')}catch(e){}
   renderLefty();
-  if(['mouse','keys','pc','home'].includes(S.screen))showScreen(S.screen);
+  if(['map','mouse','keys','pc','home'].includes(S.screen))showScreen(S.screen);
   else if(S.screen==='game'&&S.cur)startLevel(S.cur.m,S.cur.cid,S.cur.i);
 }
 function renderLefty(){
   $('#bLefty').hidden=!S.lefty;
-  const l=$('#leftyLbl');if(l)l.innerHTML=S.lefty?'Режим для лівші увімкнено<small>Головна кнопка мишки — права. Натисни, щоб вимкнути</small>':'Режим для лівші<small>Якщо мишку налаштовано для лівої руки</small>';
+  const l=$('#bLeftyT');if(l)l.setAttribute('aria-checked',!!S.lefty);
 }
 
 /* ================= перегони «Фіфі проти Папужки» ================= */
@@ -3908,6 +3962,50 @@ function PT_build(){
   world.querySelectorAll('.pbuild').forEach(p=>{if(p.kind==='cooler')p.style.zIndex=4;});
 }
 
+/* ================= мапа міста ================= */
+/* райони: розділ, діапазон рівнів, координати галявини у % */
+const DIST=[{id:'d0',c:'pcm',a:0,b:1,t:'Папки й вікна',x:16.4,y:71.2},{id:'d1',c:'pcm',a:2,b:4,t:'Меню й Кошик',x:29.3,y:69.6},{id:'d2',c:'pcm',a:5,b:8,t:'Прокрутка й виділення',x:50.2,y:67.0},{id:'d3',c:'pck',a:0,b:1,t:'Файли й Блокнот',x:36.2,y:50.5},{id:'d4',c:'pck',a:2,b:3,t:'Текст',x:50.1,y:44.8},{id:'d5',c:'pck',a:4,b:7,t:'Гарячі клавіші й мова',x:63.9,y:49.7},{id:'d6',c:'parts',a:0,b:1,t:'Пристрої',x:66.4,y:32.4},{id:'d7',c:'parts',a:2,b:3,t:'Введення й виведення',x:75.4,y:26.6},{id:'d8',c:'parts',a:4,b:6,t:'Системний блок',x:87.0,y:25.0}];
+const DSTART=new Set(DIST.map(d=>d.c+":"+d.a));
+const distOf=(c,i)=>DIST.find(d=>d.c===c&&i>=d.a&&i<=d.b);
+
+const MAPIMG='img/city.webp?v=1';/* сюди — шлях до картинки островів, напр. 'img/islands.webp' */
+function mapPlaceholder(){return `<svg class="mapbg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="msea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ecfb"/><stop offset="1" stop-color="#bfdcf5"/></linearGradient></defs>
+ <rect width="1600" height="900" fill="url(#msea)"/>
+ <ellipse cx="470" cy="520" rx="430" ry="330" fill="#fff" opacity=".45"/><ellipse cx="470" cy="510" rx="410" ry="310" fill="#f3d9a4"/><ellipse cx="470" cy="495" rx="380" ry="280" fill="#bfe3cf"/>
+ <rect x="830" y="230" width="640" height="480" rx="120" fill="#fff" opacity=".45"/><rect x="845" y="240" width="610" height="455" rx="110" fill="#f3d9a4"/><rect x="870" y="255" width="560" height="410" rx="96" fill="#d5c7f1"/>
+ <path d="M820 540q30 -20 60 0" stroke="#c9a46a" stroke-width="10" fill="none" stroke-dasharray="14 10"/></svg>`;}
+const PLAT=st=>{const C={done:['#7fd3a6','#4fa77c','#3e8c66'],go:['#ffd98a','#e8b65a','#c99a45'],new:['#fff6ea','#e6d6c2','#c9b8a2']}[st];
+  const ic=st==='done'?'<path d="M-11 0l7 7 14-14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+   :st==='go'?'<polygon points="0,-12 3.5,-4 12,-3.5 5.5,2.5 7.5,11 0,6.5 -7.5,11 -5.5,2.5 -12,-3.5 -3.5,-4" fill="#fff"/>'
+   :'<path d="M-5 -10l13 10-13 10z" fill="#c98e6a"/>';
+  return `<svg viewBox="-40 -30 80 64"><ellipse cx="0" cy="22" rx="36" ry="11" fill="rgba(40,30,60,.22)"/><path d="M-34 0v12a34 17 0 0 0 68 0V0z" fill="${C[2]}"/><ellipse cx="0" cy="0" rx="34" ry="17" fill="${C[1]}"/><ellipse cx="0" cy="-3" rx="30" ry="14" fill="${C[0]}"/><ellipse cx="-10" cy="-9" rx="12" ry="4" fill="#fff" opacity=".35"/><g transform="translate(0 -3) scale(.9 .62)">${ic}</g></svg>`};
+function renderMap(focus){
+  const box=$('#mapBox');
+  const all=DIST.map(d=>{let got=0;for(let i=d.a;i<=d.b;i++)got+=starsOf('pc',d.c,i);return {m:'pc',c:{id:d.id,title:d.t},x:d.x,y:d.y,got,tot:(d.b-d.a+1)*3}});
+  const line=m=>{const P=all.filter(p=>p.m===m);return `<path d="${P.map((p,i)=>(i?'L':'M')+p.x*16+' '+p.y*9).join(' ')}" stroke="#fff" stroke-width="7" stroke-dasharray="2 16" stroke-linecap="round" fill="none" opacity=".95"/>`};
+  const W=[[90,110],[300,50],[720,60],[1480,90],[1180,850],[760,830],[140,840],[835,600],[1560,860]];
+  const waves=`<svg class="mapsvg waves" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${W.map(([x,y])=>`<path d="M${x-30} ${y}q15-10 30 0t30 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>`).join('')}</svg>`;
+  if(!$('#bBrkMap'))$('#s-map').insertAdjacentHTML('beforeend',`<button class="mapbreak" id="bBrkMap" type="button"><span class="mbk">${SK().hero()}</span>Фізхвилинка</button>`);
+  box.innerHTML='<div class="mapzoom" id="mapZoom">'+(MAPIMG?`<img class="mapbg" src="${MAPIMG}" alt="">`:mapPlaceholder())+
+   (MAPIMG?'':`<svg class="mapsvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"></svg>`)+
+   waves+all.map(p=>`<button class="mpt${p.got===p.tot?' done':''}${focus&&focus===p.c.id?' cur':''}" style="left:${p.x}%;top:${p.y}%" data-dm="${p.m}" data-dc="${p.c.id}" title="${tx(p.c.title)}"><span class="mc">${PLAT(p.got===p.tot?'done':p.got?'go':'new')}</span><span class="ml">${tx(p.c.title)}</span><span class="ms">${starMini(true)}<small>${p.got}/${p.tot}</small></span></button>`).join('')+'</div>';
+  const sc=$('#s-map');if(focus){const b=box.querySelector(`.mpt[data-dc="${focus}"]`);if(b)sc.scrollLeft=Math.max(0,b.offsetLeft-sc.clientWidth/2);}
+  else if(sc.scrollWidth>sc.clientWidth)sc.scrollLeft=0;
+}
+function openDistrict(m,did){
+  const d=DIST.find(x=>x.id===did),c=CATS.pc.find(x=>x.id===d.c);const idx=[];for(let i=d.a;i<=d.b;i++)idx.push(i);
+  $('#dCard').innerHTML=`<button class="dx" id="dX" aria-label="Закрити">✕</button><h2>${d.t}</h2><p>${tx(c.title)}</p>
+   <div class="dpath">${idx.map((i,k)=>{const l=c.levels[i],u=unlocked('pc',c.id,i),st=starsOf('pc',c.id,i);return `<button class="lvb${u?'':' locked'}${st?' done':''}${st&&st<3?' part':''}" data-m="pc" data-c="${c.id}" data-i="${i}" ${u?'':'disabled'} title="${tx(l.name)}"><span class="n">${u?k+1:LOCK}</span><span class="st">${[0,1,2].map(q=>starMini(q<st)).join('')}</span></button>`}).join('')}</div>`;
+  $('#dSheet').classList.add('show');$('#dX').onclick=closeDistrict;
+}
+function zoomTo(cid,on){const z=$('#mapZoom');if(!z)return;const b=z.querySelector(`.mpt[data-dc="${cid}"]`);
+  z.querySelectorAll('.mpt').forEach(x=>x.classList.toggle('cur',on&&x===b));
+  if(on&&b){z.style.transformOrigin=`${b.style.left} ${b.style.top}`;z.style.transform='scale(1.9)';z.classList.add('in');}
+  else{z.style.transform='';z.classList.remove('in');}}
+function closeDistrict(){$('#dSheet').classList.remove('show');zoomTo(null,false);}
+$('#dSheet').addEventListener('click',e=>{if(e.target.id==='dSheet')closeDistrict();if(e.target.closest('.lvb'))closeDistrict();});
+$('#mapBox').addEventListener('click',e=>{const b=e.target.closest('.mpt');if(!b||$('#mapZoom').classList.contains('in'))return;sfx.click();
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;zoomTo(b.dataset.dc,true);setTimeout(()=>openDistrict(b.dataset.dm,b.dataset.dc),rm?0:500);});
 /* ================= catalog ================= */
 const MV='Рух мишки';
 const CATS={
@@ -3946,7 +4044,7 @@ const CATS={
 /* ================= flow ================= */
 const lid=(m,c,i)=>m+'-'+c+'-'+i;
 const starsOf=(m,c,i)=>S.best[lid(m,c,i)]||0;
-const unlocked=(m,c,i)=>S.teacher||i===0||starsOf(m,c,i-1)>0;
+const unlocked=(m,c,i)=>S.teacher||i===0||starsOf(m,c,i-1)>0||(m==='pc'&&DSTART.has(c+':'+i));
 const STARP='50,6 61,38 95,38 67,58 78,92 50,72 22,92 33,58 5,38 39,38';
 const starMini=on=>`<svg viewBox="0 0 100 100"><polygon points="${STARP}" fill="${on?'#f3cf6b':'#dde5f1'}" stroke="${on?'#d4a540':'#d9cfc0'}" stroke-width="7" stroke-linejoin="round"/></svg>`;
 const LOCK='<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3" fill="currentColor"/><path d="M8 10V8a4 4 0 0 1 8 0v2" stroke="currentColor" stroke-width="2.6" fill="none"/></svg>';
@@ -3954,11 +4052,9 @@ const iconOf=ic=>ic==='K'?ICON.kbd:ic==='pL'||ic==='pR'?mouseIcon(ic[1],true):mo
 function modeStats(m){let got=0,tot=0;CATS[m].forEach(c=>c.levels.forEach((l,i)=>{tot+=3;got+=starsOf(m,c.id,i);}));return [got,tot];}
 function catStats(cid){const c=CATS.pc.find(x=>x.id===cid);let got=0,tot=0;c.levels.forEach((l,i)=>{tot+=3;got+=starsOf('pc',cid,i);});return [got,tot];}
 function renderHome(){
-  const [a,b]=catStats('pcm'),[c,d]=catStats('pck'),[e,f]=catStats('parts');
-  $('#ptStat').innerHTML=`${starMini(true)} ${e} / ${f}`;$('#icoParts').innerHTML=DEV.sysunit();
-  $('#mStat').innerHTML=`${starMini(true)} ${a} / ${b}`;$('#kStat').innerHTML=`${starMini(true)} ${c} / ${d}`;
+  let got=0,tot=0;CATS.pc.forEach(c=>{const [a,b]=catStats(c.id);got+=a;tot+=b;});
+  $('#mStat').innerHTML=`${starMini(true)} ${got} / ${tot}`;$('#icoMouse').innerHTML=DEV.sysunit();
   $('#heroTitle').innerHTML='Мій перший <span class="hl">комп’ютер</span>';
-  $('#icoMouse').innerHTML=CATS.pc.find(c=>c.id==='pcm').art();$('#icoKeys').innerHTML=CATS.pc.find(c=>c.id==='pck').art();
   $('#heroArt').innerHTML=heroArt();
 }
 function renderMenu(m){
@@ -3975,7 +4071,7 @@ function updateHeader(){
   $('#bBack').hidden=n==='home';
   $('#bPause').hidden=$('#bRestart').hidden=n!=='game';
   let t='';
-  if(n==='mouse')t='Мишка';else if(n==='keys')t='Клавіатура';else if(n==='pc'){const pc=CATS.pc.find(c=>c.id===S.pcCat);t=pc?tx(pc.title):'Мій перший комп’ютер';}
+  if(n==='map')t='Мапа';else if(n==='mouse')t='Мишка';else if(n==='keys')t='Клавіатура';else if(n==='pc'){const pc=CATS.pc.find(c=>c.id===S.pcCat);t=pc?tx(pc.title):'Мій перший комп’ютер';}
   else if(n==='game'&&S.cur)t=`${tx(S.cur.cat.title)} · ${S.cur.i+1}. ${tx(S.cur.L.name)}`;
   $('#crumb').textContent=t;$('#crumb').hidden=!t;
 }
@@ -3985,9 +4081,9 @@ function showScreen(n){
   document.querySelectorAll('.mkit').forEach(e=>e.innerHTML=SK().hero());
   if(n!=='game'){S.token++;clearLevel();['#ovPause','#ovWin'].forEach(s=>$(s).classList.remove('show'));S.overlay=true;S.paused=false;$('#instr').innerHTML='';try{speechSynthesis.cancel()}catch(e){}}
   S.screen=n;
-  ['home','pc','game'].forEach(k=>$('#s-'+k).classList.toggle('show',k===n));
+  ['home','map','pc','game'].forEach(k=>$('#s-'+k).classList.toggle('show',k===n));if(n!=='game')closeDistrict();
   document.body.dataset.screen=n;
-  if(n==='home')renderHome();if(n==='mouse'||n==='keys'||n==='pc')renderMenu(n);
+  if(n==='home')renderHome();if(n==='map'){const dd=S.cur&&distOf(S.cur.cid,S.cur.i);renderMap(dd&&dd.id);}if(n==='mouse'||n==='keys'||n==='pc')renderMenu(n);
   updateHeader();fit();
 }
 function startLevel(m,cid,i){
@@ -4013,7 +4109,7 @@ function win(st,extra){
     say(hasNext?'Ура! Рівень пройдено!':'Ура! Ти пройшов усі рівні!',true);
     $('#ovWin').classList.add('show');
     $('#bAgain').onclick=()=>{sfx.click();startLevel(m,cid,i)};
-    $('#bMenu').onclick=()=>{sfx.click();showScreen(m)};
+    $('#bMenu').onclick=()=>{sfx.click();showScreen('map');const dd=distOf(cid,i);if(dd){zoomTo(dd.id,true);openDistrict('pc',dd.id)}};
     if(hasNext)$('#bNext').onclick=()=>{sfx.click();startLevel(m,cid,i+1)};
     if(nextCat)$('#bNextCat').onclick=()=>{sfx.click();startLevel(m,nextCat.id,0)};
     if(breakDue())setTimeout(()=>{if(tok===S.token&&$('#ovWin').classList.contains('show'))startBreak();},1800);
@@ -4031,7 +4127,7 @@ addEventListener('resize',fit);
 stage.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('dragstart',e=>e.preventDefault());
 
-$('#bBack').onclick=()=>{sfx.click();showScreen(S.screen==='game'?S.cur.m:'home');};
+$('#bBack').onclick=()=>{sfx.click();if(S.screen==='game'){const c=S.cur;showScreen('map');const dd=distOf(c.cid,c.i);if(dd){zoomTo(dd.id,true);openDistrict('pc',dd.id);}}else showScreen('home');};
 $('#brandBtn').onclick=()=>{sfx.click();showScreen('home');};
 $('#bPause').onclick=()=>{
   if(S.screen!=='game'||$('#ovWin').classList.contains('show'))return;
@@ -4039,6 +4135,7 @@ $('#bPause').onclick=()=>{
 };
 $('#bResume').onclick=()=>{S.paused=false;$('#ovPause').classList.remove('show');};
 $('#bRestart').onclick=()=>{if(!S.cur)return;sfx.click();startLevel(S.cur.m,S.cur.cid,S.cur.i);toast('Почнімо знову!',true);};
+$('#swSound').onclick=()=>{$('#bSound').click();renderInfo();};
 $('#bSound').onclick=()=>{S.sound=!S.sound;try{localStorage.setItem('kt_sound',S.sound?'1':'0')}catch(e){}renderSound();sfx.click();if(!S.sound){try{speechSynthesis.cancel()}catch(e){}}};
 $('#bInfo').onclick=()=>{renderInfo();$('#modal').classList.add('show');};
 $('#bClose').onclick=()=>$('#modal').classList.remove('show');
@@ -4053,12 +4150,12 @@ $('#bRepReset').onclick=()=>{S.errs={};saveErrs();renderReport();};
 let resetArm=false;
 $('#bReset').onclick=()=>{
   const lbl=$('#resetLbl');
-  if(!resetArm){resetArm=true;lbl.innerHTML='Точно? Натисни ще раз<small>Зірочки на всіх рівнях зникнуть</small>';setTimeout(()=>{resetArm=false;lbl.innerHTML='Скинути прогрес<small>Зірочки на всіх рівнях зникнуть</small>'},3000);return;}
-  S.best={};save();resetArm=false;lbl.innerHTML='Прогрес скинуто<small>Можна грати спочатку</small>';showScreen(S.screen==='game'?S.cur.m:S.screen);
+  if(!resetArm){resetArm=true;lbl.textContent='Точно? Ще раз';setTimeout(()=>{resetArm=false;lbl.textContent='Скинути'},3000);return;}
+  S.best={};save();resetArm=false;lbl.textContent='Скинуто';showScreen(S.screen==='game'?S.cur.m:S.screen);
 };
-$('#bTeacher').onclick=()=>{S.teacher=!S.teacher;try{localStorage.setItem('kt_teacher',S.teacher?'1':'0')}catch(e){}renderInfo();if(['mouse','keys','pc'].includes(S.screen))renderMenu(S.screen);};
+$('#bTeacher').onclick=()=>{S.teacher=!S.teacher;try{localStorage.setItem('kt_teacher',S.teacher?'1':'0')}catch(e){}renderInfo();if(['mouse','keys','pc'].includes(S.screen))renderMenu(S.screen);if(S.screen==='map')renderMap();};
 function renderInfo(){
-  $('#teachLbl').innerHTML=S.teacher?'Усі рівні відкрито<small>Натисни, щоб знову відкривати рівні по черзі</small>':'Відкрити всі рівні<small>Режим учителя: без проходження по черзі</small>';
+  $('#bTeacher').setAttribute('aria-checked',S.teacher);$('#swSound').setAttribute('aria-checked',S.sound);$('#bLeftyT').setAttribute('aria-checked',!!S.lefty);renderBrkLbl();
   $('#skillsList').innerHTML=['pc'].map(m=>CATS[m].map(c=>`<li><b>${tx(c.title)}</b> — ${c.levels.map(l=>l.skill.toLowerCase()).filter((v,i,a)=>a.indexOf(v)===i).join('; ')}</li>`).join('')).join('');
 }
 
@@ -4080,7 +4177,7 @@ const BRK_BODY=[
 ];
 const BRK_EYES={t:'Стеж очима за метеликом. Голову не повертай!',d:12,a:'eyes'};
 const BRK_REST={t:'Заплющ очі й порахуй до 5',d:7,a:'rest',n:5};
-function renderBrkLbl(){const l=$('#brkLbl');if(l)l.innerHTML=brkMin?`Перерва кожні ${brkMin} хв гри<small>Натисни, щоб змінити: 10 / 15 / 20 хв або вимкнути</small>`:'Перерви вимкнено<small>Натисни, щоб увімкнути</small>';}
+function renderBrkLbl(){document.querySelectorAll('#brkSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.b===brkMin));}
 function startBreak(){
   if(brkOn)return;brkOn=true;const tok=++brkTok;
   brkWasPaused=S.paused;S.paused=true;
@@ -4124,8 +4221,8 @@ function endBreak(){
   S.paused=brkWasPaused;try{speechSynthesis.cancel()}catch(e){}
 }
 $('#bBrkSkip').onclick=()=>{sfx.click();endBreak();};
-$('#bBrkNow').onclick=()=>{$('#modal').classList.remove('show');startBreak();};
-$('#bBrkSet').onclick=()=>{brkMin=BRK_OPTS[(BRK_OPTS.indexOf(brkMin)+1)%BRK_OPTS.length];try{localStorage.setItem('kt_brk',brkMin)}catch(e){}renderBrkLbl();sfx.click();};
+document.addEventListener('click',e=>{if(e.target.closest('#bBrkMap')){sfx.click();startBreak();}});
+$('#brkSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;brkMin=+b.dataset.b;try{localStorage.setItem('kt_brk',brkMin)}catch(e){}renderBrkLbl();sfx.click();};
 renderBrkLbl();
 
 /* ================= hidden game: «Стрибунець Фіфі» (3 кліки на Фіфі на головній) ================= */
@@ -4270,7 +4367,7 @@ const FAV_H=$('#favicon').getAttribute('href');
 function applyTheme(){
   document.documentElement.dataset.theme=S.theme;
   const sk=SK(),w=WORDS[S.theme];
-  $('#logo').innerHTML=sk.logo;$('#brandName').textContent='ФіфіПК';document.title='ФіфіПК — мій перший комп’ютер: тренажер Windows для дітей';$('#mSub').textContent='Мій перший комп’ютер';
+  $('#logo').innerHTML=sk.logo;$('#brandName').textContent='ФіфіПК';document.title='ФіфіПК — мій перший комп’ютер: тренажер Windows для дітей';
   $('#pauseGhost').innerHTML=sk.hero();$('#pauseText').textContent=tx('{Hero} чекає на тебе!');
   $('#favicon').setAttribute('href','data:image/svg+xml,'+encodeURIComponent(sk.logo.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')));
 }
