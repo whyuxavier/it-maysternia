@@ -805,7 +805,7 @@ const APPS = [
   /* — Цифрова грамотність: спершу основи, далі ігри, наприкінці творчість — */
   {t:'first',g:[1,4],      title:'Тренажер мишки та клавіатури', desc:'Перші кроки з комп\'ютером разом з котиком Фіфі', type:'Тренажер',    art:'pctrainer', bg:'--peach',  repo:'pc-trainer', url:GH+'it-maysternia/apps/pc-trainer/'},
   {t:'first',g:[1,4],      title:'Тренажер комп’ютера',         desc:'Вправи з Фіфі: частини комп’ютера, мишка й клавіатура у Windows', type:'Тренажер', art:'firstpc', bg:'--lilac', repo:'it-maysternia', url:GH+'it-maysternia/apps/my-first-pc/'},
-  {t:'first',g:[1,4],      title:'Мій перший ПК',                 desc:'Віртуальний ПК для перших кроків: вправи з Фіфі', type:'Тренажер', art:'sandos',  bg:'--peach',  repo:'it-maysternia', url:GH+'it-maysternia/apps/sand-os/'},
+  {t:'first',g:[1,4],      title:'Мій перший ПК',                 desc:'Справжній робочий стіл: папки, вікна й програми', type:'Тренажер', art:'sandos',  bg:'--peach',  repo:'it-maysternia', url:GH+'it-maysternia/apps/sand-os/'},
   {t:'first',g:[1,4],      title:'Клавіатурний пазл',            desc:'Збери клавіатуру з розсипаних клавіш',            type:'Гра',         art:'keys',      bg:'--sky',    repo:'key-puzzle', url:GH+'it-maysternia/apps/key-puzzle/'},
   {t:'first',g:[1,4],      title:'Сортувальня',                  desc:'Розклади предмети по кошиках, порахуй і склади',  type:'Тренажер',    art:'sorting',   bg:'--sky',  repo:'sortuvalnia', url:GH+'it-maysternia/apps/sortuvalnia/'},
   {t:'first',g:[1,12],     title:'Мишкові перегони',             desc:'Аркадні перегони де мишка - це твоє кермо',      type:'Гра',         art:'racer',     bg:'--mint',  repo:'mouse-racer', url:GH+'it-maysternia/apps/mouse-racer/'},
@@ -859,7 +859,7 @@ const APPS = [
 let UID=0;
 const lg=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const BGC={peri:['#eceeff','#d2d6fa'],sky:['#e8f3ff','#cfe3fb'],peach:['#fff1e8','#ffdcc8'],lilac:['#f1ecff','#ddd3fb'],mint:['#e4f8ee','#c6ecd8'],butter:['#fff6dc','#ffe6a8'],coral:['#ffece8','#ffd2c8']};
-const GR={w:['#ffffff','#e9e6f6'],v:['#b3a6ff','#6a57e8'],o:['#ffc0a0','#f48a6c'],y:['#ffe9a6','#f2c75a'],m:['#b9f0d4','#5fc796'],s:['#cfe6ff','#86b9ef'],k:['#655d93','#352f58'],p:['#ffd0e0','#f28fb3'],r:['#ffb3ad','#ec6a64'],n:['#e2b08a','#b0724a']};
+const GR={w:['#ffffff','#e9e6f6'],v:['#b3a6ff','#6a57e8'],o:['#ffc0a0','#f48a6c'],y:['#ffe9a6','#f2c75a'],m:['#b9f0d4','#5fc796'],s:['#cfe6ff','#86b9ef'],k:['#655d93','#352f58'],p:['#ffd0e0','#f28fb3'],r:['#ffb3ad','#ec6a64'],n:['#e2b08a','#b0724a'],g:['#dedce8','#9d99b2']};
 const spark=(x,y,r,f)=>`<path d="M${x} ${y-r}Q${x+r*.18} ${y-r*.18} ${x+r} ${y}Q${x+r*.18} ${y+r*.18} ${x} ${y+r}Q${x-r*.18} ${y+r*.18} ${x-r} ${y}Q${x-r*.18} ${y-r*.18} ${x} ${y-r}z" fill="${f}"/>`;
 /* sc: фон, світла пляма, тінь-«підлога», головні предмети з тінню, деталі зверху */
 function sc(bg,blob,body,top,floor=true){
@@ -873,6 +873,18 @@ const TX=(x,y,s,t,f='#2f2a4a',w=800)=>`<text x="${x}" y="${y}" text-anchor="midd
 const PCUR=(x,y,s,f)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0v23l5.5-5.2 3.8 8.6 4-1.8-3.8-8.4H17z" fill="${f}" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>`;
 const CLIP=u=>`<rect x="56" y="26" width="124" height="152" rx="18" fill="${u('v')}"/><rect x="68" y="40" width="100" height="126" rx="11" fill="${u('w')}"/><rect x="94" y="16" width="48" height="20" rx="8" fill="${u('k')}"/><circle cx="118" cy="26" r="4" fill="#fff" opacity=".8"/>`+
   [0,1,2].map(i=>`<rect x="80" y="${56+i*30}" width="18" height="18" rx="5" fill="${u('m')}"/><path d="M84 ${65+i*30}l4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="104" y="${61+i*30}" width="${[52,40,46][i]}" height="8" rx="4" fill="#e3dff5"/>`).join('');
+
+const FIFI=(x,y,s,u)=>`<g transform="translate(${x} ${y}) scale(${s})">
+ <path d="M-36 -24l4-40 30 24zM36 -24l-4-40-30 24z" fill="${u('g')}"/><path d="M-29 -40l2-15 13 11zM29 -40l-2-15-13 11z" fill="${u('p')}"/>
+ <ellipse cx="0" cy="0" rx="44" ry="40" fill="${u('g')}"/>
+ <path d="M-9 -39l3 15M0 -40v16M9 -39l-3 15M-44 -2h13M-43 8h11M44 -2h-13M43 8h-11" stroke="#6c6884" stroke-width="4" stroke-linecap="round"/>
+ <ellipse cx="0" cy="16" rx="20" ry="13" fill="#fff" opacity=".7"/>
+ <ellipse cx="-17" cy="-4" rx="6" ry="8" fill="#2f2a4a"/><ellipse cx="17" cy="-4" rx="6" ry="8" fill="#2f2a4a"/><circle cx="-15" cy="-7" r="2.2" fill="#fff"/><circle cx="19" cy="-7" r="2.2" fill="#fff"/>
+ <path d="M-5 8h10l-5 5z" fill="#e86f8f"/><path d="M0 13q-4 6-9 3M0 13q4 6 9 3" stroke="#5c5875" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <path d="M-30 10h-20M-29 17l-18 5M30 10h20M29 17l18 5" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/></g>`;
+const ISLAND=(cx,cy,rx,ry,u)=>`<ellipse cx="${cx}" cy="${cy+7}" rx="${rx+8}" ry="${ry+5}" fill="#fff" opacity=".55"/><ellipse cx="${cx}" cy="${cy+4}" rx="${rx}" ry="${ry}" fill="#f3d9a4"/><ellipse cx="${cx}" cy="${cy}" rx="${rx-8}" ry="${ry-6}" fill="${u('m')}"/>`;
+const MOUSE=(x,y,s,u)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-22" y="-34" width="44" height="64" rx="22" fill="${u('w')}"/><path d="M0 -34v24M-21 -10h42" stroke="#d8d3f0" stroke-width="2.5"/><rect x="-4" y="-27" width="8" height="12" rx="4" fill="${u('v')}"/></g>`;
+const KEYS=(x,y,u)=>`<rect x="${x}" y="${y}" width="84" height="40" rx="10" fill="${u('w')}"/>`+[0,1].map(r=>[0,1,2,3].map(c=>`<rect x="${x+8+c*18.5}" y="${y+8+r*13}" width="14" height="9" rx="3" fill="${r===1&&c===1?'#f2c75a':'#dcd7f2'}"/>`).join('')).join('');
 
 const ART={
   notice(){return sc('sky',[64,44,44],u=>
@@ -920,24 +932,17 @@ const ART={
      <rect x="96" y="152" width="136" height="28" rx="9" fill="${u('w')}"/><rect x="96" y="174" width="136" height="6" rx="3" fill="#d9d3f1"/><rect x="104" y="158" width="11" height="5.5" rx="2" fill="#e3dff5"/><rect x="118" y="158" width="11" height="5.5" rx="2" fill="#e3dff5"/><rect x="132" y="158" width="11" height="5.5" rx="2" fill="#e3dff5"/><rect x="146" y="158" width="11" height="5.5" rx="2" fill="#e3dff5"/><rect x="160" y="158" width="11" height="5.5" rx="2" fill="#e3dff5"/><rect x="174" y="158" width="11" height="5.5" rx="2" fill="#e3dff5"/><rect x="188" y="158" width="11" height="5.5" rx="2" fill="#e3dff5"/><rect x="202" y="158" width="11" height="5.5" rx="2" fill="#e3dff5"/><rect x="216" y="158" width="11" height="5.5" rx="2" fill="#e3dff5"/><rect x="104" y="166" width="11" height="5.5" rx="2" fill="#e3dff5"/><rect x="118" y="166" width="11" height="5.5" rx="2" fill="#e3dff5"/><rect x="132" y="166" width="11" height="5.5" rx="2" fill="#e3dff5"/><rect x="146" y="166" width="11" height="5.5" rx="2" fill="#e3dff5"/><rect x="160" y="166" width="11" height="5.5" rx="2" fill="#f2c75a"/><rect x="174" y="166" width="11" height="5.5" rx="2" fill="#e3dff5"/><rect x="188" y="166" width="11" height="5.5" rx="2" fill="#e3dff5"/><rect x="202" y="166" width="11" height="5.5" rx="2" fill="#e3dff5"/><rect x="216" y="166" width="11" height="5.5" rx="2" fill="#e3dff5"/><rect x="130" y="174" width="0" height="0"/>
      <rect x="246" y="146" width="26" height="36" rx="13" fill="${u('w')}"/><path d="M259 146v13" stroke="#d9d3f1" stroke-width="2"/><rect x="256.5" y="151" width="5" height="8" rx="2.5" fill="${u('v')}"/><path d="M259 146c0-10 8-12 14-18" stroke="#7a72ad" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
     u=>``+spark(42,52,9,u('y')))},
-  firstpc(){return sc('sky',[268,44,48],u=>
-    `<rect x="148" y="122" width="24" height="26" rx="4" fill="${u('k')}"/><rect x="122" y="144" width="76" height="10" rx="5" fill="${u('k')}"/>
-     <rect x="86" y="28" width="148" height="100" rx="18" fill="${u('k')}"/><rect x="96" y="38" width="128" height="78" rx="10" fill="${u('s')}"/>
-     <rect x="108" y="50" width="44" height="34" rx="9" fill="${u('o')}"/><path d="M124 59l12 8-12 8z" fill="#fff"/>
-     <rect x="160" y="52" width="52" height="9" rx="4.5" fill="#fff" opacity=".9"/><rect x="160" y="67" width="36" height="9" rx="4.5" fill="#fff" opacity=".7"/>
-     <rect x="108" y="94" width="104" height="8" rx="4" fill="#fff" opacity=".55"/><rect x="108" y="94" width="62" height="8" rx="4" fill="${u('y')}"/>
-     <rect x="60" y="158" width="150" height="22" rx="9" fill="${u('w')}"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${68+i*19.5}" y="162" width="15" height="6" rx="3" fill="#dcd7f2"/>`).join('')}<rect x="92" y="171" width="86" height="5" rx="2.5" fill="#dcd7f2"/>
-     <rect x="226" y="152" width="26" height="34" rx="13" fill="${u('w')}"/><path d="M239 153v11" stroke="#cfcbe8" stroke-width="2"/>`,
-    u=>`<ellipse cx="128" cy="46" rx="26" ry="5" fill="url(#gl${UID})"/>`+spark(46,60,9,u('y'))+`<circle cx="282" cy="118" r="6" fill="${u('o')}"/>`)},
-  pctrainer(){return sc('peach',[58,40,46],u=>
-    `<path d="M112 74c0-24 22-30 30-52" stroke="#7a72ad" stroke-width="4" fill="none" stroke-linecap="round"/>
-     <path d="M190 74l4-40 30 24zM262 74l-4-40-30 24z" fill="${u('o')}"/><path d="M197 58l2-15 13 11zM255 58l-2-15-13 11z" fill="${u('p')}"/>
-     <ellipse cx="226" cy="98" rx="44" ry="40" fill="${u('o')}"/><ellipse cx="226" cy="114" rx="20" ry="13" fill="#fff" opacity=".55"/>
-     <ellipse cx="209" cy="94" rx="6" ry="8" fill="#2f2a4a"/><ellipse cx="243" cy="94" rx="6" ry="8" fill="#2f2a4a"/><circle cx="211" cy="91" r="2.2" fill="#fff"/><circle cx="245" cy="91" r="2.2" fill="#fff"/>
-     <path d="M221 106h10l-5 5z" fill="#e86f8f"/><path d="M226 111q-4 6-9 3M226 111q4 6 9 3" stroke="#a9563f" stroke-width="2" fill="none" stroke-linecap="round"/>
-     <path d="M196 108h-20M197 115l-18 5M256 108h20M255 115l18 5" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/>
-     <rect x="78" y="72" width="68" height="100" rx="34" fill="${u('w')}"/><path d="M112 72v38" stroke="#d8d3f0" stroke-width="3"/><path d="M80 110h64" stroke="#d8d3f0" stroke-width="3"/><rect x="107" y="84" width="10" height="18" rx="5" fill="${u('v')}"/>`,
-    u=>`<ellipse cx="98" cy="84" rx="10" ry="16" fill="url(#gl${UID})"/><ellipse cx="210" cy="72" rx="16" ry="6" fill="url(#gl${UID})"/>`+spark(286,156,9,u('y'))+`<circle cx="40" cy="132" r="6" fill="${u('v')}"/>`)},
+  firstpc(){const H=(x,c,roof,icon)=>`<path d="M${x} 150v-48l32-26 32 26v48z" fill="${u_(c)}"/><path d="M${x-6} 104l38-32 38 32" stroke="${roof}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x+32}" cy="116" r="15" fill="#fff"/>${icon(x+32,116)}<rect x="${x+24}" y="134" width="16" height="16" rx="4" fill="#fff" opacity=".7"/>`;
+   let u_;return sc('sky',[58,40,40],u=>{u_=u;return `<rect x="20" y="150" width="280" height="30" rx="14" fill="#c9c6dc"/><path d="M40 165h240" stroke="#fff" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"/>`+
+   H(30,'s','#6a57e8',(x,y)=>`<g transform="translate(${x} ${y})"><circle r="6" fill="none" stroke="#6a57e8" stroke-width="4"/>${[0,45,90,135].map(a=>`<rect x="-1.8" y="-10" width="3.6" height="20" rx="1.5" fill="#6a57e8" transform="rotate(${a})"/>`).join('')}<circle r="3" fill="#fff"/></g>`)+
+   H(124,'o','#d4614a',(x,y)=>`<rect x="${x-9}" y="${y-6.5}" width="18" height="13" rx="2.5" fill="#f48a6c"/><path d="M${x-9} ${y-5}l9 7 9-7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linejoin="round"/>`)+
+   H(218,'y','#d9a73a',(x,y)=>`<rect x="${x-9}" y="${y-8}" width="18" height="16" rx="3" fill="#86b9ef"/><path d="M${x-8} ${y+6}l6-7 5 5 3-3 3 5z" fill="${'#5fc796'}"/><circle cx="${x+4}" cy="${y-3}" r="2.5" fill="#fff"/>`)+
+   FIFI(160,146,.56,u)},u=>spark(290,120,8,u('y'))+`<path d="M110 40h22M104 48h34" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>`)},
+  pctrainer(){return sc('sky',[60,40,40],u=>
+   ISLAND(86,140,70,26,u)+ISLAND(238,146,66,24,u)+MOUSE(86,112,1,u)+KEYS(196,116,u)+
+   `<path d="M124 168q38 18 76 0" stroke="#fff" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" fill="none" opacity=".9"/>
+    <path d="M126 150h68l-10 20h-48z" fill="${u('n')}"/>`+FIFI(160,124,.6,u)+`<path d="M126 150h68l-3 6h-62z" fill="#9a5f3c"/>`,
+   u=>spark(150,58,9,u('y'))+`<path d="M24 186q10-5 20 0M268 186q10-5 20 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>`,false)},
   keys(){return sc('sky',[274,150,54],u=>
     `<rect x="40" y="96" width="240" height="78" rx="18" fill="${u('k')}"/>`+
     [0,1,2].map(r=>[0,1,2,3,4,5,6].filter(c=>!(r===0&&c===3)).map(c=>`<rect x="${52+c*30+r*7}" y="${106+r*21}" width="24" height="16" rx="5" fill="${u(['w','s','y'][r])}"/>`).join('')).join(''),
