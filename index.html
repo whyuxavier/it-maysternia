@@ -782,7 +782,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         art   — картинка. Поки немає своєї — пиши 'default'
                 (або взагалі не пиши art — буде загальна картинка).
                 Готові: pctrainer, keys, pixel, academy, keyrace, mines, compass,
-                circle, alias, tangram, invaders, blocks, firstpc, flowchart, wordshaker, cyber, phishing, robot, snake, python9, textdoc, data, iot, excel,
+                circle, alias, tangram, invaders, blocks, firstpc, flowchart, wordshaker, pryvyd, cyber, phishing, robot, snake, python9, textdoc, data, iot, excel,
                 bugs, ghost, server, qr, web, pybook, randomizer, timer, factcheck, wininstall
         bg    — колір фону картинки: '--peach' | '--mint' | '--lilac' |
                 '--sky' | '--butter' | '--coral'
@@ -843,6 +843,7 @@ const APPS = [
   {fun:1,g:[1,12], title:'Block Puzzle',                 desc:'Склади блоки в ряди, як у Майнкрафті',           type:'Гра',         art:'blocks',    bg:'--sky',    repo:'block-puzzle', url:GH+'it-maysternia/apps/block-puzzle/'},
   {fun:1,g:[5,12], title:'Сапер',                        desc:'Знайди всі міни й не підірвись',                 type:'Гра',         art:'mines',     bg:'--sky',    repo:'minesweeper', url:GH+'it-maysternia/apps/minesweeper/'},
   {fun:1,g:[5,12], title:'WordShaker',                   desc:'Знайди якомога більше слів за 3 хвилини',        type:'Гра',         art:'wordshaker',bg:'--sky',    repo:'wordshaker', url:GH+'it-maysternia/apps/wordshaker/'},
+  {fun:1,g:[5,12], title:'Привид',                       desc:'Додавай по літері й не закінчуй слово',         type:'Гра',         art:'pryvyd',    bg:'--lilac',  repo:'pryvyd', url:GH+'it-maysternia/apps/pryvyd/'},
   {fun:1,g:[5,12], title:'Інформатичний Еліас',          desc:'Поясни IT-термін команді',                       type:'Гра',         art:'alias',     bg:'--lilac',  repo:'it-alias', url:GH+'it-maysternia/apps/it-alias/'},
   {fun:1,g:[7,12], title:'SERVER ROOM',                  desc:'Полагодь серверну разом з професором',           type:'Гра',         art:'server',    bg:'--lilac',  repo:'server-room', url:GH+'it-maysternia/apps/server-room/'},
 
@@ -1128,6 +1129,11 @@ const ART={
       W(40,30,126,84,'transform="rotate(-8 103 72)"')+W(104,66,140,96)+`<circle cx="134" cy="114" r="16" fill="${u('y')}"/><rect x="132" y="104" width="4" height="12" rx="2" fill="#fff"/><circle cx="134" cy="121" r="2.4" fill="#fff"/><rect x="160" y="104" width="66" height="8" rx="4" fill="#e3dff5"/><rect x="160" y="118" width="48" height="8" rx="4" fill="#e3dff5"/><rect x="120" y="140" width="56" height="12" rx="6" fill="${u('v')}"/>
       <g transform="translate(266 50) rotate(20)"><path d="M-22-8h-10M-22 4h-12M-22 16h-10M22-8h10M22 4h12M22 16h10M-6-22l-6-10M6-22l6-10" stroke="#352f58" stroke-width="3" stroke-linecap="round"/><ellipse rx="22" ry="28" fill="${u('m')}"/><path d="M0-28v56" stroke="#3e9a6f" stroke-width="2.5"/><circle cy="-26" r="11" fill="${u('k')}"/><circle cx="-9" cy="2" r="4" fill="#3e9a6f"/><circle cx="9" cy="12" r="4" fill="#3e9a6f"/></g>`,
       u=>spark(34,160,9,u('y')))},
+  pryvyd(){const L=['П','Р','И','В'],C=['y','m','w','w'];return sc('lilac',[60,46,40],u=>
+    L.map((c,i)=>`<rect x="${18+i*40}" y="80" width="34" height="42" rx="9" fill="${u(C[i])}"/>${TX(35+i*40,101.5,21,c)}`).join('')+
+    [0,1,2].map(k=>`<circle cx="${184+k*11}" cy="111" r="4" fill="#352f58"/>`).join('')+
+    `<g transform="translate(16 20)"><path d="M196 154V96a38 38 0 0 1 76 0v58l-12.7-10-12.6 10-12.7-10-12.7 10-12.6-10z" fill="${u('w')}"/><ellipse cx="220" cy="98" rx="6" ry="9" fill="#2f2a4a"/><ellipse cx="248" cy="98" rx="6" ry="9" fill="#2f2a4a"/><ellipse cx="234" cy="120" rx="6" ry="7.5" fill="${u('v')}"/><ellipse cx="208" cy="112" rx="6" ry="3.5" fill="#f28fb3" opacity=".55"/><ellipse cx="260" cy="112" rx="6" ry="3.5" fill="#f28fb3" opacity=".55"/></g>`,
+    u=>`<ellipse cx="234" cy="94" rx="12" ry="6" fill="url(#gl${UID})"/>`+spark(70,44,10,u('y'))+spark(292,40,7,u('y')))},
   ghost(){return sc('sky',[56,40,42],u=>
     `<rect x="26" y="44" width="148" height="112" rx="16" fill="${u('k')}"/><circle cx="42" cy="58" r="4" fill="#ec6a64"/><circle cx="54" cy="58" r="4" fill="#f2c75a"/><circle cx="66" cy="58" r="4" fill="#5fc796"/>`+
     [[42,76,'&lt;div&gt;','#b3a6ff'],[58,96,'&lt;h1&gt;','#ffc0a0'],[58,116,'&lt;p&gt;','#b9f0d4'],[42,136,'&lt;/div&gt;','#b3a6ff']].map(([x,y,t,c])=>`<text x="${x}" y="${y+4}" font-family="ui-monospace,Consolas,monospace" font-weight="700" font-size="13" fill="${c}">${t}</text>`).join('')+
@@ -1243,6 +1249,7 @@ const TIPS={
  'Block Puzzle':['Логіка й планування ходів.','Перерва або нагорода наприкінці уроку.','Самостійно.','Ігрова.'],
  'Сапер':['Логічне мислення й висновки з підказок.','Перерва; на гуртку — обговорення стратегії.','Попросіть пояснити, чому клітинка безпечна.','Ігрова.'],
  'WordShaker':['Словниковий запас і швидкість мислення.','Перерва або змагання в парах.','Укр/англ режими — можна поєднати з англійською.','Ігрова.'],
+ 'Привид':['Правопис, словниковий запас і стратегічне мислення.','Перерва, розминка на початку уроку або 10 хв наприкінці; добре йде на інтерактивній панелі.','Удвох за одним екраном або пара проти пари; на панелі — клас ділиться на дві команди. Проти комп\'ютера — самостійно, від легкого рівня.','Ігрова. Можна відзначити найдовше слово уроку.'],
  'Інформатичний Еліас':['Повторення IT-термінів через пояснення своїми словами.','Наприкінці теми, 10–15 хв, на проєкторі.','Розділіть клас на команди (допоможе Колесо уроку), гра по черзі.','Чи вміють учні пояснити термін без підказок.'],
  'SERVER ROOM':['Пригода про будову серверної для 7+ класу.','Позаурочно, гурток або нагорода.','Самостійно, у своєму темпі.','Ігрова.'],
  'Колесо уроку':['Справедливий вибір учня, поділ на команди, таймер.','Будь-який етап уроку.','Внесіть список класу один раз — він збережеться в браузері.','—'],
@@ -1284,6 +1291,7 @@ const HELP={
  'Block Puzzle':['Перетягуй блоки на поле.','Заповнений рядок або стовпець ламається й дає бали.','Гра закінчується, коли блок нікуди поставити.'],
  'Сапер':['Обери розмір поля, наприклад 9×9.','Відкривай клітинки: число показує, скільки мін поруч.','Познач міни прапорцем (права кнопка миші) і відкрий усі безпечні клітинки.'],
  'WordShaker':['Обери мову гри.','Складай слова із сусідніх літер на дошці 4×4.','Знайди якомога більше слів за 3 хвилини.'],
+ 'Привид':['Обери гру проти комп\'ютера або удвох. Гра покаже першу літеру.','По черзі додавайте по літері, задумуючи своє слово. Хто закінчить слово, яке вже не продовжити, отримує літеру П-Р-И-В-И-Д.','Не віриш, що суперник має слово? Тисни «Перевірка!» — він має його назвати.'],
  'Інформатичний Еліас':['Додай команди, обери складність і час.','Поясни IT-термін своїй команді, не називаючи слова.','Тисни «Відгадано» чи «Пропустити» — виграє команда з більшою кількістю балів.'],
  'SERVER ROOM':['Розгорни гру на весь екран і слухай професора.','Досліджуй серверну й виконуй завдання рівнів.','Вводь відповіді й заробляй XP.'],
  'Колесо уроку':['Внеси список класу — він збережеться в браузері.','Крутни колесо, щоб обрати учня, або поділи клас на команди.','Увімкни таймер на весь екран для завдання.'],
