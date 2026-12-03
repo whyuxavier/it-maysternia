@@ -391,13 +391,13 @@ header{height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;backg
 .mapbg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;border-radius:0}
 .mapsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .mpt{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:#3b3450}
-.mpt .mc{width:clamp(40px,3.9vw,58px);height:clamp(40px,3.9vw,58px);border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 5px 0 rgba(59,52,80,.22),0 0 0 4px rgba(255,255,255,.7);transition:transform .15s}
-.mpt .mc>*{width:62%;height:62%}.mpt .mc svg{width:100%;height:100%}
+.mpt .mc{width:clamp(48px,4.6vw,72px);aspect-ratio:80/64;display:block;transition:transform .15s}
+.mpt .mc svg{width:100%;height:100%;display:block}
 .mpt .mc .cap{font:800 clamp(16px,2vw,26px) Rubik,Nunito,sans-serif}
-.mpt:hover .mc{transform:translateY(-3px)}.mpt:hover .ml,.mpt:focus-visible .ml{opacity:1}
+.mpt:hover .mc{transform:translateY(-3px)}.mpt:active .mc{transform:translateY(2px)}.mpt:hover .ml,.mpt:focus-visible .ml{opacity:1}
 .mpt .ml{position:absolute;bottom:100%;margin-bottom:6px;opacity:0;pointer-events:none;transition:opacity .15s;background:rgba(255,255,255,.92);border-radius:12px;padding:3px 9px;font:800 clamp(11px,1.05vw,15px) Nunito,sans-serif;white-space:nowrap;box-shadow:0 2px 0 rgba(59,52,80,.12)}
 .mpt .ms{display:flex;align-items:center;gap:2px;margin-top:-6px;background:rgba(255,255,255,.92);border-radius:10px;padding:1px 6px;font:800 11px Nunito,sans-serif;box-shadow:0 2px 0 rgba(59,52,80,.12)}.mpt .ms svg{width:12px;height:12px}
-.mpt.done .mc{box-shadow:0 5px 0 rgba(59,52,80,.22),0 0 0 4px #f3cf6b}
+
 .mpt.cur .mc{animation:mpPop .5s 1}
 @keyframes mpPop{50%{transform:scale(1.12)}}
 @media (prefers-reduced-motion:reduce){.mpt.cur .mc{animation:none}}
@@ -2977,8 +2977,8 @@ function DRAW_color(sample){return function(){
 /* ================= мапа островів ================= */
 /* координати точок у % від картинки 16:9 (підлаштовуються під фон) */
 const MAPPOS={
- mouse:{know:[20.0,64.3],left:[27.2,60.6],eyes:[36.8,51.0],right:[39.2,31.9],dbl:[31.6,44.6],drag:[42.9,45.5],move:[17.9,35.1],draw:[34.4,12.5],mix:[15.0,20.2]},
- keys:{puzzle:[57.9,45.7],cat:[64.9,36.1],keys:[63.4,57.9],speed:[72.1,27.8],prace:[83.4,31.9],adv:[87.3,53.7]},
+ mouse:{know:[20.0,63.8],left:[27.2,60.6],eyes:[36.8,51.0],right:[39.2,31.9],dbl:[31.6,44.6],drag:[42.9,45.5],move:[17.9,35.1],draw:[30.6,24.7],mix:[15.0,20.2]},
+ keys:{puzzle:[57.9,45.5],cat:[64.5,36.7],keys:[70.1,54.4],speed:[71.9,28.2],prace:[87.8,42.7],adv:[86.8,52.3]},
 };
 const MAPIMG='img/islands.webp';/* сюди — шлях до картинки островів, напр. 'img/islands.webp' */
 function mapPlaceholder(){return `<svg class="mapbg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="msea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ecfb"/><stop offset="1" stop-color="#bfdcf5"/></linearGradient></defs>
@@ -2986,6 +2986,11 @@ function mapPlaceholder(){return `<svg class="mapbg" viewBox="0 0 1600 900" pres
  <ellipse cx="470" cy="520" rx="430" ry="330" fill="#fff" opacity=".45"/><ellipse cx="470" cy="510" rx="410" ry="310" fill="#f3d9a4"/><ellipse cx="470" cy="495" rx="380" ry="280" fill="#bfe3cf"/>
  <rect x="830" y="230" width="640" height="480" rx="120" fill="#fff" opacity=".45"/><rect x="845" y="240" width="610" height="455" rx="110" fill="#f3d9a4"/><rect x="870" y="255" width="560" height="410" rx="96" fill="#d5c7f1"/>
  <path d="M820 540q30 -20 60 0" stroke="#c9a46a" stroke-width="10" fill="none" stroke-dasharray="14 10"/></svg>`;}
+const PLAT=st=>{const C={done:['#7fd3a6','#4fa77c','#3e8c66'],go:['#ffd98a','#e8b65a','#c99a45'],new:['#fff6ea','#e6d6c2','#c9b8a2']}[st];
+  const ic=st==='done'?'<path d="M-11 0l7 7 14-14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+   :st==='go'?'<polygon points="0,-12 3.5,-4 12,-3.5 5.5,2.5 7.5,11 0,6.5 -7.5,11 -5.5,2.5 -12,-3.5 -3.5,-4" fill="#fff"/>'
+   :'<path d="M-5 -10l13 10-13 10z" fill="#c98e6a"/>';
+  return `<svg viewBox="-40 -30 80 64"><ellipse cx="0" cy="22" rx="36" ry="11" fill="rgba(40,30,60,.22)"/><path d="M-34 0v12a34 17 0 0 0 68 0V0z" fill="${C[2]}"/><ellipse cx="0" cy="0" rx="34" ry="17" fill="${C[1]}"/><ellipse cx="0" cy="-3" rx="30" ry="14" fill="${C[0]}"/><ellipse cx="-10" cy="-9" rx="12" ry="4" fill="#fff" opacity=".35"/><g transform="translate(0 -3) scale(.9 .62)">${ic}</g></svg>`};
 function renderMap(focus){
   const box=$('#mapBox');
   const pts=m=>CATS[m].map(c=>{const p=MAPPOS[m][c.id]||[50,50];let got=0;c.levels.forEach((l,i)=>got+=starsOf(m,c.id,i));const tot=c.levels.length*3;
@@ -2996,7 +3001,7 @@ function renderMap(focus){
   const waves=`<svg class="mapsvg waves" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${W.map(([x,y])=>`<path d="M${x-30} ${y}q15-10 30 0t30 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>`).join('')}</svg>`;
   box.innerHTML='<div class="mapzoom" id="mapZoom">'+(MAPIMG?`<img class="mapbg" src="${MAPIMG}" alt="">`:mapPlaceholder())+
    (MAPIMG?'':`<svg class="mapsvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${line('mouse')}${line('keys')}</svg>`)+
-   waves+all.map(p=>`<button class="mpt${p.got===p.tot?' done':''}${focus&&focus===p.c.id?' cur':''}" style="left:${p.x}%;top:${p.y}%" data-dm="${p.m}" data-dc="${p.c.id}" title="${tx(p.c.title)}"><span class="mc ${p.c.c}">${p.c.art()}</span><span class="ml">${tx(p.c.title)}</span><span class="ms">${starMini(true)}<small>${p.got}/${p.tot}</small></span></button>`).join('')+'</div>';
+   waves+all.map(p=>`<button class="mpt${p.got===p.tot?' done':''}${focus&&focus===p.c.id?' cur':''}" style="left:${p.x}%;top:${p.y}%" data-dm="${p.m}" data-dc="${p.c.id}" title="${tx(p.c.title)}"><span class="mc">${PLAT(p.got===p.tot?'done':p.got?'go':'new')}</span><span class="ml">${tx(p.c.title)}</span><span class="ms">${starMini(true)}<small>${p.got}/${p.tot}</small></span></button>`).join('')+'</div>';
   const sc=$('#s-map');if(focus){const b=box.querySelector(`.mpt[data-dc="${focus}"]`);if(b)sc.scrollLeft=Math.max(0,b.offsetLeft-sc.clientWidth/2);}
   else if(sc.scrollWidth>sc.clientWidth)sc.scrollLeft=0;
 }
