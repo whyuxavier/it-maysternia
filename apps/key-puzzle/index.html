@@ -225,15 +225,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <div id="info" class="hidden" role="dialog" aria-modal="true" aria-labelledby="it">
   <div class="i-card">
     <div class="i-head">
-      <div class="i-badge">i</div>
-      <div><h2 id="it">Про гру</h2><span>Клавіатурний пазл</span></div>
+      <div class="i-badge" style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><g fill="currentColor"><rect x="10" y="1.6" width="4" height="5" rx="1.2"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(45 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(90 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(135 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(180 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(225 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(270 12 12)"/><rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate(315 12 12)"/><path fill-rule="evenodd" d="M12 4.4a7.6 7.6 0 1 1 0 15.2a7.6 7.6 0 1 1 0-15.2zM12 8.9a3.1 3.1 0 1 0 0 6.2a3.1 3.1 0 1 0 0-6.2z"/></g></svg></div>
+      <div><h2 id="it">Налаштування</h2><span>Клавіатурний пазл</span></div>
     </div>
     <div class="i-body">
       <p>Це проста гра, яка допомагає запам’ятати, де на клавіатурі яка клавіша. Кілька клавіш розлетілися, і твоє завдання повернути їх на свої місця.</p>
       <p>Ідею підглянуто в «Клавіатурному пазлі» пана Артема з сайту «Комп’ютерна наука». Використано з дозволу автора.</p>
       <div class="i-links">
-        <a href="https://itnauka.org/#digital-literacy" target="_blank" rel="noopener"><i>🧩</i><span>Комп’ютерна наука з паном Артемом<small>Освітні ІТ сервіси</small></span></a>
-        <a href="https://github.com/whyuxavier" target="_blank" rel="noopener"><i>💻</i><span>GitHub автора<small>github.com/whyuxavier</small></span></a>
+        <a href="https://itnauka.org/#digital-literacy" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3z"/></svg></i><span>Комп’ютерна наука з паном Артемом<small>Освітні ІТ сервіси</small></span></a>
+        <a href="https://github.com/whyuxavier/it-maysternia/tree/main/apps/key-puzzle" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="color:#efb83a"><path fill="currentColor" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg></i><span>GitHub<small>Постав зірку проєкту</small></span></a>
       </div>
       <button class="i-close" type="button" id="infoClose">Зрозуміло</button>
     </div>
@@ -275,6 +275,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
   /* ---- звуки (WebAudio, без файлів) ---- */
   let ac = null, muted = false;
+  try{ muted = localStorage.getItem("kp_muted")==="1"; }catch(e){}
   function tone(f, d, type, vol, delay, to){
     if (muted) return;
     try{
@@ -297,8 +298,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   };
   document.querySelectorAll("[data-snd]").forEach(b => b.onclick = () => {
     muted = !muted;
-    document.querySelectorAll("[data-snd]").forEach(x => x.innerHTML = muted ? "&#128263;" : "&#128266;");
+    try{ localStorage.setItem("kp_muted", muted ? "1" : "0"); }catch(e){}
+    document.querySelectorAll("[data-snd]").forEach(x => x.setAttribute("aria-pressed", String(!muted)));
   });
+  document.querySelectorAll("[data-snd]").forEach(x => x.setAttribute("aria-pressed", String(!muted)));
 
   /* ---- меню ---- */
   document.querySelectorAll("#layoutSeg button").forEach(b => b.onclick = () => {
@@ -558,5 +561,80 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   }
 })();
 </script>
+<!-- KT-PANEL-START -->
+<script>window.KT_PANEL={btn:'[data-info]',box:'#info .i-body',retitle:false,snd:'[data-snd]',after:'#info .i-body > p:last-of-type'};</script>
+<!-- KT-PANEL: шестерня + панель налаштувань -->
+<style>
+.ktp-grp{background:rgba(59,52,80,.06);border-radius:16px;padding:2px 14px;margin:8px 0 12px;text-align:left}
+.ktp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;font-weight:700}
+.ktp-row+.ktp-row{border-top:1px solid rgba(59,52,80,.1)}
+.ktp-sw{width:56px;height:32px;border-radius:16px;border:0!important;background:#d8d3e3!important;position:relative;cursor:pointer;flex:none;transition:background .2s;padding:0!important;box-shadow:none!important;min-width:0!important;transform:none!important}
+.ktp-sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:left .2s}
+.ktp-sw[aria-checked=true]{background:#7cc08d!important}
+.ktp-sw[aria-checked=true]::after{left:28px}
+.ktp-star{width:18px;height:18px;color:#efb83a;vertical-align:-3px;margin-right:6px;flex:none}
+.ktp-gear{width:22px;height:22px;display:block;margin:auto}
+.ktp-hide{display:none!important}
+button:has(>.ktp-gear)::after,button:has(>.ktp-gear)::before{content:none!important;display:none!important}
+button:has(>.ktp-gear){display:inline-grid;place-items:center}
+</style>
+<script>
+(function(){
+var C=window.KT_PANEL||{};
+var $=function(s){return typeof s==='string'?document.querySelector(s):s};
+var GEAR='<svg class="ktp-gear" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor">'+[0,45,90,135,180,225,270,315].map(function(a){return '<rect x="10" y="1.6" width="4" height="5" rx="1.2" transform="rotate('+a+' 12 12)"/>'}).join('')+'<path fill-rule="evenodd" d="M12 4.4a7.6 7.6 0 1 1 0 15.2a7.6 7.6 0 1 1 0-15.2zM12 8.9a3.1 3.1 0 1 0 0 6.2a3.1 3.1 0 1 0 0-6.2z"/></g></svg>';
+var STAR='<svg class="ktp-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>';
+function init(){
+  var btns=[].concat(C.btn||[]);
+  btns.forEach(function(s){document.querySelectorAll(s).forEach(function(b){
+    b.innerHTML=GEAR;b.title=C.label||'Налаштування';b.setAttribute('aria-label',C.label||'Налаштування');
+    b.addEventListener('click',function(){setTimeout(build,20);setTimeout(sync,60);setTimeout(sync,300)});
+  })});
+  [].concat(C.hideSel||[]).forEach(function(s){document.querySelectorAll(s).forEach(function(e){e.classList.add('ktp-hide')})});
+  [].concat(C.hook||[]).forEach(function(s){var e=$(s);if(e)e.addEventListener('click',function(){setTimeout(build,20);setTimeout(sync,60)})});
+  if(!C.dyn)build();
+}
+function build(){
+  var box=$(C.box);if(!box||box.querySelector('.ktp-grp'))return;
+  var t=C.title?box.querySelector(C.title)||$(C.title):null;
+  if(t&&C.retitle!==false)t.textContent=C.label||'Налаштування';
+  if(C.merge){var m=$(C.merge);if(m){var kids=[].slice.call(m.children);kids.forEach(function(k,i){if(i===0&&C.mergeSkipFirst!==false)return;box.appendChild(k)})}}
+  var rows=(C.rows||[]).slice();
+  if(C.snd)rows.unshift({label:'Звук',sel:C.snd,on:C.sndOn,hide:C.hideSnd!==false});
+  var grp=document.createElement('div');grp.className='ktp-grp';
+  rows.forEach(function(r){
+    var o=$(r.sel);if(!o)return;
+    var row=document.createElement('div');row.className='ktp-row';
+    row.innerHTML='<span>'+r.label+'</span><button type="button" class="ktp-sw" role="switch" aria-label="'+r.label+'"></button>';
+    var sw=row.lastChild;sw._r=r;sw._o=o;
+    sw.addEventListener('click',function(e){e.stopPropagation();(r.act||function(){o.click()})();setTimeout(sync,30);setTimeout(sync,250)});
+    if(r.hide){o.classList.add('ktp-hide');var rr=r.hideRow&&o.closest(r.hideRow);if(rr)rr.classList.add('ktp-hide')}
+    grp.appendChild(row);
+  });
+  if(grp.children.length){
+    var at=C.after?box.querySelector(C.after)||$(C.after):t;
+    if(at&&at.parentNode)at.parentNode.insertBefore(grp,at.nextSibling);else box.insertBefore(grp,box.firstChild);
+  }else{var d=document.createElement('i');d.className='ktp-grp ktp-hide';box.appendChild(d)}
+  box.querySelectorAll('a[href*="github.com"]').forEach(function(a){
+    if(a.querySelector('svg'))return;a.insertAdjacentHTML('afterbegin',STAR);
+    if(getComputedStyle(a).display==='inline'){a.style.display='inline-flex';a.style.alignItems='center'}
+  });
+  sync();
+}
+function state(r,o){
+  if(r.on)try{return !!r.on()}catch(e){}
+  var p=o.getAttribute('aria-pressed');if(p!==null)return p==='true';
+  var c=o.getAttribute('aria-checked');if(c!==null)return c==='true';
+  var cls=(o.className||'')+'';if(/\b(off|muted|mute)\b/.test(cls))return false;
+  var tt=(o.title||'')+(o.getAttribute('aria-label')||'')+o.textContent;
+  if(/вимкн|off|без звук/i.test(tt))return false;
+  return true;
+}
+function sync(){document.querySelectorAll('.ktp-sw').forEach(function(sw){sw.setAttribute('aria-checked',state(sw._r,sw._o))})}
+window.ktpSync=sync;window.ktpBuild=build;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,0)});else setTimeout(init,0);
+})();
+</script>
+<!-- KT-PANEL-END -->
 </body>
 </html>
