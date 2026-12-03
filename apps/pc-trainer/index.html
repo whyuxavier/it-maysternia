@@ -407,6 +407,9 @@ header{height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;backg
 .mapbreak{position:sticky;left:12px;top:calc(100% - 82px);float:left;margin:-78px 0 0 12px;z-index:3;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:#fff;box-shadow:0 4px 0 rgba(59,52,80,.18);font:800 15px Nunito,sans-serif;color:#3b3450;cursor:pointer}
 .mapbreak .mbk{width:40px;height:40px;border-radius:50%;background:#e3f3ea;display:grid;place-items:center;overflow:hidden}
 .mapbreak .mbk svg{width:30px;height:30px}
+#crumb .hstar{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin-right:6px}#crumb .hstar svg{width:100%;height:100%}
+.mhello{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;background:#fff;border-radius:22px;padding:8px 18px 8px 8px;box-shadow:0 6px 0 rgba(59,52,80,.16);font:800 18px Nunito,sans-serif;color:#3b3450;cursor:pointer;animation:mpop .35s ease-out}
+.mhello .mhk{width:56px;height:56px;flex:none}.mhello .mhk svg{width:100%;height:100%}
 /* ===== мапа островів ===== */
 #s-map{overflow:auto;-webkit-overflow-scrolling:touch;background:#ebf2fe}
 .mapbox{position:relative;margin:0 auto;width:min(100%,calc((100dvh - 64px) * 16 / 9));aspect-ratio:16/9;user-select:none}
@@ -3015,7 +3018,10 @@ const PLAT=st=>{const C={done:['#7fd3a6','#4fa77c','#3e8c66'],go:['#ffd98a','#e8
    :st==='go'?'<polygon points="0,-12 3.5,-4 12,-3.5 5.5,2.5 7.5,11 0,6.5 -7.5,11 -5.5,2.5 -12,-3.5 -3.5,-4" fill="#fff"/>'
    :'<path d="M-5 -10l13 10-13 10z" fill="#c98e6a"/>';
   return `<svg viewBox="-40 -30 80 64"><ellipse cx="0" cy="22" rx="36" ry="11" fill="rgba(40,30,60,.22)"/><path d="M-34 0v12a34 17 0 0 0 68 0V0z" fill="${C[2]}"/><ellipse cx="0" cy="0" rx="34" ry="17" fill="${C[1]}"/><ellipse cx="0" cy="-3" rx="30" ry="14" fill="${C[0]}"/><ellipse cx="-10" cy="-9" rx="12" ry="4" fill="#fff" opacity=".35"/><g transform="translate(0 -3) scale(.9 .62)">${ic}</g></svg>`};
-function renderMap(focus){
+function mapHello(){let seen=false;try{seen=localStorage.getItem('kt_hello')==='1'}catch(e){}if(seen||$('#mHello'))return;
+  document.body.insertAdjacentHTML('beforeend',`<div class="mhello" id="mHello" role="status"><span class="mhk">${SK().hero(true)}</span>Обирай галявину й тисни!</div>`);
+  const h=$('#mHello'),bye=()=>{h.remove();try{localStorage.setItem('kt_hello','1')}catch(e){}};h.onclick=bye;setTimeout(()=>{if(document.body.contains(h))bye()},6000);}
+function renderMap(focus){mapHello();
   const box=$('#mapBox');
   const pts=m=>CATS[m].map(c=>{const p=MAPPOS[m][c.id]||[50,50];let got=0;c.levels.forEach((l,i)=>got+=starsOf(m,c.id,i));const tot=c.levels.length*3;
     return {m,c,x:p[0],y:p[1],got,tot}});
@@ -3182,12 +3188,13 @@ document.addEventListener('click',e=>{
 });
 function updateHeader(){
   const n=S.screen;
-  $('#bBack').hidden=n==='home';
+  $('#bBack').hidden=n==='home'||n==='map';
   $('#bPause').hidden=$('#bRestart').hidden=n!=='game';
   let t='';
-  if(n==='map')t='Мапа';else if(n==='mouse')t='Мишка';else if(n==='keys')t='Клавіатура';else if(n==='pc')t='Справжній комп’ютер';
+  if(n==='mouse')t='Мишка';else if(n==='keys')t='Клавіатура';else if(n==='pc')t='Справжній комп’ютер';
   else if(n==='game'&&S.cur)t=`${tx(S.cur.cat.title)} · ${S.cur.i+1}. ${tx(S.cur.L.name)}`;
-  $('#crumb').textContent=t;$('#crumb').hidden=!t;
+  if(n==='map'){const [g,tt]=(()=>{let g=0,t=0;['mouse','keys'].forEach(m=>{const [a,b]=modeStats(m);g+=a;t+=b;});return [g,t]})();$('#crumb').innerHTML=`<span class="hstar">${starMini(true)}</span>${g} / ${tt}`;$('#crumb').hidden=false;}
+  else{$('#crumb').textContent=t;$('#crumb').hidden=!t;}
 }
 function hideOv(){['#ovPause','#ovWin'].forEach(s=>$(s).classList.remove('show'));S.paused=false;S.overlay=false;}
 function clearLevel(){CL.forEach(f=>f());CL=[];TM.forEach(clearTimeout);TM=[];world.innerHTML='';S.busy=false;lastTrail=null;}
@@ -3241,8 +3248,8 @@ addEventListener('resize',fit);
 stage.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('dragstart',e=>e.preventDefault());
 
-$('#bBack').onclick=()=>{sfx.click();if(S.screen==='game'){const c=S.cur;showScreen(c.m==='pc'?c.m:'map');if(c.m!=='pc'){zoomTo(c.cid,true);openDistrict(c.m,c.cid);}}else showScreen('home');};
-$('#brandBtn').onclick=()=>{sfx.click();showScreen('home');};
+$('#bBack').onclick=()=>{sfx.click();if(S.screen==='game'){const c=S.cur;showScreen(c.m==='pc'?c.m:'map');if(c.m!=='pc'){zoomTo(c.cid,true);openDistrict(c.m,c.cid);}}else showScreen('map');};
+$('#brandBtn').onclick=()=>{sfx.click();showScreen('map');};
 $('#bPause').onclick=()=>{
   if(S.screen!=='game'||$('#ovWin').classList.contains('show'))return;
   S.paused=!S.paused;$('#ovPause').classList.toggle('show',S.paused);
@@ -3481,7 +3488,7 @@ function applyTheme(){
 }
 
 $('#bResume').innerHTML=ICON.play+'<span>Продовжити</span>';
-applyTheme();renderSound();renderLefty();showScreen('home');
+applyTheme();renderSound();renderLefty();showScreen('map');
 const CERT_APP={next:window.top!==window.self?null:{href:'../sand-os/',name:'Мій перший ПК',done:'Ти освоїв мишку й клавіатуру! Далі — Мій перший ПК',idle:'Далі — Мій перший ПК: віртуальний комп’ютер'},name:'Фіфіклік · тренажер мишки та клавіатури',allSkill:'Тепер ти справжній майстер мишки й клавіатури!'};
 const CERT_PARTS=[
  {key:'mouse',m:'mouse',title:'Мишка',what:'всіх рівнів розділу «Мишка»',skill:'Тепер ти впевнено керуєш мишкою!',cats:()=>CATS.mouse},
