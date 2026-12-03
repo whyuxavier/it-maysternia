@@ -203,7 +203,7 @@ label.f input:focus{outline:3px solid var(--yellow)}
  <div class="hero">
   <div>
    <h1>Привид</h1>
-   <p>Складайте по літері якомога довше слово. Хто поставить останню літеру — отримує літеру П-Р-И-В-И-Д.</p>
+   <p>Складайте по літері якомога довше слово. Хто поставить останню літеру — отримує літеру <span style="white-space:nowrap">П-Р-И-В-И-Д.</span></p>
    <div class="acts">
     <button class="btn primary" id="goPc"></button>
     <button class="btn alt" id="goDuo"></button>
@@ -329,8 +329,8 @@ function ghostSvg(w=64){return `<svg class="px" viewBox="0 0 12 12" width="${w}"
  const xs=x0+4*(tw+5);
  s+=`<g class="t t5"><rect x="${xs}" y="${y0}" width="${tw}" height="${th}" fill="none" stroke="#ffd45e" stroke-width="1.6" stroke-dasharray="3 2"/><text x="${xs+tw/2}" y="${y0+th/2+4.5}" text-anchor="middle" font-family="Press Start 2P" font-size="9" fill="#ffd45e">?</text></g>`;
  /* keyboard strip */
- let kb='';const ks='йцукенгшщзх';for(let i=0;i<11;i++){const x=6+i*10;kb+=`<rect x="${x}" y="70" width="8.5" height="8" fill="#f3efff" stroke="#0d0a17" stroke-width="1"/><text x="${x+4.25}" y="76" text-anchor="middle" font-family="Press Start 2P" font-size="4" fill="#1d1830">${ks[i].toUpperCase()}</text>`}
- const kb2='фівапролдж';for(let i=0;i<10;i++){const x=11+i*10;kb+=`<rect x="${x}" y="80" width="8.5" height="8" fill="${ks&&kb2[i]==='п'?'#ffd45e':'#f3efff'}" stroke="#0d0a17" stroke-width="1"/><text x="${x+4.25}" y="86" text-anchor="middle" font-family="Press Start 2P" font-size="4" fill="#1d1830">${kb2[i].toUpperCase()}</text>`}
+ let kb='';const ks='йцукенгшщзх';for(let i=0;i<11;i++){const x=10+i*10;kb+=`<rect x="${x}" y="70" width="8.5" height="8" fill="#f3efff" stroke="#0d0a17" stroke-width="1"/><text x="${x+4.25}" y="76" text-anchor="middle" font-family="Press Start 2P" font-size="4" fill="#1d1830">${ks[i].toUpperCase()}</text>`}
+ const kb2='фівапролдж';for(let i=0;i<10;i++){const x=15+i*10;kb+=`<rect x="${x}" y="80" width="8.5" height="8" fill="${ks&&kb2[i]==='п'?'#ffd45e':'#f3efff'}" stroke="#0d0a17" stroke-width="1"/><text x="${x+4.25}" y="86" text-anchor="middle" font-family="Press Start 2P" font-size="4" fill="#1d1830">${kb2[i].toUpperCase()}</text>`}
  /* ПРИВИД score */
  let gs='';'ПРИВИД'.split('').forEach((c,i)=>{const x=10+i*11;const on=i<2;gs+=`<rect x="${x}" y="8" width="9" height="9" fill="${on?'#ff7385':'#262040'}" stroke="#0d0a17" stroke-width="1"/><text x="${x+4.5}" y="14.6" text-anchor="middle" font-family="Press Start 2P" font-size="5" fill="${on?'#0d0a17':'#6b609a'}">${c}</text>`});
  document.getElementById('art').innerHTML=`<svg class="px" viewBox="0 0 124 92" role="img" aria-label="Слово складається з літер: Т, Р, А, В і наступна літера">
