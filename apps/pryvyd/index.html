@@ -75,7 +75,6 @@ svg.px{shape-rendering:crispEdges}
   background-image:linear-gradient(rgba(179,155,255,.09) 2px,transparent 2px),linear-gradient(90deg,rgba(179,155,255,.09) 2px,transparent 2px);
   background-size:32px 32px;
   -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 72%)}
-.home .art{max-width:340px;margin:0 auto}
 .home h1{font-family:var(--pix);font-size:clamp(34px,5vw,56px);line-height:1.1;margin:0;font-weight:800;color:var(--paper);text-shadow:5px 5px 0 var(--k)}
 .lead{font-size:17px;color:var(--muted);margin:0;max-width:52ch}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;text-align:left}
@@ -234,9 +233,8 @@ label.f input:focus{outline:3px solid var(--yellow)}
 <main>
 <section id="home">
  <div class="home">
-  <div class="art" id="art"></div>
   <h1>Привид</h1>
-  <p class="lead">Складайте слово по одній літері. Хто ставить останню — отримує літеру П-Р-И-В-И-Д.</p>
+  <p class="lead">Складайте слово по одній літері. Хто ставить останню літеру, програє. Гра не закінчується, поки програвший не складе слово ПРИВИД.</p>
   <div class="cards">
    <form class="start" id="fPc" autocomplete="off">
     <h2>Проти комп'ютера</h2>
@@ -361,23 +359,6 @@ function ghostSvg(w=64){return `<svg class="px" viewBox="0 0 12 12" width="${w}"
 (function(){const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 14 14" shape-rendering="crispEdges"><rect x="-1" y="-1" width="14" height="14" fill="#1d1830"/>${sprite(GHOST)}</svg>`;
  document.getElementById('fav').href='data:image/svg+xml,'+encodeURIComponent(svg);
  document.getElementById('logo').innerHTML=svg.replace('<svg ','<svg class="px" ');})();
-
-/* hero art */
-(function(){const L=['т','р','а','в'];let s='';
- const tw=17,th=19,y0=34,x0=10;
- L.forEach((c,i)=>{const x=x0+i*(tw+5);const col=i===0?'#ffd45e':(i%2?'#6ff0c0':'#b39bff');
-  s+=`<g class="t t${i+1}"><rect x="${x+2}" y="${y0+2}" width="${tw}" height="${th}" fill="#0d0a17"/><rect x="${x}" y="${y0}" width="${tw}" height="${th}" fill="${col}" stroke="#0d0a17" stroke-width="1.6"/>`+
-  `<text x="${x+tw/2}" y="${y0+th/2+4.5}" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="9" fill="#1d1830">${c.toUpperCase()}</text></g>`});
- const xs=x0+4*(tw+5);
- s+=`<g class="t t5"><rect x="${xs}" y="${y0}" width="${tw}" height="${th}" fill="none" stroke="#ffd45e" stroke-width="1.6" stroke-dasharray="3 2"/><text x="${xs+tw/2}" y="${y0+th/2+4.5}" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="9" fill="#ffd45e">?</text></g>`;
- /* keyboard strip */
- let kb='';const ks='йцукенгшщзх';for(let i=0;i<11;i++){const x=10+i*10;kb+=`<rect x="${x}" y="70" width="8.5" height="8" fill="#f3efff" stroke="#0d0a17" stroke-width="1"/><text x="${x+4.25}" y="76" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="4" fill="#1d1830">${ks[i].toUpperCase()}</text>`}
- const kb2='фівапролдж';for(let i=0;i<10;i++){const x=15+i*10;kb+=`<rect x="${x}" y="80" width="8.5" height="8" fill="${ks&&kb2[i]==='п'?'#ffd45e':'#f3efff'}" stroke="#0d0a17" stroke-width="1"/><text x="${x+4.25}" y="86" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="4" fill="#1d1830">${kb2[i].toUpperCase()}</text>`}
- /* ПРИВИД score */
- let gs='';'ПРИВИД'.split('').forEach((c,i)=>{const x=10+i*11;const on=i<2;gs+=`<rect x="${x}" y="8" width="9" height="9" fill="${on?'#ff7385':'#262040'}" stroke="#0d0a17" stroke-width="1"/><text x="${x+4.5}" y="14.6" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="5" fill="${on?'#0d0a17':'#6b609a'}">${c}</text>`});
- document.getElementById('art').innerHTML=`<svg class="px" viewBox="0 0 124 92" role="img" aria-label="Слово складається з літер: Т, Р, А, В і наступна літера">
- <rect x="2" y="2" width="120" height="88" fill="#262040" stroke="#0d0a17" stroke-width="2"/>
- ${gs}<g class="gst">${sprite(GHOST,96,6,1.7)}</g>${s}${kb}</svg>`;})();
 
 /* ===== SOUND ===== */
 const Sound={ctx:null,
