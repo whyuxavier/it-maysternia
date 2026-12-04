@@ -69,6 +69,22 @@ svg.px{shape-rendering:crispEdges}
 @keyframes ghostIn{from{transform:translateX(-10px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.art .t,.art .gst{animation:none}}
 
+/* home */
+.home{position:relative;max-width:920px;margin:0 auto;padding:36px 18px 48px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;min-height:calc(100dvh - 72px)}
+.home::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(179,155,255,.09) 2px,transparent 2px),linear-gradient(90deg,rgba(179,155,255,.09) 2px,transparent 2px);
+  background-size:32px 32px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 72%)}
+.home .art{max-width:340px;margin:0 auto}
+.home h1{font-family:var(--pix);font-size:clamp(34px,5vw,56px);line-height:1.1;margin:0;font-weight:800;color:var(--paper);text-shadow:5px 5px 0 var(--k)}
+.lead{font-size:17px;color:var(--muted);margin:0;max-width:52ch}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;text-align:left}
+.start{background:var(--panel);border:var(--b) solid var(--k);box-shadow:var(--sh) var(--sh) 0 var(--k);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.start h2{margin:0;font-family:var(--pix);font-size:15px;font-weight:800;line-height:1.5;color:var(--yellow)}
+.start .btn{width:100%;margin-top:auto}
+.home>.btn{min-width:200px}
+@media (max-width:620px){.cards{grid-template-columns:1fr}}
+
 /* game */
 #game{max-width:1240px;margin:0 auto;padding:12px 14px 14px;display:flex;flex-direction:column;gap:12px;
  min-height:calc(100dvh - 72px);position:relative}
@@ -217,15 +233,25 @@ label.f input:focus{outline:3px solid var(--yellow)}
 
 <main>
 <section id="home">
- <div class="hero">
-  <div>
-   <h1>Привид</h1>
-   <div class="acts">
-    <button class="btn primary" id="goPc"></button>
-    <button class="btn alt" id="goDuo"></button>
-   </div>
-  </div>
+ <div class="home">
   <div class="art" id="art"></div>
+  <h1>Привид</h1>
+  <p class="lead">Складайте слово по одній літері. Хто ставить останню — отримує літеру П-Р-И-В-И-Д.</p>
+  <div class="cards">
+   <form class="start" id="fPc" autocomplete="off">
+    <h2>Проти комп'ютера</h2>
+    <label class="f">Твоє ім'я<input id="sMe" maxlength="16" placeholder="Гравець"></label>
+    <div class="set"><span>Складність</span><div class="seg" id="sDiff"><button type="button" data-d="0">Легко</button><button type="button" data-d="1">Середньо</button><button type="button" data-d="2">Складно</button></div></div>
+    <button class="btn primary" type="submit" id="goPc"></button>
+   </form>
+   <form class="start" id="fDuo" autocomplete="off">
+    <h2>Удвох</h2>
+    <label class="f">Гравець 1<input id="sN0" maxlength="16" placeholder="Гравець 1"></label>
+    <label class="f">Гравець 2<input id="sN1" maxlength="16" placeholder="Гравець 2"></label>
+    <button class="btn alt" type="submit" id="goDuo"></button>
+   </form>
+  </div>
+  <button class="btn warn" id="rulesBtn" type="button"></button>
  </div>
 </section>
 
@@ -261,9 +287,22 @@ label.f input:focus{outline:3px solid var(--yellow)}
  </div>
 </dialog>
 
-<dialog id="setup">
- <div class="dh"><h2 id="setupTitle"></h2><button class="ib" id="setupClose" aria-label="Закрити"></button></div>
- <div class="db" id="setupBody"></div>
+<dialog id="rules">
+ <div class="dh"><h2>Правила</h2><button class="ib" id="rulesClose" aria-label="Закрити"></button></div>
+ <div class="db">
+  <section><h3>Як грати</h3><ol>
+   <li>Гра показує першу літеру слова.</li>
+   <li>Гравці по черзі додають по одній літері в кінець, задумуючи своє слово. Підходить будь-яка форма слова.</li>
+   <li>Якщо слово вже складене, але його можна продовжити (гіга → гігабайт), гра йде далі.</li>
+   <li>Хто поставив останню літеру слова (від <span class="lmin">4</span> літер), яке далі вже не продовжити, — програв раунд.</li>
+   <li>Не віриш, що суперник має слово? Тисни «Перевірка!». Якщо він не назве слово — раунд програє він, якщо назве — ти.</li>
+   <li>За програний раунд гравець отримує літеру слова ПРИВИД. Хто збере всі шість — вибуває.</li>
+  </ol></section>
+  <section><h3>Керування</h3><ul>
+   <li>Сенсор і миша: торкнись літери на екранній клавіатурі, потім «Поставити».</li>
+   <li>Клавіатура ПК (будь-яка розкладка): літери, Enter — поставити, Backspace — стерти, Пробіл — «Перевірка!».</li>
+  </ul></section>
+ </div>
 </dialog>
 
 <div class="toast" id="toast"></div>
@@ -359,9 +398,8 @@ addEventListener('keydown',()=>Sound.unlock(),{capture:true});
 const $=id=>document.getElementById(id);
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800);}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-$('menuBtn').innerHTML=icon('menu');$('homeBtn').innerHTML=icon('home');$('panelClose').innerHTML=icon('close');$('setupClose').innerHTML=icon('close');
+$('menuBtn').innerHTML=icon('menu');$('homeBtn').innerHTML=icon('home');$('panelClose').innerHTML=icon('close');$('rulesClose').innerHTML=icon('close');
 $('starIco').innerHTML=icon('star');
-$('goPc').innerHTML=icon('robot')+'Проти комп\'ютера';$('goDuo').innerHTML=icon('duo')+'Удвох';
 
 /* ===== PANEL ===== */
 function syncPanel(){$('sndTog').classList.toggle('on',ST.sound);
@@ -373,29 +411,19 @@ $('panelClose').onclick=()=>$('panel').close();
 $('sndTog').onclick=()=>{ST.sound=!ST.sound;persist();syncPanel();Sound.unlock();Sound.key();};
 $('lenSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=+b.dataset.l;if(l===ST.L)return;ST.L=l;persist();syncPanel();
  if(G&&G.phase!=='over'&&!$('game').classList.contains('hidden'))toast('Нове правило діятиме з наступного раунду');};
-for(const d of [$('panel'),$('setup')])d.addEventListener('click',e=>{if(e.target===d)d.close();});
+for(const d of [$('panel'),$('rules')])d.addEventListener('click',e=>{if(e.target===d)d.close();});
 
-/* ===== SETUP ===== */
+/* ===== HOME CARDS ===== */
 const DIFF=['Легко','Середньо','Складно'];
-function openSetup(mode){Sound.key();const b=$('setupBody');
- if(mode==='pc'){$('setupTitle').textContent='Проти комп\'ютера';
-  b.innerHTML=`<label class="f">Твоє ім'я<input id="sMe" maxlength="16" autocomplete="off" value="${esc(ST.me)}" placeholder="Гравець"></label>
-  <div class="set"><span>Складність</span><div class="seg" id="sDiff">${DIFF.map((d,i)=>`<button data-d="${i}" class="${i===ST.diff?'on':''}">${d}</button>`).join('')}</div></div>
-  <button class="btn primary" id="sGo">${icon('play')}Грати</button>`;
-  $('sDiff').onclick=e=>{const x=e.target.closest('button');if(!x)return;ST.diff=+x.dataset.d;$('sDiff').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));};
-  $('sGo').onclick=()=>{ST.me=$('sMe').value.trim().slice(0,16);persist();$('setup').close();startGame('pc',[ST.me||'Ти','Комп\'ютер']);};
- }else{$('setupTitle').textContent='Удвох';
-  b.innerHTML=`<label class="f">Гравець 1<input id="sN0" maxlength="16" autocomplete="off" value="${esc(ST.names[0])}" placeholder="Гравець 1"></label>
-  <label class="f">Гравець 2<input id="sN1" maxlength="16" autocomplete="off" value="${esc(ST.names[1])}" placeholder="Гравець 2"></label>
-  <button class="btn primary" id="sGo">${icon('play')}Грати</button>`;
-  $('sGo').onclick=()=>{ST.names=[$('sN0').value.trim().slice(0,16),$('sN1').value.trim().slice(0,16)];persist();$('setup').close();
-   startGame('duo',[ST.names[0]||'Гравець 1',ST.names[1]||'Гравець 2']);};
- }
- $('setup').showModal();
- b.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('sGo').click();}}));
-}
-$('goPc').onclick=()=>openSetup('pc');$('goDuo').onclick=()=>openSetup('duo');
-$('setupClose').onclick=()=>$('setup').close();
+function syncDiff(){document.querySelectorAll('#sDiff button').forEach(b=>b.classList.toggle('on',+b.dataset.d===ST.diff));}
+$('sMe').value=ST.me;$('sN0').value=ST.names[0];$('sN1').value=ST.names[1];syncDiff();
+$('goPc').innerHTML=icon('robot')+'Грати';$('goDuo').innerHTML=icon('duo')+'Грати';
+$('rulesBtn').innerHTML=icon('look')+'Правила';
+$('sDiff').onclick=e=>{const x=e.target.closest('button');if(!x)return;ST.diff=+x.dataset.d;persist();syncDiff();Sound.unlock();Sound.key();};
+$('fPc').onsubmit=e=>{e.preventDefault();Sound.unlock();Sound.key();ST.me=$('sMe').value.trim().slice(0,16);persist();startGame('pc',[ST.me||'Ти',"Комп'ютер"]);};
+$('fDuo').onsubmit=e=>{e.preventDefault();Sound.unlock();Sound.key();ST.names=[$('sN0').value.trim().slice(0,16),$('sN1').value.trim().slice(0,16)];persist();startGame('duo',[ST.names[0]||'Гравець 1',ST.names[1]||'Гравець 2']);};
+$('rulesBtn').onclick=()=>{Sound.key();syncPanel();$('rules').showModal();};
+$('rulesClose').onclick=()=>$('rules').close();
 
 /* ===== GAME ===== */
 const GLET=['П','Р','И','В','И','Д'];
