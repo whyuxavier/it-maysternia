@@ -560,7 +560,7 @@ function endRound(loser,reason,w){clearTimeout(aiTimer);G.phase='result';G.ghost
    <div class="row"><button class="btn" id="rHome">${icon('home')}Меню</button><button class="btn primary" id="rAgain">${icon('play')}Ще раз</button></div>`);
   $('rHome').onclick=goHome;$('rAgain').onclick=()=>startGame(G.mode,G.names);
   G.phase='over';return;}
- Sound.lose();
+ isAI(loser)?Sound.win():Sound.lose();
  showCard(`<h2>${title}</h2><p>${line}</p>
   <p>${G.names[loser]==='Ти'?'Тобі дістається літера':nm+' отримує літеру'} <b style="color:var(--coral)">${GLET[L-1]}</b></p>
   ${ex&&ex.length>shown.length?`<p class="sm">Можна було довше: <b style="color:var(--mint)">${esc(ex).toUpperCase()}</b></p>`:''}
