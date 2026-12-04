@@ -235,3 +235,28 @@ main{flex:1;display:flex;overflow-x:clip;width:100%;max-width:1080px;margin:0 au
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* вогник (серія) */
+.streak{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:800;font-size:16px;margin:0 0 22px}
+.streak svg{width:22px;height:22px;flex:none}
+.streak.off{opacity:.45;filter:grayscale(1)}
+.fl-o{fill:#ff7a2f}.fl-i{fill:#ffd35a}
+/* результат */
+.sheet.res{width:min(380px,100%);text-align:center}
+.res-score{display:flex;flex-direction:column;align-items:center;line-height:1}
+.res-score b{font-size:56px;font-weight:800;letter-spacing:-.03em}
+.res-score span{font-size:15px;color:var(--muted);margin-top:6px}
+.res-meta{font-size:15px;color:var(--muted);margin-top:10px}
+.res-streak{display:inline-flex;align-items:center;gap:8px;margin:14px auto 0;font-weight:800}
+.res-streak svg{width:22px;height:22px}
+.res-missed{margin-top:16px;text-align:center}
+.res-missed .g-words{justify-content:center}
+.res-btns{margin-top:18px}
+/* поширити */
+.sheet.share{width:min(380px,100%)}
+.share-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.share-head b{font-size:18px}
+.share .card-img{max-height:46dvh}
+.share-links{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.share-links .btn{min-width:0;min-height:44px;padding:0 4px;font-size:13px}
+.share-links .btn{text-decoration:none;color:var(--ink)}

@@ -27,7 +27,7 @@ const T = {
   uk: {
     tagline: 'Знайди якомога більше слів на дошці 4×4 за три хвилини.',
     menu: 'Меню', sound: 'Звук', stats: 'Статистика',
-    daily: 'Щоденне завдання', daily_sub: 'Нова дошка о 3 ночі і о 3 дня для всіх', daily_done: 'Сьогодні: {s}',
+    daily: 'Щоденне завдання', daily_sub: '', daily_done: 'Сьогодні: {s}',
     daily_again: 'Переглянути результат', free: 'Вільна гра',
     tab_rules: 'Правила', tab_score: 'Бали', controls: 'Керування',
     rules: [
@@ -53,7 +53,7 @@ const T = {
     msg_ok: '+{n}', msg_short: 'Мінімум 3 літери', msg_long: 'Максимум 7 літер',
     msg_nodict: 'Немає у словнику', msg_dup: 'Вже знайдено',
     share: 'Поділитися', again: 'Зіграти ще раз', play_here: 'Грай тут:', details: 'Усі слова', missed: 'Можна було скласти', no_words: 'Жодного слова',
-    next_in: 'Нове завдання через {t}', h: 'год', m: 'хв',
+    next_in: 'Нове завдання через {t}', h: 'год', m: 'хв', next_h: 'Наступне через {h} год', res_next: 'Наступна дошка через {h} год', res_missed: 'Не знайдено', copy_img: 'Копіювати картинку', save_img: 'Зберегти картинку', sys_share: 'Інші застосунки', img_copied: 'Картинку скопійовано', close: 'Закрити',
     shared_dl: 'Картинку збережено, текст скопійовано', shared_copy: 'Текст скопійовано',
     loading: 'Завантаження словника…', load_error: 'Не вдалося завантажити словник',
     card_daily: 'Щоденне завдання', card_free: 'Вільна гра', card_longest: 'найдовше', card_best: 'Новий рекорд',
@@ -63,7 +63,7 @@ const T = {
   en: {
     tagline: 'Find as many words as you can on a 4×4 board in three minutes.',
     menu: 'Menu', sound: 'Sound', stats: 'Statistics',
-    daily: 'Daily puzzle', daily_sub: 'New board at 3 a.m. and 3 p.m. for everyone', daily_done: 'Today: {s}',
+    daily: 'Daily puzzle', daily_sub: '', daily_done: 'Today: {s}',
     daily_again: 'View result', free: 'Free play',
     tab_rules: 'Rules', tab_score: 'Scoring', controls: 'Controls',
     rules: [
@@ -89,7 +89,7 @@ const T = {
     msg_ok: '+{n}', msg_short: 'At least 3 letters', msg_long: 'At most 7 letters',
     msg_nodict: 'Not in the dictionary', msg_dup: 'Already found',
     share: 'Share', again: 'Play again', play_here: 'Play here:', details: 'All words', missed: 'You could have found', no_words: 'No words',
-    next_in: 'Next puzzle in {t}', h: 'h', m: 'min',
+    next_in: 'Next puzzle in {t}', h: 'h', m: 'min', next_h: 'Next in {h} h', res_next: 'Next board in {h} h', res_missed: 'Not found', copy_img: 'Copy image', save_img: 'Save image', sys_share: 'Other apps', img_copied: 'Image copied', close: 'Close',
     shared_dl: 'Image saved, text copied', shared_copy: 'Text copied',
     loading: 'Loading dictionary…', load_error: 'Could not load the dictionary',
     card_daily: 'Daily puzzle', card_free: 'Free play', card_longest: 'longest', card_best: 'New best',
@@ -148,7 +148,7 @@ const STORAGE = {
   defaults() {
     const st = () => ({ games: 0, best: 0, words: 0, longest: '' });
     const dl = () => ({ last: null, streak: 0, bestStreak: 0, played: 0 });
-    return { sound: false, lang: 'uk', stats: { uk: st(), en: st() }, daily: { uk: dl(), en: dl() } };
+    return { sound: false, lang: 'uk', stats: { uk: st(), en: st() }, daily: { uk: dl(), en: dl() }, streak: { count: 0, dayStart: 0, last: 0, best: 0 } };
   },
   load() {
     const d = this.defaults();
@@ -156,6 +156,8 @@ const STORAGE = {
       const raw = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY) || '{}');
       if (typeof raw.sound === 'boolean') d.sound = raw.sound;
       if (raw.lang === 'uk' || raw.lang === 'en') d.lang = raw.lang;
+      const sk = raw.streak;
+      if (sk && typeof sk === 'object') { const n = v => Math.max(0, Number(v) || 0); d.streak = { count: n(sk.count), dayStart: n(sk.dayStart), last: n(sk.last), best: n(sk.best) }; }
       for (const l of ['uk', 'en']) {
         const s = raw.stats && raw.stats[l];
         if (s) {
@@ -178,6 +180,23 @@ const STORAGE = {
   },
   persist() { try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(this.data)); } catch (e) { /* ignore */ } }
 };
+
+/* ---------------- STREAK (вогник) ----------------
+   Серія: після кожної гри (будь-якої) вікно 24 години. Якщо від останньої гри минуло більше 24 год — серія обнуляється.
+   Кожні 24 год безперервної гри додають +1 день. */
+const STREAK_MS = 24 * 3600e3;
+const FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fl-o" d="M12 2c1 3.5 5 5.5 5 11a5 5 0 0 1-10 0c0-2.4 1.2-4 2.4-5.2.2 1.7.9 2.8 2 3.4C11 8.5 11.3 5 12 2z"/><path class="fl-i" d="M12 12c.6 1.6 2 2.6 2 4.6a2 2 0 0 1-4 0c0-1.2.7-2 1.4-2.8.1.8.4 1.2.8 1.4 0-1 0-2.2-.2-3.2z"/></svg>';
+const Streak = {
+  active(now = Date.now()) { const s = STORAGE.data.streak; return s.last && now - s.last <= STREAK_MS ? s.count : 0; },
+  onGame(now = Date.now()) {
+    const s = STORAGE.data.streak;
+    if (!s.last || now - s.last > STREAK_MS) { s.count = 1; s.dayStart = now; }
+    else if (now - s.dayStart >= STREAK_MS) { s.count += 1; s.dayStart = now; }
+    s.last = now; s.best = Math.max(s.best, s.count);
+  }
+};
+// години до наступної дошки (03:00 / 15:00), щонайменше 1
+function hoursToNext() { return Math.max(1, Math.ceil((nextBoundary(new Date()) - Date.now()) / 3600e3)); }
 
 /* ---------------- DICT ----------------
    Sorted word array per language + binary search for exact and prefix lookups. */
@@ -623,7 +642,7 @@ const UI = {
     if (open) { const f = m.querySelector('.btn.primary, .btn'); f && f.focus({ preventScroll: true }); }
   },
   modalOpen(id) { return !$('dlg-' + id).hidden; },
-  closeModals() { ['pause', 'results', 'loading'].forEach(id => { $('dlg-' + id).hidden = true; }); clearInterval(this._nextT); },
+  closeModals() { ['pause', 'results', 'share', 'loading'].forEach(id => { $('dlg-' + id).hidden = true; }); clearInterval(this._nextT); },
   panel(open) {
     $('panel').hidden = !open; $('scrim').hidden = !open;
     if (open) { this.renderStats(); $('btn-panel-close').focus({ preventScroll: true }); }
@@ -650,9 +669,15 @@ const UI = {
   renderDailyBtn() {
     const last = STORAGE.data.daily[UI_LANG].last, done = last && last.date === dayKey();
     $('daily-label').textContent = t('daily');
-    $('daily-sub').textContent = done ? t('daily_done', { s: `${last.score} ${plural(last.score, 'pts')}` }) : t('daily_sub');
+    $('daily-sub').textContent = done ? t('next_h', { h: hoursToNext() }) : '';
     $('btn-daily').classList.toggle('primary', !done);
     $('btn-play').classList.toggle('primary', !!done);
+    this.renderStreak();
+  },
+  renderStreak() {
+    const n = Streak.active(), el = $('streak');
+    el.innerHTML = FLAME + `<span>${t('streak', { n })} ${plural(n, 'daysF')}</span>`;
+    el.classList.toggle('off', !n);
   },
   renderHero() {
     const preset = UI_LANG === 'uk'
@@ -681,7 +706,7 @@ const UI = {
   renderStats() {
     const s = STORAGE.data.stats[UI_LANG], d = STORAGE.data.daily[UI_LANG];
     const cells = [['s_games', s.games], ['s_best', s.best], ['s_words', s.words], ['s_longest', s.longest ? s.longest : '—'],
-      ['s_daily', d.played], ['s_streak', d.last && (d.last.date === dayKey() || d.last.date === prevDayKey(dayKey())) ? d.streak : 0]];
+      ['s_daily', d.played], ['s_streak', Streak.active()]];
     $('stats-grid').innerHTML = cells.map(([k, v]) => `<div><b>${v}</b><span>${t(k)}</span></div>`).join('');
   },
   setSound(on) {
@@ -779,53 +804,63 @@ const UI = {
     Board.ready = true;
   },
   /* ---- results ---- */
-  async showResults(r) {
+  showResults(r) {
     this.result = r; this.cardBlob = null;
-    const img = $('card-img'); img.removeAttribute('src');
-    img.alt = Card.text(r);
     $('btn-again').textContent = r.mode === 'daily' ? t('free') : t('again');
-    // word groups
-    const box = $('res-groups'); box.innerHTML = '';
-    const add = (title, words, cls) => {
-      box.insertAdjacentHTML('beforeend', `<div class="g-title">${title}</div><div class="g-words ${cls || ''}">${words.map(w => `<span>${w}</span>`).join('')}</div>`);
-    };
-    if (!r.words.length) box.insertAdjacentHTML('beforeend', `<div class="g-title">${t('no_words')}</div>`);
-    const groups = {};
-    for (const w of r.words) (groups[w.length] = groups[w.length] || []).push(w);
-    Object.keys(groups).map(Number).sort((a, b) => b - a).forEach(n =>
-      add(`${n} ${plural(n, 'lettersF')} · +${CONFIG.POINTS[n]}`, groups[n].sort()));
-    if (r.missed && r.missed.length) add(t('missed'), r.missed, 'missed');
-    $('res-details').open = false;
-    // countdown to the next daily
+    $('res-score').textContent = r.score;
+    $('res-score-l').textContent = plural(r.score, 'pts');
+    const n = r.words.length;
+    $('res-meta').textContent = `${n} ${plural(n, 'wordsF')}` + (r.longest ? ` · ${t('card_longest')}: ${r.longest.toUpperCase()}` : '');
+    const sk = Streak.active(), sEl = $('res-streak');
+    sEl.hidden = !sk;
+    if (sk) sEl.innerHTML = FLAME + `<span>${t('streak', { n: sk })} ${plural(sk, 'daysF')}</span>`;
+    const missed = r.missed || [];
+    $('res-missed-wrap').hidden = !missed.length;
+    $('res-missed-title').textContent = t('res_missed');
+    $('res-missed').innerHTML = missed.map(w => `<span>${w}</span>`).join('');
+    this.updateNext(r);
+    this.modal('results', true);
+  },
+  updateNext(r) {
     const ni = $('next-in'); clearInterval(this._nextT);
-    if (r.mode === 'daily') {
-      const upd = () => {
-        const now = new Date(), next = nextBoundary(now);
-        const m = Math.max(1, Math.ceil((next - now) / 60000));
-        ni.textContent = t('next_in', { t: `${(m / 60) | 0} ${t('h')} ${m % 60} ${t('m')}` });
-      };
+    if (r && r.mode === 'daily') {
+      const upd = () => { ni.textContent = t('res_next', { h: hoursToNext() }); };
       upd(); this._nextT = setInterval(upd, 30000); ni.hidden = false;
     } else ni.hidden = true;
-    this.modal('results', true);
-    const canvas = await Card.draw(r);
-    if (this.result !== r) return;
-    canvas.toBlob(b => { if (this.result !== r) return; this.cardBlob = b; img.src = URL.createObjectURL(b); }, 'image/png');
   },
   async share() {
     const r = this.result; if (!r) return;
-    const text = Card.text(r);
-    const file = this.cardBlob ? new File([this.cardBlob], `wordshaker-${r.date}.png`, { type: 'image/png' }) : null;
-    try {
-      if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
-      if (navigator.share && !file) { await navigator.share({ text }); return; }
-    } catch (e) { if (e && e.name === 'AbortError') return; }
-    let copied = false;
-    try { await navigator.clipboard.writeText(text); copied = true; } catch (e) { /* ignore */ }
-    if (file) {
-      const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name;
-      document.body.appendChild(a); a.click(); a.remove();
-      this.snack(t('shared_dl'));
-    } else if (copied) this.snack(t('shared_copy'));
+    const text = Card.text(r), url = location.origin + location.pathname, enc = encodeURIComponent;
+    $('sh-tg').href = `https://t.me/share/url?url=${enc(url)}&text=${enc(text)}`;
+    $('sh-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`;
+    $('sh-x').href = `https://twitter.com/intent/tweet?text=${enc(text)}`;
+    $('sh-wa').href = `https://wa.me/?text=${enc(text)}`;
+    this.modal('share', true);
+    if (!this.cardBlob) {
+      const c = await Card.draw(r);
+      const blob = await new Promise(res => c.toBlob(res, 'image/png'));
+      if (this.result !== r) return;
+      this.cardBlob = blob;
+    }
+    $('card-img').src = URL.createObjectURL(this.cardBlob);
+    $('btn-sys-share').hidden = !(navigator.canShare && navigator.canShare({ files: [this.shareFile()] }));
+  },
+  shareFile() { return new File([this.cardBlob], `wordshaker-${this.result.date}.png`, { type: 'image/png' }); },
+  async copyImg() {
+    if (!this.cardBlob) return;
+    try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': this.cardBlob })]); this.snack(t('img_copied')); }
+    catch (e) { this.saveImg(); }
+  },
+  saveImg() {
+    if (!this.cardBlob) return;
+    const file = this.shareFile(), a = document.createElement('a');
+    a.href = URL.createObjectURL(file); a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    this.snack(t('shared_dl'));
+  },
+  async sysShare() {
+    if (!this.cardBlob) return;
+    try { await navigator.share({ files: [this.shareFile()], text: Card.text(this.result) }); } catch (e) { /* скасовано */ }
   }
 };
 
@@ -984,15 +1019,9 @@ const Round = {
       .sort((a, b) => b.length - a.length || a.localeCompare(b)).slice(0, 12);
     const r = { mode: Game.mode, date: Game.date, lang, score: Game.score, words: Game.words.slice(), longest: lw,
       path: lw ? Game.paths[lw] : [], letters: Board.letters.slice(), missed, newBest, streak: 0 };
-    if (Game.mode === 'daily') {
-      const d = STORAGE.data.daily[lang];
-      const cont = d.last && d.last.date === prevDayKey(Game.date);
-      d.streak = cont ? d.streak + 1 : 1;
-      d.bestStreak = Math.max(d.bestStreak, d.streak);
-      d.played += 1;
-      r.streak = d.streak;
-      d.last = r;
-    }
+    Streak.onGame();
+    r.streak = Streak.active();
+    if (Game.mode === 'daily') { const d = STORAGE.data.daily[lang]; d.played += 1; d.last = r; }
     STORAGE.persist();
     UI.showResults(r);
   },
@@ -1055,7 +1084,12 @@ function init() {
   $('btn-resume').addEventListener('click', () => { Sound.click(); Round.resume(); });
   $('btn-restart').addEventListener('click', () => { Sound.click(); Round.stop(); Round.start(Game.lang, 'free'); });
   $('btn-pause-menu').addEventListener('click', () => { if (Game.mode === 'daily' && Game.running) Round.end(); else toMenu(); });
-  $('btn-share').addEventListener('click', () => UI.share());
+  $('btn-share').addEventListener('click', () => { Sound.click(); UI.share(); });
+  $('btn-share-close').addEventListener('click', () => UI.modal('share', false));
+  $('dlg-share').addEventListener('click', e => { if (e.target.id === 'dlg-share') UI.modal('share', false); });
+  $('btn-copy-img').addEventListener('click', () => UI.copyImg());
+  $('btn-save-img').addEventListener('click', () => UI.saveImg());
+  $('btn-sys-share').addEventListener('click', () => UI.sysShare());
   $('btn-again').addEventListener('click', () => { Sound.click(); play('free'); });
   $('btn-res-menu').addEventListener('click', toMenu);
   $('dlg-results').addEventListener('click', e => { if (e.target.id === 'dlg-results') toMenu(); });

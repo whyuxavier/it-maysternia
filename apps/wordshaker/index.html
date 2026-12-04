@@ -54,6 +54,7 @@
     <div class="menu-text">
       <h1>WordShaker</h1>
       <p class="tagline" data-i18n="tagline">Знайди якомога більше слів на дошці 4×4 за три хвилини.</p>
+      <div class="streak off" id="streak"></div>
       <div class="cta">
         <button class="btn primary big" id="btn-daily">
           <svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
@@ -158,8 +159,15 @@
 
 <!-- ===== RESULTS ===== -->
 <div class="modal" id="dlg-results" hidden>
-  <div class="sheet">
-    <img class="card-img" id="card-img" alt="">
+  <div class="sheet small res">
+    <div class="res-score"><b id="res-score">0</b><span id="res-score-l"></span></div>
+    <div class="res-meta" id="res-meta"></div>
+    <div class="res-streak" id="res-streak" hidden></div>
+    <div class="res-missed" id="res-missed-wrap" hidden>
+      <div class="g-title" id="res-missed-title"></div>
+      <div class="g-words missed" id="res-missed"></div>
+    </div>
+    <p class="next-in" id="next-in" hidden></p>
     <div class="res-btns">
       <button class="btn primary" id="btn-share">
         <svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>
@@ -168,11 +176,28 @@
       <button class="btn" id="btn-again" data-i18n="again">Зіграти ще раз</button>
       <button class="btn ghost" id="btn-res-menu" data-i18n="to_menu">Вийти в меню</button>
     </div>
-    <p class="next-in" id="next-in" hidden></p>
-    <details class="res-words" id="res-details">
-      <summary data-i18n="details">Усі слова</summary>
-      <div id="res-groups"></div>
-    </details>
+  </div>
+</div>
+
+<!-- ===== SHARE ===== -->
+<div class="modal" id="dlg-share" hidden>
+  <div class="sheet small share">
+    <div class="share-head">
+      <b data-i18n="share">Поділитися</b>
+      <button class="icon-btn" id="btn-share-close" aria-label="Закрити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <img class="card-img" id="card-img" alt="">
+    <div class="share-links">
+      <a class="btn" id="sh-tg" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn" id="sh-fb" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn" id="sh-x" target="_blank" rel="noopener">X</a>
+      <a class="btn" id="sh-wa" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="res-btns">
+      <button class="btn primary" id="btn-copy-img" data-i18n="copy_img">Копіювати картинку</button>
+      <button class="btn" id="btn-save-img" data-i18n="save_img">Зберегти картинку</button>
+      <button class="btn" id="btn-sys-share" data-i18n="sys_share" hidden>Інші застосунки</button>
+    </div>
   </div>
 </div>
 
