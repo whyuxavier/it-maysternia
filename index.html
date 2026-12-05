@@ -867,6 +867,7 @@ const APPS = [
 
   /* — Для вчителя — (pin:1 — закріплена картка, завжди перша) */
   {teacher:1, pin:1, title:'Матеріали на Всеосвіті', desc:'Розробки уроків, презентації й тести для вчителів', type:'Матеріали', art:'vseosvita', bg:'--peach', url:'https://vseosvita.ua/user/id2306166/library'},
+  {teacher:1, title:'Інструменти для вчителя',  desc:'Корисні інструменти від інших розробників для уроків', type:'Бібліотека', art:'teacherlib', bg:'--butter', url:GH+'it-maysternia/apps/teacher-library/'},
   {teacher:1, title:'Генератор QR-кодів',        desc:'QR-код для посилання на весь екран',             type:'Інструмент',  art:'qr',        bg:'--butter', repo:'qr-creator'},
   {teacher:1, title:'Колесо уроку',               desc:'Колесо імен і завдань, команди й таймер',        type:'Інструмент',  art:'randomizer',bg:'--mint',   repo:'class-randomizer', url:GH+'it-maysternia/apps/class-randomizer/'},
   {teacher:1, title:'Таймер для уроку',          desc:'Таймер на весь екран з темами',                  type:'Інструмент',  art:'timer',     bg:'--sky',    repo:'class-randomizer', url:GH+'it-maysternia/apps/class-randomizer/#timer'},
@@ -956,6 +957,14 @@ const ART={
     `<circle cx="236" cy="126" r="36" fill="${u('o')}"/>`+TX(236,124,28,'&lt;/&gt;','#fff')+
     `<rect x="46" y="30" width="170" height="128" rx="16" fill="none" stroke="rgba(59,52,80,.08)" stroke-width="2"/>`,
     u=>spark(280,44,9,u('y'))+`<circle cx="30" cy="140" r="6" fill="${u('v')}"/>`)},
+  teacherlib(){return sc('butter',[272,44,46],u=>
+    `<rect x="62" y="34" width="196" height="122" rx="14" fill="${u('k')}"/><rect x="72" y="44" width="176" height="100" rx="8" fill="${u('w')}"/>`+
+    `<rect x="72" y="44" width="176" height="16" rx="7" fill="${u('s')}"/><circle cx="82" cy="52" r="3" fill="#fff"/><circle cx="92" cy="52" r="3" fill="#fff" opacity=".7"/>`+
+    `<rect x="82" y="68" width="48" height="30" rx="6" fill="#ffc0a0"/><rect x="138" y="68" width="48" height="30" rx="6" fill="#b9f0d4"/><rect x="194" y="68" width="42" height="30" rx="6" fill="#cfe6ff"/>`+
+    `<rect x="82" y="106" width="48" height="26" rx="6" fill="#ffe39a"/><rect x="138" y="106" width="48" height="26" rx="6" fill="#d5c7f1"/><rect x="194" y="106" width="42" height="26" rx="6" fill="#f5bfd3"/>`+
+    `<path d="M150 74l12 7-12 7z" fill="${u('m')}" opacity=".8"/>`+
+    `<path d="M40 156h240l-10 14H50z" fill="${u('k')}"/><rect x="128" y="160" width="64" height="5" rx="2.5" fill="#fff" opacity=".4"/>`,
+    u=>spark(38,58,9,u('y'))+`<ellipse cx="160" cy="184" rx="110" ry="6" fill="url(#gl${UID})"/>`)},
   default(){return sc('lilac',[272,44,46],u=>
     `<rect x="70" y="30" width="150" height="128" rx="18" fill="${u('w')}"/><rect x="70" y="30" width="150" height="28" rx="14" fill="${u('v')}"/><rect x="70" y="44" width="150" height="14" fill="${u('v')}"/><circle cx="88" cy="44" r="4" fill="#fff"/><circle cx="101" cy="44" r="4" fill="#fff" opacity=".7"/>`+
     `<rect x="86" y="72" width="70" height="9" rx="4.5" fill="${u('o')}"/><rect x="86" y="88" width="104" height="8" rx="4" fill="#e3dff5"/><rect x="86" y="102" width="84" height="8" rx="4" fill="#e3dff5"/><rect x="86" y="120" width="48" height="26" rx="8" fill="${u('y')}"/><rect x="140" y="120" width="56" height="26" rx="8" fill="${u('s')}"/>`+

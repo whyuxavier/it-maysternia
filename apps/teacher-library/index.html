@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Інструменти для вчителя · ІТ-Майстерня</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d5c7f1'/%3E%3Crect x='7' y='9' width='18' height='14' rx='3' fill='%23ffffff' stroke='%233b3450' stroke-width='2'/%3E%3Cpath d='M7 26h18' stroke='%233b3450' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#3b3450; --muted:#6f6787; --card:#fbfbfa; --line:rgba(59,52,80,.12);
+ --shadow:rgba(60,56,72,.18);
+ --peach:#f6c6a6; --mint:#bfe3cf; --lilac:#d5c7f1; --sky:#bddcf3;
+ --butter:#f6e19c; --coral:#eba497; --pink:#f5bfd3;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:500 16px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);min-height:100vh;background:#eef3fb;background-image:
+ radial-gradient(circle at 8% 10%,#ffe3dc 0,transparent 32%),
+ radial-gradient(circle at 92% 12%,#d9ecff 0,transparent 34%),
+ radial-gradient(circle at 85% 95%,#e6dcff 0,transparent 32%),
+ radial-gradient(circle at 10% 92%,#d8f6e6 0,transparent 30%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:inherit}
+h2{font-family:Rubik,Nunito,sans-serif;font-weight:800;margin:0;line-height:1.2}
+a{color:inherit}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* шапка */
+.top{position:sticky;top:0;z-index:5;background:rgba(251,251,250,.96);box-shadow:0 1px 0 var(--line)}
+.top-in{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px/1 Rubik,sans-serif}
+.brand svg{width:30px;height:30px}
+.round{width:42px;height:42px;border-radius:14px;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 3px 0 var(--shadow),0 0 0 1px var(--line);cursor:pointer}
+.round:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow),0 0 0 1px var(--line)}
+
+main{max-width:900px;margin:0 auto;padding:28px 20px 56px}
+
+/* категорії */
+.group{margin-bottom:34px}
+.group h2{font-size:24px;margin:0 0 14px 4px}
+/* панель «Налаштування» */
+dialog{border:0;border-radius:22px;padding:0;width:min(440px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 8px 0 var(--shadow),0 0 0 1px var(--line)}
+dialog::backdrop{background:rgba(30,25,45,.45)}
+.dlg-h{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 6px}
+.dlg-h h2{font-size:21px}
+.dlg-x{width:38px;height:38px;border-radius:12px;border:0;background:var(--lilac);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.dlg-b{padding:8px 20px 20px}
+.dlg-b p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.gh{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:14px;text-decoration:none;font:700 16px Nunito,sans-serif;background:var(--mint);box-shadow:0 3px 0 var(--shadow),0 0 0 1px var(--line)}
+.gh svg{width:18px;height:18px;fill:currentColor;stroke:none}
+
+/* картки */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;box-shadow:0 5px 0 var(--shadow),0 0 0 1px var(--line);transition:transform .15s;min-height:190px}
+.card:hover{transform:translateY(-2px)}
+.card:active{transform:translateY(2px)}
+.tag{align-self:flex-start;border-radius:12px;padding:3px 10px;font:800 13px Nunito,sans-serif}
+.card h3{font:800 24px/1.2 Rubik,sans-serif}
+.card p{margin:0;color:var(--muted);font-size:16px;line-height:1.5}
+.open{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:8px;font:800 16px Nunito,sans-serif}
+.open svg{width:18px;height:18px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="ic-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M10 6H5v13h13v-5"/></symbol>
+ <symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></symbol>
+ <symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<header class="top">
+ <div class="top-in">
+  <a class="brand" href="https://whyuxavier.github.io/it-maysternia/">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#d5c7f1"/><rect x="7" y="9" width="18" height="14" rx="3" fill="#fff" stroke="#3b3450" stroke-width="2"/><path d="M7 26h18" stroke="#3b3450" stroke-width="2.4" stroke-linecap="round"/></svg>
+   ІТ-Майстерня
+  </a>
+  <button class="round" id="setBtn" aria-label="Налаштування" aria-haspopup="dialog"><svg class="i"><use href="#ic-gear"/></svg></button>
+ </div>
+</header>
+
+<main>
+ <section class="group" id="prog">
+  <h2>Програмування</h2>
+  <div class="grid">
+   <a class="card" href="https://whyuxavier.github.io/html-maysternia/" target="_blank" rel="noopener">
+    <span class="tag" style="background:var(--peach)">Редактор</span>
+    <h3>HTML Майстерня</h3>
+    <p>Сторінки з готових блоків або з HTML, CSS і JavaScript, результат видно одразу.</p>
+    <span class="open">Відкрити <svg class="i"><use href="#ic-open"/></svg></span>
+   </a>
+   <a class="card" href="https://whyuxavier.github.io/learn-python/" target="_blank" rel="noopener">
+    <span class="tag" style="background:var(--lilac)">Редактор</span>
+    <h3>Python Майстерня</h3>
+    <p>Онлайн-редактор Python: файли, консоль і завдання з курсів.</p>
+    <span class="open">Відкрити <svg class="i"><use href="#ic-open"/></svg></span>
+   </a>
+  </div>
+ </section>
+
+ <section class="group" id="office">
+  <h2>Офісні програми</h2>
+  <div class="grid">
+   <a class="card" href="https://ed-info.github.io/yeslider/" target="_blank" rel="noopener">
+    <span class="tag" style="background:var(--butter)">Презентації</span>
+    <h3>єSlider</h3>
+    <p>Презентації для уроків.</p>
+    <span class="open">Відкрити <svg class="i"><use href="#ic-open"/></svg></span>
+   </a>
+   <a class="card" href="https://ed-info.github.io/yetabler/" target="_blank" rel="noopener">
+    <span class="tag" style="background:var(--mint)">Таблиці</span>
+    <h3>єTabler</h3>
+    <p>Таблиці для обчислень і підсумків.</p>
+    <span class="open">Відкрити <svg class="i"><use href="#ic-open"/></svg></span>
+   </a>
+   <a class="card" href="https://ed-info.github.io/yewriter/" target="_blank" rel="noopener">
+    <span class="tag" style="background:var(--sky)">Тексти</span>
+    <h3>єWriter</h3>
+    <p>Текстові документи для уроків і завдань.</p>
+    <span class="open">Відкрити <svg class="i"><use href="#ic-open"/></svg></span>
+   </a>
+  </div>
+ </section>
+
+ <section class="group" id="board">
+  <h2>Дошка</h2>
+  <div class="grid">
+   <a class="card" href="https://schoolboard.pythonanywhere.com/" target="_blank" rel="noopener">
+    <span class="tag" style="background:var(--pink)">Дошка</span>
+    <h3>Шкільна дошка</h3>
+    <p>Дошка для уроків у браузері.</p>
+    <span class="open">Відкрити <svg class="i"><use href="#ic-open"/></svg></span>
+   </a>
+  </div>
+ </section>
+</main>
+
+<dialog id="setDlg" aria-labelledby="setTitle">
+ <div class="dlg-h">
+  <h2 id="setTitle">Налаштування</h2>
+  <button class="dlg-x" id="setX" aria-label="Закрити"><svg class="i"><use href="#ic-x"/></svg></button>
+ </div>
+ <div class="dlg-b">
+  <p>Добірка корисних інструментів від інших розробників для уроків інформатики. Посилання ведуть на сторонні сайти, частина з них працює лише з інтернетом. Роботи учнів зберігаються в самих інструментах.</p>
+  <a class="gh" href="https://github.com/whyuxavier/it-maysternia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Зірка на GitHub</a>
+ </div>
+</dialog>
+
+<script>
+const dlg = document.getElementById('setDlg');
+document.getElementById('setBtn').addEventListener('click', () => dlg.showModal());
+document.getElementById('setX').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+</script>
+</body>
+</html>
