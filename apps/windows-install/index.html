@@ -613,7 +613,37 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 })(window,document);
 </script>
 <!-- END PLERDY CODE -->
-<style id="itm-home-css">.itm-home{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;box-sizing:border-box;border-radius:14px;background:rgba(128,128,150,.18);color:inherit;text-decoration:none;margin-right:8px;position:relative;z-index:50}.itm-home:hover{background:rgba(128,128,150,.3)}.itm-home svg{width:22px;height:22px}.itm-home.itm-fixed{position:fixed;top:12px;left:12px;background:#fbfbfa;color:#3b3450;box-shadow:0 3px 0 rgba(60,56,72,.18),0 0 0 1px rgba(59,52,80,.12)}header:has(>#itm-home){display:flex;align-items:center;gap:8px}</style></head>
+<style id="itm-home-css">.itm-home{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;box-sizing:border-box;border-radius:14px;background:rgba(128,128,150,.18);color:inherit;text-decoration:none;margin-right:8px;position:relative;z-index:50}.itm-home:hover{background:rgba(128,128,150,.3)}.itm-home svg{width:22px;height:22px}.itm-home.itm-fixed{position:fixed;top:12px;left:12px;background:#fbfbfa;color:#3b3450;box-shadow:0 3px 0 rgba(60,56,72,.18),0 0 0 1px rgba(59,52,80,.12)}header:has(>#itm-home){display:flex;align-items:center;gap:8px}</style><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style id="board-css">
+.board{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px;border-radius:20px;background:#6f7784;
+ background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 2px,transparent 2px 5px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 5px);
+ box-shadow:inset 0 0 0 4px #5a606b,0 5px 0 rgba(0,0,0,.25)}
+.note{font-family:Caveat,cursive;font-size:20px;line-height:1.15;color:#2b2b2b;padding:12px 14px 14px;box-shadow:0 6px 10px rgba(0,0,0,.28);transform:rotate(-1deg);min-width:0}
+.note:nth-child(even){transform:rotate(1.2deg)}
+.note b{display:block;font-size:22px;font-weight:700;margin-bottom:2px}
+.note span{display:block;word-break:break-word}
+.note code{font-family:inherit;background:rgba(0,0,0,.08);border-radius:4px;padding:0 4px;font-size:19px}
+.note em{display:block;margin-top:6px;font-style:normal;color:#555;font-size:18px}
+.board .note:only-child{grid-column:1/-1}
+.note.n0{background:#fff47a}.note.n1{background:#ffb3d9}.note.n2{background:#c4f2a6}.note.n3{background:#a9dcff}
+.note.n-stage{grid-column:1/-1;background:#fff}
+.note.n-task{grid-column:1/-1;background:#ffe066;transform:rotate(-.6deg);box-shadow:0 8px 14px rgba(0,0,0,.35)}
+.note.n-warn{grid-column:1/-1;background:#ff9a9a;transform:rotate(.8deg)}
+.note .btn{margin-top:8px}
+.board .stages{display:flex;gap:6px;margin-top:8px}
+.board .stg{flex:1;height:8px;border-radius:4px;background:rgba(0,0,0,.15)}
+.board .stg.done{background:#4caf6e}.board .stg.now{background:#ff8a3d}
+.board{display:block;position:relative;height:372px;overflow:hidden}
+.board .note{position:absolute;left:16px;right:16px;height:110px;overflow:hidden;transform:rotate(-1deg)}
+.board .note.s0{top:14px;z-index:2}
+.board .note.s1{top:130px;transform:rotate(1.2deg)}
+.board .note.s2{top:246px;transform:rotate(-.8deg)}
+.board .note.next{opacity:.8}
+.board .note.tear{z-index:5;animation:tear .9s ease-in forwards;pointer-events:none}
+@keyframes tear{0%{transform:rotate(-1deg)}25%{transform:translate(8px,-6px) rotate(-5deg)}100%{transform:translate(60px,520px) rotate(34deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.board .note.tear{display:none}}
+</style>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></symbol>
@@ -1403,6 +1433,23 @@ document.addEventListener('pointerup',e=>{
  else{d.g.remove();dropFlash(d.id,port)}
 });
 document.addEventListener('pointercancel',()=>{if(drag&&drag.g){drag.g.remove();drag.el.style.opacity='';document.body.classList.remove('dragging')}drag=null});
+function stickyKeys(t){
+ const sel=(t&&t[2])||'',ks=[];
+ const add=(...a)=>a.forEach(x=>{if(!ks.includes(x))ks.push(x)});
+ if(sel.includes('"wpw"'))add('wifi');
+ if(sel.includes('"pcname"'))add('pcName');
+ if(sel.includes('"email"'))add('email');
+ if(sel.includes('"apass"'))add('pass');
+ if(sel.includes('"pin1"')||sel.includes('"pin2"'))add('pin');
+ if(sel.includes('"key"')||sel.includes('nokey'))add('key');
+ if(sel.includes('"ed"'))add('edition');
+ if(sel.includes('d0u'))add('ssd','keep');
+ if(sel.includes('"usb"')||sel.includes('data-dev="flash"'))add('flash');
+ if(sel.includes('"o3"')||sel.includes('"o3b"')||sel.includes('"lay"')||sel.includes('addLayout'))add('layouts');
+ if(sel.includes('"priv"'))add('off');
+ return ks;
+}
+const STICK_SEQ=['flash','keep','ssd','edition','key','layouts','wifi','pcName','email','pass','pin','off'];
 function renderSide(){
  const sc=SC[S.scr],st=sc?sc.st:0,t=curTask(),m=S.m,exam=S.mode==='exam',names=['Флешка','Запуск і UEFI','Інсталяція','Налаштування'];
  const showT=!exam||S.hinted[S.scr];
@@ -1410,19 +1457,37 @@ function renderSide(){
  if(t&&!S.done){
   h+=`<div class="panel task">${showT?`<h3>${t[0]}</h3><p>${t[1]}</p>${t[3]&&!exam?`<p class="why">${t[3]}</p>`:''}`:`<h3>Твій хід</h3><p>Діяй за нарядом. Застряг — візьми підказку.</p><div style="margin-top:10px"><button class="btn sm" id="hintBtn"><svg class="ic"><use href="#ic-bulb"/></svg>Підказка (−1 бал)</button></div>`}</div>`;
  }
- h+=`<div class="panel mission"><h3><svg class="ic"><use href="#ic-doc"/></svg>Наряд на роботу</h3><dl>
- <dt>Флешка</dt><dd>KINGSTON 16 ГБ (порожня)</dd>
- <dt>Не чіпати</dt><dd>флешку «ПРОЄКТИ», старий HDD з архівом</dd>
- <dt>Систему</dt><dd>на новий SSD</dd>
- <dt>Випуск</dt><dd>${m.edition}</dd>
- <dt>Ключ</dt><dd>активують пізніше</dd>
- <dt>Розкладки</dt><dd>українська + англійська (США)</dd>
- <dt>Wi‑Fi</dt><dd>Shkola_WiFi · <code>${esc(m.wifi)}</code></dd>
- <dt>Ім’я ПК</dt><dd><code>${m.pcName}</code></dd>
- <dt>Пошта</dt><dd><code>${m.email}</code></dd>
- <dt>Пароль</dt><dd><code>${esc(m.pass)}</code></dd>
- <dt>PIN</dt><dd><code>${m.pin}</code></dd>
- <dt>Вимкнути</dt><dd>${m.off.map(k=>PRIVN[k]).join(', ')}</dd></dl></div>`;
+ const DATA={
+  flash:['Флешка','KINGSTON 16 ГБ (порожня)'],
+  keep:['Не чіпати','флешку «ПРОЄКТИ», старий HDD з архівом'],
+  ssd:['Систему','на новий SSD'],
+  edition:['Випуск',m.edition],
+  key:['Ключ','активують пізніше'],
+  layouts:['Розкладки','українська + англійська (США)'],
+  wifi:['Wi‑Fi','Shkola_WiFi · <code>'+esc(m.wifi)+'</code>'],
+  pcName:['Ім’я ПК','<code>'+m.pcName+'</code>'],
+  email:['Пошта','<code>'+m.email+'</code>'],
+  pass:['Пароль','<code>'+esc(m.pass)+'</code>'],
+  pin:['PIN','<code>'+m.pin+'</code>'],
+  off:['Вимкнути',m.off.map(k=>PRIVN[k]).join(', ')]
+ };
+ const SECRET=['wifi','pass','pin'];
+ const cur=stickyKeys(t);
+ const stk=S.stick||(S.stick={done:[],last:[],maxIdx:-1,tear:null});
+ const gone=stk.last.filter(k=>!cur.includes(k));
+ if(gone.length){stk.tear=gone[0];clearTimeout(stk.tt);stk.tt=setTimeout(()=>{stk.tear=null},1000)}
+ stk.last=cur.slice();
+ if(cur.length) stk.maxIdx=Math.max(...cur.map(k=>STICK_SEQ.indexOf(k)));
+ const nxt=STICK_SEQ.slice(stk.maxIdx+1).filter(k=>!cur.includes(k));
+ const list=cur.concat(nxt).slice(0,3);
+ const tearKey=stk.tear;
+ const inner=(k,i)=>`<b>${DATA[k][0]}</b><span>${DATA[k][1]}</span>${i===0&&SECRET.includes(k)?'<em>Такі дані не записують на стікер біля ПК. Знайди помилку.</em>':''}`;
+ let board='';
+ if(tearKey&&DATA[tearKey]&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  board+=`<div class="note s0 tear n${STICK_SEQ.indexOf(tearKey)%4}">${inner(tearKey,0)}</div>`;
+ }
+ list.forEach((k,i)=>{ if(DATA[k]) board+=`<div class="note s${i}${i>0?' next':''} n${STICK_SEQ.indexOf(k)%4}">${inner(k,i)}</div>`; });
+ h+=`<div class="board">${board}</div>`;
  h+=`<div class="panel score">${exam?`<span>Поточна оцінка</span><b>${Math.max(1,12-S.pen-S.hints)}</b>`:`<span>Помилок</span><b>${S.mistakes.length}</b>`}</div>`;
  $('#side').innerHTML=h;
  const hb=$('#hintBtn');if(hb)hb.onclick=()=>{S.hints++;S.hinted[S.scr]=true;sfx.click();render()};
