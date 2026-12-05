@@ -101,8 +101,8 @@ body{
 })(window,document);
 </script>
 <!-- END PLERDY CODE -->
-</head>
-<body>
+<style id="itm-home-css">.itm-home{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;box-sizing:border-box;border-radius:14px;background:rgba(128,128,150,.18);color:inherit;text-decoration:none;margin-right:8px;position:relative;z-index:50}.itm-home:hover{background:rgba(128,128,150,.3)}.itm-home svg{width:22px;height:22px}.itm-home.itm-fixed{position:fixed;top:12px;left:12px;background:#fbfbfa;color:#3b3450;box-shadow:0 3px 0 rgba(60,56,72,.18),0 0 0 1px rgba(59,52,80,.12)}header:has(>#itm-home){display:flex;align-items:center;gap:8px}.itm-home.itm-bl{top:auto;bottom:12px}</style></head>
+<body><a class="itm-home itm-fixed itm-bl" id="itm-home" href="https://whyuxavier.github.io/it-maysternia/" target="it-maysternia" aria-label="До Майстерні" title="До Майстерні"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6.5 9.5V19h11V9.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <canvas id="grainBg"></canvas>
 <svg id="stage" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -654,5 +654,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- KT-PANEL-END -->
-</body>
+<script id="itm-home-js">(function(){var a=document.getElementById('itm-home');if(!a)return;a.addEventListener('click',function(e){if(window.opener&&!window.opener.closed){e.preventDefault();window.opener.focus();}});})();</script></body>
 </html>
