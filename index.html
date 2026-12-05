@@ -1365,7 +1365,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.tbtn');if(!b)re
   ${H('<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>','Коли на уроці',t[1])}
   ${H('<svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c1-3 3-4 5-4s4 1 5 4M11 19c1-3 3-4 5-4s4 1 5 4"/></svg>','Як організувати',t[2])}
   ${H('<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>','Що перевірити',t[3])}
-  <a class="btn main open" href="${linkOf(a)}" target="_blank" rel="noopener">Відкрити ресурс</a>`;
+  <a class="btn main open" href="${linkOf(a)}" target="_blank"${relOf(linkOf(a))}>Відкрити ресурс</a>`;
   tipDlg.showModal()});
 /* ===== Результати учнів на цьому комп'ютері (лише в режимі вчителя).
    Квести самі записують оцінку в itm-results. ===== */
@@ -1452,6 +1452,7 @@ let lastTouch=0;document.addEventListener('click',()=>{if(ME&&Date.now()-lastTou
 const KEY=a=>a.key||a.title;
 const appBy=t=>APPS.find(a=>KEY(a)===t);
 const linkOf=a=>a.url||GH+a.repo+'/';
+const relOf=u=>u.startsWith(GH)?'':' rel="noopener"';
 const cls=g=>g[0]+'–'+g[1]+' клас';
 function weekTop(){
   const now=new Date(),from=new Date(TOP3.from+'T00:00:00');
@@ -1472,13 +1473,13 @@ const gridEl=document.getElementById('grid'),sideEl=document.getElementById('sid
 let current='all';
 gridEl.className='secs';
 function card(a,color){const tag=a.type;
-  const h=`<a class="card${a.pin?' pinned':''}" href="${a.url||GH+a.repo+'/'}" target="_blank" rel="noopener" style="--cbg:var(${a.bg});--tape:var(${color})">
+  const h=`<a class="card${a.pin?' pinned':''}" href="${a.url||GH+a.repo+'/'}" target="_blank"${relOf(a.url||GH+a.repo+'/')} style="--cbg:var(${a.bg});--tape:var(${color})">
     <div class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">${(ART[a.art]||ART.default)()}</svg></div>
     ${HELP[KEY(a)]?`<span class="hlp" role="button" tabindex="0" title="Як користуватися" aria-label="Як користуватися: ${a.title.replace(/"/g,'&quot;')}" data-help="${KEY(a).replace(/"/g,'&quot;')}">?</span>`:''}
     <span class="cpy" role="button" tabindex="0" title="Скопіювати посилання" aria-label="Скопіювати посилання: ${a.title.replace(/"/g,'&quot;')}" data-url="${a.url||GH+a.repo+'/'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/><path class="k" d="M5.5 12.5l4.5 4.5L18.5 8"/></svg></span>
     <div class="txt"><h3>${a.title}</h3><p>${a.desc}</p><span class="tags">${a.pin?`<span class="tag pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg>Закріплено</span>`:''}<span class="tag">${tag}</span>${a.g&&!a.fun?`<span class="tag gr">${grades(a)}</span>`:''}</span></div></a>`;
   return TEACH&&TIPS[KEY(a)]?`<div class="tcard">${h}<button type="button" class="tbtn" data-tip="${KEY(a).replace(/"/g,'&quot;')}">${BULB}Як на уроці</button></div>`:h}
-function course(a){return `<a class="ccard" href="${a.url||GH+a.repo+'/'}" target="_blank" rel="noopener" style="--cbg:var(${a.bg})">
+function course(a){return `<a class="ccard" href="${a.url||GH+a.repo+'/'}" target="_blank"${relOf(a.url||GH+a.repo+'/')} style="--cbg:var(${a.bg})">
     <div class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">${(ART[a.art]||ART.default)()}</svg></div>
     <div class="txt"><span class="kicker">Курс для учнів</span><h3>${a.title}</h3><p>${a.mods}</p><span class="tags"><span class="tag">Уроки з практикою</span><span class="tag gr">Працює з телефона</span></span></div>
     <span class="go">Почати</span></a>`}
@@ -1703,7 +1704,7 @@ function openHelp(b){const a=appBy(b.dataset.help),st=a&&HELP[KEY(a)];if(!st)ret
   document.getElementById('hlpBody').innerHTML=`<button class="x" type="button" data-x aria-label="Закрити">×</button><h2 id="hlpT">${a.title}</h2>
   <div class="tgs"><span>${a.type}</span>${a.g?`<span>${grades(a)}</span>`:''}</div>
   <ol class="hsteps" style="--hc:var(${a.bg})">${st.map((t,i)=>`<li><b>${i+1}</b><span>${t}</span></li>`).join('')}</ol>
-  <a class="btn main open" href="${linkOf(a)}" target="_blank" rel="noopener">Відкрити</a>`;
+  <a class="btn main open" href="${linkOf(a)}" target="_blank"${relOf(linkOf(a))}>Відкрити</a>`;
   hlpDlg.showModal()}
 document.addEventListener('click',e=>{const b=e.target.closest('.hlp');if(!b)return;e.preventDefault();e.stopPropagation();openHelp(b)},true);
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.hlp');if(!b||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();e.stopPropagation();openHelp(b)},true);

@@ -297,7 +297,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 })(window,document);
 </script>
 <!-- END PLERDY CODE -->
-</head>
+<style id="itm-home-css">.itm-home{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;box-sizing:border-box;border-radius:14px;background:rgba(128,128,150,.18);color:inherit;text-decoration:none;margin-right:8px;position:relative;z-index:50}.itm-home:hover{background:rgba(128,128,150,.3)}.itm-home svg{width:22px;height:22px}.itm-home.itm-fixed{position:fixed;top:12px;left:12px;background:#fbfbfa;color:#3b3450;box-shadow:0 3px 0 rgba(60,56,72,.18),0 0 0 1px rgba(59,52,80,.12)}header:has(>#itm-home){display:flex;align-items:center;gap:8px}</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
@@ -333,7 +333,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  </defs>
 </svg>
 
-<header class="top">
+<header class="top"><a class="itm-home" id="itm-home" href="https://whyuxavier.github.io/it-maysternia/" target="it-maysternia" aria-label="До Майстерні" title="До Майстерні"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6.5 9.5V19h11V9.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
  <div class="wrap">
   <button class="logo" id="logo" aria-label="На головну">
    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="22" r="12" fill="#5b8fd9"/><rect x="32" y="12" width="20" height="20" rx="4" fill="#e46a5e"/><path d="M6 30h52l-6 26a5 5 0 0 1-5 4H17a5 5 0 0 1-5-4z" fill="#e9b07c"/><path d="M4 28h56v6H4z" fill="#c98a55"/><path d="M20 38v16M32 38v16M44 38v16" stroke="#c98a55" stroke-width="3" stroke-linecap="round"/></svg>
@@ -844,5 +844,5 @@ $('#jPath').onclick=()=>{renderModes();show('modes')};
 /* ========== СТАРТ ========== */
 heroArt();renderModes();play();
 </script>
-</body>
+<script id="itm-home-js">(function(){var a=document.getElementById('itm-home');if(!a)return;a.addEventListener('click',function(e){if(window.opener&&!window.opener.closed){e.preventDefault();window.opener.focus();}});})();</script></body>
 </html>
