@@ -639,12 +639,16 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .board .note.s1{top:130px;transform:rotate(1.2deg)}
 .board .note.s2{top:246px;transform:rotate(-.8deg)}
 .board .note.next{opacity:.8}
-#side>.panel:first-child{height:86px;box-sizing:border-box;overflow:hidden}
 #side>.panel.task{height:230px;box-sizing:border-box;overflow:auto}
 .board .note.tear{z-index:5;animation:tear .9s ease-in forwards;pointer-events:none}
 @keyframes tear{0%{transform:rotate(-1deg)}25%{transform:translate(8px,-6px) rotate(-5deg)}100%{transform:translate(60px,520px) rotate(34deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.board .note.tear{display:none}}
 input[data-mask]{-webkit-text-security:disc}
+.hprog{min-width:0;width:280px;max-width:36vw;flex:none}
+.hprog .stname{font:800 13px Nunito;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hprog .stages{margin-top:4px;gap:4px}
+.hprog .stg{height:6px}
+@media (max-width:699px){.hprog{display:none}}
 </style>
 </head>
 <body>
@@ -665,6 +669,7 @@ input[data-mask]{-webkit-text-security:disc}
 
 <header class="top"><a class="itm-home" id="itm-home" href="https://whyuxavier.github.io/it-maysternia/" target="it-maysternia" aria-label="До Майстерні" title="До Майстерні"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6.5 9.5V19h11V9.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#bddcf3"/><rect x="11" y="14" width="42" height="28" rx="4" fill="#3b3450"/><rect x="15" y="18" width="34" height="20" rx="2" fill="#fbfbfa"/><rect x="26" y="44" width="12" height="5" fill="#3b3450"/><rect x="20" y="49" width="24" height="4" rx="2" fill="#3b3450"/><path d="M32 21v10m-5-5 5 5 5-5" stroke="#eba497" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Встановлення Windows 11</span></div>
+ <div class="hprog" id="hprog"></div>
  <div class="sp"></div>
  <span class="chip" id="modeChip">Навчання</span>
  <button class="rbtn menu" id="menuBtn" aria-label="Панель керування"><svg class="ic"><use href="#ic-menu"/></svg></button>
@@ -1456,7 +1461,8 @@ const STICK_SEQ=['flash','keep','ssd','edition','key','layouts','wifi','pcName',
 function renderSide(){
  const sc=SC[S.scr],st=sc?sc.st:0,t=curTask(),m=S.m,exam=S.mode==='exam',names=['Флешка','Запуск і UEFI','Інсталяція','Налаштування'];
  const showT=!exam||S.hinted[S.scr];
- let h=`<div class="panel"><div class="stname">${S.pc==='A'?'Робочий ПК':'Новий ПК · каб. '+m.room} · етап ${st+1} з 4: ${names[st]}</div><div class="stages">${names.map((n,i)=>`<div class="stg ${i<st?'done':i===st?'now':''}"></div>`).join('')}</div></div>`;
+ $('#hprog').innerHTML=`<div class="panel"><div class="stname">${S.pc==='A'?'Робочий ПК':'Новий ПК · каб. '+m.room} · етап ${st+1} з 4: ${names[st]}</div><div class="stages">${names.map((n,i)=>`<div class="stg ${i<st?'done':i===st?'now':''}"></div>`).join('')}</div></div>`;
+ let h='';
  if(t&&!S.done){
   h+=`<div class="panel task">${showT?`<h3>${t[0]}</h3><p>${t[1]}</p>${t[3]&&!exam?`<p class="why">${t[3]}</p>`:''}`:`<h3>Твій хід</h3><p>Діяй за нарядом. Застряг — візьми підказку.</p><div style="margin-top:10px"><button class="btn sm" id="hintBtn"><svg class="ic"><use href="#ic-bulb"/></svg>Підказка (−1 бал)</button></div>`}</div>`;
  }
