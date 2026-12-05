@@ -639,6 +639,8 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .board .note.s1{top:130px;transform:rotate(1.2deg)}
 .board .note.s2{top:246px;transform:rotate(-.8deg)}
 .board .note.next{opacity:.8}
+#side>.panel:first-child{height:86px;box-sizing:border-box;overflow:hidden}
+#side>.panel.task{height:230px;box-sizing:border-box;overflow:auto}
 .board .note.tear{z-index:5;animation:tear .9s ease-in forwards;pointer-events:none}
 @keyframes tear{0%{transform:rotate(-1deg)}25%{transform:translate(8px,-6px) rotate(-5deg)}100%{transform:translate(60px,520px) rotate(34deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.board .note.tear{display:none}}
