@@ -1453,6 +1453,7 @@ const KEY=a=>a.key||a.title;
 const appBy=t=>APPS.find(a=>KEY(a)===t);
 const linkOf=a=>a.url||GH+a.repo+'/';
 const relOf=u=>u.startsWith(GH)?'':' rel="noopener"';
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[target="_blank"]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||!a.href.startsWith(GH))return;e.preventDefault();window.open(a.href,'_blank');});
 const cls=g=>g[0]+'–'+g[1]+' клас';
 function weekTop(){
   const now=new Date(),from=new Date(TOP3.from+'T00:00:00');
