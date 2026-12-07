@@ -3068,25 +3068,24 @@ const PLAT=st=>{const C={done:['#7fd3a6','#4fa77c','#3e8c66'],go:['#ffd98a','#e8
 function mapHello(){let seen=false;try{seen=localStorage.getItem('kt_hello')==='1'}catch(e){}if(seen||$('#mHello'))return;
   document.body.insertAdjacentHTML('beforeend',`<div class="mhello" id="mHello" role="status"><span class="mhk">${SK().hero(true)}</span>Обирай галявину й тисни!</div>`);
   const h=$('#mHello'),bye=()=>{h.remove();try{localStorage.setItem('kt_hello','1')}catch(e){}};h.onclick=bye;setTimeout(()=>{if(document.body.contains(h))bye()},6000);}
-/* наведення мишкою: карта збільшується на 1.3 і рухається за курсором (тільки ПК з мишкою) */
+/* наведення мишкою: карта збільшується на 1.3 і рухається за курсором; на всьому екрані карти, без мерехтіння (тільки ПК з мишкою) */
 (function(){
-  const box=document.getElementById('mapBox');
-  if(!box||!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const sc=document.getElementById('s-map'),box=document.getElementById('mapBox');
+  if(!sc||!box||!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   const S=1.3;let raf=0,last=null;
   const zoomEl=()=>document.getElementById('mapZoom');
-  function reset(){const z=zoomEl();if(z)z.classList.remove('follow');box.classList.remove('fz')}
   function apply(e){
-    const z=zoomEl();if(!z||z.classList.contains('in')){reset();return}
-    const r=box.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    const z=zoomEl();if(!z||z.classList.contains('in'))return;
+    const r=box.getBoundingClientRect();
+    const x=Math.min(Math.max(e.clientX-r.left,0),r.width),y=Math.min(Math.max(e.clientY-r.top,0),r.height);
     z.style.setProperty('--tx',(-(S-1)*x)+'px');z.style.setProperty('--ty',(-(S-1)*y)+'px');
     z.classList.add('follow');box.classList.add('fz');
   }
-  box.addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse'){reset();return}
+  sc.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return;
     last=e;if(raf)return;
     raf=requestAnimationFrame(()=>{raf=0;if(last)apply(last)});
   });
-  box.addEventListener('pointerleave',reset);
 })();
 function renderMap(focus){mapHello();
   const box=$('#mapBox');
