@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<script data-goatcounter="https://whyuxavier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<meta charset="utf-8">
+<script>
+/* ===== ІТ-Майстерня: вхід учня. Прогрес кожного учня зберігається окремо на цьому комп'ютері (спільно з головною сторінкою). ===== */
+(function(){
+  var LS;try{LS=window.localStorage;LS.getItem('x')}catch(e){return}
+  var SYS=/^(itm-|pw-theme$)/,TTL=90*60e3;
+  function J(k,d){try{return JSON.parse(LS.getItem(k))||d}catch(e){return d}}
+  var PROF=J('itm-profiles',{}),me=J('itm-me',null),ME=me&&PROF[me.id]&&Date.now()-me.t<TTL?me.id:null;
+  function swap(to){var from=LS.getItem('itm-owner')||'';if(from===to)return;
+    var keys=[],snap={},i;for(i=0;i<LS.length;i++){var k=LS.key(i);if(!SYS.test(k))keys.push(k)}
+    keys.forEach(function(k){snap[k]=LS.getItem(k)});
+    if(from&&PROF[from])PROF[from].store=snap;else if(!from)LS.setItem('itm-guest-store',JSON.stringify(snap));
+    keys.forEach(function(k){LS.removeItem(k)});
+    var next=to&&PROF[to]?(PROF[to].store||{}):(!to?J('itm-guest-store',{}):{});
+    Object.keys(next).forEach(function(k){LS.setItem(k,next[k])});
+    LS.setItem('itm-owner',to);LS.setItem('itm-profiles',JSON.stringify(PROF))}
+  try{swap(ME||'');LS.setItem('itm-me',JSON.stringify(ME?{id:ME,t:Date.now()}:null))}catch(e){}
+  var last=Date.now();function alive(){if(!ME||Date.now()-last<60e3)return;last=Date.now();try{LS.setItem('itm-me',JSON.stringify({id:ME,t:last}))}catch(e){}}
+  addEventListener('pointerdown',alive,true);
+  addEventListener('storage',function(e){if(!e.key||/^itm-(owner|profiles|me)$/.test(e.key)){PROF=J('itm-profiles',{});var o=LS.getItem('itm-owner')||'';if(o!==(ME||'')){var S=Storage.prototype,set=S.setItem,rem=S.removeItem;S.setItem=function(k,v){if(this===LS&&!SYS.test(k))return;return set.call(this,k,v)};S.removeItem=function(k){if(this===LS&&!SYS.test(k))return;return rem.call(this,k)};location.reload()}}});addEventListener('keydown',alive,true);
+  function go(to){PROF=J('itm-profiles',{});try{swap(to);LS.setItem('itm-me',JSON.stringify(to?{id:to,t:Date.now()}:null))}catch(e){}
+    var S=Storage.prototype,set=S.setItem,rem=S.removeItem,clr=S.clear;
+    S.setItem=function(k,v){if(this===LS&&!SYS.test(k))return;return set.call(this,k,v)};
+    S.removeItem=function(k){if(this===LS&&!SYS.test(k))return;return rem.call(this,k)};S.clear=function(){if(this!==LS)return clr.call(this)};
+    location.reload()}
+  var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var ini=function(n){return n.trim().split(/\s+/).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()};
+  var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.8 21a8.2 8.2 0 0 1 16.4 0z" fill="currentColor"/></svg>';
+  var CSS='.itmw-btn{display:inline-flex;align-items:center;gap:7px;height:40px;max-width:190px;padding:0 13px 0 9px;border-radius:13px;border:0;cursor:pointer;font:800 14px/1 Nunito,Rubik,system-ui,sans-serif;color:inherit;background:rgba(128,128,150,.16);box-shadow:inset 0 0 0 1.5px rgba(128,128,150,.28);white-space:nowrap;flex:none}'+
+  '.itmw-btn:hover{background:rgba(128,128,150,.26)}.itmw-btn svg{width:20px;height:20px;flex:none}.itmw-btn span{overflow:hidden;text-overflow:ellipsis}'+
+  '.itmw-btn i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#8f7dff;color:#fff;font:800 11px Rubik,sans-serif;font-style:normal;flex:none}'+
+  '.itmw-ib svg{width:22px;height:22px}.itmw-av{display:grid;place-items:center;width:min(28px,76%);aspect-ratio:1;border-radius:50%;background:#8f7dff;color:#fff;font:800 11.5px/1 Rubik,Nunito,sans-serif;letter-spacing:.02em}'+
+  '.itmw-btn.in{padding-left:7px}@media (max-width:640px){.itmw-btn span{display:none}.itmw-btn{padding:0 8px;max-width:none}}'+
+  '.itmw-dlg{position:fixed;inset:0;margin:auto;height:fit-content;border:0;padding:0;border-radius:24px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#fff;color:#2f2a4a;box-shadow:0 30px 70px rgba(10,8,30,.45);font:600 15px/1.45 Nunito,system-ui,sans-serif}'+
+  '.itmw-dlg::backdrop{background:rgba(20,16,40,.55)}.itmw-in{position:relative;padding:22px}'+
+  '.itmw-dlg h2{margin:0 40px 4px 0;font:800 22px Rubik,sans-serif}.itmw-dlg p{margin:0 0 14px;color:#6c6790}'+
+  '.itmw-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:11px;border:0;background:#f0eef8;color:#2f2a4a;font:700 20px sans-serif;cursor:pointer}'+
+  '.itmw-q{width:100%;margin:0 0 8px;padding:10px 12px;border-radius:12px;border:2px solid #e4e0f2;font:700 15px Nunito,sans-serif;color:#2f2a4a;background:#fff}'+
+  '.itmw-list{display:grid;gap:6px;max-height:240px;overflow:auto;margin:0 0 14px}'+
+  '.itmw-p{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:13px;border:0;background:#f5f3fb;color:#2f2a4a;cursor:pointer;text-align:left;font:700 15px Nunito,sans-serif}'+
+  '.itmw-r{display:flex;gap:6px;min-width:0}.itmw-r .itmw-p{flex:1;min-width:0;overflow:hidden;white-space:nowrap}.itmw-del.arm{white-space:nowrap;min-width:88px}.itmw-del{flex:none;min-width:40px;padding:0 10px;border:0;border-radius:13px;background:#f5f3fb;color:#6c6790;font:800 18px Rubik,sans-serif;cursor:pointer}.itmw-del:hover{color:#c0392b}.itmw-cf{padding:12px;border-radius:13px;background:#fff1f1;box-shadow:inset 0 0 0 2px #f3b4b8;display:grid;gap:8px}.itmw-cf label{font-size:13.5px;font-weight:700;color:#6c6790}.itmw-cf label b{display:block;color:#c0392b;font-size:15px;margin-top:2px}.itmw-cf input{padding:9px 11px;border-radius:11px;border:2px solid #f3b4b8;font:700 15px Nunito,sans-serif;color:#2f2a4a;background:#fff!important;outline:none}.itmw-cf div{display:flex;gap:8px;justify-content:flex-end}.itmw-cf button{height:38px;padding:0 14px;border:0;border-radius:11px;font:800 14px Nunito,sans-serif;cursor:pointer}.itmw-cn{background:#ece8fb;color:#2f2a4a}.itmw-ok{background:#e8505b;color:#fff}.itmw-ok:disabled{opacity:.4;cursor:not-allowed}'+
+  '.itmw-p:hover{background:#ece8fb}.itmw-p.on{box-shadow:inset 0 0 0 2px #8f7dff}.itmw-p i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#d5c7f1;font:800 12px Rubik,sans-serif;font-style:normal;flex:none}.itmw-p small{margin-left:auto;color:#6c6790;font-weight:800}'+
+  '.itmw-f{display:grid;gap:6px;padding:14px;border-radius:16px;background:#f5f3fb}.itmw-f h3{margin:0 0 2px;font:700 15px Rubik,sans-serif}.itmw-f label{font-weight:800;font-size:13px;color:#6c6790}'+
+  '.itmw-f input{padding:10px 12px;border-radius:12px;border:2px solid #e4e0f2;font:700 16px Nunito,sans-serif;color:#2f2a4a;background:#fff;outline:none}.itmw-f input:focus{border-color:#8f7dff}'+
+  '.itmw-go{margin-top:6px;height:46px;border:0;border-radius:14px;background:#8f7dff;color:#fff;font:800 16px Nunito,sans-serif;cursor:pointer}.itmw-go:hover{filter:brightness(1.06)}'+
+  '.itmw-out{display:block;margin:14px auto 0;border:0;background:none;color:#6c6790;font:800 14px Nunito,sans-serif;text-decoration:underline;cursor:pointer}';
+  function dlg(){
+    var d=document.getElementById('itmwDlg');if(d)return d;
+    d=document.createElement('dialog');d.id='itmwDlg';d.className='itmw-dlg';d.setAttribute('aria-labelledby','itmwT');document.body.appendChild(d);
+    d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.itmw-x'))return d.close();
+      var del=e.target.closest('[data-del]');if(del){
+        var row=del.closest('.itmw-r'),old=d.querySelector('.itmw-cf');if(old){var same=old.previousSibling===row;old.remove();if(same)return}
+        var id=del.dataset.del,pp=J('itm-profiles',{})[id];if(!pp)return;var need='Видалити '+pp.name;
+        var norm=function(x){return x.toLowerCase().replace(/[’ʼ`]/g,"'").replace(/\s+/g,' ').trim()};
+        var cf=document.createElement('div');cf.className='itmw-cf';
+        cf.innerHTML='<label>Щоб видалити ім\'я й увесь прогрес, напиши:<b>'+esc(need)+'</b></label><input autocomplete="off" spellcheck="false" aria-label="Підтвердження видалення"><div><button type="button" class="itmw-cn">Скасувати</button><button type="button" class="itmw-ok" disabled>Видалити</button></div>';
+        row.parentNode.insertBefore(cf,row.nextSibling);
+        var inp=cf.querySelector('input'),ok=cf.querySelector('.itmw-ok');inp.focus();
+        inp.oninput=function(){ok.disabled=norm(inp.value)!==norm(need)};
+        inp.onkeydown=function(ev){if(ev.key==='Enter'&&!ok.disabled){ev.preventDefault();ok.click()}};
+        cf.querySelector('.itmw-cn').onclick=function(){cf.remove()};
+        ok.onclick=function(){PROF=J('itm-profiles',{});delete PROF[id];try{LS.setItem('itm-profiles',JSON.stringify(PROF))}catch(_){}
+          if(id===ME||LS.getItem('itm-owner')===id){d.close();go('');return}cf.remove();row.remove()};
+        return}
+      var p=e.target.closest('[data-pid]');if(p){d.close();if(p.dataset.pid!==ME)go(p.dataset.pid)}
+      if(e.target.closest('.itmw-out')){d.close();go('')}});
+    d.addEventListener('input',function(e){if(!e.target.classList.contains('itmw-q'))return;var q=e.target.value.trim().toLowerCase();
+      d.querySelectorAll('.itmw-r').forEach(function(b){b.hidden=q&&b.dataset.s.indexOf(q)<0})});
+    d.addEventListener('submit',function(e){e.preventDefault();
+      var n=d.querySelector('#itmwN').value.trim().replace(/\s+/g,' '),c=d.querySelector('#itmwC').value.trim().toUpperCase().replace(/\s+/g,'');
+      if(!n||!c)return;var id=(n+'|'+c).toLowerCase();if(!PROF[id])PROF[id]={name:n,cls:c,done:{}};PROF[id].t=Date.now();
+      try{LS.setItem('itm-profiles',JSON.stringify(PROF))}catch(_){}d.close();if(id!==ME)go(id)});
+    d.addEventListener('keydown',function(e){e.stopPropagation()});
+    return d}
+  function open(){PROF=J('itm-profiles',{});var d=dlg(),ids=Object.keys(PROF).sort(function(a,b){return (PROF[b].t||0)-(PROF[a].t||0)});
+    d.innerHTML='<div class="itmw-in"><button class="itmw-x" type="button" aria-label="Закрити">×</button><h2 id="itmwT">Хто за комп\'ютером?</h2><p>Обери себе — прогрес збережеться саме для тебе.</p>'+
+      (ids.length>8?'<input class="itmw-q" type="search" placeholder="Пошук за іменем" aria-label="Пошук учня">':'')+
+      (ids.length?'<div class="itmw-list">'+ids.map(function(id){var p=PROF[id];return '<div class="itmw-r" data-s="'+esc((p.name+' '+p.cls).toLowerCase())+'"><button type="button" class="itmw-p'+(id===ME?' on':'')+'" data-pid="'+esc(id)+'"><i>'+esc(ini(p.name))+'</i>'+esc(p.name)+'<small>'+esc(p.cls)+'</small></button><button type="button" class="itmw-del" data-del="'+esc(id)+'" title="Видалити ім\'я й прогрес" aria-label="Видалити '+esc(p.name)+'">×</button></div>'}).join('')+'</div>':'')+
+      '<form class="itmw-f"><h3>'+(ids.length?'Мене немає у списку':'Я тут уперше')+'</h3><label for="itmwN">Ім\'я та прізвище</label><input id="itmwN" autocomplete="off" required maxlength="40"><label for="itmwC">Клас</label><input id="itmwC" autocomplete="off" required maxlength="8" placeholder="Наприклад, 6-А"><button class="itmw-go" type="submit">Увійти</button></form>'+
+      (ME?'<button type="button" class="itmw-out">Вийти</button>':'')+'</div>';
+    d.showModal()}
+  window.ITMW={me:function(){return ME&&PROF[ME]?{id:ME,name:PROF[ME].name,cls:PROF[ME].cls}:null},open:open,
+    mount:function(parent,before,cls){
+      function put(){var host=typeof parent==='string'?document.querySelector(parent):parent;
+        var s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);
+        var b=document.createElement('button');b.type='button';b.className=cls?cls+' itmw-ib':'itmw-btn'+(ME?' in':'');var p=ME&&PROF[ME];
+        b.title=p?p.name+', '+p.cls+' — змінити учня':'Увійти, щоб зберігати свій прогрес';b.setAttribute('aria-label',b.title);
+        b.innerHTML=cls?(p?'<span class="itmw-av">'+esc(ini(p.name))+'</span>':ICON):(p?'<i>'+esc(ini(p.name))+'</i><span>'+esc(p.name.split(' ')[0])+'</span>':ICON+'<span>Увійти</span>');
+        b.addEventListener('click',function(e){e.stopPropagation();open()});
+        if(!host){b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;background:#fff;color:#2f2a4a';document.body.appendChild(b);return}
+        var ref=before?host.querySelector(before):host.firstChild;host.insertBefore(b,ref||host.firstChild)}
+      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()}};
+})();
+
+ITMW.mount('#itmwHost',null,'ib');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мій перший ПК — безпечний віртуальний комп'ютер · ІТ-Майстерня</title>
+<meta name="description" content="Мій перший ПК — безпечний віртуальний комп'ютер у браузері: папки, файли, кошик, Блокнот, Малювалка, браузер і програми ІТ-Майстерні. Тренажер для перших кроків в операційній системі.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='16' fill='%232c3563'/%3E%3Cpath d='M12 46c6-8 14-11 20-11s14 3 20 11v4a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z' fill='%23f2c55a'/%3E%3Crect x='18' y='13' width='28' height='19' rx='3' fill='%23a9cfee'/%3E%3Crect x='18' y='13' width='28' height='5' rx='2' fill='%237f86ee'/%3E%3Cpath d='M28 32h8l1 5h-10z' fill='%238a93b8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Rubik:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#141a33;overflow:hidden}#itmwHost{display:none}</style>
+<!-- BEGIN PLERDY CODE -->
+<script data-plerdy_code='1'>
+(function(w,d){
+  if(w.__plerdyCode)return;
+  w.__plerdyCode=1;
+  w._protocol=w.location.protocol=="https:"?"https://":"http://";
+  w._site_hash_code="0b32aeb4f6ceff51a8a14b2af892ab1f";
+  w._suid=84326;
+  var s=d.createElement("script");
+  s.async=true;
+  s.referrerPolicy="strict-origin-when-cross-origin";
+  s.src="https://a.plerdy.com/public/js/click/main.js?v="+Math.random();
+  d.head.appendChild(s);
+})(window,document);
+</script>
+<!-- END PLERDY CODE -->
+</head>
+<body>
+<div id="itmwHost"></div>
+<div id="os"></div>
+<script src="os.js"></script>
+<script>
+SandOS.boot(document.getElementById('os'),{key:'sandos',base:'../',title:'Мій перший ПК',lock:true,maxGrade:4,fifi:true,deskAdd:['firstpc'],
+  about:"Віртуальний комп'ютер для перших кроків в операційній системі. Створюй, видаляй і повертай файли, малюй, друкуй і грай — справжній комп'ютер не постраждає."});
+</script>
+</body>
+</html>

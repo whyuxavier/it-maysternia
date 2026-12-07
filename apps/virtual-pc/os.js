@@ -1,7 +1,7 @@
 /* =====================================================================
    Sand OS — спільна віртуальна операційна система ІТ-Майстерні.
-   Використовують: apps/sand-os (Мій перший ПК), apps/fact-checker.
-   Підключення: <script src="../sand-os/os.js"></script>
+   Використовують: apps/virtual-pc (Мій перший ПК), apps/fact-checker.
+   Підключення: <script src="../virtual-pc/os.js"></script>
    const os = SandOS.boot(document.getElementById('os'), {key:'sandos', base:'../'});
    ===================================================================== */
 (function(){
