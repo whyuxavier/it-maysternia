@@ -58,7 +58,7 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 .card:active{transform:translateY(2px)}
 .tag{align-self:flex-start;border-radius:8px;padding:1px 7px;font:800 11px Nunito,sans-serif}
 .card h3{font:800 16px/1.2 Rubik,sans-serif}
-.card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.4}
+.card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.4;min-height:calc(1.4em * 4);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .open{margin-top:auto;padding-top:4px;display:flex;align-items:center;gap:5px;font:800 12.5px Nunito,sans-serif}
 .open svg{width:14px;height:14px}
 </style>
@@ -67,7 +67,7 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="ic-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M10 6H5v13h13v-5"/></symbol>
- <symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></symbol>
+ <symbol id="ic-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
  <symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
@@ -82,30 +82,6 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 </header>
 
 <main>
- <section class="group" id="prog">
-  <h2>Програмування</h2>
-  <div class="grid">
-   <a class="card" href="https://whyuxavier.github.io/html-maysternia/" target="_blank" rel="noopener">
-    <span class="tag" style="background:var(--peach)">Редактор</span>
-    <h3>HTML Майстерня</h3>
-    <p>Сторінки з готових блоків або з HTML, CSS і JavaScript, результат видно одразу.</p>
-    <span class="open">Відкрити <svg class="i"><use href="#ic-open"/></svg></span>
-   </a>
-   <a class="card" href="https://whyuxavier.github.io/learn-python/" target="_blank" rel="noopener">
-    <span class="tag" style="background:var(--lilac)">Редактор</span>
-    <h3>Python Майстерня</h3>
-    <p>Онлайн-редактор Python: файли, консоль і завдання з курсів.</p>
-    <span class="open">Відкрити <svg class="i"><use href="#ic-open"/></svg></span>
-   </a>
-   <a class="card" href="https://yepython.pp.ua/" target="_blank" rel="noopener">
-    <span class="tag" style="background:var(--mint)">Редактор</span>
-    <h3>ЄPython</h3>
-    <p>Онлайн-редактор Python у браузері: писати, запускати й зберігати код, ділитися програмами за посиланням.</p>
-    <span class="open">Відкрити <svg class="i"><use href="#ic-open"/></svg></span>
-   </a>
-  </div>
- </section>
-
  <section class="group" id="office">
   <h2>Офісні програми</h2>
   <div class="grid">
@@ -129,6 +105,29 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
    </a>
   </div>
  </section>
+ <section class="group" id="prog">
+  <h2>Програмування</h2>
+  <div class="grid">
+   <a class="card" href="https://whyuxavier.github.io/html-maysternia/" target="_blank" rel="noopener">
+    <span class="tag" style="background:var(--peach)">Редактор</span>
+    <h3>HTML Майстерня</h3>
+    <p>Сторінки з готових блоків або з HTML, CSS і JavaScript, результат одразу.</p>
+    <span class="open">Відкрити <svg class="i"><use href="#ic-open"/></svg></span>
+   </a>
+   <a class="card" href="https://whyuxavier.github.io/learn-python/" target="_blank" rel="noopener">
+    <span class="tag" style="background:var(--lilac)">Редактор</span>
+    <h3>Python Майстерня</h3>
+    <p>Онлайн-редактор Python: файли, консоль і завдання з курсів.</p>
+    <span class="open">Відкрити <svg class="i"><use href="#ic-open"/></svg></span>
+   </a>
+   <a class="card" href="https://yepython.pp.ua/" target="_blank" rel="noopener">
+    <span class="tag" style="background:var(--mint)">Редактор</span>
+    <h3>ЄPython</h3>
+    <p>Онлайн-редактор Python: пиши, запускай і зберігай код, ділись посиланням.</p>
+    <span class="open">Відкрити <svg class="i"><use href="#ic-open"/></svg></span>
+   </a>
+  </div>
+ </section>
 
  <section class="group" id="board">
   <h2>Дошка</h2>
@@ -142,7 +141,7 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
    <a class="card" href="https://tesio.app/" target="_blank" rel="noopener">
     <span class="tag" style="background:var(--peach)">Дошка</span>
     <h3>Tesio</h3>
-    <p>Онлайн-дошка для уроків: відео з YouTube, PDF, зображення й сторінки зошита, учні заходять без реєстрації.</p>
+    <p>Онлайн-дошка для уроків: відео з YouTube, PDF, зображення, без реєстрації учнів.</p>
     <span class="open">Відкрити <svg class="i"><use href="#ic-open"/></svg></span>
    </a>
   </div>
@@ -153,7 +152,7 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
    <a class="card" href="https://itnauka.org/#digital-literacy" target="_blank" rel="noopener">
     <span class="tag" style="background:var(--lilac)">Бібліотека</span>
     <h3>ITнаука</h3>
-    <p>Добірка перевірених програм і сервісів для вчителів інформатики в 25 категоріях, з інтерактивами та онлайн-інструментами.</p>
+    <p>Перевірені програми й сервіси для вчителів інформатики: 25 категорій.</p>
     <span class="open">Відкрити <svg class="i"><use href="#ic-open"/></svg></span>
    </a>
   </div>
