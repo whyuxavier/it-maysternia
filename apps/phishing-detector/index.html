@@ -256,9 +256,7 @@ dialog::backdrop{background:rgba(20,30,45,.45)}
 })(window,document);
 </script>
 <!-- END PLERDY CODE -->
-<style id="grp-css">.grp{display:flex;align-items:center;gap:10px;min-width:0}.grp .itm-home{margin-right:0}
-</style>
-<style id="itm-home-css">.itm-home{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;box-sizing:border-box;border-radius:14px;background:rgba(128,128,150,.18);color:inherit;text-decoration:none;margin-right:8px;position:relative;z-index:50}.itm-home:hover{background:rgba(128,128,150,.3)}.itm-home svg{width:22px;height:22px}.itm-home.itm-fixed{position:fixed;top:12px;left:12px;background:#fbfbfa;color:#3b3450;box-shadow:0 3px 0 rgba(60,56,72,.18),0 0 0 1px rgba(59,52,80,.12)}header:has(>#itm-home){display:flex;align-items:center;gap:8px}</style></head>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <filter id="paper" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2.5" stdDeviation="1.6" flood-color="#233047" flood-opacity=".25"/></filter>
@@ -268,11 +266,10 @@ dialog::backdrop{background:rgba(20,30,45,.45)}
 
 <header>
   <div class="wrap bar">
-    <div class="grp"><a class="itm-home" id="itm-home" href="https://whyuxavier.github.io/it-maysternia/" target="it-maysternia" aria-label="До Майстерні" title="До Майстерні"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6.5 9.5V19h11V9.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <button class="logo" id="home" type="button" aria-label="На головну">
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" class="wa"/><path d="M32 4v22" class="stk" style="stroke-width:3"/><path d="M32 26v8a7 7 0 0 1-14 0" class="stk" style="stroke-width:4"/><rect x="26" y="38" width="30" height="20" rx="4" class="pp"/><path d="M27 40l14 10 14-10" fill="none" style="stroke:var(--coral);stroke-width:3"/></svg>
       <span>Фішинг-детектор</span>
-    </button></div>
+    </button>
     <div class="tools">
       <button class="ib" id="snd" type="button" aria-label="Звук"></button>
       <button class="ib i" id="infoBtn" type="button" aria-label="Про гру">i</button>
@@ -1122,5 +1119,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- KT-PANEL-END -->
-<script id="itm-home-js">(function(){var a=document.getElementById('itm-home');if(!a)return;a.addEventListener('click',function(e){if(window.opener&&!window.opener.closed){e.preventDefault();window.opener.focus();}});})();</script></body>
+</body>
 </html>

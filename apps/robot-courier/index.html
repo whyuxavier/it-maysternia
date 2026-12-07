@@ -438,8 +438,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 })(window,document);
 </script>
 <!-- END PLERDY CODE -->
-<style id="grp-css">.grp{display:flex;align-items:center;gap:10px;min-width:0}.grp .itm-home{margin-right:0}</style>
-<style id="itm-home-css">.itm-home{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;box-sizing:border-box;border-radius:14px;background:rgba(128,128,150,.18);color:inherit;text-decoration:none;margin-right:8px;position:relative;z-index:50}.itm-home:hover{background:rgba(128,128,150,.3)}.itm-home svg{width:22px;height:22px}.itm-home.itm-fixed{position:fixed;top:12px;left:12px;background:#fbfbfa;color:#3b3450;box-shadow:0 3px 0 rgba(60,56,72,.18),0 0 0 1px rgba(59,52,80,.12)}header:has(>#itm-home){display:flex;align-items:center;gap:8px}</style></head>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <filter id="paper" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2.5" stdDeviation="1.6" flood-color="#2f2a40" flood-opacity=".25"/></filter>
@@ -464,11 +463,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 <header>
   <div class="wrap bar">
-    <div class="grp"><a class="itm-home" id="itm-home" href="https://whyuxavier.github.io/it-maysternia/" target="it-maysternia" aria-label="До Майстерні" title="До Майстерні"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6.5 9.5V19h11V9.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <button class="logo" id="home" type="button" aria-label="На головну">
       <svg viewBox="-42 -74 84 130" aria-hidden="true" id="logoBot"></svg>
       <span>Робот-кур'єр</span>
-    </button></div>
+    </button>
     <div class="tools">
       <button class="gpill" id="gearPill" type="button" title="Мій робот" aria-label="Шестерні — відкрити налаштування робота"><svg viewBox="0 0 24 24"><use href="#i-gear"/></svg><b id="gearN">0</b></button>
       <button class="ib" id="snd" type="button" aria-label="Звук"></button>
@@ -1247,5 +1245,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- KT-PANEL-END -->
-<script id="itm-home-js">(function(){var a=document.getElementById('itm-home');if(!a)return;a.addEventListener('click',function(e){if(window.opener&&!window.opener.closed){e.preventDefault();window.opener.focus();}});})();</script></body>
+</body>
 </html>
