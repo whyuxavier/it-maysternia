@@ -550,6 +550,8 @@ dialog{border-radius:16px}
 .card,.card:nth-child(3n+1),.card:nth-child(3n+2),.ccard{box-shadow:var(--soft),0 0 0 1px var(--line)}
 .card:hover,.card:nth-child(n):hover{transform:translateY(-2px);box-shadow:var(--soft2),0 0 0 1px var(--line)}
 .btn,.agebar button,.plug,.burger,.ibtn{box-shadow:var(--soft),0 0 0 1px var(--line)}
+/* на широких екранах каталог ширший, тоді сітка сама ставить по 5 карток у ряд */
+@media (min-width:1600px){.catalog .wrap,header .wrap{max-width:1560px}}
 /* меню категорій і класів: напівпрозорі, без blur (blur гальмує на слабких пристроях) */
 .side,.agebar button:not([aria-pressed="true"]){background:color-mix(in srgb,var(--card) 55%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .btn:hover{transform:translateY(-1px)}
