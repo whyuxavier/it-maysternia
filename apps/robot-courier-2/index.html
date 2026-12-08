@@ -96,7 +96,15 @@
 })();
 ITMW.mount('#dInfo .dlg','#ctlBot','row');
 </script>
-<style>@media (max-width:440px){header .logo span{display:none}header .tools{gap:6px}}</style>
+<style>@media (max-width:440px){header .logo span{display:none}header .tools{gap:6px}}/* ніч: світлячки та кнопка Старт */
+@keyframes ffl{0%{transform:translate(0,0)}33%{transform:translate(9px,-7px)}66%{transform:translate(-7px,5px)}100%{transform:translate(0,0)}}
+@keyframes ffo{0%,100%{opacity:.2}50%{opacity:1}}
+.ff{animation:ffl 7s ease-in-out infinite,ffo 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.ff{animation:none;opacity:.85}}
+:root[data-theme="dark"] .btn.go{background:#8fe8b8}
+.btn.go:disabled{opacity:1}
+#lamp{transition:transform var(--dur,300ms) linear}
+</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(function(){var t=null;try{t=localStorage.getItem('itm-theme')}catch(e){}document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')))})();</script>
 <title>Робот-кур'єр 2.0</title>
@@ -1424,12 +1432,62 @@ function objsSVG(w){let s='';
   return s}
 const LOOK=[[0,-1],[1,0],[0,1],[-1,0]];
 function botSprite(d,carry){return `<g transform="translate(0 7) scale(.46)" filter="url(#paper)">${robotSVG({...ROBOT,box:carry?(ROBOT.box&&ROBOT.box!=='none'?ROBOT.box:'box'):'none'},LOOK[d])}</g>`}
+const LAMP={a:0};
+const isNight=()=>document.documentElement.getAttribute('data-theme')==='dark';
+function nightBack(w){
+  let s=`<defs><radialGradient id="nGlow"><stop offset="0" stop-color="#ffe49a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe49a" stop-opacity="0"/></radialGradient><filter id="lampBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter><filter id="beamCore" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter></defs>`;
+  s+=`<rect x="-10" y="-10" width="${w.W*TS+20}" height="${w.H*TS+20}" rx="18" fill="#070a22" opacity=".3" pointer-events="none"/>`;
+  for(let y=0;y<w.H;y++)for(let x=0;x<w.W;x++){const X=x*TS,Y=y*TS;
+    if(w.ch(x,y)==='#'){
+      if(hsh(x,y,1)>.45)s+=`<circle cx="${X+21}" cy="${Y+38}" r="15" fill="url(#nGlow)"/>`;
+      if(hsh(x,y,2)>.5)s+=`<circle cx="${X+43}" cy="${Y+38}" r="15" fill="url(#nGlow)"/>`}
+    if(hsh(x,y,11)<.2){const fx=X+8+hsh(x,y,12)*48,fy=Y+8+hsh(x,y,13)*48,dl=-hsh(x,y,14)*7;
+      s+=`<g transform="translate(${fx.toFixed(1)} ${fy.toFixed(1)})"><g class="ff" style="animation-delay:${dl.toFixed(2)}s,${(dl/2).toFixed(2)}s"><circle r="2.4" fill="#f6f08a"/><circle r="9" fill="url(#nGlow)"/></g></g>`}
+  }
+  return s;
+}
+function beamGeom(w){
+  const f=LOOK[w.r.d],sd=[-f[1],f[0]],hit=new Map();
+  const cellAt=(lat,fw)=>{const x=w.r.x+f[0]*fw+sd[0]*lat,y=w.r.y+f[1]*fw+sd[1]*lat,inside=x>=0&&y>=0&&x<w.W&&y<w.H;
+    return {x,y,inside,blocked:!inside||!w.free(x,y)}};
+  const hw=t=>.25+.5*t;
+  let Lc=2;
+  for(let k=1;k<=2;k++){const c=cellAt(0,k);if(c.blocked){Lc=k-.5;if(c.inside)hit.set(`0,${k}`,[0,k]);break}}
+  const side=sg=>{const pts=[];
+    for(let t=.3;t<Lc-1e-6;t+=.05){
+      const fw=Math.round(t);let wd=hw(t);
+      for(let u=.5;u<=wd;u+=.05){const n=Math.round(u),c=cellAt(sg*n,fw);
+        if(c.blocked){wd=Math.max(0,n-.5);break}}
+      pts.push([sg*wd,-t]);
+    }
+    return pts};
+  const L=side(-1),R=side(1);
+  const path=(sc)=>{const P=[[0,0],...L.map(([x,y])=>[x*sc,y*sc]),...R.reverse().map(([x,y])=>[x*sc,y*sc])];
+    return 'M'+P.map(([x,y])=>`${(x*TS).toFixed(1)} ${(y*TS).toFixed(1)}`).join('L')+'Z'};
+  return {outer:path(1),core:path(.55),hits:[...hit.values()]};
+}
+function lampIn(w){
+  const g=beamGeom(w);
+  let s=`<path d="${g.outer}" fill="#ffe7a0" opacity=".3" filter="url(#lampBlur)"/><path d="${g.core}" fill="#fff1c0" opacity=".45" filter="url(#beamCore)"/>`;
+  g.hits.forEach(([lat,fw])=>{s+=`<rect x="${((lat-.5)*TS+5).toFixed(1)}" y="${((-fw-.5)*TS+5).toFixed(1)}" width="${TS-10}" height="${TS-10}" rx="14" fill="#fff4c4" fill-opacity=".22" stroke="#fff4c4" stroke-width="3"/>`});
+  s+=`<circle r="30" fill="#ffe7a0" opacity=".18"/>`;
+  return `<g>${s}</g>`;
+}
+function lampLayer(w){
+  LAMP.a=w.r.d*90;
+  return `<g id="lamp" style="mix-blend-mode:screen;transform:translate(${w.r.x*TS+32}px,${w.r.y*TS+32}px) rotate(${LAMP.a}deg)"><g id="lampIn">${lampIn(w)}</g></g>`;
+}
+function updLamp(){const w=VIEW.w,g=$('lamp');if(!g||!w)return;
+  const diff=((w.r.d*90-LAMP.a)%360+540)%360-180;LAMP.a+=diff;
+  g.style.transform=`translate(${w.r.x*TS+32}px,${w.r.y*TS+32}px) rotate(${LAMP.a}deg)`;
+  $('lampIn').innerHTML=lampIn(w);
+}
 const VIEW={w:null,rot:0,p:'w'};
 function drawWorld(w){
   VIEW.w=w;VIEW.rot=w.r.d*90;const W=w.W,H=w.H;
   $('world').innerHTML=`<div class="msg" id="wmsg"></div><svg viewBox="-12 -12 ${W*TS+24} ${H*TS+24}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Мапа міста з роботом">${defs('w')}
-    <g>${groundSVG(W,H,(x,y)=>w.ch(x,y),'w',w.base)}</g><polyline id="trail" fill="none" stroke="#f4d77c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".45" stroke-dasharray="2 10" points=""/>
-    <g id="objs">${objsSVG(w,'w')}</g><g id="fx"></g>
+    <g>${groundSVG(W,H,(x,y)=>w.ch(x,y),'w',w.base)}</g>${isNight()?nightBack(w):''}<polyline id="trail" fill="none" stroke="#f4d77c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".45" stroke-dasharray="2 10" points=""/>
+    <g id="objs">${objsSVG(w,'w')}</g><g id="fx"></g>${isNight()?lampLayer(w):''}
     <g id="bot" style="transform:translate(${w.r.x*TS+32}px,${w.r.y*TS+32}px)"><g class="dir" style="transform:rotate(${VIEW.rot}deg)"><path d="M-8 -27L0 -35L8 -27z" fill="#ee9384" stroke="#2a2d36" stroke-width="2.5" stroke-linejoin="round"/></g>
       <g id="spr">${botSprite(w.r.d,w.carry)}</g></g></svg>`;
   updTrail();updStats();
@@ -1441,8 +1499,8 @@ function wmsg(t,ms=1400){const m=$('wmsg');if(!m)return;m.textContent=t;m.classL
 function fxRing(x,y,col){const g=$('fx');if(!g)return;const e=document.createElementNS('http://www.w3.org/2000/svg','circle');e.setAttribute('cx',x*TS+32);e.setAttribute('cy',y*TS+32);e.setAttribute('r',26);e.setAttribute('fill','none');e.setAttribute('stroke',col);e.setAttribute('stroke-width',4);e.setAttribute('class','ring-pulse');e.style.transformOrigin=`${x*TS+32}px ${y*TS+32}px`;g.appendChild(e);setTimeout(()=>e.remove(),700)}
 async function animate(ev,d){
   const w=VIEW.w,bot=$('bot');if(!bot)return;
-  if(ev.t==='move'){bot.style.transform=`translate(${ev.x*TS+32}px,${ev.y*TS+32}px)`;updTrail();SND.move()}
-  else if(ev.t==='turn'){VIEW.rot+=ev.s*90;bot.querySelector('.dir').style.transform=`rotate(${VIEW.rot}deg)`;$('spr').innerHTML=botSprite(ev.d,w.carry);SND.turn()}
+  if(ev.t==='move'){bot.style.transform=`translate(${ev.x*TS+32}px,${ev.y*TS+32}px)`;updTrail();updLamp();SND.move()}
+  else if(ev.t==='turn'){VIEW.rot+=ev.s*90;bot.querySelector('.dir').style.transform=`rotate(${VIEW.rot}deg)`;$('spr').innerHTML=botSprite(ev.d,w.carry);updLamp();SND.turn()}
   else if(ev.t==='pick'){$('objs').innerHTML=objsSVG(w,'w');$('spr').innerHTML=botSprite(w.r.d,w.carry);fxRing(ev.x,ev.y,'#f4d77c');SND.pick()}
   else if(ev.t==='deliver'){$('objs').innerHTML=objsSVG(w,'w');$('spr').innerHTML=botSprite(w.r.d,w.carry);fxRing(ev.x,ev.y,'#86d6a8');SND.deliver()}
   else if(ev.t==='bump'){const bx=(ev.x-w.r.x)*14,by=(ev.y-w.r.y)*14,base=`translate(${w.r.x*TS+32}px,${w.r.y*TS+32}px)`;
@@ -1518,7 +1576,7 @@ function pause(){if(RUN.state!=='running')return;RUN.paused=true;RUN.state='paus
 function reset(){RUN.tok++;RUN.paused=false;wakeUp();RUN.state='idle';ED.exec=0;ED.err=0;edRender();setBtns();showMap(RUN.view)}
 $('bRun').onclick=()=>start('run');$('bStep').onclick=()=>start('step');$('bPause').onclick=pause;$('bReset').onclick=reset;
 function themeMode(){let t=null;try{t=localStorage.getItem('itm-theme')}catch(e){}return t==='light'||t==='dark'?t:'system'}
-function applyTheme(){const m=themeMode(),dark=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',dark?'dark':'light');document.querySelectorAll('#themeSeg [data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===m)))}
+function applyTheme(){const m=themeMode(),dark=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',dark?'dark':'light');if(VIEW.w&&$('world'))drawWorld(VIEW.w);document.querySelectorAll('#themeSeg [data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===m)))}
 $('themeSeg').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;const m=b.dataset.th;try{m==='system'?localStorage.removeItem('itm-theme'):localStorage.setItem('itm-theme',m)}catch(_){}applyTheme();SND.click()};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(themeMode()==='system')applyTheme()});
 applyTheme();
