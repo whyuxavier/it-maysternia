@@ -1432,6 +1432,8 @@ document.getElementById('sList').addEventListener('click',e=>{const d=e.target.c
 document.getElementById('mSet').addEventListener('click',()=>{setMenu(false);syncSet();setDlg.showModal()});
 /* ===== Фільтри і переходи з карток: назва типу → вкладка категорії, клас → «Усе» з цим класом ===== */
 const fltDlg=document.getElementById('fltDlg');
+/* клік по активній категорії в меню (навіть коли сторінку прокручено) — на початок */
+document.addEventListener('click',e=>{const a=e.target.closest('#side a[href^="#"],#mside a[href^="#"]');if(!a||a.getAttribute('href')!==location.hash)return;e.preventDefault();setMenu(false);route()});
 function go(id){if(location.hash.slice(1)===id)route();else location.hash=id}
 document.addEventListener('click',e=>{const t=e.target.closest('.card [data-go],.card [data-cls]');if(!t)return;
   e.preventDefault();e.stopPropagation();
