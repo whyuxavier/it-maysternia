@@ -124,7 +124,7 @@ ITMW.mount('#dInfo .dlg','#ctlBot','row');
   --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
 }
 :root[data-theme="light"]{
-  --bg:#f5f3ef;--bg2:#ebe8e2;--card:#ffffff;--card2:#f3f1ec;--ed:#1e2026;
+  --bg:#f5f3ef;--bg2:#ebe8e2;--card:#ffffff;--card2:#f3f1ec;--ed:#fbfaf6;
   --ink:#2a2838;--muted:#6b6880;--dim:#9b98aa;--line:rgba(42,40,56,.12);--shadow:rgba(60,52,90,.2);--dark:#2b2635;
   --move:#2f6fa8;--turn:#6d4fb8;--loop:#9a7410;--cond:#b5483a;--box:#2e8a62;--sens:#a85f30;--fn:#b53d74;
   --coral:#e0705f;--mint:#5fb98f;--butter:#e9c35c;--lilac:#9b7fd8;--sky:#5a9fd6;--peach:#e0946a;
@@ -319,6 +319,14 @@ button.blk:active{transform:translateX(3px) translateY(1px)}
 .t-mv{color:var(--move)}.t-turn{color:var(--turn)}.t-box{color:var(--box)}.t-sen{color:var(--sens)}
 .t-loop{color:var(--loop);font-weight:600}.t-cond{color:var(--cond);font-weight:600}.t-fn{color:var(--fn);font-weight:600}.t-def{color:var(--fn)}
 .t-bi{color:#c9cbe0}.t-num{color:#f0b58a}.t-str{color:#a6dbbc}.t-com{color:#6f7383;font-style:italic}.t-op{color:#9a9caf}.t-bool{color:var(--cond)}
+:root[data-theme="light"] .code pre{color:#2a2838}
+:root[data-theme="light"] .gut{color:#a9a6b8}
+:root[data-theme="light"] .t-bi{color:#4b4a66}
+:root[data-theme="light"] .t-num{color:#b8602a}
+:root[data-theme="light"] .t-str{color:#2f8a5c}
+:root[data-theme="light"] .t-com{color:#9a98ac}
+:root[data-theme="light"] .t-op{color:#6b6880}
+:root[data-theme="light"] .code textarea::selection{background:rgba(47,111,168,.2)}
 .ac{position:absolute;z-index:5;min-width:200px;max-width:280px;background:var(--card2);border-radius:12px;box-shadow:0 0 0 1px var(--line),0 14px 30px rgba(0,0,0,.5);padding:5px;font:600 13.5px var(--mono)}
 .ac div{display:flex;justify-content:space-between;gap:12px;padding:6px 9px;border-radius:8px;cursor:pointer}
 .ac div small{font:700 11px Nunito;color:var(--muted)}
@@ -1416,7 +1424,7 @@ function houseArt(v,roof,wall,door,lit,cool){
 const houseVar=(x,y)=>HV[Math.floor(hsh(x,y,30)*HV.length)];
 const houseWins=(x,y)=>{const lit=i=>hsh(x,y,40+i)>.45;return houseArt(houseVar(x,y),"#000","#000","#000",lit,"#000").wins.map(([dx,dy],i)=>[dx,dy,lit(i)])};
 function houseTile(x,y){const X=x*TS,Y=y*TS,roof=ROOFS[Math.floor(hsh(x,y,7)*4)];
-  const art=houseArt(houseVar(x,y),roof,'#ddd6c6',shade(roof,-.2),j=>hsh(x,y,40+j)>.45,'#bddcf3');
+  const art=houseArt(houseVar(x,y),roof,isNight()?'#ddd6c6':'#fffcf5',shade(roof,-.2),j=>hsh(x,y,40+j)>.45,'#bddcf3');
   return `<g transform="translate(${X} ${Y})" filter="url(#paper)">${art.body}</g>`}
 
 const TREE_ART=[
