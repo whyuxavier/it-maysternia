@@ -1316,8 +1316,8 @@ const NAV=[
  {id:'teacher',label:'Для вчителя',color:'--butter',ic:'LCap'},
 ];
 /* категорії: назва типу картки → вкладка */
-const KINDS={'k-game':'Гра','k-quest':'Квест','k-trainer':'Тренажер'};
-const KLAB={'k-game':['Ігри','LGame','--coral'],'k-quest':['Квести','LShield','--peri'],'k-trainer':['Тренажери','LCode','--mint']};
+const KINDS={'k-game':'Гра','k-quest':'Квест','k-trainer':'Тренажер','k-course':'Курс','k-test':'Тест','k-tool':'Інструмент','k-editor':'Редактор'};
+const KLAB={'k-game':['Ігри','LGame','--coral'],'k-quest':['Квести','LShield','--peri'],'k-trainer':['Тренажери','LCode','--mint'],'k-course':['Курси','LMonitor','--peach'],'k-test':['Тести','LCheck','--lilac'],'k-tool':['Інструменти','LGrid','--sky'],'k-editor':['Редактори','LChart','--butter']};
 const KIND_TAB=Object.fromEntries(Object.entries(KINDS).map(([k,v])=>[v,k]));
 /* ===== Поради вчителю: як використати ресурс на уроці.
    Видно лише в Teacher Mode: вхід за прихованим посиланням …/#vchytel, вихід — …/#vchytel-off.
@@ -1438,7 +1438,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('.card [data-go],
   AGE=t.dataset.cls;try{localStorage.setItem('itm-age',AGE)}catch(err){}go('all')},true);
 function syncFlt(){
   const kindNow=KINDS[current]?current:'all';
-  document.getElementById('fltKind').innerHTML=[['all','Усі'],['k-game','Ігри'],['k-quest','Квести'],['k-trainer','Тренажери']]
+  document.getElementById('fltKind').innerHTML=[['all','Усі'],...Object.keys(KINDS).map(k=>[k,KLAB[k][0]])]
     .map(([k,l])=>`<button type="button" data-kind="${k}" aria-pressed="${kindNow===k}">${l}</button>`).join('');
   document.getElementById('fltAge').innerHTML=[['all','Усі'],['1-4','1–4'],['5-9','5–9'],['10-12','10–12']]
     .map(([k,l])=>`<button type="button" data-fage="${k}" aria-pressed="${AGE===k}">${l}</button>`).join('');
