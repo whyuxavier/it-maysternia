@@ -625,7 +625,7 @@ const has=(el,t)=>!!el&&el.textContent.includes(t);
 /* ===================== rooms ===================== */
 const ROOMS=[
 {name:'Підвал',topic:'Структура документа',
-note:'Я застряг у підвалі сайту. Тут хтось загубив сам початок документа, і браузер вмикає «режим дивацтв». А назва сторінки чомусь проковтнула весь сайт!',
+note:'Я застряг у підвалі сайту. Тут хтось загубив сам початок документа, і браузер вмикає «режим дивацтв». А назва сторінки чомусь проковтнула весь сайт! І підпис «Кінець випуску» я теж десь загубив.',
 win:'Я бачу назву вкладки! Підвал більше не тоне в дивацтвах.',
 code:`<!-- Привид: колись тут був початок документа... де він? -->
 <html lang="uk">
@@ -642,18 +642,20 @@ code:`<!-- Привид: колись тут був початок докуме�
   <p>Ласкаво просимо до архіву шкільної газети!
   <!-- Привид: цей абзац у повному порядку. Не чіпай його. -->
   <p>Останній випуск вийшов у листопаді. А потім редактор зник...</p>
+  <!-- Привид: підпис до кінця газети я загубив. Напиши його абзацом перед </body> -->
 </body>
 `,
 tasks:[
  ['Браузер працює в стандартному режимі, а не в «режимі дивацтв»',c=>/^\s*(?:<!--[\s\S]*?-->\s*)*<!DOCTYPE\s+html\s*>/i.test(c.code)],
  ['Назва вкладки — «Газета «Перерва»»',c=>c.doc.title.trim()==='Газета «Перерва»'],
  ['Кожен абзац закритий',c=>{const o=cnt(c.code,/<p[\s>]/gi);return o>=2&&o===cnt(c.code,/<\/p>/gi)}],
- ['Документ закінчується закритим тегом html',c=>/<\/html>\s*$/i.test(c.code.trim())]
+ ['Документ закінчується закритим тегом html',c=>/<\/html>\s*$/i.test(c.code.trim())],
+ ['Внизу є абзац «Кінець випуску»',c=>[...c.raw.querySelectorAll('p')].some(p=>has(p,'Кінець випуску'))]
 ],
-hints:['Перший рядок будь-якої HTML-сторінки: <code>&lt;!DOCTYPE html&gt;</code>.','Придивись до тегу назви: закривальний має бути <code>&lt;/title&gt;</code>, а не titel.','Привид збрехав: перший абзац не закритий — додай <code>&lt;/p&gt;</code>. І не забудь <code>&lt;/html&gt;</code> у самому кінці.']},
+hints:['Перший рядок будь-якої HTML-сторінки: <code>&lt;!DOCTYPE html&gt;</code>.','Придивись до тегу назви: закривальний має бути <code>&lt;/title&gt;</code>, а не titel.','Привид збрехав: перший абзац не закритий — додай <code>&lt;/p&gt;</code>. І не забудь <code>&lt;/html&gt;</code> у самому кінці.','Абзац пишуть так: <code>&lt;p&gt;Кінець випуску&lt;/p&gt;</code>. Його місце — перед <code>&lt;/body&gt;</code>.']},
 
 {name:'Бібліотека',topic:'Заголовки й текст',
-note:'У бібліотеці переплутали всі таблички. Головний заголовок дрібний, а розділи кричать на весь зал. Наведи лад — і, може, знайдеш моє перше слово.',
+note:'У бібліотеці переплутали всі таблички. Головний заголовок дрібний, а розділи кричать на весь зал. І розділ «Культура» я з’їв. Наведи лад — і, може, знайдеш моє перше слово.',
 win:'Таблички на місці. Тепер бібліотекар мене не вижене.',word:'СВІЧКА',
 code:`<!DOCTYPE html>
 <html lang="uk">
@@ -675,6 +677,7 @@ code:`<!DOCTYPE html>
   <h6>Футбол</h6>
   <p>Наша команда виграла 3:1.</p>
   <p>Правила бібліотеки <i>дуже важливі</i>.</p>
+  <!-- Привид: розділ «Культура» я стер. Відтвори його: заголовок другого рівня і абзац -->
   <p hidden>Перше слово привида: СВІЧКА</p>
 </body>
 </html>
@@ -683,12 +686,13 @@ tasks:[
  ['На сторінці один h1 — «Бібліотека газети»',c=>{const h=c.raw.querySelectorAll('h1');return h.length===1&&has(h[0],'Бібліотека газети')}],
  ['«Новини» і «Спорт» — заголовки другого рівня',c=>{const h=[...c.raw.querySelectorAll('h2')].map(e=>e.textContent);return h.some(t=>t.includes('Новини'))&&h.some(t=>t.includes('Спорт'))}],
  ['«Футбол» — підрозділ спорту, третій рівень',c=>[...c.raw.querySelectorAll('h3')].some(e=>has(e,'Футбол'))],
- ['Важливі слова виділено за змістом, а не лише курсивом',c=>[...c.raw.querySelectorAll('strong')].some(e=>has(e,'дуже важливі'))]
+ ['Важливі слова виділено за змістом, а не лише курсивом',c=>[...c.raw.querySelectorAll('strong')].some(e=>has(e,'дуже важливі'))],
+ ['Розділ «Культура»: заголовок другого рівня й абзац «Виставка триває до грудня»',c=>{const h=[...c.raw.querySelectorAll('h2')].some(e=>has(e,'Культура'));return h&&[...c.raw.querySelectorAll('p')].some(p=>has(p,'Виставка триває до грудня'))}]
 ],
-hints:['Рівні заголовків: h1 — головний, далі h2, h3… Не стрибай через рівні.','Привид збрехав: h6 — найменший. Футбол — підрозділ спорту, тобто <code>&lt;h3&gt;</code>.','Важливий текст позначають тегом <code>&lt;strong&gt;</code>. А слово привида сховане в абзаці з атрибутом <code>hidden</code>.']},
+hints:['Рівні заголовків: h1 — головний, далі h2, h3… Не стрибай через рівні.','Привид збрехав: h6 — найменший. Футбол — підрозділ спорту, тобто <code>&lt;h3&gt;</code>.','Важливий текст позначають тегом <code>&lt;strong&gt;</code>. А слово привида сховане в абзаці з атрибутом <code>hidden</code>.','Розділ: <code>&lt;h2&gt;Культура&lt;/h2&gt;</code>, а під ним абзац <code>&lt;p&gt;Виставка триває до грудня&lt;/p&gt;</code>.']},
 
 {name:'Галерея',topic:'Зображення й посилання',
-note:'У галереї висять мої портрети, але рамки порожні. А двері до архіву ведуть у нікуди. Глянь на список файлів сайту — шляхи мають збігатися до літери.',
+note:'У галереї висять мої портрети, але рамки порожні. Свічка без підпису, а двері до архіву ведуть у нікуди. Глянь на список файлів сайту — шляхи мають збігатися до літери.',
 win:'Мої портрети! Я на них такий… прозорий.',files:['img/portrait.svg','img/candle.svg','archive.html'],
 code:`<!DOCTYPE html>
 <html lang="uk">
@@ -706,7 +710,10 @@ code:`<!DOCTYPE html>
   <!-- Привид: мої картини лежать у папці img -->
   <img src="images/portrait.svg" width="160">
   <!-- Привид: великі й малі літери в назві файлу не мають значення -->
-  <img src="img/Candle.svg" alt="Свічка на столі" width="160">
+  <figure>
+    <img src="img/Candle.svg" alt="Свічка на столі" width="160">
+    <!-- Привид: підпис до свічки я загубив. Додай figcaption з текстом «Свічка горить сто років» -->
+  </figure>
   <p><a>Відкрити архів газети</a></p>
   <!-- Привид: архів лежить у файлі archive.html -->
   <p>Довідник: <a href="https://developer.mozilla.org/uk/" target="blank">MDN</a></p>
@@ -718,12 +725,13 @@ tasks:[
  ['Обидві картини завантажуються',c=>{const i=[...c.raw.querySelectorAll('img')];return i.length===2&&i.every(e=>VFS[e.getAttribute('src')])}],
  ['У кожного зображення є опис alt',c=>{const i=[...c.raw.querySelectorAll('img')];return i.length>=2&&i.every(e=>(e.getAttribute('alt')||'').trim().length>1)}],
  ['Посилання веде до архіву',c=>[...c.raw.querySelectorAll('a')].some(a=>has(a,'архів')&&a.getAttribute('href')==='archive.html')],
- ['Довідник відкривається в новій вкладці',c=>{const a=c.raw.querySelector('a[href*="mozilla"]');return !!a&&a.getAttribute('target')==='_blank'}]
+ ['Довідник відкривається в новій вкладці',c=>{const a=c.raw.querySelector('a[href*="mozilla"]');return !!a&&a.getAttribute('target')==='_blank'}],
+ ['Під свічкою є підпис «Свічка горить сто років»',c=>[...c.raw.querySelectorAll('figure figcaption')].some(e=>has(e,'Свічка горить сто років'))]
 ],
-hints:['Портрет лежить не в <code>images</code>, а в <code>img</code>. Перевір список файлів.','Привид збрехав: <code>Candle.svg</code> і <code>candle.svg</code> — різні файли.','Адресу посилання задає <code>href</code>. Нова вкладка — <code>target="_blank"</code> з підкресленням.']},
+hints:['Портрет лежить не в <code>images</code>, а в <code>img</code>. Перевір список файлів.','Привид збрехав: <code>Candle.svg</code> і <code>candle.svg</code> — різні файли.','Адресу посилання задає <code>href</code>. Нова вкладка — <code>target="_blank"</code> з підкресленням.','Підпис до картини пишуть тегом <code>&lt;figcaption&gt;</code> всередині <code>&lt;figure&gt;</code>.','Портрет без опису: додай <code>alt="Портрет редактора"</code>. Опис потрібен кожній картині.']},
 
 {name:'Архів',topic:'Списки й таблиці',
-note:'В архіві я веду облік випусків. Але таблиця розсипалась, інструкція загубила нумерацію, а рубрики випали зі свого списку.',
+note:'В архіві я веду облік випусків. Але таблиця розсипалась, інструкція загубила нумерацію, рубрики випали зі свого списку, а рядок за 2023 рік я з’їв.',
 win:'Облік відновлено. Архіваріус би пишався.',
 code:`<!DOCTYPE html>
 <html lang="uk">
@@ -750,6 +758,7 @@ code:`<!DOCTYPE html>
     <tr><td>2024</td><td>12</tr>
     <tr><td>2025</td><td>9</td></tr>
     <td>2026</td><td>7</td>
+    <!-- Привид: рядок за 2023 рік я з’їв. Додай tr з двома td: 2023 і 15 -->
   </table>
   <!-- Привид: таблиця ідеальна, браузер усе одно все покаже -->
   <p>Улюблені рубрики:</p>
@@ -761,14 +770,15 @@ code:`<!DOCTYPE html>
 `,
 tasks:[
  ['Кроки інструкції пронумеровані',c=>[...c.raw.querySelectorAll('ol')].some(o=>o.querySelectorAll('li').length>=3&&has(o,'шафу'))],
- ['Кожен рядок таблиці у своїх тегах tr',c=>{const t=(c.code.match(/<table[\s\S]*?<\/table>/i)||[''])[0];return cnt(t,/<tr[\s>]/gi)===4&&cnt(t,/<\/tr>/gi)===4}],
+ ['Кожен рядок таблиці у своїх тегах tr',c=>{const t=(c.code.match(/<table[\s\S]*?<\/table>/i)||[''])[0];const n=cnt(t,/<tr[\s>]/gi);return n>=4&&n===cnt(t,/<\/tr>/gi)}],
  ['Кожна клітинка таблиці закрита',c=>{const o=cnt(c.code,/<td[\s>]/gi);return o>=6&&o===cnt(c.code,/<\/td>/gi)}],
+ ['У таблиці є рядок 2023 з числом 15',c=>[...c.raw.querySelectorAll('tr')].some(r=>{const k=[...r.querySelectorAll('td')].map(x=>x.textContent.trim());return k[0]==='2023'&&k[1]==='15'})],
  ['Рубрики стоять у маркованому списку',c=>{const l=[...c.raw.querySelectorAll('li')].find(e=>has(e,'Таємниці'));return !!l&&l.parentElement.tagName==='UL'}]
 ],
-hints:['Нумерований список — <code>&lt;ol&gt;</code>, маркований — <code>&lt;ul&gt;</code>.','Привид збрехав: браузер латає помилки сам, але код від цього не стає правильним. Рядку 2026 бракує <code>&lt;tr&gt;</code>.','У рядку 2024 бракує <code>&lt;/td&gt;</code>. А рубрики обгорни в <code>&lt;ul&gt;…&lt;/ul&gt;</code>.']},
+hints:['Нумерований список — <code>&lt;ol&gt;</code>, маркований — <code>&lt;ul&gt;</code>.','Привид збрехав: браузер латає помилки сам, але код від цього не стає правильним. Рядку 2026 бракує <code>&lt;tr&gt;</code>.','У рядку 2024 бракує <code>&lt;/td&gt;</code>. А рубрики обгорни в <code>&lt;ul&gt;…&lt;/ul&gt;</code>.','Рядок таблиці: <code>&lt;tr&gt;&lt;td&gt;2023&lt;/td&gt;&lt;td&gt;15&lt;/td&gt;&lt;/tr&gt;</code>.']},
 
 {name:'Вхідна',topic:'Форми',
-note:'Щоб пройти далі, треба заповнити пропуск. Але форма зламана: підписи не прив’язані до полів, а пароль видно всім. Я б такій вахті не довіряв.',
+note:'Щоб пройти далі, треба заповнити пропуск. Але форма зламана: підписи не прив’язані до полів, пароль видно всім, а кнопки «Увійти» взагалі немає. Я б такій вахті не довіряв.',
 win:'Пропуск видано. Вахтер задоволений.',
 code:`<!DOCTYPE html>
 <html lang="uk">
@@ -798,7 +808,7 @@ code:`<!DOCTYPE html>
       <option>10-А</option>
       <option>11-Б</option>
     </select>
-    <button>Увійти</button>
+    <!-- Привид: кнопку «Увійти» я загубив. Створи її: button з текстом Увійти всередині form -->
   </form>
 </body>
 </html>
@@ -807,9 +817,10 @@ tasks:[
  ['Кожен підпис прив’язаний до свого поля',c=>{const l=[...c.raw.querySelectorAll('label')];return l.length>=4&&l.every(x=>{const f=x.getAttribute('for');const el=f&&c.raw.getElementById(f);return !!el&&/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)})}],
  ['Поле пошти перевіряє адресу',c=>!!c.raw.querySelector('input[type="email" i]')],
  ['Пароль ховається за крапками',c=>!!c.raw.querySelector('input[type="password" i]')],
- ['Без імені пропуск не видадуть',c=>{const n=c.raw.getElementById('name');return !!n&&n.hasAttribute('required')}]
+ ['Без імені пропуск не видадуть',c=>{const n=c.raw.getElementById('name');return !!n&&n.hasAttribute('required')}],
+ ['Кнопка «Увійти» всередині форми',c=>[...c.raw.querySelectorAll('form button')].some(b=>has(b,'Увійти'))]
 ],
-hints:['Атрибут <code>for</code> у label має збігатися з <code>id</code> поля: <code>for="name"</code> → <code>id="name"</code>. У пошти вони різні!','Привид збрехав: для пароля є <code>type="password"</code>, а для пошти — <code>type="email"</code>.','Обов’язкове поле позначають атрибутом <code>required</code>.']},
+hints:['Атрибут <code>for</code> у label має збігатися з <code>id</code> поля: <code>for="name"</code> → <code>id="name"</code>. У пошти вони різні!','Привид збрехав: для пароля є <code>type="password"</code>, а для пошти — <code>type="email"</code>.','Обов’язкове поле позначають атрибутом <code>required</code>.','Кнопка входу пишеться так: <code>&lt;button&gt;Увійти&lt;/button&gt;</code>. Постав її всередині <code>&lt;form&gt;</code>, після полів.']},
 
 {name:'Коридор',topic:'Семантика',
 note:'Цей коридор збудований з однакових коробок div. Пошуковики й екранні читалки губляться: де шапка, де меню, де головне? Дай кожній частині справжнє ім’я.',
@@ -857,7 +868,7 @@ tasks:[
 hints:['Семантичні теги: <code>header</code>, <code>nav</code>, <code>main</code>, <code>article</code>, <code>footer</code>. Клас можна лишити — стилі не зламаються.','Привид збрехав: семантика допомагає пошуковикам, браузерам і людям, які користуються екранними читалками.','Слово привида сховане в атрибуті <code>data-…</code> одного з тегів.']},
 
 {name:'Фарбувальня',topic:'Селектори й кольори',
-note:'Хтось пофарбував заголовок у колір стін — тепер його не видно. Попередження сіре, хоча мало б горіти помаранчевим. А ще я сховав на стіні напис…',
+note:'Хтось пофарбував заголовок у колір стін — тепер його не видно. Попередження сіре, хоча мало б горіти помаранчевим. А ще я сховав на стіні напис… і загубив абзац «Не торкатися стін».',
 win:'Ох, ці кольори! Я майже відчув, що в мене є очі.',word:'ПЕНЗЕЛЬ',
 code:`<!DOCTYPE html>
 <html lang="uk">
@@ -879,6 +890,7 @@ code:`<!DOCTYPE html>
   <p class="note">Фарба для стін: жовта</p>
   <p id="warning" class="warn">Обережно, свіжа фарба!</p>
   <p class="secret">Слово привида: ПЕНЗЕЛЬ</p>
+  <!-- Привид: абзац «Не торкатися стін» я загубив. Напиши його з класом warn -->
 </body>
 </html>
 `,
@@ -886,12 +898,13 @@ tasks:[
  ['Заголовок добре видно на фоні',c=>{const h=c.doc.querySelector('h1');return !!h&&contrast(cs(h).color,cs(c.doc.body).backgroundColor)>=4.5}],
  ['Нотатка жовта (#ffd166)',c=>{const n=c.doc.querySelector('.note');return !!n&&cs(n).color==='rgb(255, 209, 102)'}],
  ['Попередження помаранчеве',c=>{const w=c.doc.getElementById('warning');return !!w&&cs(w).color==='rgb(255, 165, 0)'}],
- ['Напис на стіні можна прочитати',c=>{const s=c.doc.querySelector('.secret');return !!s&&contrast(cs(s).color,cs(c.doc.body).backgroundColor)>=4.5}]
+ ['Напис на стіні можна прочитати',c=>{const s=c.doc.querySelector('.secret');return !!s&&contrast(cs(s).color,cs(c.doc.body).backgroundColor)>=4.5}],
+ ['Є абзац із класом warn: «Не торкатися стін»',c=>[...c.raw.querySelectorAll('p.warn')].some(p=>has(p,'Не торкатися стін'))]
 ],
-hints:['Колір заголовка збігається з фоном. Дай йому світлий, наприклад <code>#ffffff</code>.','У правилі <code>.note</code> одруківка: <code>colr</code> → <code>color</code>.','Привид збрехав: селектор за id (<code>#</code>) сильніший за клас (<code>.</code>). Прибери сірий колір з <code>#warning</code> або зміни його на orange.']},
+hints:['Колір заголовка збігається з фоном. Дай йому світлий, наприклад <code>#ffffff</code>.','У правилі <code>.note</code> одруківка: <code>colr</code> → <code>color</code>.','Привид збрехав: селектор за id (<code>#</code>) сильніший за клас (<code>.</code>). Прибери сірий колір з <code>#warning</code> або зміни його на orange.','Клас пишуть в тегу: <code>&lt;p class="warn"&gt;Не торкатися стін&lt;/p&gt;</code>.']},
 
 {name:'Коробки',topic:'Блокова модель',
-note:'Кімнати злиплися в одну коробку, текст тулиться до стін, а гострі кути чіпляють мій саван. І кожна кімната має бути рівно 200px завширшки — разом з рамкою!',
+note:'Кімнати злиплися в одну коробку, текст тулиться до стін, а гострі кути чіпляють мій саван. Четверту кімнату я з’їв. І кожна кімната має бути рівно 200px завширшки — разом з рамкою!',
 win:'Кімнати розсунулись — нарешті є де політати.',
 code:`<!DOCTYPE html>
 <html lang="uk">
@@ -914,19 +927,21 @@ code:`<!DOCTYPE html>
   <div class="room">Кімната 1: тут лежать старі газети</div>
   <div class="room">Кімната 2: тут стоїть друкарська машинка</div>
   <div class="room">Кімната 3: тут я ховаюсь</div>
+  <!-- Привид: кімнату 4 я з’їв. Створи div класу room з текстом «Кімната 4: тут сидить Піксель» -->
 </body>
 </html>
 `,
 tasks:[
- ['Текст не торкається рамки (внутрішній відступ від 12px)',c=>{const r=[...c.doc.querySelectorAll('.room')];return r.length===3&&r.every(e=>parseFloat(cs(e).paddingLeft)>=12&&parseFloat(cs(e).paddingTop)>=12)}],
- ['Між кімнатами рівно 16px',c=>{const r=[...c.doc.querySelectorAll('.room')].map(rc);return r.length===3&&Math.round(r[1].top-r[0].bottom)===16&&Math.round(r[2].top-r[1].bottom)===16}],
- ['Кожна кімната рівно 200px разом з рамкою',c=>{const r=[...c.doc.querySelectorAll('.room')];return r.length===3&&r.every(e=>Math.round(rc(e).width)===200)}],
- ['Кути кімнат заокруглені',c=>{const r=c.doc.querySelector('.room');return !!r&&parseFloat(cs(r).borderTopLeftRadius)>0}]
+ ['Текст не торкається рамки (внутрішній відступ від 12px)',c=>{const r=[...c.doc.querySelectorAll('.room')];return r.length>=3&&r.every(e=>parseFloat(cs(e).paddingLeft)>=12&&parseFloat(cs(e).paddingTop)>=12)}],
+ ['Між кімнатами рівно 16px',c=>{const r=[...c.doc.querySelectorAll('.room')].map(rc);return r.length>=3&&r.slice(1).every((x,i)=>Math.round(x.top-r[i].bottom)===16)}],
+ ['Кожна кімната рівно 200px разом з рамкою',c=>{const r=[...c.doc.querySelectorAll('.room')];return r.length>=3&&r.every(e=>Math.round(rc(e).width)===200)}],
+ ['Кути кімнат заокруглені',c=>{const r=c.doc.querySelector('.room');return !!r&&parseFloat(cs(r).borderTopLeftRadius)>0}],
+ ['Є четверта кімната з текстом «Кімната 4: тут сидить Піксель»',c=>[...c.raw.querySelectorAll('.room')].some(e=>has(e,'Кімната 4: тут сидить Піксель'))]
 ],
-hints:['Привид збрехав: <code>padding</code> — внутрішній відступ, а <code>margin</code> — зовнішній.','Відступ між блоками — <code>margin-bottom: 16px</code>.','<code>box-sizing: border-box</code> включає padding і рамку у width. Кути заокруглює <code>border-radius</code>.']},
+hints:['Привид збрехав: <code>padding</code> — внутрішній відступ, а <code>margin</code> — зовнішній.','Відступ між блоками — <code>margin-bottom: 16px</code>.','<code>box-sizing: border-box</code> включає padding і рамку у width. Кути заокруглює <code>border-radius</code>.','Нова кімната: <code>&lt;div class="room"&gt;Кімната 4: тут сидить Піксель&lt;/div&gt;</code>.']},
 
-{name:'Меню',topic:'Flexbox',
-note:'Меню редакції розсипалося стовпчиком, як листя з дерева. Збери його: логотип зліва, кнопки справа, усе в один рядок і рівно по центру.',
+{name:'Меню',topic:'Flexbox',narrow:true,phone:true,
+note:'Меню редакції розсипалося стовпчиком, як листя з дерева, а кнопку «Вхід» я десь загубив. Збери все: логотип зліва, кнопки справа, усе в один рядок і рівно по центру. На телефоні пункти мають переноситися, а не вилазити за край.',
 win:'Меню в рядку! Шкода, що я не можу на нього натиснути.',
 code:`<!DOCTYPE html>
 <html lang="uk">
@@ -948,6 +963,7 @@ code:`<!DOCTYPE html>
       <a href="#">Новини</a>
       <a href="#">Спорт</a>
       <a href="#">Таємниці</a>
+      <!-- Привид: кнопку «Вхід» я загубив. Додай у .links button з текстом Вхід -->
     </div>
   </div>
 </body>
@@ -957,12 +973,14 @@ tasks:[
  ['Логотип і меню в одному рядку',c=>{const b=c.doc.querySelector('.bar'),l=c.doc.querySelector('.logo'),k=c.doc.querySelector('.links');if(!b||!l||!k)return false;return /flex/.test(cs(b).display)&&rc(l).right<=rc(k).left+1}],
  ['Логотип біля лівого краю, меню біля правого',c=>{const b=c.doc.querySelector('.bar'),l=c.doc.querySelector('.logo'),k=c.doc.querySelector('.links');if(!b||!l||!k)return false;const B=rc(b),s=cs(b);return Math.abs(rc(l).left-(B.left+parseFloat(s.paddingLeft)))<=2&&Math.abs(rc(k).right-(B.right-parseFloat(s.paddingRight)))<=2&&rc(k).left-rc(l).right>100}],
  ['Посилання меню теж стоять у рядок',c=>{const a=[...c.doc.querySelectorAll('.links a')].map(rc);return a.length===3&&a.every(r=>Math.abs(r.top-a[0].top)<=2)&&a[1].left>a[0].left}],
- ['Усе вирівняно по вертикальному центру',c=>{const b=c.doc.querySelector('.bar');return !!b&&cs(b).alignItems==='center'}]
+ ['Усе вирівняно по вертикальному центру',c=>{const b=c.doc.querySelector('.bar');return !!b&&cs(b).alignItems==='center'}],
+ ['У меню є кнопка «Вхід»',c=>[...c.raw.querySelectorAll('.links button')].some(b=>has(b,'Вхід'))],
+ ['На телефоні меню не вилазить за край',c=>c.narrow.documentElement.scrollWidth<=361]
 ],
-hints:['Привид збрехав: <code>display: row</code> не існує. Потрібно <code>display: flex</code> для <code>.bar</code>.','Розкинути по краях: <code>justify-content: space-between</code>. Вертикальний центр: <code>align-items: center</code>.','Посилання стоять стовпцем, бо в них <code>display: block</code>. Зроби <code>.links</code> теж flex-контейнером.']},
+hints:['Привид збрехав: <code>display: row</code> не існує. Потрібно <code>display: flex</code> для <code>.bar</code>.','Розкинути по краях: <code>justify-content: space-between</code>. Вертикальний центр: <code>align-items: center</code>.','Посилання стоять стовпцем, бо в них <code>display: block</code>. Зроби <code>.links</code> теж flex-контейнером.','Кнопка: <code>&lt;button&gt;Вхід&lt;/button&gt;</code> всередині <code>.links</code>, після посилань.','На телефоні пункти не влізуть в один рядок. Дай і <code>.bar</code>, і <code>.links</code> властивість <code>flex-wrap: wrap;</code>.']},
 
 {name:'Шари',topic:'Позиціювання',files:['img/ghost.svg'],
-note:'Ось я! Тобто… мене не видно — я застряг під шаром туману, а туман розповзся на весь сайт. І двері виходу мали б стояти в правому нижньому куті кімнати.',
+note:'Ось я! Тобто… мене не видно — я застряг під шаром туману, а туман розповзся на весь сайт. І двері виходу мали б стояти в правому нижньому куті кімнати. А туман — це лише картинка, тож його має пропускати екранна читалка.',
 win:'Мене видно! Ну як я тобі? Тільки не кажи, що страшно.',word:'ВІКНО',
 code:`<!DOCTYPE html>
 <html lang="uk">
@@ -985,6 +1003,7 @@ code:`<!DOCTYPE html>
     <p class="wall-text">ВІКНО</p>
     <img class="ghost" src="img/ghost.svg" alt="Привид">
     <div class="door"></div>
+    <!-- Привид: туман для читалок має бути невидимим. Додай йому атрибут aria-hidden -->
     <div class="fog"></div>
   </div>
 </body>
@@ -994,17 +1013,19 @@ tasks:[
  ['Привид поверх туману',c=>{const g=c.doc.querySelector('.ghost');if(!g)return false;const r=rc(g);return c.doc.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===g}],
  ['Туман лише в кімнаті, а не на всьому сайті',c=>{const f=c.doc.querySelector('.fog'),m=c.doc.querySelector('.room');if(!f||!m)return false;const F=rc(f),M=rc(m);return F.left>=M.left-1&&F.top>=M.top-1&&F.right<=M.right+1&&F.bottom<=M.bottom+1}],
  ['Двері в правому нижньому куті кімнати',c=>{const d=c.doc.querySelector('.door'),m=c.doc.querySelector('.room');if(!d||!m)return false;const D=rc(d),M=rc(m);return Math.abs(D.right-M.right)<=2&&Math.abs(D.bottom-M.bottom)<=2}],
- ['Напис на стіні проглядає крізь туман',c=>{const f=c.doc.querySelector('.fog');if(!f)return false;const o=parseFloat(cs(f).opacity);return o<1}]
+ ['Напис на стіні проглядає крізь туман',c=>{const f=c.doc.querySelector('.fog');if(!f)return false;const o=parseFloat(cs(f).opacity);return o<1}],
+ ['Туман прихований від екранних читалок: aria-hidden="true"',c=>{const f=c.raw.querySelector('.fog');return !!f&&f.getAttribute('aria-hidden')==='true'}]
 ],
-hints:['Привид збрехав: вище той, у кого БІЛЬШИЙ z-index. Наприклад, <code>.ghost { z-index: 10; }</code>.','absolute-елемент рахує координати від найближчого предка з position. Додай <code>.room { position: relative; }</code>.','Двері: <code>position: absolute; right: 0; bottom: 0;</code> Туман: <code>opacity: 0.6;</code>']},
+hints:['Привид збрехав: вище той, у кого БІЛЬШИЙ z-index. Наприклад, <code>.ghost { z-index: 10; }</code>.','absolute-елемент рахує координати від найближчого предка з position. Додай <code>.room { position: relative; }</code>.','Двері: <code>position: absolute; right: 0; bottom: 0;</code> Туман: <code>opacity: 0.6;</code>','Атрибут пишуть у тегу: <code>aria-hidden="true"</code>. Читалки такі елементи пропускають.']},
 
 {name:'Дзеркала',topic:'Адаптивність',files:['img/mirror.svg'],narrow:true,phone:true,
-note:'У кімнаті дзеркал сайт побачив себе на телефоні — і жахнувся: усе роз’їжджається вбік. На вузькому екрані картки мають стати стовпчиком, а дзеркало — не вилазити за край.',
+note:'У кімнаті дзеркал сайт побачив себе на телефоні — і жахнувся: без мета-тега він думає, що він широкий, і все роз’їжджається вбік. Картки на вузькому екрані мають стати стовпчиком, а дзеркало — не вилазити за край.',
 win:'У дзеркалах усе рівно. Навіть на телефоні.',
 code:`<!DOCTYPE html>
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
+  <!-- Привид: мета-тег для телефона я викинув. Без нього сайт на телефоні думає, що він широкий. Поверни його в head -->
   <title>Дзеркала</title>
   <style>
     body { margin: 0; padding: 16px; font-family: sans-serif; background: #eef0f6; color: #222; }
@@ -1034,10 +1055,10 @@ tasks:[
  ['На телефоні нічого не вилазить за край',c=>c.narrow.documentElement.scrollWidth<=361],
  ['На широкому екрані картки лишаються в рядок',c=>{const r=[...c.doc.querySelectorAll('.card')].map(rc);return r.length===3&&r.every(x=>Math.abs(x.top-r[0].top)<=2)}]
 ],
-hints:['Привид збрехав: у медіазапиті одруківка — <code>max-width</code>.','Щоб картинка не вилазила: <code>max-width: 100%; height: auto;</code>','Мета-тег у <code>&lt;head&gt;</code>: <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>']},
+hints:['Привид збрехав: у медіазапиті одруківка — <code>max-width</code>.','Мета-тег для телефона: <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code> усередині head.','Щоб картинка не вилазила: <code>max-width: 100%; height: auto;</code> для <code>.mirror</code>.']},
 
 {name:'Вихід',topic:'JavaScript',files:['img/ghost.svg'],prep:d=>{const b=d.querySelector('button');b&&b.click()},
-note:'Останні двері. Кнопка має прочитати закляття й відчинити їх, але закляття написане з помилками. Виправ його, натисни кнопку… і я нарешті вийду з цього сайту.',
+note:'Останні двері. Кнопка має викликати закляття, яке відчинить їх. Але закляття написане з помилками, а абзац для повідомлення я теж загубив. Створи його сам.',
 win:'Двері відчинено… Я вільний!',
 code:`<!DOCTYPE html>
 <html lang="uk">
@@ -1050,7 +1071,7 @@ code:`<!DOCTYPE html>
     .free { transform: translateY(-160px) scale(1.2); opacity: 0; }
     button { padding: 12px 22px; font-size: 18px; border: 0; border-radius: 10px; background: #7ff5cf; cursor: pointer; }
     #msg { font-size: 22px; color: #ffbe6b; min-height: 30px; }
-  
+
 /* швидка прокрутка: фон окремим шаром, без перемальовування */
 body{background-attachment:scroll!important}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:inherit;background-attachment:scroll}
@@ -1058,7 +1079,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </head>
 <body>
   <img class="gost" src="img/ghost.svg" alt="Привид">
-  <p id="msg"></p>
+  <!-- Привид: абзац для повідомлення я прибрав. Створи p з id="msg" -->
   <!-- Привид: кнопка має викликати закляття freeGhost() -->
   <button onclick="freeGost()">Відчинити двері</button>
   <script>
@@ -1072,11 +1093,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </html>
 `,
 tasks:[
+ ['Є абзац із id «msg» для повідомлення',c=>{const m=c.raw.getElementById('msg');return !!m&&m.tagName==='P'}],
  ['Кнопка викликає закляття freeGhost()',c=>{const b=c.raw.querySelector('button');return !!b&&/freeGhost\s*\(/.test(b.getAttribute('onclick')||'')}],
  ['Після натискання з’являється повідомлення',c=>has(c.doc.getElementById('msg'),'вільний')],
  ['Привид отримує клас free і вилітає',c=>!!c.doc.querySelector('.ghost.free')]
 ],
-hints:['У <code>onclick</code> одруківка в назві функції: <code>freeGost</code> → <code>freeGhost</code>.','Привид збрехав: JavaScript розрізняє регістр. Правильно <code>getElementById</code>.','<code>querySelector(".ghost")</code> шукає клас ghost, а в картинки клас <code>gost</code>.']}
+hints:['Абзац із ідентифікатором: <code>&lt;p id="msg"&gt;&lt;/p&gt;</code>. Так JavaScript знайде його за id.','У <code>onclick</code> одруківка в назві функції: <code>freeGost</code> → <code>freeGhost</code>.','Привид збрехав: JavaScript розрізняє регістр. Правильно <code>getElementById</code>.','Привид збрехав: у тегу img клас записано як <code>gost</code>, а має бути <code>ghost</code>. І перевір <code>classList.add("free")</code>.']}
 ];
 const WORD_ROOMS=ROOMS.filter(r=>r.word).length;
 
