@@ -1450,7 +1450,7 @@ function beamGeom(w){
   const f=LOOK[w.r.d],sd=[-f[1],f[0]],hit=new Map();
   const cellAt=(lat,fw)=>{const x=w.r.x+f[0]*fw+sd[0]*lat,y=w.r.y+f[1]*fw+sd[1]*lat,inside=x>=0&&y>=0&&x<w.W&&y<w.H;
     return {x,y,inside,blocked:!inside||!w.free(x,y)}};
-  const hw=t=>.25+.5*t;
+  const hw=t=>.1+.4*t;
   let Lc=2;
   for(let k=1;k<=2;k++){const c=cellAt(0,k);if(c.blocked){Lc=k-.5;if(c.inside)hit.set(`0,${k}`,[0,k]);break}}
   const side=sg=>{const pts=[];
@@ -1464,13 +1464,13 @@ function beamGeom(w){
   const L=side(-1),R=side(1);
   const path=(sc)=>{const P=[[0,0],...L.map(([x,y])=>[x*sc,y*sc]),...R.reverse().map(([x,y])=>[x*sc,y*sc])];
     return 'M'+P.map(([x,y])=>`${(x*TS).toFixed(1)} ${(y*TS).toFixed(1)}`).join('L')+'Z'};
-  return {outer:path(1),core:path(.55),hits:[...hit.values()]};
+  return {outer:path(1),core:path(.5),hits:[...hit.values()]};
 }
 function lampIn(w){
   const g=beamGeom(w);
-  let s=`<path d="${g.outer}" fill="#ffe7a0" opacity=".3" filter="url(#lampBlur)"/><path d="${g.core}" fill="#fff1c0" opacity=".45" filter="url(#beamCore)"/>`;
+  let s=`<path d="${g.outer}" fill="#ffe7a0" opacity=".3" filter="url(#lampBlur)"/><path d="${g.core}" fill="#fff1c0" opacity=".5" filter="url(#beamCore)"/>`;
   g.hits.forEach(([lat,fw])=>{s+=`<rect x="${((lat-.5)*TS+5).toFixed(1)}" y="${((-fw-.5)*TS+5).toFixed(1)}" width="${TS-10}" height="${TS-10}" rx="14" fill="#fff4c4" fill-opacity=".22" stroke="#fff4c4" stroke-width="3"/>`});
-  s+=`<circle r="30" fill="#ffe7a0" opacity=".18"/>`;
+  s+=`<circle r="18" fill="#ffe7a0" opacity=".12"/>`;
   return `<g>${s}</g>`;
 }
 function lampLayer(w){
