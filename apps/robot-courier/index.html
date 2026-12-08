@@ -86,18 +86,19 @@
     mount:function(parent,before,cls){
       function put(){var host=typeof parent==='string'?document.querySelector(parent):parent;
         var s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);
-        var b=document.createElement('button');b.type='button';b.className=cls?cls+' itmw-ib':'itmw-btn'+(ME?' in':'');var p=ME&&PROF[ME];
+        var b=document.createElement('button');b.type='button';b.className=cls==='row'?'itmw-btn itmw-row'+(ME?' in':''):cls?cls+' itmw-ib':'itmw-btn'+(ME?' in':'');var p=ME&&PROF[ME];
         b.title=p?p.name+', '+p.cls+' — змінити учня':'Увійти, щоб зберігати свій прогрес';b.setAttribute('aria-label',b.title);
-        b.innerHTML=cls?(p?'<span class="itmw-av">'+esc(ini(p.name))+'</span>':ICON):(p?'<i>'+esc(ini(p.name))+'</i><span>'+esc(p.name.split(' ')[0])+'</span>':ICON+'<span>Увійти</span>');
+        b.innerHTML=cls==='row'?(p?'<i>'+esc(ini(p.name))+'</i><span>'+esc(p.name)+', '+esc(p.cls)+' — змінити учня</span>':ICON+'<span>Увійти, щоб зберігати прогрес</span>'):cls?(p?'<span class="itmw-av">'+esc(ini(p.name))+'</span>':ICON):(p?'<i>'+esc(ini(p.name))+'</i><span>'+esc(p.name.split(' ')[0])+'</span>':ICON+'<span>Увійти</span>');
         b.addEventListener('click',function(e){e.stopPropagation();open()});
         if(!host){b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;background:#fff;color:#2f2a4a';document.body.appendChild(b);return}
         var ref=before?host.querySelector(before):host.firstChild;host.insertBefore(b,ref||host.firstChild)}
       if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()}};
 })();
-ITMW.mount('header .tools','#snd','ib');
+ITMW.mount('#info .dlg','#ctlBot','row');
 </script>
 <style>@media (max-width:440px){header .logo span{display:none}header .tools{gap:6px}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var t=null;try{t=localStorage.getItem('itm-theme')}catch(e){}document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')))})();</script>
 <title>Робот-кур'єр</title>
 <meta name="description" content="Гра з алгоритмів: склади програму з блоків, щоб робот доставив посилки. Лінійні алгоритми, цикли й розгалуження.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23bfe6cf'/%3E%3Crect x='14' y='18' width='36' height='32' rx='9' fill='%23bddcf3'/%3E%3Crect x='20' y='26' width='24' height='10' rx='5' fill='%23233047'/%3E%3Ccircle cx='27' cy='31' r='2.5' fill='%23fff'/%3E%3Ccircle cx='37' cy='31' r='2.5' fill='%23fff'/%3E%3Cpath d='M32 18V9' stroke='%23233047' stroke-width='3'/%3E%3Ccircle cx='32' cy='8' r='4' fill='%23ee9384'/%3E%3Crect x='24' y='42' width='16' height='12' rx='2' fill='%23f6e19c'/%3E%3C/svg%3E">
@@ -111,6 +112,15 @@ ITMW.mount('header .tools','#snd','ib');
   --move:#9fcdf0; --turn:#cdbdf2; --loop:#f4d77c; --cond:#f2a99c;
   --ok:#3f9d6e; --bad:#d4574a; --shadow:rgba(47,42,64,.2);
 }
+:root[data-theme="dark"]{
+  --bg:#1d1f26; --bg2:#272a33; --ink:#eeeaf6; --muted:#aaa4bf; --card:#2a2d37; --line:rgba(238,234,246,.14); --shadow:rgba(0,0,0,.5);
+  --grass:#2d4a39; --grass2:#2a4534; --hedge:#4f7d61; --sky:#2f4b62; --butter:#5a4f2a; --coral:#a9574b; --lilac:#4a3f66; --peach:#6a4a3a; --mint:#2f5144;
+  --move:#9fcdf0; --turn:#cdbdf2; --loop:#f4d77c; --cond:#f2a99c; --ok:#4fb27f; --bad:#e0685c;
+}
+:root[data-theme="dark"] .blk:not(.locked){--ink:#2b2635;color:#2b2635}
+:root[data-theme="dark"] body{background-image:none}
+.itmw-btn.itmw-row{max-width:none;width:100%;height:auto;margin:0 0 12px;padding:10px 14px 10px 10px;border-radius:18px;background:var(--bg2);color:var(--ink);font:800 15px Nunito,sans-serif;box-shadow:0 3px 0 var(--shadow)}
+.itmw-btn.itmw-row span{white-space:normal;text-align:left}.itmw-btn.itmw-row span{display:block;overflow:visible}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -148,8 +158,8 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .btn:hover{transform:translateY(-2px) rotate(-.5deg)}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow),0 0 0 1px var(--line)}
 .btn svg{width:22px;height:22px;flex:none}
-.btn.main{background:var(--coral);color:#2b1d22}
-.btn.go{background:var(--mint)}
+.btn.main{background:var(--coral);color:#2b1d22;--ink:#2b1d22}
+.btn.go{background:var(--mint);color:#1f2a24;--ink:#1f2a24}
 .btn:disabled{opacity:.5;cursor:default;transform:none}
 .art{position:relative;justify-self:end;width:100%;max-width:560px}
 .creator{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center;margin-top:10px}
@@ -261,7 +271,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .stat{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:11px;background:var(--bg2);font-weight:800;font-size:13.5px;color:var(--muted)}
 .stat b{color:var(--ink);font-family:Rubik;font-size:15px}
 .stat svg{width:17px;height:17px}
-.btn.sm.on{background:var(--butter)}
+.btn.sm.on{background:var(--butter);color:#2b1d22;--ink:#2b1d22}
 .pyv{margin-top:14px;border-radius:22px;background:#2b2635;color:#d6d8e3;box-shadow:0 5px 0 var(--shadow),0 0 0 1px var(--line);overflow:hidden}
 .pyv-h{display:flex;align-items:center;gap:8px;padding:9px 14px;font:700 13px Nunito;color:#a7a2b8;border-bottom:1px solid rgba(255,255,255,.08)}
 .pyv-h i{width:9px;height:9px;border-radius:3px;background:var(--loop)}
@@ -563,6 +573,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <button class="close" type="button" data-close aria-label="Закрити">×</button>
     <h2 id="infoT">Керування</h2>
     <button class="ctlbot" id="ctlBot" type="button"><span class="cb-av"><svg viewBox="-46 -76 92 134" id="ctlBotSvg" filter="url(#paper)"></svg></span><span><b>Мій робот</b><small>Колір, голова, очі, колеса — за шестерні</small></span><svg viewBox="0 0 24 24"><path class="stk" style="stroke-width:2.6" d="M9 5l7 7-7 7"/></svg></button>
+    <h3>Тема</h3>
+    <div class="seg" id="themeSeg" role="group" aria-label="Тема">
+      <button type="button" data-th="light"><svg viewBox="0 0 24 24"><circle class="ink" cx="12" cy="12" r="4.5"/></svg>Світла</button>
+      <button type="button" data-th="dark"><svg viewBox="0 0 24 24"><path class="ink" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Темна</button>
+      <button type="button" data-th="system"><svg viewBox="0 0 24 24"><rect class="ink" x="3" y="4" width="18" height="12" rx="2"/><path class="ink" d="M8 20h8"/></svg>Як у системі</button>
+    </div>
     <h3>Швидкість робота</h3>
     <div class="seg" id="speedSeg">
       <button type="button" data-s="1"><svg viewBox="0 0 24 24"><path class="ink" d="M6 5l12 7-12 7z"/></svg>Повільно</button>
@@ -1070,6 +1086,11 @@ $('bRun').onclick=()=>{if(running&&stepping){stepping=false;setBtns();tick();ret
 $('bStep').onclick=()=>{if(!running){if(!begin())return;stepping=true;setBtns();setMsg('Покроковий режим: натискай «Крок»');}stepping=true;setBtns();clearTimeout(timer);tick()};
 $('bReset').onclick=()=>resetRun();
 $('bPause').onclick=()=>{if(!running||stepping)return;stepping=true;clearTimeout(timer);setBtns();setMsg('Пауза: «Старт» — продовжити, «Крок» — по одному блоку')};
+function themeMode(){let t=null;try{t=localStorage.getItem('itm-theme')}catch(e){}return t==='light'||t==='dark'?t:'system'}
+function applyTheme(){const m=themeMode(),dark=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',dark?'dark':'light');document.querySelectorAll('#themeSeg [data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===m)))}
+$('themeSeg').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;const m=b.dataset.th;try{m==='system'?localStorage.removeItem('itm-theme'):localStorage.setItem('itm-theme',m)}catch(_){}applyTheme();Sound.add()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(themeMode()==='system')applyTheme()});
+applyTheme();
 function drawSpeed(){$('speedSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===S.speed)))}
 $('speedSeg').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;S.speed=+b.dataset.s;persist();drawSpeed();Sound.add()};
 
