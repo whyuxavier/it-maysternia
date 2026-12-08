@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="uk">
 <head>
+<script>(function(){var t=null;try{t=localStorage.getItem('itm-theme')}catch(e){}document.documentElement.setAttribute('data-mode',(t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')))})();</script>
 <script data-goatcounter="https://whyuxavier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta charset="utf-8">
 <script>
@@ -87,15 +88,15 @@
     mount:function(parent,before,cls){
       function put(){var host=typeof parent==='string'?document.querySelector(parent):parent;
         var s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);
-        var b=document.createElement('button');b.type='button';b.className=cls?cls+' itmw-ib':'itmw-btn'+(ME?' in':'');var p=ME&&PROF[ME];
+        var b=document.createElement('button');b.type='button';b.className=cls==='row'?'itmw-btn itmw-row'+(ME?' in':''):cls?cls+' itmw-ib':'itmw-btn'+(ME?' in':'');var p=ME&&PROF[ME];
         b.title=p?p.name+', '+p.cls+' — змінити учня':'Увійти, щоб зберігати свій прогрес';b.setAttribute('aria-label',b.title);
-        b.innerHTML=cls?(p?'<span class="itmw-av">'+esc(ini(p.name))+'</span>':ICON):(p?'<i>'+esc(ini(p.name))+'</i><span>'+esc(p.name.split(' ')[0])+'</span>':ICON+'<span>Увійти</span>');
+        b.innerHTML=cls==='row'?(p?'<i>'+esc(ini(p.name))+'</i><span>'+esc(p.name)+', '+esc(p.cls)+' — змінити учня</span>':ICON+'<span>Увійти, щоб зберігати прогрес</span>'):cls?(p?'<span class="itmw-av">'+esc(ini(p.name))+'</span>':ICON):(p?'<i>'+esc(ini(p.name))+'</i><span>'+esc(p.name.split(' ')[0])+'</span>':ICON+'<span>Увійти</span>');
         b.addEventListener('click',function(e){e.stopPropagation();open()});
         if(!host){b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;background:#fff;color:#2f2a4a';document.body.appendChild(b);return}
         var ref=before?host.querySelector(before):host.firstChild;host.insertBefore(b,ref||host.firstChild)}
       if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()}};
 })();
-ITMW.mount('header .tools','#bSound','ib');
+ITMW.mount('#modal .s-body','.s-theme','row');
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Фіфіклік — тренажер мишки та клавіатури для дітей</title>
@@ -133,6 +134,22 @@ ITMW.mount('header .tools','#bSound','ib');
   --fly-a:#fff;--fly-b:#bddcf3;--fly-c:rgba(79,168,255,0);
   --ihead:linear-gradient(120deg,#f1eadf,#ece4f8 55%,#ffe9e3);
 }
+:root[data-mode="dark"]{
+  --ink:#ece8f5;--muted:#a9a2bd;--cream:#2b2739;--page:#1d1b26;
+  --page-img:radial-gradient(circle at 8% 10%,rgba(255,180,160,.10) 0,transparent 32%),radial-gradient(circle at 92% 12%,rgba(150,200,255,.10) 0,transparent 34%),radial-gradient(circle at 85% 95%,rgba(190,160,255,.10) 0,transparent 32%);
+  --brand:#ece8f5;--chip:#2e2a3d;--chip-ink:#c9c2da;--chip-sh:0 4px 0 #15131c;--chip-hover:#353048;
+  --done:#5fa27f;--done-sh:#3f7858;--cur:#7fb1e0;--ib-ink:#9cc6f0;--stage-sh:0 8px 0 #15131c,0 26px 50px rgba(0,0,0,.4);
+  --pill:#2e2a3d;--pill-sh:0 4px 0 #15131c;--say:#9cc6f0;--arrow:#9cc6f0;
+  --prog-off:#34304a;--prog-off-b:#2a2740;--prog-on:#5fa27f;--prog-on-b:#3f7858;
+  --toast:#2e2a3d;--toast-sh:0 5px 0 #15131c;--toast-soft:#34304a;--toast-look:#3a3350;
+  --veil:rgba(0,0,0,.55);--card:#2a2739;--card-sh:0 8px 0 #15131c,0 30px 60px rgba(0,0,0,.5);
+  --accent:#7fb1e0;--accent-sh:#5a8fc0;--soft:#34304a;--soft-sh:#15131c;
+  --skill:#34304a;--skill-ink:#9cc6f0;--h3:#9cc6f0;
+  --maze:#24212e;--maze-edge:#15131c;--wall1:#3a3550;--wall2:#2e2a3d;--wall-sh:#15131c;--lan:#3a3550;
+  --path-edge:#3a3550;--path:#2e2a3d;--path-dot:#8a829e;
+  --ihead:linear-gradient(120deg,#2e2a3b,#343049 55%,#3a2c36);
+}
+:root[data-mode="dark"] .seg{background:#1d1b26}:root[data-mode="dark"] .seg button{color:var(--muted)}:root[data-mode="dark"] .seg button.on{color:#15131c}
 /* ===== Halloween theme ===== */
 :root[data-theme="halloween"]{
   --ink:#2a1d4f;--muted:#5b4a8a;--gold:#ffd23f;
@@ -1061,6 +1078,7 @@ header{background:color-mix(in srgb,var(--page) 82%,transparent);border-bottom:1
 })(window,document);
 </script>
 <!-- END PLERDY CODE -->
+<style>.itmw-btn.itmw-row{max-width:none;width:100%;height:auto;margin:0 0 12px;padding:10px 14px 10px 10px;border-radius:18px;background:var(--soft,#f1eadf);color:var(--ink,#2a2838);font:800 15px Nunito,sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.14)}.itmw-btn.itmw-row span{white-space:normal;text-align:left;display:block;overflow:visible}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="pp" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.3" flood-color="#503c28" flood-opacity=".3"/></filter></defs></svg>
@@ -1113,6 +1131,7 @@ header{background:color-mix(in srgb,var(--page) 82%,transparent);border-bottom:1
   <div class="mbox set">
     <div class="s-head"><h2 id="mt">Налаштування</h2><button class="s-x" id="bClose" type="button" aria-label="Закрити">✕</button></div>
     <div class="s-body">
+      <div class="s-group s-theme"><div class="s-row"><span>Тема</span><div class="seg" id="themeSeg" role="group" aria-label="Тема"><button type="button" data-th="light">Світла</button><button type="button" data-th="dark">Темна</button><button type="button" data-th="system">Як у системі</button></div></div></div>
       <div class="s-group">
         <div class="s-row"><span>Звук</span><button type="button" class="sw" id="swSound" role="switch" aria-label="Звук"></button></div>
         <div class="s-row"><span>Режим для лівші</span><button type="button" class="sw" id="bLeftyT" role="switch" aria-label="Режим для лівші"></button></div>
@@ -1156,18 +1175,15 @@ const $=s=>document.querySelector(s);
 const stage=$('#stage'),world=$('#world'),deco=$('#deco'),wrap=$('#wrap');
 const W=1200,H=660;let SC=1;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function themeMode(){var t=null;try{t=localStorage.getItem('itm-theme')}catch(e){}return t==='light'||t==='dark'?t:'system'}
+function applyMode(){var m=themeMode(),d=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-mode',d?'dark':'light');document.querySelectorAll('#themeSeg [data-th]').forEach(function(b){b.classList.toggle('on',b.dataset.th===m);b.setAttribute('aria-pressed',String(b.dataset.th===m))})}
+document.getElementById('themeSeg').addEventListener('click',function(e){var b=e.target.closest('[data-th]');if(!b)return;var m=b.dataset.th;try{m==='system'?localStorage.removeItem('itm-theme'):localStorage.setItem('itm-theme',m)}catch(_){}applyMode()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if(themeMode()==='system')applyMode()});
+applyMode();
 const S={theme:'light',screen:'home',cur:null,started:false,token:0,paused:false,overlay:true,sound:true,busy:false,mist:0,teacher:false,best:{}};
 try{S.best=JSON.parse(localStorage.getItem('kt_best')||'{}')||{};}catch(e){}
 try{S.sound=localStorage.getItem('kt_sound')!=='0';}catch(e){}
 try{S.teacher=localStorage.getItem('kt_teacher')==='1';}catch(e){}
-/* Seasonal themes turn on automatically:
-   Halloween — 7 days before and 7 days after 31 October;
-   New Year  — 14 days before and 14 days after 1 January */
-{const d=new Date(),y=d.getFullYear(),day=new Date(y,d.getMonth(),d.getDate());
- const days=t=>Math.abs(Math.round((day-t)/864e5));
- if(days(new Date(y,9,31))<=7)S.theme='halloween';
- else if(Math.min(days(new Date(y,0,1)),days(new Date(y+1,0,1)))<=14)S.theme='newyear';}
-document.documentElement.dataset.theme=S.theme;
 const save=()=>{try{localStorage.setItem('kt_best',JSON.stringify(S.best))}catch(e){}};
 addEventListener('pointerdown',()=>{S.started=true},{capture:true});
 addEventListener('keydown',()=>{S.started=true},{capture:true});

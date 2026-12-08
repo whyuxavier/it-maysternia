@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
+<script>(function(){var t=null;try{t=localStorage.getItem('itm-theme')}catch(e){}document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')))})();</script>
 <script data-goatcounter="https://whyuxavier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -277,14 +278,6 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 body{background-attachment:scroll!important}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:inherit;background-attachment:scroll}
 </style>
-<script>/* тема квестів: темна за замовчуванням, спільна для всіх квестів ІТ-Майстерні */
-(function(){var t='dark';try{t=localStorage.getItem('pw-theme')||'dark'}catch(e){}
-window.pwTheme=function(n){t=n;document.documentElement.setAttribute('data-theme',n);document.querySelectorAll('style[data-pw]').forEach(function(s){s.media=s.getAttribute('data-pw')===n?'all':'not all'});var m=document.querySelector('meta[name=theme-color]');if(m)m.content=n==='dark'?'#24212e':'#eef3fb';try{localStorage.setItem('pw-theme',n)}catch(e){}};
-pwTheme(t);
-document.addEventListener('DOMContentLoaded',function(){pwTheme(t);var b=document.createElement('button');b.type='button';b.className='pw-theme';b.setAttribute('aria-label','Змінити тему');b.title='Світла / темна тема';
-b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></g></svg>';
-b.onclick=function(){pwTheme(t==='dark'?'light':'dark')};var ib=document.querySelector('#infoBtn,#ib,.ib-info');if(ib&&getComputedStyle(ib).position!=='fixed'){b.classList.add('inl');ib.parentNode.insertBefore(b,ib)}else document.body.appendChild(b)})})();
-</script>
 <script>/* ІТ-Майстерня: ім'я та клас з профілю учня + запис результату для вчителя */
 (function(){
 function me(){try{var c=JSON.parse(localStorage.getItem('itm-me')||'null'),P=JSON.parse(localStorage.getItem('itm-profiles')||'{}');if(c&&P[c.id]&&Date.now()-c.t<90*60e3)return {id:c.id,p:P[c.id]}}catch(e){}return null}
@@ -314,6 +307,7 @@ document.addEventListener('DOMContentLoaded',function(){fill();new MutationObser
 })(window,document);
 </script>
 <!-- END PLERDY CODE -->
+<style>.ktp-th .ktp-tl{font:800 15px Nunito,sans-serif;margin:0 0 8px;color:inherit}.ktp-seg{display:flex;gap:6px;padding:4px;border-radius:14px;background:rgba(128,128,150,.16)}.ktp-seg button{flex:1;border:0;border-radius:11px;padding:9px 6px;font:800 14px Nunito,sans-serif;background:none;color:inherit;cursor:pointer}.ktp-seg button[aria-pressed="true"]{background:rgba(255,255,255,.92);color:#2a2838;box-shadow:0 2px 0 rgba(0,0,0,.14)}</style>
 </head>
 <body>
 <header class="top"><button class="brand" data-a="home"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>EXCEL TOURNAMENT</button><div class="hr"><span class="chip" id="rk"></span><button class="btn sm ib" id="ib" data-a="info" aria-label="Про турнір" title="Про турнір" hidden><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></div></header>
@@ -920,6 +914,10 @@ function init(){
   [].concat(C.hook||[]).forEach(function(s){var e=$(s);if(e)e.addEventListener('click',function(){setTimeout(build,20);setTimeout(sync,60)})});
   if(!C.dyn)build();
 }
+function themeMode(){var t=null;try{t=localStorage.getItem('itm-theme')}catch(e){}return t==='light'||t==='dark'?t:'system'}
+function applyTheme(){var m=themeMode(),d=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');document.querySelectorAll('style[data-pw]').forEach(function(st){st.media=st.getAttribute('data-pw')===(d?'dark':'light')?'all':'not all'});var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=d?'#24212e':'#eef3fb';document.querySelectorAll('.ktp-seg [data-th]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.th===m))})}
+function addTheme(box){if(box.querySelector('.ktp-seg'))return;var g=document.createElement('div');g.className='ktp-grp ktp-th';g.innerHTML='<div class="ktp-tl">Тема</div><div class="ktp-seg" role="group" aria-label="Тема"><button type="button" data-th="light">Світла</button><button type="button" data-th="dark">Темна</button><button type="button" data-th="system">Як у системі</button></div>';var first=box.querySelector('.ktp-grp');if(first&&first.parentNode)first.parentNode.insertBefore(g,first);else box.appendChild(g);g.querySelector('.ktp-seg').onclick=function(e){var b=e.target.closest('[data-th]');if(!b)return;var m=b.dataset.th;try{m==='system'?localStorage.removeItem('itm-theme'):localStorage.setItem('itm-theme',m)}catch(_){}applyTheme()};applyTheme()}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if(themeMode()==='system')applyTheme()});
 function build(){
   var box=$(C.box);if(!box||box.querySelector('.ktp-grp'))return;
   var t=C.title?box.querySelector(C.title)||$(C.title):null;
@@ -941,6 +939,7 @@ function build(){
     var at=C.after?box.querySelector(C.after)||$(C.after):t;
     if(at&&at.parentNode)at.parentNode.insertBefore(grp,at.nextSibling);else box.insertBefore(grp,box.firstChild);
   }else{var d=document.createElement('i');d.className='ktp-grp ktp-hide';box.appendChild(d)}
+  addTheme(box);
   box.querySelectorAll('a[href*="github.com"]').forEach(function(a){
     if(a.querySelector('svg'))return;a.insertAdjacentHTML('afterbegin',STAR);
     if(getComputedStyle(a).display==='inline'){a.style.display='inline-flex';a.style.alignItems='center'}

@@ -87,15 +87,15 @@
     mount:function(parent,before,cls){
       function put(){var host=typeof parent==='string'?document.querySelector(parent):parent;
         var s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);
-        var b=document.createElement('button');b.type='button';b.className=cls?cls+' itmw-ib':'itmw-btn'+(ME?' in':'');var p=ME&&PROF[ME];
+        var b=document.createElement('button');b.type='button';b.className=cls==='row'?'itmw-btn itmw-row'+(ME?' in':''):cls?cls+' itmw-ib':'itmw-btn'+(ME?' in':'');var p=ME&&PROF[ME];
         b.title=p?p.name+', '+p.cls+' — змінити учня':'Увійти, щоб зберігати свій прогрес';b.setAttribute('aria-label',b.title);
-        b.innerHTML=cls?(p?'<span class="itmw-av">'+esc(ini(p.name))+'</span>':ICON):(p?'<i>'+esc(ini(p.name))+'</i><span>'+esc(p.name.split(' ')[0])+'</span>':ICON+'<span>Увійти</span>');
+        b.innerHTML=cls==='row'?(p?'<i>'+esc(ini(p.name))+'</i><span>'+esc(p.name)+', '+esc(p.cls)+' — змінити учня</span>':ICON+'<span>Увійти, щоб зберігати прогрес</span>'):cls?(p?'<span class="itmw-av">'+esc(ini(p.name))+'</span>':ICON):(p?'<i>'+esc(ini(p.name))+'</i><span>'+esc(p.name.split(' ')[0])+'</span>':ICON+'<span>Увійти</span>');
         b.addEventListener('click',function(e){e.stopPropagation();open()});
         if(!host){b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;background:#fff;color:#2f2a4a';document.body.appendChild(b);return}
         var ref=before?host.querySelector(before):host.firstChild;host.insertBefore(b,ref||host.firstChild)}
       if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()}};
 })();
-ITMW.mount('#top','#bSound','ib');
+ITMW.mount('#m-info .box','a.gh','row');
 </script>
 <style>#top .itmw-av{border-radius:0;background:var(--b,#3a86ff);box-shadow:inset 0 0 0 2px #16161d;font-family:inherit}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -319,6 +319,7 @@ h2{font-size:clamp(28px,6vw,44px);font-weight:700;line-height:1;margin-bottom:22
 })(window,document);
 </script>
 <!-- END PLERDY CODE -->
+<style>.itmw-btn.itmw-row{max-width:none;width:100%;height:auto;margin:16px 0 12px;padding:10px 14px 10px 10px;border-radius:18px;background:var(--bg2,#f1eff7);color:var(--ink,#2a2838);font:800 15px Nunito,sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.14)}.itmw-btn.itmw-row span{white-space:normal;text-align:left;display:block;overflow:visible}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>

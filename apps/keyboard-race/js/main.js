@@ -21,13 +21,14 @@ const ROUTES = { home, race, academy, speed, shortcuts, explorer, free, daily, a
 
 store.load();
 applySettings();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (store.data.settings.theme === 'system') applySettings(); });
 hydrateIcons();
 
 /* ---------- налаштування вигляду ---------- */
 export function applySettings() {
   const s = store.data.settings;
   const root = document.documentElement;
-  const dark = s.theme === 'dark';
+  const dark = s.theme === 'dark' || (s.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
   root.dataset.theme = dark ? 'dark' : 'light';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#15151A' : '#FFF6DF');
   root.dataset.contrast = s.contrast ? 'on' : 'off';
@@ -81,6 +82,8 @@ export function showInfo() {
     body: `
       <p>Тренажер клавіатури для дітей: перегони друку, уроки сліпого друку й знайомство з клавіатурою. Українська та англійська розкладки.</p>
       <div class="panel-grid">
+        <div class="panel-row"><span>Тема</span><div class="seg" role="group" aria-label="Тема">
+          <button type="button" data-th="light" aria-pressed="${s.theme === 'light'}">Світла</button><button type="button" data-th="dark" aria-pressed="${s.theme === 'dark'}">Темна</button><button type="button" data-th="system" aria-pressed="${s.theme === 'system'}">Як у системі</button></div></div>
         <div class="panel-row"><span>${icon('sound')} Звук</span><button type="button" class="switch" data-snd aria-pressed="${!!s.sound}"><span></span></button></div>
         <div class="panel-row"><span>${icon('keyboard')} Мова друку</span><div class="seg" role="group" aria-label="Мова друку">
           <button type="button" data-lng="uk" aria-pressed="${s.typingLang === 'uk'}">УКР</button><button type="button" data-lng="en" aria-pressed="${s.typingLang === 'en'}">ENG</button></div></div>
@@ -112,6 +115,10 @@ export function showInfo() {
     e.currentTarget.setAttribute('aria-pressed', String(!!s.sound));
     sound('key');
   });
+  b.querySelectorAll('[data-th]').forEach(btn => btn.addEventListener('click', () => {
+    s.theme = btn.dataset.th; store.save(); applySettings();
+    b.querySelectorAll('[data-th]').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+  }));
   b.querySelectorAll('[data-lng]').forEach(btn => btn.addEventListener('click', () => {
     s.typingLang = btn.dataset.lng; store.save();
     b.querySelectorAll('[data-lng]').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
