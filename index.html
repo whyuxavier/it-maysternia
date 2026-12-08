@@ -107,6 +107,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.05fr;gap:32px;align-items:center}
 .hero h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.02em}
 .hero h1 span{background:linear-gradient(transparent 62%,var(--lilac) 62%);padding:0 .08em}
+.hero h1 .h1link{color:inherit;text-decoration:none;cursor:pointer}
 .by{font:700 clamp(18px,2.2vw,22px) Rubik,sans-serif;color:var(--acc);margin-top:10px;transform:rotate(-1.2deg);transform-origin:left}
 .hero p{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:30ch;margin:18px 0 28px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -644,7 +645,7 @@ dialog{border-radius:16px}
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <h1>ІТ-<span>Майстерня</span></h1>
+        <h1><a class="h1link" href="#all">ІТ-<span>Майстерня</span></a></h1>
         <div class="by">з паном Олександром</div>
         <p>Навчальні ігри, квести й тренажери з інформатики для 1–12 класу.</p>
         <div class="btns">
