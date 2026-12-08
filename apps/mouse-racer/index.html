@@ -599,7 +599,7 @@ uk:{tutT:'Як керувати',tutL:'Натисни ЛІВУ кнопку ми
  pauseT:'Пауза',resume:'Продовжити',restart:'Заново',menu:'Меню',
  overT:'Аварія!',score:'Очки',coins:'Монети',level:'Рівень',newRec:'НОВИЙ РЕКОРД!',
  nLock:'РІВ {n}',nReady:'ОБИДВІ!',bLvl:'РІВЕНЬ {n}',bLane:'+1 СМУГА',bNitro:'НІТРО: ОБИДВІ КНОПКИ РАЗОМ',bMax:'МАКСИМАЛЬНА ШВИДКІСТЬ',
- info:'<p>Аркадні перегони на заміському шосе: улітку — зелені луки, узимку (20.11–01.03) — сніг. Машина їде сама — ти лише перестроюєшся.</p><h3>Правила</h3><ul><li>Оминай машини та збирай монети.</li><li>Що вищий рівень — то швидше; на 3 і 5 рівнях додається смуга.</li><li>Нітро відкривається на 3 рівні й вмикається, коли шкала повна.</li><li>Безкінечний — без програшу. Виживання — сердець: {s}. Хардкор — сердець: {h}, без відновлення.</li></ul><h3>Керування</h3><ul><li><b>Миша:</b> ліва кнопка — смуга ліворуч, права — праворуч, обидві разом — нітро.</li><li><b>Сенсор:</b> тап по лівій або правій половині екрана; обидві половини двома пальцями — нітро.</li><li>Клавіатура не потрібна.</li></ul>'},
+ info:'<details class="ktp-fold"><summary>Про гру</summary><p>Аркадні перегони на заміському шосе: улітку — зелені луки, узимку (20.11–01.03) — сніг. Машина їде сама — ти лише перестроюєшся.</p></details><h3>Правила</h3><ul><li>Оминай машини та збирай монети.</li><li>Що вищий рівень — то швидше; на 3 і 5 рівнях додається смуга.</li><li>Нітро відкривається на 3 рівні й вмикається, коли шкала повна.</li><li>Безкінечний — без програшу. Виживання — сердець: {s}. Хардкор — сердець: {h}, без відновлення.</li></ul><h3>Керування</h3><ul><li><b>Миша:</b> ліва кнопка — смуга ліворуч, права — праворуч, обидві разом — нітро.</li><li><b>Сенсор:</b> тап по лівій або правій половині екрана; обидві половини двома пальцями — нітро.</li><li>Клавіатура не потрібна.</li></ul>'},
 en:{tutT:'How to drive',tutL:'Press the LEFT mouse button',tutR:'Now the RIGHT button',tutLt:'Tap the LEFT half of the screen',tutRt:'Now the RIGHT half',tutDone:'The car drives itself — you only switch lanes. Both buttons together — NITRO (from level 3).',tutGo:'Go!',tutSkip:'I know how',
  play:'Play',car:'Garage',buy:'Buy',need:'Not enough coins',ach:'Achievements',stats:'Statistics',set:'Settings',back:'Back',
  modeT:'Choose a mode',m_endless:'Endless',d_endless:'Drive forever. Crashes only slow you down.',
@@ -613,7 +613,7 @@ en:{tutT:'How to drive',tutL:'Press the LEFT mouse button',tutR:'Now the RIGHT b
  pauseT:'Paused',resume:'Resume',restart:'Restart',menu:'Main menu',
  overT:'Crashed!',score:'Score',coins:'Coins',level:'Level',newRec:'NEW RECORD!',
  nLock:'LVL {n}',nReady:'BOTH!',bLvl:'LEVEL {n}',bLane:'+1 LANE',bNitro:'NITRO: PRESS BOTH AT ONCE',bMax:'MAXIMUM SPEED',
- info:'<p>An arcade racer on a country highway: green fields in summer, snow in winter (20 Nov – 1 Mar). The car drives itself — you only switch lanes.</p><h3>Rules</h3><ul><li>Dodge traffic and collect coins.</li><li>Each level is faster; levels 3 and 5 add a lane.</li><li>Nitro unlocks at level 3 and fires when the bar is full.</li><li>Endless — no game over. Survival — hearts: {s}. Hardcore — hearts: {h}, no recovery.</li></ul><h3>Controls</h3><ul><li><b>Mouse:</b> left button — one lane left, right button — one lane right, both together — Nitro.</li><li><b>Touch:</b> tap the left or right half of the screen; both halves with two fingers — Nitro.</li><li>No keyboard needed.</li></ul>'}
+ info:'<details class="ktp-fold"><summary>About the game</summary><p>An arcade racer on a country highway: green fields in summer, snow in winter (20 Nov – 1 Mar). The car drives itself — you only switch lanes.</p></details><h3>Rules</h3><ul><li>Dodge traffic and collect coins.</li><li>Each level is faster; levels 3 and 5 add a lane.</li><li>Nitro unlocks at level 3 and fires when the bar is full.</li><li>Endless — no game over. Survival — hearts: {s}. Hardcore — hearts: {h}, no recovery.</li></ul><h3>Controls</h3><ul><li><b>Mouse:</b> left button — one lane left, right button — one lane right, both together — Nitro.</li><li><b>Touch:</b> tap the left or right half of the screen; both halves with two fingers — Nitro.</li><li>No keyboard needed.</li></ul>'}
 };
 function t(k,v){let s=(T[save.lang]||T.uk)[k];if(s==null)s=T.en[k]!=null?T.en[k]:k;
   const d=Object.assign({s:MODES.survival.hearts,h:MODES.hardcore.hearts},v||{});
@@ -1417,7 +1417,20 @@ function build(){
     if(a.querySelector('svg'))return;a.insertAdjacentHTML('afterbegin',STAR);
     if(getComputedStyle(a).display==='inline'){a.style.display='inline-flex';a.style.alignItems='center'}
   });
+  foldBlocks(box);
   sync();
+}
+function foldBlocks(box){
+  if(!document.getElementById('ktp-fold-css')){var st=document.createElement('style');st.id='ktp-fold-css';st.textContent='.ktp-fold{border-top:1px solid rgba(127,127,127,.25);margin:4px 0}.ktp-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;font-weight:800;font-size:1.05em;color:inherit}.ktp-fold>summary::-webkit-details-marker{display:none}.ktp-fold>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px 0}.ktp-fold[open]>summary::after{transform:rotate(-135deg);margin:4px 0 0 0}.ktp-fold>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}';document.head.appendChild(st)}
+  var stop=function(n,l){return n.nodeType===1&&((/^H[1-6]$/.test(n.tagName)&&+n.tagName[1]<=l)||n.matches('hr,.ktp-grp,.ktp-fold,a[href*="github.com"]')||!!n.querySelector('a[href*="github.com"]'))};
+  [].slice.call(box.querySelectorAll('h3,h4')).forEach(function(h){
+    var t=h.textContent.trim(),lvl=+h.tagName[1];
+    if(h.closest('.ktp-fold')||!/^(Правила|Керування|Як це працює|Як складати програму|Команди|Блоки → Python)$/.test(t))return;
+    var parent=h.parentNode,d=document.createElement('details'),s=document.createElement('summary');
+    d.className='ktp-fold';s.textContent=h.textContent.trim();
+    var n=h.nextSibling;parent.insertBefore(d,h);d.appendChild(s);parent.removeChild(h);
+    while(n&&!stop(n,lvl)){var nx=n.nextSibling;d.appendChild(n);n=nx}
+  });
 }
 function state(r,o){
   if(r.on)try{return !!r.on()}catch(e){}

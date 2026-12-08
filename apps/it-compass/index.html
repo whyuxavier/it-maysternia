@@ -1188,7 +1188,20 @@ function build(){
     if(a.querySelector('svg'))return;a.insertAdjacentHTML('afterbegin',STAR);
     if(getComputedStyle(a).display==='inline'){a.style.display='inline-flex';a.style.alignItems='center'}
   });
+  foldBlocks(box);
   sync();
+}
+function foldBlocks(box){
+  if(!document.getElementById('ktp-fold-css')){var st=document.createElement('style');st.id='ktp-fold-css';st.textContent='.ktp-fold{border-top:1px solid rgba(127,127,127,.25);margin:4px 0}.ktp-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;font-weight:800;font-size:1.05em;color:inherit}.ktp-fold>summary::-webkit-details-marker{display:none}.ktp-fold>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px 0}.ktp-fold[open]>summary::after{transform:rotate(-135deg);margin:4px 0 0 0}.ktp-fold>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}';document.head.appendChild(st)}
+  var stop=function(n,l){return n.nodeType===1&&((/^H[1-6]$/.test(n.tagName)&&+n.tagName[1]<=l)||n.matches('hr,.ktp-grp,.ktp-fold,a[href*="github.com"]')||!!n.querySelector('a[href*="github.com"]'))};
+  [].slice.call(box.querySelectorAll('h3,h4')).forEach(function(h){
+    var t=h.textContent.trim(),lvl=+h.tagName[1];
+    if(h.closest('.ktp-fold')||!/^(Правила|Керування|Як це працює|Як складати програму|Команди|Блоки → Python)$/.test(t))return;
+    var parent=h.parentNode,d=document.createElement('details'),s=document.createElement('summary');
+    d.className='ktp-fold';s.textContent=h.textContent.trim();
+    var n=h.nextSibling;parent.insertBefore(d,h);d.appendChild(s);parent.removeChild(h);
+    while(n&&!stop(n,lvl)){var nx=n.nextSibling;d.appendChild(n);n=nx}
+  });
 }
 function state(r,o){
   if(r.on)try{return !!r.on()}catch(e){}
