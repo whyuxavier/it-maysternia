@@ -119,6 +119,10 @@ ITMW.mount('#info .dlg','#ctlBot','row');
 }
 :root[data-theme="dark"] .blk:not(.locked){--ink:#2b2635;color:#2b2635}
 :root[data-theme="dark"] body{background-image:none}
+@keyframes ffl{0%{transform:translate(0,0)}33%{transform:translate(9px,-7px)}66%{transform:translate(-7px,5px)}100%{transform:translate(0,0)}}
+@keyframes ffo{0%,100%{opacity:.2}50%{opacity:1}}
+.ff{animation:ffl 7s ease-in-out infinite,ffo 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.ff{animation:none;opacity:.85}}
 .itmw-btn.itmw-row{max-width:none;width:100%;height:auto;margin:0 0 12px;padding:10px 14px 10px 10px;border-radius:18px;background:var(--bg2);color:var(--ink);font:800 15px Nunito,sans-serif;box-shadow:0 3px 0 var(--shadow)}
 .itmw-btn.itmw-row span{white-space:normal;text-align:left}.itmw-btn.itmw-row span{display:block;overflow:visible}
 *{box-sizing:border-box}
@@ -160,6 +164,8 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .btn svg{width:22px;height:22px;flex:none}
 .btn.main{background:var(--coral);color:#2b1d22;--ink:#2b1d22}
 .btn.go{background:var(--mint);color:#1f2a24;--ink:#1f2a24}
+:root[data-theme="dark"] .btn.go{background:#8fe8b8}
+.btn.go:disabled{opacity:1}
 .btn:disabled{opacity:.5;cursor:default;transform:none}
 .art{position:relative;justify-self:end;width:100%;max-width:560px}
 .creator{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center;margin-top:10px}
@@ -405,6 +411,7 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
   .runbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
   .runbar .btn{padding:9px 4px;font-size:14px;gap:3px;flex-direction:column}
   .runbar .btn svg{width:20px;height:20px}
+  .runbar #bRun .rt,.runbar #bStep .rt,.runbar #bPause .rt{display:none}
   .stat .sl{display:none}
   .lvname span{white-space:normal;font-size:16px}
 }
@@ -540,9 +547,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         </div>
         <div class="mapbox" id="mapbox"></div>
         <div class="runbar">
-          <button class="btn go" id="bRun"><svg viewBox="0 0 24 24"><path class="ink" d="M5 3h2v19H5z"/><path class="ink" d="M7 4c4-2 6 2 12 0v9c-6 2-8-2-12 0z"/></svg>Старт</button>
-          <button class="btn" id="bStep"><svg viewBox="0 0 24 24"><path class="ink" d="M5 4l10 8-10 8z"/><rect x="16" y="4" width="3.5" height="16" rx="1" class="ink"/></svg>Крок</button>
-          <button class="btn" id="bPause" disabled><svg viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.5" height="16" rx="1.4" class="ink"/><rect x="14" y="4" width="4.5" height="16" rx="1.4" class="ink"/></svg>Пауза</button>
+          <button class="btn go" id="bRun"><svg viewBox="0 0 24 24"><path class="ink" d="M5 3h2v19H5z"/><path class="ink" d="M7 4c4-2 6 2 12 0v9c-6 2-8-2-12 0z"/></svg><span class="rt">Старт</span></button>
+          <button class="btn" id="bStep"><svg viewBox="0 0 24 24"><path class="ink" d="M5 4l10 8-10 8z"/><rect x="16" y="4" width="3.5" height="16" rx="1" class="ink"/></svg><span class="rt">Крок</span></button>
+          <button class="btn" id="bPause" disabled><svg viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.5" height="16" rx="1.4" class="ink"/><rect x="14" y="4" width="4.5" height="16" rx="1.4" class="ink"/></svg><span class="rt">Пауза</span></button>
           <button class="btn" id="bReset"><svg viewBox="0 0 24 24"><path class="stk" style="stroke-width:2.6" d="M4 12a8 8 0 1 0 3-6.2"/><path class="stk" style="stroke-width:2.6" d="M4 3v5h5"/></svg>Спочатку</button>
         </div>
         <div class="msg" id="msg"></div>
@@ -1009,8 +1016,62 @@ function drawMap(W){
   }
   W.houses.forEach((h,i)=>{s+=houseSVG(h,i)});
   W.bonus.forEach((b,i)=>{s+=`<g id="bg${i}" ${b.got?'style="display:none"':''}><circle cx="${b.x*CELL+30}" cy="${b.y*CELL+30}" r="18" fill="#f6e19c"/><use href="#i-gear" x="${b.x*CELL+15}" y="${b.y*CELL+15}" width="30" height="30" filter="url(#paper)"/></g>`});
+  s+=isNight()?nightLayer(W):'';
   s+=`<g class="bot" id="bot" style="transform:translate(${W.bot.x*CELL+CELL/2}px,${W.bot.y*CELL+CELL/2}px)">${botInner(W)}</g>`;
   return s+'</svg>';
+}
+/* ніч (темна тема): затемнення карти, світло у вікнах, світлячки і конус світла від робота */
+const NK=CELL/64,LAMP={a:0};
+const isNight=()=>document.documentElement.getAttribute('data-theme')==='dark';
+function nightLayer(W){
+  let s=`<defs><radialGradient id="nGlow"><stop offset="0" stop-color="#ffe49a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe49a" stop-opacity="0"/></radialGradient><filter id="lampBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter><filter id="beamCore" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter></defs>`;
+  s+=`<rect x="-8" y="-8" width="${W.w*CELL+16}" height="${W.h*CELL+16}" rx="18" fill="#070a22" opacity=".3" pointer-events="none"/>`;
+  for(let y=0;y<W.h;y++)for(let x=0;x<W.w;x++){const X=x*CELL,Y=y*CELL;
+    if(W.houses.some(h=>h.x===x&&h.y===y)){
+      if(rnd(x,y,21)>.45)s+=`<circle cx="${(X+21*NK).toFixed(1)}" cy="${(Y+38*NK).toFixed(1)}" r="${(15*NK).toFixed(1)}" fill="url(#nGlow)"/>`;
+      if(rnd(x,y,22)>.5)s+=`<circle cx="${(X+43*NK).toFixed(1)}" cy="${(Y+38*NK).toFixed(1)}" r="${(15*NK).toFixed(1)}" fill="url(#nGlow)"/>`;
+    }
+    if(rnd(x,y,23)<.2){const fx=X+(8+48*rnd(x,y,24))*NK,fy=Y+(8+48*rnd(x,y,25))*NK,dl=-rnd(x,y,26)*7;
+      s+=`<g transform="translate(${fx.toFixed(1)} ${fy.toFixed(1)})"><g class="ff" style="animation-delay:${dl.toFixed(2)}s,${(dl/2).toFixed(2)}s"><circle r="2.4" fill="#f6f08a"/><circle r="${(9*NK).toFixed(1)}" fill="url(#nGlow)"/></g></g>`}
+  }
+  return s+lampLayer(W);
+}
+function beamGeom(W){
+  const f=LOOK[W.bot.d],sd=[-f[1],f[0]];let hit=null;
+  const cellAt=(lat,fw)=>{const x=W.bot.x+f[0]*fw+sd[0]*lat,y=W.bot.y+f[1]*fw+sd[1]*lat,inside=x>=0&&y>=0&&x<W.w&&y<W.h;
+    return {inside,blocked:wall(W,x,y)}};
+  const hw=t=>.1+.4*t;
+  let Lc=2;
+  for(let k=1;k<=2;k++){const c=cellAt(0,k);if(c.blocked){Lc=k-.5;if(c.inside)hit=[0,k];break}}
+  const side=sg=>{const pts=[];
+    for(let t=.3;t<Lc-1e-6;t+=.05){
+      const fw=Math.round(t);let wd=hw(t);
+      for(let u=.5;u<=wd;u+=.05){const n=Math.round(u),c=cellAt(sg*n,fw);
+        if(c.blocked){wd=Math.max(0,n-.5);break}}
+      pts.push([sg*wd,-t]);
+    }
+    return pts};
+  const Lf=side(-1),Rt=side(1);
+  const path=sc=>{const P=[[0,0],...Lf.map(([x,y])=>[x*sc,y*sc]),...Rt.slice().reverse().map(([x,y])=>[x*sc,y*sc])];
+    return 'M'+P.map(([x,y])=>`${(x*CELL).toFixed(1)} ${(y*CELL).toFixed(1)}`).join('L')+'Z'};
+  return {outer:path(1),core:path(.5),hit};
+}
+function lampIn(W){
+  const g=beamGeom(W);
+  const R=CELL*2.3;
+  let s=`<defs><radialGradient id="beamG" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${R}"><stop offset="0" stop-color="#fff6d6" stop-opacity=".62"/><stop offset=".5" stop-color="#ffe9ae" stop-opacity=".4"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient><filter id="beamSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs><path d="${g.outer}" fill="url(#beamG)" filter="url(#beamSoft)"/>`;
+  if(g.hit){const [lat,fw]=g.hit;s+=`<rect x="${((lat-.5)*CELL+5).toFixed(1)}" y="${((-fw-.5)*CELL+5).toFixed(1)}" width="${CELL-10}" height="${CELL-10}" rx="14" fill="#fff4c4" fill-opacity=".22" stroke="#fff4c4" stroke-width="3"/>`}
+  s+=`<circle r="18" fill="#ffe7a0" opacity=".12"/>`;
+  return s;
+}
+function lampLayer(W){
+  LAMP.a=W.bot.d*90;
+  return `<g id="lamp" style="mix-blend-mode:screen;transform:translate(${W.bot.x*CELL+CELL/2}px,${W.bot.y*CELL+CELL/2}px) rotate(${LAMP.a}deg)"><g id="lampIn">${lampIn(W)}</g></g>`;
+}
+function updLamp(W){const g=$('lamp');if(!g)return;
+  const diff=((W.bot.d*90-LAMP.a)%360+540)%360-180;LAMP.a+=diff;
+  g.style.transform=`translate(${W.bot.x*CELL+CELL/2}px,${W.bot.y*CELL+CELL/2}px) rotate(${LAMP.a}deg)`;
+  $('lampIn').innerHTML=lampIn(W);
 }
 function updStats(){const W=worlds[mapIdx];if(!W)return;$('sEn').textContent=W.energy||0;$('sLeft').textContent=W.houses.filter(h=>!h.done).length}
 function renderMap(){
@@ -1021,7 +1082,7 @@ function renderMap(){
 }
 $('mapTabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||running)return;mapIdx=+b.dataset.m;renderMap()});
 function botEl(){return $('bot')}
-function placeBot(W){const b=botEl();if(!b)return;b.style.transform=`translate(${W.bot.x*CELL+CELL/2}px,${W.bot.y*CELL+CELL/2}px)`;b.querySelector('.dir').style.transform=`rotate(${W.rot}deg)`;b.querySelector('.spr').innerHTML=robotSVG(ROBOT,LOOK[W.bot.d])}
+function placeBot(W){const b=botEl();if(!b)return;b.style.transform=`translate(${W.bot.x*CELL+CELL/2}px,${W.bot.y*CELL+CELL/2}px)`;b.querySelector('.dir').style.transform=`rotate(${W.rot}deg)`;b.querySelector('.spr').innerHTML=robotSVG(ROBOT,LOOK[W.bot.d]);updLamp(W)}
 
 let running=false,gen=null,timer=null,stepping=false,stepsDone=0,seen=new Set();
 const LIMIT=150;
@@ -1087,7 +1148,7 @@ $('bStep').onclick=()=>{if(!running){if(!begin())return;stepping=true;setBtns();
 $('bReset').onclick=()=>resetRun();
 $('bPause').onclick=()=>{if(!running||stepping)return;stepping=true;clearTimeout(timer);setBtns();setMsg('Пауза: «Старт» — продовжити, «Крок» — по одному блоку')};
 function themeMode(){let t=null;try{t=localStorage.getItem('itm-theme')}catch(e){}return t==='light'||t==='dark'?t:'system'}
-function applyTheme(){const m=themeMode(),dark=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',dark?'dark':'light');document.querySelectorAll('#themeSeg [data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===m)))}
+function applyTheme(){const m=themeMode(),dark=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',dark?'dark':'light');if(worlds[mapIdx])renderMap();document.querySelectorAll('#themeSeg [data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===m)))}
 $('themeSeg').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;const m=b.dataset.th;try{m==='system'?localStorage.removeItem('itm-theme'):localStorage.setItem('itm-theme',m)}catch(_){}applyTheme();Sound.add()};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(themeMode()==='system')applyTheme()});
 applyTheme();

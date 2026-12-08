@@ -462,6 +462,7 @@ kbd{font:700 12px var(--mono);padding:2px 6px;border-radius:6px;background:var(-
   .runbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
   .runbar .btn{padding:9px 4px;font-size:14px;gap:3px;flex-direction:column}
   .runbar .btn svg{width:20px;height:20px}
+  .runbar #bRun .rt,.runbar #bStep .rt,.runbar #bPause .rt{display:none}
   .stat .sl{display:none}
   .gut,.code pre,.code textarea{font-size:16px;line-height:25px}
   .gut div,.code pre span.l{height:25px;min-height:25px}
@@ -601,9 +602,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         </div>
         <div class="mapbox" id="world"></div>
         <div class="runbar">
-          <button class="btn go" id="bRun" title="Старт (Ctrl+Enter)"><svg viewBox="0 0 24 24"><use href="#i-flag"/></svg><span class="lbl">Старт</span></button>
-          <button class="btn" id="bStep" title="Крок (Ctrl+Shift+Enter)"><svg viewBox="0 0 24 24"><use href="#i-step"/></svg>Крок</button>
-          <button class="btn" id="bPause" title="Пауза (Esc)" disabled><svg viewBox="0 0 24 24"><use href="#i-pause"/></svg>Пауза</button>
+          <button class="btn go" id="bRun" title="Старт (Ctrl+Enter)"><svg viewBox="0 0 24 24"><use href="#i-flag"/></svg><span class="lbl rt">Старт</span></button>
+          <button class="btn" id="bStep" title="Крок (Ctrl+Shift+Enter)"><svg viewBox="0 0 24 24"><use href="#i-step"/></svg><span class="rt">Крок</span></button>
+          <button class="btn" id="bPause" title="Пауза (Esc)" disabled><svg viewBox="0 0 24 24"><use href="#i-pause"/></svg><span class="rt">Пауза</span></button>
           <button class="btn" id="bReset" title="Спочатку (Alt+R)"><svg viewBox="0 0 24 24"><use href="#i-reset"/></svg>Спочатку</button>
         </div>
       </div>
@@ -1472,7 +1473,8 @@ function beamGeom(w){
 }
 function lampIn(w){
   const g=beamGeom(w);
-  let s=`<path d="${g.outer}" fill="#ffe7a0" opacity=".3" filter="url(#lampBlur)"/><path d="${g.core}" fill="#fff1c0" opacity=".5" filter="url(#beamCore)"/>`;
+  const R=TS*2.3;
+  let s=`<defs><radialGradient id="beamG" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${R}"><stop offset="0" stop-color="#fff6d6" stop-opacity=".62"/><stop offset=".5" stop-color="#ffe9ae" stop-opacity=".4"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient><filter id="beamSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs><path d="${g.outer}" fill="url(#beamG)" filter="url(#beamSoft)"/>`;
   g.hits.forEach(([lat,fw])=>{s+=`<rect x="${((lat-.5)*TS+5).toFixed(1)}" y="${((-fw-.5)*TS+5).toFixed(1)}" width="${TS-10}" height="${TS-10}" rx="14" fill="#fff4c4" fill-opacity=".22" stroke="#fff4c4" stroke-width="3"/>`});
   s+=`<circle r="18" fill="#ffe7a0" opacity=".12"/>`;
   return `<g>${s}</g>`;
