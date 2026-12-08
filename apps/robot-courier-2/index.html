@@ -1362,9 +1362,13 @@ function acPick(i){const [n,k]=AC.items[i];const p=src.selectionStart,a=p-AC.wor
   else ins(n,a,p)}
 src.addEventListener('blur',()=>setTimeout(acHide,120));
 src.addEventListener('click',acHide);
-function snip(t){if(src.readOnly)return;const c=t.indexOf('|');const txt=t.replace('|','');const p=src.selectionStart,ls=lineStart(p),cur=src.value.slice(ls,lineEnd(p));
+const COARSE=()=>matchMedia('(pointer:coarse)').matches;
+function insQuiet(text){const a=src.selectionStart,b=src.selectionEnd,v=src.value;src.value=v.slice(0,a)+text+v.slice(b);const q=a+text.length;src.setSelectionRange(q,q);onInput()}
+function snip(t){if(src.readOnly)return;const c=t.indexOf('|');const txt=t.replace('|','');const quiet=COARSE();
+  if(quiet&&document.activeElement!==src)src.setSelectionRange(src.value.length,src.value.length);
+  const p=src.selectionStart,ls=lineStart(p),cur=src.value.slice(ls,lineEnd(p));
   let pre='';if(cur.trim()&&p===lineEnd(p)){const ind=cur.match(/^ */)[0].length+(/:\s*$/.test(cur)?4:0);pre='\n'+' '.repeat(ind)}
-  ins(pre+txt);if(c>=0){const e=src.selectionStart-(txt.length-c);src.setSelectionRange(e,e)}}
+  if(quiet)insQuiet(pre+txt);else ins(pre+txt);if(c>=0){const e=src.selectionStart-(txt.length-c);src.setSelectionRange(e,e)}}
 const ICO={move_forward:'i-fwd',turn_left:'i-left',turn_right:'i-right',pick_up:'i-pkg',deliver:'i-pkg'};
 const PCATS=[
  {n:'Рух',k:'mv',from:1,items:L=>L.cmds.filter(c=>['move_forward','turn_left','turn_right'].includes(c)).map(c=>[c+'()',c==='move_forward'?'mv':'turn',ICO[c],c+'()']).concat(L.sec>=2&&L.cmds.includes('move_forward')?[['move_forward(n)','mv','i-fwd','move_forward(|)']]:[])},
