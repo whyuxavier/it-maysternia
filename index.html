@@ -468,6 +468,13 @@ dialog{border-radius:26px;box-shadow:var(--soft2),0 0 0 1px var(--line)}
 .gh,.tbtn,.whob,.sw i{box-shadow:var(--soft),0 0 0 1px var(--line)}
 .srow,.pbtn{border-radius:18px}
 @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.agebar .fltico{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;width:40px;height:40px;padding:0;border-radius:13px;background:var(--card);color:var(--ink);box-shadow:var(--soft),0 0 0 1px var(--line)}
+.agebar .fltico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.fltgrp{margin:0 0 16px}
+.fltgrp>b{display:block;font:800 15px Rubik,sans-serif;margin-bottom:8px}
+.fltgrp .agebar{margin:0}
+.card .tag[data-go],.card .tag[data-cls]{cursor:pointer}
+.card .tag[data-go]:hover,.card .tag[data-cls]:hover{filter:brightness(.96)}
 @media (max-width:600px){.card,.card:nth-child(n){border-radius:18px}.card .pic{border-radius:13px}}
 .sec.fold .fh{display:none!important}
 .more{display:flex;align-items:center;gap:6px;margin:16px auto 0;padding:8px 16px;border:0;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(59,52,80,.12);font:800 14px Nunito,sans-serif;color:#3b3450;cursor:pointer}
@@ -766,6 +773,12 @@ dialog{border-radius:16px}
   <button class="pout" type="button" id="pOut" hidden>Вийти</button>
 </div></dialog>
 <dialog id="hlpDlg" aria-labelledby="hlpT"><div class="dlg tip" id="hlpBody"></div></dialog>
+<dialog id="fltDlg" aria-labelledby="fltT"><div class="dlg">
+  <button class="x" type="button" data-x aria-label="Закрити">×</button>
+  <h2 id="fltT">Фільтри</h2>
+  <div class="fltgrp"><b>Категорія</b><div class="agebar" id="fltKind"></div></div>
+  <div class="fltgrp"><b>Клас</b><div class="agebar" id="fltAge"></div></div>
+</div></dialog>
 <dialog id="tipDlg" aria-labelledby="tipT"><div class="dlg tip" id="tipBody"></div></dialog>
 <dialog id="info" aria-labelledby="infoTitle">
   <div class="dlg">
@@ -1302,6 +1315,10 @@ const NAV=[
  {id:'games',label:'Ігри для перерви',color:'--coral',ic:'LGame'},
  {id:'teacher',label:'Для вчителя',color:'--butter',ic:'LCap'},
 ];
+/* категорії: назва типу картки → вкладка */
+const KINDS={'k-game':'Гра','k-quest':'Квест','k-trainer':'Тренажер'};
+const KLAB={'k-game':['Ігри','LGame','--coral'],'k-quest':['Квести','LShield','--peri'],'k-trainer':['Тренажери','LCode','--mint']};
+const KIND_TAB=Object.fromEntries(Object.entries(KINDS).map(([k,v])=>[v,k]));
 /* ===== Поради вчителю: як використати ресурс на уроці.
    Видно лише в Teacher Mode: вхід за прихованим посиланням …/#vchytel, вихід — …/#vchytel-off.
    Формат: 'Назва картки':[мета, коли на уроці, як організувати, що перевірити] ===== */
@@ -1412,6 +1429,23 @@ document.getElementById('pList').addEventListener('click',e=>{const d=e.target.c
   ok.onclick=()=>{delProfile(id);cf.remove();row.remove()}},true);
 document.getElementById('sList').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;const id=d.dataset.del;if(ME===id){swapStore('');ME=null}else{try{if(localStorage.getItem('itm-owner')===id)swapStore('')}catch(err){}}delete PROF[id];saveR();syncWho();syncSet();route()});
 document.getElementById('mSet').addEventListener('click',()=>{setMenu(false);syncSet();setDlg.showModal()});
+/* ===== Фільтри і переходи з карток: назва типу → вкладка категорії, клас → «Усе» з цим класом ===== */
+const fltDlg=document.getElementById('fltDlg');
+function go(id){if(location.hash.slice(1)===id)route();else location.hash=id}
+document.addEventListener('click',e=>{const t=e.target.closest('.card [data-go],.card [data-cls]');if(!t)return;
+  e.preventDefault();e.stopPropagation();
+  if(t.dataset.go){go(t.dataset.go);return}
+  AGE=t.dataset.cls;try{localStorage.setItem('itm-age',AGE)}catch(err){}go('all')},true);
+function syncFlt(){
+  const kindNow=KINDS[current]?current:'all';
+  document.getElementById('fltKind').innerHTML=[['all','Усі'],['k-game','Ігри'],['k-quest','Квести'],['k-trainer','Тренажери']]
+    .map(([k,l])=>`<button type="button" data-kind="${k}" aria-pressed="${kindNow===k}">${l}</button>`).join('');
+  document.getElementById('fltAge').innerHTML=[['all','Усі'],['1-4','1–4'],['5-9','5–9'],['10-12','10–12']]
+    .map(([k,l])=>`<button type="button" data-fage="${k}" aria-pressed="${AGE===k}">${l}</button>`).join('');
+}
+document.getElementById('fltKind').addEventListener('click',e=>{const b=e.target.closest('[data-kind]');if(!b)return;const k=b.dataset.kind;fltDlg.close();go(current===k?'all':k)});
+document.getElementById('fltAge').addEventListener('click',e=>{const b=e.target.closest('[data-fage]');if(!b)return;const v=b.dataset.fage;AGE=AGE===v?'all':v;try{localStorage.setItem('itm-age',AGE)}catch(err){}syncFlt();route()});
+fltDlg.addEventListener('click',e=>{if(e.target===fltDlg||e.target.closest('[data-x]'))fltDlg.close()});
 setDlg.addEventListener('click',e=>{if(e.target===setDlg||e.target.closest('[data-x]')||e.target.closest('#sRes'))setDlg.close()});
 const tipDlg=document.getElementById('tipDlg');
 tipDlg.addEventListener('click',e=>{if(e.target===tipDlg||e.target.closest('[data-x]'))tipDlg.close()});
@@ -1545,7 +1579,7 @@ function card(a,color,pfx=''){const tag=a.type;
     <div class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">${pfx?artSVGP(a.art,pfx):artSVG(a.art)}</svg></div>
     ${HELP[KEY(a)]?`<span class="hlp" role="button" tabindex="0" title="Як користуватися" aria-label="Як користуватися: ${a.title.replace(/"/g,'&quot;')}" data-help="${KEY(a).replace(/"/g,'&quot;')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 9.4a2.8 2.8 0 1 1 3.9 2.5c-.8.4-1.2 1-1.2 1.8v.5M12 17.9h.01"/></svg></span>`:''}
     <span class="cpy" role="button" tabindex="0" title="Скопіювати посилання" aria-label="Скопіювати посилання: ${a.title.replace(/"/g,'&quot;')}" data-url="${a.url||GH+a.repo+'/'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/><path class="k" d="M5.5 12.5l4.5 4.5L18.5 8"/></svg></span>
-    <div class="txt"><h3>${a.title}</h3><p>${a.desc}</p><span class="tags">${a.pin?`<span class="tag pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg>Закріплено</span>`:''}<span class="tag">${tag}</span>${a.g&&!a.fun?`<span class="tag gr">${grades(a)}</span>`:''}</span></div></a>`;
+    <div class="txt"><h3>${a.title}</h3><p>${a.desc}</p><span class="tags">${a.pin?`<span class="tag pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg>Закріплено</span>`:''}<span class="tag"${KIND_TAB[tag]?` data-go="${KIND_TAB[tag]}" title="Усі: ${tag}"`:''}>${tag}</span>${a.g&&!a.fun?`<span class="tag gr" data-cls="${bandOf(a.g[0])}" title="Усі для цього класу">${grades(a)}</span>`:''}</span></div></a>`;
   return TEACH&&TIPS[KEY(a)]?`<div class="tcard">${h}<button type="button" class="tbtn" data-tip="${KEY(a).replace(/"/g,'&quot;')}">${BULB}Як на уроці</button></div>`:h}
 function course(a){return `<a class="ccard" href="${a.url||GH+a.repo+'/'}" target="_blank"${relOf(a.url||GH+a.repo+'/')} style="--cbg:var(${a.bg})">
     <div class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">${artSVG(a.art)}</svg></div>
@@ -1554,14 +1588,15 @@ function course(a){return `<a class="ccard" href="${a.url||GH+a.repo+'/'}" targe
 function section(title,ic,color,list,sub){if(!list.length)return'';return `<div class="sec"><h2 class="sech" style="--dot:var(${color})"><span class="ic"><svg viewBox="0 0 24 24">${ICX[ic]||''}</svg></span>${title}<span class="n">${list.length}</span></h2>${sub?`<p class="secsub">${sub}</p>`:''}<div class="grid">${list.map(a=>card(a,color)).join('')}</div></div>`}
 const mcur=document.createElement('h2');mcur.id='mcur';mcur.className='mcur';gridEl.parentNode.insertBefore(mcur,gridEl);
 const ageBar=document.createElement('div');ageBar.className='agebar';gridEl.parentNode.insertBefore(ageBar,gridEl);
-function renderAge(show){ageBar.hidden=!show;ageBar.innerHTML='<span class="al">Клас:</span>'+[['all','Усі'],['1-4','1–4'],['5-9','5–9'],['10-12','10–12']].map(([k,l])=>`<button type="button" data-age="${k}" aria-pressed="${AGE===k}">${l}</button>`).join('')}
-ageBar.addEventListener('click',e=>{const b=e.target.closest('[data-age]');if(!b)return;AGE=b.dataset.age;try{localStorage.setItem('itm-age',AGE)}catch(e){}renderGrid();renderSide()});
+function renderAge(show){ageBar.hidden=!show;ageBar.innerHTML='<span class="al">Клас:</span>'+[['all','Усі'],['1-4','1–4'],['5-9','5–9'],['10-12','10–12']].map(([k,l])=>`<button type="button" data-age="${k}" aria-pressed="${AGE===k}">${l}</button>`).join('')+'<button type="button" class="fltico" data-flt aria-label="Фільтри" title="Фільтри"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>'}
+ageBar.addEventListener('click',e=>{const f=e.target.closest('[data-flt]');if(f){setMenu(false);syncFlt();fltDlg.showModal();return}const b=e.target.closest('[data-age]');if(!b)return;AGE=AGE===b.dataset.age&&b.dataset.age!=='all'?'all':b.dataset.age;try{localStorage.setItem('itm-age',AGE)}catch(e){}renderGrid();renderSide()});
 const TEACHERS=()=>APPS.filter(a=>a.teacher).sort((a,b)=>(b.pin||0)-(a.pin||0)||(a.o||0)-(b.o||0));
 const EXAMS=()=>section('Тести','LCheck','--lilac',APPS.filter(a=>a.exam&&fitA(a)));
 function renderGrid(){
   const id=current;let html='';
   if(id==='exams'){renderAge(true);html=EXAMS()}
   else if(id==='games'){renderAge(true);html=section('Ігри для перерви','LGame','--coral',APPS.filter(a=>a.fun&&fitA(a)))}
+  else if(KINDS[id]){renderAge(true);const [kl,ki,kc]=KLAB[id];html=section(kl,ki,kc,APPS.filter(a=>a.type===KINDS[id]&&fitA(a)))}
   else if(id==='teacher'){renderAge(false);html=section('Для вчителя','LCap','--butter',TEACHERS())+(TEACH?resultsHTML():'')}
   else{renderAge(true);
     const tps=id==='all'?TOPICS:TOPICS.filter(t=>t.id===id);
@@ -1734,7 +1769,7 @@ function route(){
   const id=location.hash.slice(1),b=document.body;
   b.classList.remove('home','upd');
   if(id==='updates'){b.classList.add('upd');renderUpdates();try{const L=latest();if(L)localStorage.setItem('itm-upd',L)}catch(e){}markNew()}
-  else if(NAV.some(t=>t.id===id))setTab(id);
+  else if(NAV.some(t=>t.id===id)||KINDS[id])setTab(id);
   else{b.classList.add('home');renderHome()}
   window.scrollTo({top:0,behavior:'instant'});
 }
