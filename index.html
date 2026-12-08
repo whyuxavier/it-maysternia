@@ -119,8 +119,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .chip.c1{top:4%;right:2%;transform:rotate(4deg)}
 .chip.c2{top:44%;left:-2%;transform:rotate(-5deg);animation-delay:1.25s}
 .chip.c3{bottom:5%;right:6%;transform:rotate(-3deg);animation-delay:1.35s}
-.piece{transform-box:fill-box;transform-origin:center;animation:glue .55s cubic-bezier(.3,1.45,.5,1) both;animation-delay:var(--d,0s)}
-@keyframes glue{from{opacity:0;transform:translateY(-28px) rotate(-6deg) scale(.95)}}
+.piece{transform-box:fill-box;transform-origin:center;animation:rise .55s cubic-bezier(.3,1.45,.5,1) both;animation-delay:var(--d,0s)}
 @keyframes pop{from{opacity:0;scale:.6}}
 
 /* catalog */
@@ -241,10 +240,6 @@ body.home .hero{min-height:min(640px,calc(100svh - 140px))}
 .top3 .card:nth-child(3) .rank{background:var(--mint)}
 .hnew{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 /* режим вчителя: вмикається лише прихованим посиланням #vchytel */
-.tmode{display:none;align-items:center;gap:7px;border:0;cursor:pointer;padding:8px 12px;border-radius:13px;background:var(--lilac);color:#2e2638;font:800 14px Nunito,sans-serif;box-shadow:0 3px 0 var(--shadow)}
-body.teach .tmode{display:inline-flex}
-@media (max-width:600px){.tmode span{display:none}.tmode{padding:9px}}
-.tmode svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
 .tcard{position:relative;display:flex;flex-direction:column}
 .tcard>.card{flex:1}
 .tbtn{align-self:center;margin-top:-14px;position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;padding:7px 13px;border-radius:12px;background:var(--lilac);color:#2e2638;font:800 13.5px Nunito,sans-serif;box-shadow:0 3px 0 var(--shadow),0 0 0 1px var(--line)}
@@ -470,9 +465,8 @@ html.ts body,html.ts header,html.ts .card,html.ts .ccard,html.ts .uitem,html.ts 
 .mnav-sheet .dot,.dnav .dot{transform:none;border-radius:50%;box-shadow:inset 0 -2px 0 rgba(0,0,0,.1)}
 dialog{border-radius:26px;box-shadow:var(--soft2),0 0 0 1px var(--line)}
 .dlg .x{border-radius:50%}
-.gh,.tmode,.tbtn,.whob,.sw i{box-shadow:var(--soft),0 0 0 1px var(--line)}
+.gh,.tbtn,.whob,.sw i{box-shadow:var(--soft),0 0 0 1px var(--line)}
 .srow,.pbtn{border-radius:18px}
-.piece{animation-name:rise}
 @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}}
 @media (max-width:600px){.card,.card:nth-child(n){border-radius:18px}.card .pic{border-radius:13px}}
 .sec.fold .fh{display:none!important}
@@ -486,8 +480,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 /* копіювання посилання на картці */
 .card .cpy{position:absolute;top:18px;right:18px;z-index:3;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--card) 92%,transparent);box-shadow:0 2px 0 var(--shadow),0 0 0 1px var(--line);opacity:.85;transition:transform .15s,opacity .15s,background .2s}
 .card .cpy:hover,.card .cpy:focus-visible{opacity:1;transform:translateY(-1px)}
-.card .cpy svg,.card .hlp svg,.tmode svg,.tag svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.tmode svg{width:16px;height:16px}
+.card .cpy svg,.card .hlp svg,.tag svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .card .hlp svg{width:23px;height:23px}
 .card .cpy .k{display:none}
 .card .cpy.ok{background:#bfe3cf;color:#24533a;opacity:1}
@@ -592,7 +585,6 @@ dialog{border-radius:16px}
       <span>ІТ-Майстерня</span>
     </a>
         <div class="tools">
-      <button class="tmode" id="tExit" type="button" title="Вимкнути режим вчителя"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Режим вчителя</span></button>
       <button class="plug" id="plug" type="button" aria-label="Перемкнути тему">
         <svg viewBox="0 0 84 44" aria-hidden="true"><defs><linearGradient id="plugG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc9b0"/><stop offset="1" stop-color="#cdbff0"/></linearGradient></defs>
           <rect class="sockshade" x="44" y="5" width="36" height="34" rx="10"/>
@@ -757,8 +749,6 @@ dialog{border-radius:16px}
 <dialog id="setDlg" aria-labelledby="setT"><div class="dlg">
   <button class="x" type="button" data-x aria-label="Закрити">×</button>
   <h2 id="setT">Налаштування</h2>
-  <div class="srow"><div><b>Режим вчителя</b><small>Поради «Як на уроці» біля кожного ресурсу</small></div>
-    <button type="button" class="sw" id="swTeach" role="switch" aria-checked="false" aria-label="Режим вчителя"><i></i></button></div>
   <a class="btn sres" id="sRes" href="#teacher" hidden>Результати учнів</a>
   <div class="srow col"><div><b>Учні на цьому комп'ютері</b><small>Прогрес зберігається лише в цьому браузері</small></div><div class="slist" id="sList"></div></div>
 </div></dialog>
@@ -922,6 +912,8 @@ const APPS = [
 let UID=0;
 /* картинки карток будуються один раз і кешуються: перемальовування сітки не перераховує градієнти */
 const ARTC={};function artSVG(k){return ARTC[k]||(ARTC[k]=(ART[k]||ART.default)())}
+/* копія картинки з префіксом id: на головній «Топ-3» інакше дублюються id градієнтів із каталогом */
+function artSVGP(k,p){return artSVG(k).replace(/id="/g,'id="'+p).replace(/url\(#/g,'url(#'+p)}
 const lg=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const BGC={peri:['#eceeff','#d2d6fa'],sky:['#e8f3ff','#cfe3fb'],peach:['#fff1e8','#ffdcc8'],lilac:['#f1ecff','#ddd3fb'],mint:['#e4f8ee','#c6ecd8'],butter:['#fff6dc','#ffe6a8'],coral:['#ffece8','#ffd2c8']};
 const GR={w:['#ffffff','#e9e6f6'],v:['#b3a6ff','#6a57e8'],o:['#ffc0a0','#f48a6c'],y:['#ffe9a6','#f2c75a'],m:['#b9f0d4','#5fc796'],s:['#cfe6ff','#86b9ef'],k:['#655d93','#352f58'],p:['#ffd0e0','#f28fb3'],r:['#ffb3ad','#ec6a64'],n:['#e2b08a','#b0724a'],g:['#dedce8','#9d99b2']};
@@ -1311,8 +1303,7 @@ const NAV=[
  {id:'teacher',label:'Для вчителя',color:'--butter',ic:'LCap'},
 ];
 /* ===== Поради вчителю: як використати ресурс на уроці.
-   Видно лише в режимі вчителя: меню → «Налаштування» → «Режим вчителя» (або посилання …/#vchytel).
-   Вимкнути — там само або кнопкою в шапці.
+   Видно лише в Teacher Mode: вхід за прихованим посиланням …/#vchytel, вихід — …/#vchytel-off.
    Формат: 'Назва картки':[мета, коли на уроці, як організувати, що перевірити] ===== */
 const TIPS={
 'Roblox Studio: від блоків до гри':['Створення ігор з блоків і простих скриптів: світ, деталі, код.','Вивчення нового 25–30 хв, далі практика в тому ж уроці.','Пари за одним комп’ютером або кожен за своїм.','Гравець рухається, двері відкриваються, монета збирається.'],
@@ -1404,10 +1395,9 @@ const HELP={
 const BULB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>';
 let TEACH=false;try{TEACH=localStorage.getItem('itm-teacher')==='1'}catch(e){}
 function setTeach(on){TEACH=on;try{on?localStorage.setItem('itm-teacher','1'):localStorage.removeItem('itm-teacher')}catch(e){}document.body.classList.toggle('teach',on);if(document.body.classList.contains('upd'))renderUpdates()}
-function teachHash(){if(location.hash==='#vchytel'){setTeach(true);history.replaceState(null,'','#all');return true}return false}
-document.getElementById('tExit').addEventListener('click',()=>{setTeach(false);route()});
-const setDlg=document.getElementById('setDlg'),swT=document.getElementById('swTeach');
-function syncSet(){swT.setAttribute('aria-checked',String(TEACH));document.getElementById('sRes').hidden=!TEACH;
+function teachHash(){if(location.hash==='#vchytel'){setTeach(true);history.replaceState(null,'','#all');return true}if(location.hash==='#vchytel-off'){setTeach(false);history.replaceState(null,'','#all');return true}return false}
+const setDlg=document.getElementById('setDlg');
+function syncSet(){document.getElementById('sRes').hidden=!TEACH;
   document.getElementById('sList').innerHTML=Object.keys(PROF).sort().map(id=>`<div class="si"><span>${esc(PROF[id].name)} <small>${esc(PROF[id].cls)}</small></span><button type="button" data-del="${esc(id)}" aria-label="Видалити ${esc(PROF[id].name)}">×</button></div>`).join('')}
 function delProfile(id){if(ME===id){swapStore('');ME=null}else{try{if(localStorage.getItem('itm-owner')===id)swapStore('')}catch(err){}}delete PROF[id];saveR();syncWho();syncSet();route()}
 document.getElementById('pList').addEventListener('click',e=>{const d=e.target.closest('[data-pdel]');if(!d)return;e.stopPropagation();
@@ -1423,7 +1413,6 @@ document.getElementById('pList').addEventListener('click',e=>{const d=e.target.c
 document.getElementById('sList').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;const id=d.dataset.del;if(ME===id){swapStore('');ME=null}else{try{if(localStorage.getItem('itm-owner')===id)swapStore('')}catch(err){}}delete PROF[id];saveR();syncWho();syncSet();route()});
 document.getElementById('mSet').addEventListener('click',()=>{setMenu(false);syncSet();setDlg.showModal()});
 setDlg.addEventListener('click',e=>{if(e.target===setDlg||e.target.closest('[data-x]')||e.target.closest('#sRes'))setDlg.close()});
-swT.addEventListener('click',()=>{setTeach(!TEACH);syncSet();route()});
 const tipDlg=document.getElementById('tipDlg');
 tipDlg.addEventListener('click',e=>{if(e.target===tipDlg||e.target.closest('[data-x]'))tipDlg.close()});
 document.addEventListener('click',e=>{const b=e.target.closest('.tbtn');if(!b)return;const a=appBy(b.dataset.tip),t=TIPS[KEY(a)];
@@ -1531,7 +1520,7 @@ function weekTop(){
   const wk=Math.floor((now-new Date('2026-01-05T00:00:00'))/(7*864e5)),pool=APPS.filter(a=>!a.teacher&&!a.exam);
   const out=[];for(let i=0;out.length<3&&i<pool.length*3;i++){const a=pool[(wk*7+i*11)%pool.length];if(!out.includes(a))out.push(a)}return out}
 function renderHome(){
-  document.getElementById('hTop').innerHTML=weekTop().map((a,i)=>card(a,'--coral').replace('<div class="pic">',`<span class="rank">${i+1}</span><div class="pic">`)).join('');
+  document.getElementById('hTop').innerHTML=weekTop().map((a,i)=>card(a,'--coral','h').replace('<div class="pic">',`<span class="rank">${i+1}</span><div class="pic">`)).join('');
   document.getElementById('hNew').innerHTML=UPDATES.flatMap(u=>u.items).slice(0,4).map(updItem).join('');
 }
 /* підпис розділу картки — для сторінки оновлень */
@@ -1551,9 +1540,9 @@ const TONE_GROUP={'--sky':['default','pctrainer','firstpc','sandos','keys','sort
  '--butter':['tangram','circle','blocks','mines'],
  '--peri':['vseosvita','teacherlib','qr','randomizer','timer','cyber']};
 const TONE_OF={};Object.entries(TONE_GROUP).forEach(([v,keys])=>keys.forEach(k=>TONE_OF[k]=v));
-function card(a,color){const tag=a.type;
+function card(a,color,pfx=''){const tag=a.type;
   const h=`<a class="card${a.pin?' pinned':''}" href="${a.url||GH+a.repo+'/'}"${a.same?'':' target="_blank"'}${relOf(a.url||GH+a.repo+'/')} style="--cbg:var(${a.bg});--tone:var(${TONE_OF[a.art]||a.bg});--tape:var(${color})">
-    <div class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">${artSVG(a.art)}</svg></div>
+    <div class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">${pfx?artSVGP(a.art,pfx):artSVG(a.art)}</svg></div>
     ${HELP[KEY(a)]?`<span class="hlp" role="button" tabindex="0" title="Як користуватися" aria-label="Як користуватися: ${a.title.replace(/"/g,'&quot;')}" data-help="${KEY(a).replace(/"/g,'&quot;')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 9.4a2.8 2.8 0 1 1 3.9 2.5c-.8.4-1.2 1-1.2 1.8v.5M12 17.9h.01"/></svg></span>`:''}
     <span class="cpy" role="button" tabindex="0" title="Скопіювати посилання" aria-label="Скопіювати посилання: ${a.title.replace(/"/g,'&quot;')}" data-url="${a.url||GH+a.repo+'/'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/><path class="k" d="M5.5 12.5l4.5 4.5L18.5 8"/></svg></span>
     <div class="txt"><h3>${a.title}</h3><p>${a.desc}</p><span class="tags">${a.pin?`<span class="tag pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg>Закріплено</span>`:''}<span class="tag">${tag}</span>${a.g&&!a.fun?`<span class="tag gr">${grades(a)}</span>`:''}</span></div></a>`;
