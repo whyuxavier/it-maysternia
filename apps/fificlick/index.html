@@ -2196,7 +2196,7 @@ function accStars(ok,bad){const a=ok/Math.max(1,ok+bad);return a>=.95?3:a>=.8?2:
 /* ===== 1. keyboard puzzle ===== */
 function KPUZ(lv){return function(){
   const cfg=[{n:6,ghost:true,pool:'ФІВАПРОЛДЖ'},{n:12,ghost:false,pool:LET_ALL},{n:20,ghost:false,pool:LET_ALL+DIGITS},{n:26,ghost:false,pool:LET_ALL+DIGITS}][lv];
-  instr('K',`<div class="cap">А</div>`,'Натисни клавішу — і вона полетить на своє місце');
+  instr('drag',`<div class="cap">А</div>`,'Перетягни клавіші на їхні місця на клавіатурі');
   const miss=shuffle([...cfg.pool]).slice(0,cfg.n).map(ch=>KCODE[ch]);
   const set=new Set(miss);
   const kb=kbd(600,215,56,{rows:[0,1,2,3],slots:set,ghost:cfg.ghost});
@@ -2211,12 +2211,6 @@ function KPUZ(lv){return function(){
   const fill=c=>{const d=kb.k[c];d.classList.remove('slot','noghost','over');d.textContent=KLABEL[c];retrig(d,'filled');placed++;prog(placed,cfg.n);sfx.place();
     if(placed===cfg.n)later(win,500);else if(placed%4===0)praise(true);};
   Object.values(loose).forEach(it=>draggable(it,{targets,r:40,accept:(a,t)=>a.code===t.code,onPlace:a=>{a.remove();fill(a.code);},onMiss:()=>{}}));
-  onKey(c=>{
-    kb.flash(c,'down');
-    const it=loose[c];
-    if(it&&!it._locked){it._locked=true;it.classList.remove('drag');const p=kb.ctr(c);glide(it,p.x,p.y,350).then(()=>{it.remove();fill(c);});}
-    else if(kb.k[c]&&!set.has(c))kb.flash(c,'good');
-  });
   if(cfg.ghost){kb.hint(miss[0]);later(()=>kb.hint(null),2500);}
 }}
 
@@ -3513,7 +3507,7 @@ const CATS={
   ]},
  ],
  keys:[
-  {id:'puzzle',title:'Клавіатурний пазл',desc:'Натискай клавіші — вони стають на свої місця',c:'c4',art:()=>`<div class="cap">А</div>`,levels:[
+  {id:'puzzle',title:'Клавіатурний пазл',desc:'Перетягуй клавіші на їхні місця',c:'c4',art:()=>`<div class="cap">А</div>`,levels:[
    {name:'Легко: 6 клавіш',skill:'Пошук літер середнього ряду',icon:'K',scene:'clearing',build:KPUZ(0)},
    {name:'Середньо: 12 клавіш',skill:'Розташування літер на клавіатурі',icon:'K',scene:'clearing',build:KPUZ(1)},
    {name:'Складно: 20 клавіш',skill:'Літери й цифри без підказок',icon:'K',scene:'clearing',build:KPUZ(2)},
