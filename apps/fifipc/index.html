@@ -1213,6 +1213,7 @@ body.vkon #vk{display:flex}
 #vk .vkk.mod{background:#e3dcf2;font-size:clamp(12px,1.8vh,16px)}
 #vk .vkk.stuck{background:#ffd84d;box-shadow:0 3px 0 #e0ad00}
 #vk .vkk.dn{transform:translateY(3px);box-shadow:none}
+body.novoice .vrow{display:none}
 </style>
 <!-- BEGIN PLERDY CODE -->
 <script data-plerdy_code='1'>
@@ -1285,6 +1286,7 @@ body.vkon #vk{display:flex}
       <div class="s-group s-theme"><div class="s-row"><span>Тема</span><div class="seg" id="themeSeg" role="group" aria-label="Тема"><button type="button" data-th="light">Світла</button><button type="button" data-th="dark">Темна</button><button type="button" data-th="system">Як у системі</button></div></div></div>
       <div class="s-group">
         <div class="s-row"><span>Звук</span><button type="button" class="sw" id="swSound" role="switch" aria-label="Звук"></button></div>
+        <div class="s-row vrow"><span>Озвучка завдань</span><button type="button" class="sw" id="swVoice" role="switch" aria-label="Озвучка завдань"></button></div>
         <div class="s-row"><span>Режим для лівші</span><button type="button" class="sw" id="bLeftyT" role="switch" aria-label="Режим для лівші"></button></div>
         <div class="s-row"><span>Перерва для руху, хв</span><div class="seg" id="brkSeg"><button type="button" data-b="10">10</button><button type="button" data-b="15">15</button><button type="button" data-b="20">20</button><button type="button" data-b="0">Вимк</button></div></div>
       </div>
@@ -1478,16 +1480,24 @@ const ICON={
   fly:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#f0ffa8" opacity=".6"/><circle cx="20" cy="20" r="9" fill="#fffbe0" stroke="#e6d36a" stroke-width="2"/></svg>',
 };
 const pkCandy=()=>`<div style="position:relative;width:100%;height:100%"><div style="position:absolute;left:22%;width:56%;top:0;height:46%">${G.candy()}</div><div style="position:absolute;left:0;right:0;bottom:0;height:68%">${SK().cont()}</div></div>`;
-/* voice: only when a Ukrainian voice exists */
-let ukVoice=null;
-function pickVoice(){try{const v=speechSynthesis.getVoices();ukVoice=v.find(x=>/^uk/i.test(x.lang))||null;}catch(e){}document.body.classList.toggle('novoice',!ukVoice);}
+/* voice: найкращий український голос; озвучка сама вмикається лише з якісним голосом */
+let ukVoice=null,ukGood=false;
+function voiceScore(v){const n=v.name||'';
+  if(/natural|neural|online|premium|enhanced/i.test(n))return 3;
+  if(/google|lesya|леся/i.test(n)||/android/i.test(navigator.userAgent))return 2;
+  if(!v.localService)return 2;
+  return 0;}
+function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^uk/i.test(x.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a));ukVoice=v[0]||null;ukGood=!!ukVoice&&voiceScore(ukVoice)>=2;}catch(e){}
+  document.body.classList.toggle('novoice',!ukVoice);try{if($('#swVoice'))$('#swVoice').setAttribute('aria-checked',voiceOn());}catch(e){}}
 document.body.classList.add('novoice');if('speechSynthesis' in window){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
-function say(t,interrupt){
+function voiceOn(){let v=null;try{v=localStorage.getItem('kt_voice');}catch(e){}return v==='1'?true:v==='0'?false:ukGood;}
+function say(t,interrupt,force){
   if(!t||!S.sound||!S.started||!ukVoice)return;
+  if(!force&&!voiceOn())return;
   try{
     if(interrupt)speechSynthesis.cancel();
     else if(speechSynthesis.speaking||speechSynthesis.pending)return;
-    const u=new SpeechSynthesisUtterance(t);u.voice=ukVoice;u.lang=ukVoice.lang;u.rate=.92;u.pitch=1.15;speechSynthesis.speak(u);
+    const u=new SpeechSynthesisUtterance(t);u.voice=ukVoice;u.lang=ukVoice.lang;u.rate=.95;u.pitch=1;speechSynthesis.speak(u);
   }catch(e){}
 }
 let lastSay='';
@@ -1496,7 +1506,7 @@ function instr(icon,targets,text){
   const el=$('#instr');el.title=lastSay;el.setAttribute('aria-label',lastSay);
   el.innerHTML=`${iconOf(icon)}${[].concat(targets||[]).map((t,i)=>((i===0&&(icon==='move'||icon==='drag'))?'':ICON.arrow)+`<span class="ti">${t}</span>`).join('')}<span class="tx">${lastSay}</span><div id="prog"></div><button class="say" id="bSay" aria-label="Послухати підказку" title="Послухати підказку">${ICON.spk}</button>`;
   retrig(el,'pop');say(lastSay,true);
-  $('#bSay').onclick=()=>{say(lastSay,true);};
+  $('#bSay').onclick=()=>{say(lastSay,true,true);};
 }
 function prog(n,t){
   const p=$('#prog');if(!p)return;if(!t){p.innerHTML='';return;}
@@ -4696,6 +4706,7 @@ $('#bPause').onclick=()=>{
 $('#bResume').onclick=()=>{S.paused=false;$('#ovPause').classList.remove('show');};
 $('#bRestart').onclick=()=>{if(!S.cur)return;sfx.click();startLevel(S.cur.m,S.cur.cid,S.cur.i);toast('Почнімо знову!',true);};
 $('#swSound').onclick=()=>{$('#bSound').click();renderInfo();};
+$('#swVoice').onclick=()=>{const v=!voiceOn();try{localStorage.setItem('kt_voice',v?'1':'0')}catch(e){}if(!v){try{speechSynthesis.cancel()}catch(e){}}renderInfo();if(v&&lastSay)say(lastSay,true);};
 $('#bSound').onclick=()=>{S.sound=!S.sound;try{localStorage.setItem('kt_sound',S.sound?'1':'0')}catch(e){}renderSound();sfx.click();if(!S.sound){try{speechSynthesis.cancel()}catch(e){}}};
 $('#bInfo').onclick=()=>{renderInfo();$('#modal').classList.add('show');};
 $('#bClose').onclick=()=>$('#modal').classList.remove('show');
@@ -4715,7 +4726,7 @@ $('#bReset').onclick=()=>{
 };
 $('#bTeacher').onclick=()=>{S.teacher=!S.teacher;try{localStorage.setItem('kt_teacher',S.teacher?'1':'0')}catch(e){}renderInfo();if(['mouse','keys','pc'].includes(S.screen))renderMenu(S.screen);if(S.screen==='map')renderMap();};
 function renderInfo(){
-  $('#bTeacher').setAttribute('aria-checked',S.teacher);$('#swSound').setAttribute('aria-checked',S.sound);$('#bLeftyT').setAttribute('aria-checked',!!S.lefty);renderBrkLbl();
+  $('#bTeacher').setAttribute('aria-checked',S.teacher);$('#swSound').setAttribute('aria-checked',S.sound);$('#swVoice').setAttribute('aria-checked',voiceOn());$('#bLeftyT').setAttribute('aria-checked',!!S.lefty);renderBrkLbl();
   $('#skillsList').innerHTML=['pc'].map(m=>CATS[m].map(c=>`<li><b>${tx(c.title)}</b> — ${c.levels.map(l=>l.skill.toLowerCase()).filter((v,i,a)=>a.indexOf(v)===i).join('; ')}</li>`).join('')).join('');
 }
 
