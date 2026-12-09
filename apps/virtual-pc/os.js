@@ -1246,7 +1246,7 @@ register({id:'browser',name:'Браузер',icon:I.web,kw:'інтернет с�
 
 /* --- програми ІТ-Майстерні --- */
 if(opt.catalog){const B=opt.base;
- [['pctrainer','Фіфіклік','trainer','mouse','pc-trainer/','мишка тренажер',1],['firstpc','ФіфіПК','trainer','firstpc','my-first-pc/','windows вправи',1],['keypuzzle','Клавіатурний пазл','trainer','keys','key-puzzle/','клавіатура',1],
+ [['pctrainer','Фіфіклік','trainer','mouse','fifiklik/','мишка тренажер',1],['firstpc','ФіфіПК','trainer','firstpc','fifipc/','windows вправи',1],['keypuzzle','Клавіатурний пазл','trainer','keys','key-puzzle/','клавіатура',1],
   ['sorting','Сортувальня','trainer','sort','sortuvalnia/','сортування лічба',2],['academy','Keyboard Academy','trainer','keys','keyboard-academy/','друк клавіатура',5],['robot','Робот-кур\'єр','trainer','robot','robot-courier/','алгоритми',5],
   ['phishing','Фішинг-детектор','trainer','warn','phishing-detector/','безпека',5],
   ['racer','MOUSE RACER','game','car','mouse-racer/','гонки',1],['tangram','Танграм','game','tangram','tangram/','',1],['circle','Намалюй коло','game','circle','draw-circle/','',1],['blocks','Block Puzzle','game','blocks','block-puzzle/','майнкрафт',1],
