@@ -22,8 +22,8 @@
       touch-action: pan-y;
     }
 
-    /* Game controls must not trigger page scroll on touch devices */
-    .dpad-btn, #btn-action { touch-action: none; }
+    /* Game canvas and action button must not scroll the page on touch devices */
+    #gameCanvas, #btn-action { touch-action: none; }
 
     /* Scrollable task text inside the sidebar */
     .task-scroll { touch-action: pan-y; }
@@ -63,24 +63,64 @@
       box-shadow: inset 2px 2px 0px #020617, inset -2px -2px 0px #64748b;
     }
 
-    .dpad-btn {
-      background: #1e293b;
-      border: 2px solid #64748b;
-      color: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
+    /* ===== START MENU ===== */
+    #menu-screen {
+      background-color: #050811;
+      background-image:
+        linear-gradient(rgba(56,189,248,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,.08) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
-    .dpad-btn:active {
-      background: #0284c7;
+    #menu-screen::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 40%, #050811 90%);
+    }
+    .menu-panel { position: relative; width: min(92%, 380px); }
+    .menu-title {
+      font-family: 'Press Start 2P', cursive; color: #67e8f9; letter-spacing: .06em;
+      font-size: clamp(1.1rem, 4.2vw, 1.9rem); line-height: 1.4;
+      text-shadow: 3px 3px 0 #0e7490, 0 0 18px rgba(34,211,238,.35);
+    }
+    .menu-btn { width: 100%; padding: .85rem 1rem; text-align: left; font-size: .7rem; }
+    .menu-btn[aria-selected="true"] { background-color: #0284c7; }
+    .menu-box {
+      background: #0f172a; border: 3px solid #334155; text-align: left;
+      box-shadow: inset -2px -2px 0 #020617, inset 2px 2px 0 #475569; padding: 14px 16px;
+    }
+    .menu-text { font-family: 'VT323', monospace; font-size: 1.3rem; line-height: 1.2; color: #e2e8f0; }
+    .menu-text + .menu-text { margin-top: .6rem; }
+    .menu-text strong { color: #22d3ee; font-weight: normal; }
+    .menu-heading { font-family: 'Press Start 2P', cursive; font-size: .75rem; color: #facc15; }
+    /* icons instead of words */
+    .ico { width: 18px; height: 18px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .menu-btn { display: flex; align-items: center; gap: .6rem; }
+    .icon-btn { width: 64px; height: 52px; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .icon-btn .ico { width: 26px; height: 26px; }
+    #btn-action .ico { width: 56px; height: 56px; }
+    .menu-btn .ico { width: 22px; height: 22px; }
+    .hud-ico { width: 14px; height: 14px; }
+    /* HUD: short chips with a progress bar, icon buttons; only the essentials stay on screen */
+    .hud-left, .hud-right { display: flex; gap: 6px; align-items: flex-start; }
+    .hud-chip { padding: 4px 8px; }
+    .hud-text { font-size: 9px; line-height: 1.2; white-space: nowrap; }
+    .hud-bar { margin-top: 4px; height: 4px; background: #1e293b; }
+    .hud-bar i { display: block; height: 100%; width: 0; background: #22d3ee; transition: width .3s; }
+    .hud-btn { width: 34px; height: 34px; padding: 0; font-size: 11px; display: flex; align-items: center; justify-content: center; pointer-events: auto; }
+    /* the action button belongs to the game: hidden on the menu */
+    body:not(.in-game) #mobile-controls { visibility: hidden; }
+    /* a phone held upright gets a compact menu */
+    @media (pointer: coarse) and (orientation: portrait) {
+      #menu-main { gap: 12px; }
+      #menu-main .menu-title { font-size: .9rem; }
+      .menu-btn { padding: .5rem .8rem; }
+      .menu-panel { gap: 10px; }
     }
   
     /* ===== MOBILE / TOUCH ONLY (desktop is not affected) ===== */
     #rotate-hint { display: none; }
     @media (pointer: coarse) {
       #mobile-controls { display: flex !important; }
-      .dpad-btn, #btn-action { -webkit-touch-callout: none; }
+      #btn-action { -webkit-touch-callout: none; }
     }
     @media (pointer: coarse) and (orientation: portrait) {
       #rotate-hint { display: block; }
@@ -100,14 +140,13 @@
         pointer-events: none;
       }
       #mobile-controls > * { pointer-events: auto; opacity: .8; }
-      #mobile-controls > div { width: 7.5rem !important; height: 7.5rem !important; }
-      #btn-action { width: 5.5rem !important; height: 5.5rem !important; }
+            #btn-action { width: 5.5rem !important; height: 5.5rem !important; }
       /* tall overlays scroll instead of being clipped on short screens */
-      #intro-screen, #pause-screen, #controls-modal, #victory-screen {
+      #menu-screen, #pause-screen, #controls-modal, #victory-screen {
         overflow-y: auto; justify-content: flex-start !important; padding: 6px !important;
       }
-      #intro-screen > .pixel-box, #pause-screen > .pixel-box,
-      #controls-modal > .pixel-box, #victory-screen > .pixel-box { margin: auto; padding: 12px !important; }
+      #pause-screen > .pixel-box, #controls-modal > .pixel-box, #victory-screen > .pixel-box { margin: auto; padding: 12px !important; }
+      .menu-panel { margin: auto; }
       #npc-dialog-text { font-size: 8px !important; } #feedback-text { font-size: 1rem; }
     }
   .pc-slot{border:2px dashed #94a3b8;display:flex;align-items:center;justify-content:center;padding:4px;font-size:1rem;line-height:1;color:#cbd5e1;background:#0b2a1a;cursor:pointer}
@@ -163,17 +202,21 @@
     <div id="viewport" class="relative w-full overflow-hidden flex justify-center items-center bg-black border-4 border-slate-800 rounded-sm">
       
       <!-- Game Canvas -->
-      <canvas id="gameCanvas" class="block w-full h-auto cursor-crosshair max-h-[75vh] object-contain"></canvas>
+      <canvas id="gameCanvas" class="block w-full h-auto cursor-pointer max-h-[75vh] object-contain"></canvas>
 
       <!-- HUD: level status (top-left) and Pause button (top-right) -->
       <div id="game-hud" class="invisible absolute top-2 left-2 right-2 flex justify-between items-start z-10 pointer-events-none">
-        <div id="status-chip" class="pixel-box px-2 py-1">
-          <span id="status-text" class="pixel-font text-[9px] md:text-[10px] text-cyan-300">РІВЕНЬ 0</span>
+        <div class="hud-left">
+          <div id="status-chip" class="pixel-box hud-chip">
+            <span id="status-text" class="pixel-font hud-text text-cyan-300">Р0</span>
+            <div class="hud-bar"><i id="hud-bar-fill"></i></div>
+          </div>
+          <div id="bonus-chip" class="pixel-box hud-chip"><span id="bonus-text" class="pixel-font hud-text text-yellow-300">XP 0</span></div>
         </div>
-        <div id="bonus-chip" class="pixel-box px-2 py-1"><span id="bonus-text" class="pixel-font text-[9px] md:text-[10px] text-yellow-300">XP: 0</span></div>
-        <button id="pause-btn" class="pixel-btn pixel-font text-[10px] px-3 py-2 pointer-events-auto shrink-0 ml-2">
-          [ ПАУЗА ]
-        </button>
+        <div class="hud-right">
+          <button id="hint-btn" class="pixel-btn pixel-font hud-btn" title="Підказка (H)" aria-label="Підказка"><svg class="ico hud-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="3" fill="currentColor"/><rect x="5" y="6" width="3" height="5" fill="currentColor"/><rect x="16" y="6" width="3" height="5" fill="currentColor"/><rect x="13" y="11" width="3" height="3" fill="currentColor"/><rect x="10" y="14" width="3" height="3" fill="currentColor"/><rect x="10" y="19" width="3" height="3" fill="currentColor"/></svg></button>
+          <button id="pause-btn" class="pixel-btn pixel-font hud-btn" title="Пауза (Esc)" aria-label="Пауза"><svg class="ico hud-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></svg></button>
+        </div>
       </div>
 
       <!-- Professor dialogue (gives the tasks) -->
@@ -188,27 +231,49 @@
             <p id="npc-dialog-text" class="pixel-font text-[9px] md:text-[11px] text-slate-200" style="line-height:1.8;min-height:3.6em"></p>
           </div>
           <button id="npc-dialog-close" class="pixel-btn text-[10px] px-2 py-1 shrink-0">
-            ОК
+            <span class="sr-only">ОК</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2"/></svg>
           </button>
         </div>
       </div>
 
-      <!-- Intro / Start Screen Overlay -->
-      <div id="intro-screen" class="absolute inset-0 bg-slate-950/95 z-30 flex flex-col items-center justify-center p-6 text-center">
-        <div class="pixel-box p-6 max-w-md bg-slate-900 border-4 border-cyan-500">
-          <h1 class="pixel-font text-lg md:text-xl text-cyan-400 mb-4 tracking-wider">SERVER ROOM</h1>
-          <div class="bg-slate-950 p-4 border border-slate-800 mb-6 text-left space-y-3">
-            <h2 class="pixel-font text-xs text-yellow-400 border-b border-slate-800 pb-2">КЕРУВАННЯ</h2>
-            <p class="retro-font text-lg text-slate-200">
-              <strong class="text-cyan-400">W A S D</strong> — рух персонажа
-            </p>
-            <p class="retro-font text-lg text-slate-200">
-              <strong class="text-yellow-400">E</strong> — взяти або покласти предмет, говорити з професором
-            </p>
+      <!-- Start menu -->
+      <div id="menu-screen" class="absolute inset-0 z-30 flex flex-col items-center justify-center p-4 text-center overflow-y-auto">
+        <div id="menu-main" class="menu-panel flex flex-col items-center gap-6">
+          <h1 class="menu-title">SERVER ROOM</h1>
+          <p class="retro-font text-xl text-slate-400 -mt-4">піксельна навчальна гра</p>
+          <nav id="menu-list" class="w-full flex flex-col gap-3" role="menu">
+            <button class="pixel-btn menu-btn pixel-font text-xs py-3" data-act="play" role="menuitem" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3L21 12L6 21Z" fill="currentColor"/></svg>ГРАТИ</button>
+            <button class="pixel-btn menu-btn pixel-font text-xs py-3" data-act="how" role="menuitem" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="3" fill="currentColor"/><rect x="5" y="6" width="3" height="5" fill="currentColor"/><rect x="16" y="6" width="3" height="5" fill="currentColor"/><rect x="13" y="11" width="3" height="3" fill="currentColor"/><rect x="10" y="14" width="3" height="3" fill="currentColor"/><rect x="10" y="19" width="3" height="3" fill="currentColor"/></svg>ЯК ГРАТИ</button>
+            <button class="pixel-btn menu-btn pixel-font text-xs py-3" data-act="settings" role="menuitem" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="2" fill="currentColor"/><rect x="6" y="3" width="4" height="6" fill="currentColor"/><rect x="3" y="11" width="18" height="2" fill="currentColor"/><rect x="14" y="9" width="4" height="6" fill="currentColor"/><rect x="3" y="17" width="18" height="2" fill="currentColor"/><rect x="9" y="15" width="4" height="6" fill="currentColor"/></svg>НАЛАШТУВАННЯ</button>
+            <button class="pixel-btn menu-btn pixel-font text-xs py-3" data-act="about" role="menuitem" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="4" width="4" height="4" fill="currentColor"/><rect x="10" y="10" width="4" height="10" fill="currentColor"/></svg>ПРО ПРОЄКТ</button>
+          </nav>
+        </div>
+
+        <div id="menu-how" class="menu-panel hidden flex-col gap-4">
+          <h2 class="menu-heading">ЯК ГРАТИ</h2>
+          <div class="menu-box">
+            <p class="menu-text"><strong>ПК:</strong> W A S D або стрілки — рух. Клік мишкою по полю — персонаж сам іде туди.</p>
+            <p class="menu-text"><strong>Смартфон:</strong> торкніться поля — персонаж іде туди.</p>
+            <p class="menu-text"><strong>E</strong> або кнопка ВЗАЄМОДІЯ — взяти чи покласти предмет, поговорити з професором.</p>
+            <p class="menu-text"><strong>ПАУЗА</strong> — кнопка у правому верхньому куті або Esc.</p>
+            <p class="menu-text">XP: +10 за рівень, +5 за предмет, покладений зі підлоги, +50 за каву. -10 за помилку.</p>
           </div>
-          <button id="start-game-btn" class="pixel-btn pixel-font text-xs px-6 py-3 uppercase w-full">
-            [ ПОЧАТИ ГРУ ]
-          </button>
+          <button class="pixel-btn menu-btn pixel-font text-xs py-3" data-back><span class="sr-only">Назад</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+        </div>
+
+        <div id="menu-settings" class="menu-panel hidden flex-col gap-4">
+          <h2 class="menu-heading">НАЛАШТУВАННЯ</h2>
+          <button id="menu-sound-toggle" class="pixel-btn menu-btn pixel-font text-xs py-3">ЗВУК: УВІМК</button>
+          <button class="pixel-btn menu-btn pixel-font text-xs py-3" data-back><span class="sr-only">Назад</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+        </div>
+
+        <div id="menu-about" class="menu-panel hidden flex-col gap-4">
+          <h2 class="menu-heading">ПРО ПРОЄКТ</h2>
+          <div class="menu-box">
+            <p class="menu-text">Навчальна гра з інформатики: навести порядок у серверній, полагодити сервер і комп'ютер, відновити мережу та розшифрувати пароль професора.</p>
+          </div>
+          <a href="https://github.com/whyuxavier" target="_blank" rel="noopener" class="pixel-btn menu-btn pixel-font text-xs py-3 text-cyan-300 block text-center">★ GITHUB</a>
+          <button class="pixel-btn menu-btn pixel-font text-xs py-3" data-back><span class="sr-only">Назад</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
         </div>
       </div>
 
@@ -218,21 +283,12 @@
           <h2 class="pixel-font text-sm md:text-base text-cyan-400 tracking-wider">SERVER ROOM</h2>
           <hr class="border-slate-800">
           
-          <button id="resume-btn" class="pixel-btn pixel-font text-xs py-2.5">
-            ПРОДОВЖИТИ
-          </button>
-          
-          <button id="controls-btn" class="pixel-btn pixel-font text-xs py-2.5">
-            КЕРУВАННЯ
-          </button>
-          
-          <button id="pause-audio-toggle" class="pixel-btn pixel-font text-xs py-2.5">
-            ЗВУК: УВІМК
-          </button>
-
-          <a href="https://github.com/whyuxavier" target="_blank" class="pixel-btn pixel-font text-xs py-2.5 text-center block text-cyan-300">
-            GITHUB PROFILE
-          </a>
+          <div class="flex justify-center gap-3">
+            <button id="resume-btn" class="pixel-btn icon-btn" title="Продовжити" aria-label="Продовжити"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3L21 12L6 21Z" fill="currentColor"/></svg></button>
+            <button id="controls-btn" class="pixel-btn icon-btn" title="Керування" aria-label="Керування"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="3" fill="currentColor"/><rect x="5" y="6" width="3" height="5" fill="currentColor"/><rect x="16" y="6" width="3" height="5" fill="currentColor"/><rect x="13" y="11" width="3" height="3" fill="currentColor"/><rect x="10" y="14" width="3" height="3" fill="currentColor"/><rect x="10" y="19" width="3" height="3" fill="currentColor"/></svg></button>
+            <button id="pause-audio-toggle" class="pixel-btn icon-btn" title="Звук" aria-label="Звук"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8.5q2.5 3.5 0 7M18.8 5.5q4.5 6.5 0 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+            <a href="https://github.com/whyuxavier" target="_blank" rel="noopener" class="pixel-btn icon-btn text-cyan-300" title="GitHub" aria-label="GitHub"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.3l-5.7 3.2 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg></a>
+          </div>
         </div>
       </div>
 
@@ -241,14 +297,14 @@
         <div class="pixel-box p-6 max-w-md bg-slate-900 border-4 border-yellow-500 text-left space-y-4">
           <h3 class="pixel-font text-xs text-yellow-400 border-b border-slate-800 pb-2">КЕРУВАННЯ</h3>
           <p class="retro-font text-xl text-slate-200">
-            <strong class="text-cyan-400">W A S D</strong> — рух персонажа
+            <strong class="text-cyan-400">W A S D</strong> або стрілки — рух. Клік по полю — персонаж іде туди
           </p>
           <p class="retro-font text-xl text-slate-200">
-            <strong class="text-yellow-400">E</strong> — взяти або покласти предмет, говорити з професором
+            <strong class="text-yellow-400">E</strong> або ВЗАЄМОДІЯ — взяти чи покласти предмет, говорити з професором
           </p>
           <div class="pt-2 text-right">
             <button id="controls-close-btn" class="pixel-btn pixel-font text-[10px] px-4 py-2">
-              [ НАЗАД ]
+              <span class="sr-only">Назад</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3"/></svg>
             </button>
           </div>
         </div>
@@ -257,13 +313,13 @@
       <!-- Dialogue / Feedback Overlay Box -->
       <div id="feedback-box" class="hidden absolute bottom-4 left-4 right-4 pixel-box p-3 z-20">
         <div class="flex items-start gap-3">
-          <div class="pixel-font text-xs text-yellow-400">[i]</div>
+          <div class="text-yellow-400"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="11" y="6" width="2.6" height="2.6" fill="currentColor"/><rect x="11" y="10" width="2.6" height="8" fill="currentColor"/></svg></div>
           <div class="flex-1">
             <h4 id="feedback-title" class="pixel-font text-xs text-yellow-400 mb-1">Підказка техніка</h4>
             <p id="feedback-text" class="retro-font text-lg text-slate-200 leading-tight"></p>
           </div>
           <button id="feedback-close" class="pixel-btn text-[10px] px-2 py-1">
-            ОК
+            <span class="sr-only">ОК</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2"/></svg>
           </button>
         </div>
       </div>
@@ -280,7 +336,7 @@
           <div class="pixel-box p-3 bg-slate-900 border-4 border-cyan-500 flex flex-col gap-2">
             <div class="flex justify-between items-center gap-2">
               <span id="pc-xp" class="pixel-font text-[9px] text-yellow-300">XP: 0</span>
-              <button id="pc-close" class="pixel-btn pixel-font text-[9px] px-2 py-1">[ НАЗАД ]</button>
+              <button id="pc-close" class="pixel-btn pixel-font text-[9px] px-2 py-1"><span class="sr-only">Назад</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
             </div>
             <p id="pc-msg" class="retro-font text-lg text-slate-200 leading-tight min-h-[2.5rem]"></p>
             <div id="pc-tray" class="flex flex-col gap-2"></div>
@@ -346,22 +402,9 @@
     </div>
 
     <!-- Mobile Controls -->
-    <div id="mobile-controls" class="w-full flex justify-between items-center mt-3 md:hidden px-4">
-      <div class="grid grid-cols-3 gap-1 w-36 h-36">
-        <div></div>
-        <button id="btn-up" class="dpad-btn font-bold">▲</button>
-        <div></div>
-        <button id="btn-left" class="dpad-btn font-bold">◄</button>
-        <div class="flex items-center justify-center text-[10px] text-slate-500 pixel-font">PAD</div>
-        <button id="btn-right" class="dpad-btn font-bold">►</button>
-        <div></div>
-        <button id="btn-down" class="dpad-btn font-bold">▼</button>
-        <div></div>
-      </div>
-
-      <button id="btn-action" class="w-24 h-24 bg-cyan-600 border-4 border-cyan-400 text-white pixel-font text-[10px] active:bg-cyan-700 shadow-lg flex flex-col items-center justify-center gap-1">
-        <span>ВЗАЄМОДІЯ</span>
-        <span class="text-[9px] opacity-75">( E )</span>
+    <div id="mobile-controls" class="w-full flex justify-end items-center mt-3 md:hidden px-4">
+      <button id="btn-action" aria-label="Взаємодія" class="w-24 h-24 bg-cyan-600 border-4 border-cyan-400 text-white active:bg-cyan-700 shadow-lg flex items-center justify-center">
+        <svg class="ico" viewBox="0 0 18 18" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><rect x="8" y="2" width="2" height="1"/><rect x="4" y="3" width="2" height="1"/><rect x="8" y="3" width="2" height="1"/><rect x="11" y="3" width="2" height="1"/><rect x="4" y="4" width="2" height="1"/><rect x="8" y="4" width="2" height="1"/><rect x="11" y="4" width="2" height="1"/><rect x="4" y="5" width="2" height="1"/><rect x="8" y="5" width="2" height="1"/><rect x="11" y="5" width="2" height="1"/><rect x="14" y="5" width="2" height="1"/><rect x="4" y="6" width="2" height="1"/><rect x="8" y="6" width="2" height="1"/><rect x="11" y="6" width="2" height="1"/><rect x="14" y="6" width="2" height="1"/><rect x="4" y="7" width="12" height="1"/><rect x="2" y="8" width="14" height="1"/><rect x="2" y="9" width="14" height="1"/><rect x="5" y="10" width="10" height="1"/><rect x="5" y="11" width="10" height="1"/><rect x="5" y="12" width="10" height="1"/><rect x="7" y="13" width="6" height="1"/><rect x="7" y="14" width="6" height="1"/><rect x="7" y="15" width="6" height="1"/></svg>
       </button>
     </div>
 
@@ -375,7 +418,33 @@
         if (!this.ctx) {
           const AudioContext = window.AudioContext || window.webkitAudioContext;
           if (AudioContext) this.ctx = new AudioContext();
+          this.startHum();
         }
+      }
+      // constant low hum of the server room; the sound setting turns it on and off
+      startHum() {
+        if (!this.ctx || this.humGain) return;
+        const c = this.ctx;
+        const osc = c.createOscillator(), lp = c.createBiquadFilter();
+        osc.type = 'sawtooth'; osc.frequency.value = 52;
+        lp.type = 'lowpass'; lp.frequency.value = 160;
+        this.humGain = c.createGain(); this.humGain.gain.value = 0;
+        osc.connect(lp); lp.connect(this.humGain); this.humGain.connect(c.destination);
+        osc.start();
+        this.setHumOn(this.enabled);
+      }
+      setHumOn(on) {
+        if (this.humGain) this.humGain.gain.setTargetAtTime(on ? 0.02 : 0, this.ctx.currentTime, 0.3);
+      }
+      // the cooler spins up
+      playFan() {
+        if (!this.enabled || !this.ctx) return;
+        const t = this.ctx.currentTime, osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(90, t); osc.frequency.linearRampToValueAtTime(260, t + 0.8);
+        g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.03, t + 0.2);
+        g.gain.linearRampToValueAtTime(0.0001, t + 1.2);
+        osc.connect(g); g.connect(this.ctx.destination); osc.start(t); osc.stop(t + 1.25);
       }
       playPickup() {
         if (!this.enabled || !this.ctx) return;
@@ -1137,7 +1206,7 @@
     const XP_ALLOW_NEGATIVE = false; // true = XP may drop below zero
 
     function updateXpChip() {
-      const t = 'XP: ' + gameState.xp;
+      const t = 'XP ' + gameState.xp;
       document.getElementById('bonus-text').innerText = t;
       const pcXp = document.getElementById('pc-xp');
       if (pcXp) pcXp.innerText = t;
@@ -1577,22 +1646,6 @@
       keys[e.code] = false;
     });
 
-    const setupTouchBtn = (id, keyCode) => {
-      const btn = document.getElementById(id);
-      if (!btn) return;
-      const start = (e) => { e.preventDefault(); sound.init(); keys[keyCode] = true; };
-      const end = (e) => { e.preventDefault(); keys[keyCode] = false; };
-      btn.addEventListener('touchstart', start);
-      btn.addEventListener('touchend', end);
-      btn.addEventListener('touchcancel', end);
-      btn.addEventListener('mousedown', start);
-      btn.addEventListener('mouseup', end);
-    };
-
-    setupTouchBtn('btn-up', 'KeyW');
-    setupTouchBtn('btn-down', 'KeyS');
-    setupTouchBtn('btn-left', 'KeyA');
-    setupTouchBtn('btn-right', 'KeyD');
 
     const actionBtn = document.getElementById('btn-action');
     if (actionBtn) {
@@ -1605,6 +1658,158 @@
       actionBtn.addEventListener('touchstart', triggerAction);
       actionBtn.addEventListener('click', triggerAction);
     }
+
+    // --- TAP / CLICK TO WALK ---
+    // The player walks to the clicked point around tables and racks: BFS on an 8 px grid.
+    let movePath = null;   // waypoints (top-left corners of the player) still to walk through
+    let moveGoal = null, moveReplans = 0; // the clicked point and how many times the route may be re-planned
+    const GRID = 8;
+    function buildPath(sx, sy, tx, ty) {
+      const cols = Math.ceil(ROOM_W / GRID), rows = Math.ceil(ROOM_H / GRID);
+      const cell = (v, max) => Math.min(max - 1, Math.max(0, Math.round(v / GRID)));
+      const c0 = cell(sx, cols), r0 = cell(sy, rows), c1 = cell(tx, cols), r1 = cell(ty, rows);
+      const startI = r0 * cols + c0;
+      const free = (c, r) => !isPositionBlocked(c * GRID, r * GRID);
+      const prev = new Int32Array(cols * rows).fill(-1);
+      const seen = new Uint8Array(cols * rows);
+      const queue = [startI];
+      seen[startI] = 1;
+      for (let qi = 0; qi < queue.length; qi++) {
+        const i = queue[qi], c = i % cols, r = (i - c) / cols;
+        for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const nc = c + dc, nr = r + dr;
+          if (nc < 0 || nr < 0 || nc >= cols || nr >= rows) continue;
+          const j = nr * cols + nc;
+          if (seen[j] || !free(nc, nr)) continue;
+          seen[j] = 1; prev[j] = i; queue.push(j);
+        }
+      }
+      // the target itself, or the reachable cell closest to it when the target is blocked
+      let best = r1 * cols + c1;
+      if (!seen[best]) {
+        let bestD = Infinity;
+        for (const i of queue) {
+          const c = i % cols, r = (i - c) / cols;
+          const d = (c - c1) ** 2 + (r - r1) ** 2;
+          if (d < bestD) { bestD = d; best = i; }
+        }
+      }
+      const path = [];
+      for (let i = best; i !== startI && i !== -1; i = prev[i]) {
+        const c = i % cols, r = (i - c) / cols;
+        path.push({ x: c * GRID, y: r * GRID });
+      }
+      return path.reverse();
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      sound.init();
+      const g = gameState;
+      if (!g.gameStarted || g.isPaused || g.completed || g.cutscene || g.pcOpen || g.cipherOpen) return;
+      e.preventDefault();
+      const r = canvas.getBoundingClientRect(), vt = viewTransform(), p = g.player;
+      const wx = ((e.clientX - r.left) * V_WIDTH / r.width - vt.ox) / vt.z;
+      const wy = ((e.clientY - r.top) * V_HEIGHT / r.height - vt.oy) / vt.z;
+      const tx = Math.min(ROOM_W - p.w, Math.max(0, wx - p.w / 2));
+      const ty = Math.min(ROOM_H - p.h, Math.max(0, wy - p.h / 2));
+      moveGoal = { x: tx, y: ty }; moveReplans = 3;
+      movePath = buildPath(p.x, p.y, tx, ty);
+    });
+
+    // --- HINTS: a pulsing outline on the next thing to do ---
+    // Shown after HINT_IDLE_MS without progress, or on demand (HUD button / H key).
+    const HINT_IDLE_MS = 60000;
+    const REPAIR_ZONE = { x: 120, y: 112, r: 46 };   // where repairs and the cooler are done
+    const PC_ZONE = { x: 367, y: 140, r: 40 };        // the broken computer in room 2
+    const DOOR_ZONE = { x: 16, y: 224, r: 28 };       // the door between the rooms
+    let hintIdle = 0, hintManual = false, hintSig = '';
+
+    function progressSig() {
+      const g = gameState, carried = g.player.carriedItem;
+      return [g.room, g.currentTaskIdx, g.level0Complete, g.coolerDone, g.pcFixed, g.net, g.level2Done,
+              carried ? carried.type : '-',
+              g.items.filter(i => i.startedOnFloor && !i.currentSlot && !i.installed).length,
+              g.items.filter(i => i.currentSlot).length,
+              g.cable ? String(g.cable.plugged) : 'n'].join('|');
+    }
+
+    // what the player should do next, as an outline shape in world coordinates (or null)
+    function hintTarget() {
+      const g = gameState, carried = g.player.carriedItem;
+      const itemRect = (i) => ({ kind: 'rect', x: i.x - 3, y: i.y - 3, w: 30, h: 30 });
+      const slotRect = (s) => ({ kind: 'rect', x: s.x - 3, y: s.y - 3, w: 30, h: 30 });
+      const circle = (z) => ({ kind: 'circle', x: z.x, y: z.y, r: z.r });
+      const door = () => circle(DOOR_ZONE);
+
+      if (g.room === 1) {
+        if (g.currentTaskIdx >= TASKS_DATA.length) return door();       // level 1 done: go on
+        if (!g.level0Complete) {                                         // level 0: tidy the floor
+          if (carried) {
+            const s = tableSlots.find(sl => sl.item === null);
+            return s ? slotRect(s) : null;
+          }
+          const f = g.items.find(i => i.startedOnFloor && !i.currentSlot && !i.installed);
+          return f ? itemRect(f) : null;
+        }
+        // level 1: the part the current task needs
+        const need = TASKS_DATA[g.currentTaskIdx].correctItem;
+        if (carried) return carried.type === need ? circle(REPAIR_ZONE) : null;
+        const it = g.items.find(i => i.type === need && !i.installed);
+        return it ? itemRect(it) : null;
+      }
+
+      // room 2
+      if (!g.coolerDone) {
+        if (carried && carried.type === 'cooler') return circle(REPAIR_ZONE);
+        if (carried) return null;
+        const c = g.items.find(i => i.type === 'cooler' && !i.installed);
+        return c ? itemRect(c) : null;
+      }
+      if (!g.pcFixed) return carried ? null : circle(PC_ZONE);
+      if (g.net === 'down' && !g.level2Done) {
+        const cable = g.cable;
+        if (!carried && cable) return itemRect(cable);
+        if (carried && carried.type === 'lancable') {
+          if (carried.plugged != null && carried.plugged !== g.room) return door();   // the other end is in the other room
+          return { kind: 'rect', x: SWITCH.x - 4, y: SWITCH.y - 4, w: SWITCH.w + 8, h: SWITCH.h + 8 };
+        }
+      }
+      return null;
+    }
+
+    function updateHints(dt) {
+      const g = gameState;
+      const sig = progressSig();
+      if (sig !== hintSig) { hintSig = sig; hintIdle = 0; hintManual = false; return; }
+      if (!g.isPaused && !g.completed && !g.cutscene && !g.dialogueOpen && !g.pcOpen && !g.cipherOpen) hintIdle += dt;
+    }
+
+    function drawHintMarker() {
+      const g = gameState;
+      if (!g.gameStarted || g.isPaused || g.completed || g.cutscene || g.pcOpen || g.cipherOpen) return;
+      if (!(hintManual || hintIdle >= HINT_IDLE_MS)) return;
+      const t = hintTarget();
+      if (!t) return;
+      const k = 0.5 + 0.5 * Math.sin(Date.now() / 220);
+      ctx.save();
+      ctx.globalAlpha = 0.45 + 0.55 * k;
+      ctx.strokeStyle = '#facc15';
+      ctx.lineWidth = 2;
+      ctx.shadowColor = '#facc15';
+      ctx.shadowBlur = 6 + 6 * k;
+      ctx.beginPath();
+      if (t.kind === 'circle') ctx.arc(t.x, t.y, t.r + 3 * k, 0, Math.PI * 2);
+      else ctx.rect(t.x - 2 * k, t.y - 2 * k, t.w + 4 * k, t.h + 4 * k);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    document.getElementById('hint-btn').addEventListener('click', () => {
+      if (gameState.gameStarted && !gameState.completed) hintManual = true;
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'KeyH' && gameState.gameStarted && !gameState.isPaused && !e.repeat) hintManual = true;
+    });
 
     // --- COLLISION PHYSICS ---
     function checkMapCollision(x, y) {
@@ -1974,10 +2179,12 @@
       const dt = frameDt();
       tickTyping(dt);
       if (gameState.completed || !gameState.gameStarted || gameState.isPaused) return;
+      if (gameState.cutscene || gameState.pcOpen || gameState.cipherOpen) movePath = null;
       if (gameState.cutscene) { updateCutscene(); updateParticles(); return; }
       tickNet(dt);
       if (gameState.cutscene) return;
       if (gameState.pcOpen || gameState.cipherOpen) return;
+      updateHints(dt);
 
       const p = gameState.player;
       let dx = 0;
@@ -1987,6 +2194,24 @@
       if (keys['s'] || keys['KeyS'] || keys['arrowdown'] || keys['і'] || keys['ы']) dy += 1;
       if (keys['a'] || keys['KeyA'] || keys['arrowleft'] || keys['ф']) dx -= 1;
       if (keys['d'] || keys['KeyD'] || keys['arrowright'] || keys['в']) dx += 1;
+
+      // keys take over from a tap-walk; otherwise follow the path one waypoint at a time
+      if (dx !== 0 || dy !== 0) movePath = null;
+      else if (movePath) {
+        while (movePath.length && Math.abs(movePath[0].x - p.x) < 2.5 && Math.abs(movePath[0].y - p.y) < 2.5) movePath.shift();
+        if (movePath.length) {
+          // walk one axis at a time, so the player never cuts a corner of a table
+          // snap the off-axis coordinate onto the grid line first, so the walk never grazes a table edge
+          const wp = movePath[0], wx = wp.x - p.x, wy = wp.y - p.y;
+          if (Math.abs(wx) >= 2.5) {
+            if (wy !== 0 && !isPositionBlocked(p.x, wp.y)) p.y = wp.y;
+            dx = Math.sign(wx); dy = 0;
+          } else {
+            if (!isPositionBlocked(wp.x, p.y)) p.x = wp.x;
+            dx = 0; dy = Math.sign(wy);
+          }
+        } else movePath = null;
+      }
 
       if (dx !== 0 && dy !== 0) {
         dx *= 0.7071;
@@ -2004,9 +2229,13 @@
 
         const nextX = p.x + dx * p.speed;
         const nextY = p.y + dy * p.speed;
+        const px0 = p.x, py0 = p.y;
 
         if (!isPositionBlocked(nextX, p.y)) p.x = nextX;
         if (!isPositionBlocked(p.x, nextY)) p.y = nextY;
+        if (movePath && p.x === px0 && p.y === py0) {  // blocked: plan the route again (a few times at most)
+          movePath = (moveGoal && moveReplans-- > 0) ? buildPath(p.x, p.y, moveGoal.x, moveGoal.y) : null;
+        }
 
         p.animTimer++;
         if (p.animTimer % 10 === 0) {
@@ -2101,7 +2330,7 @@
 
     function attemptCooling(item) {
       if (item.type === 'cooler') {
-        sound.playSuccess(); item.installed = true; gameState.player.carriedItem = null;
+        sound.playSuccess(); sound.playFan(); item.installed = true; gameState.player.carriedItem = null;
         gameState.coolerDone = true; spawnParticles(64, 96, '#38bdf8');
         afterRoom2Step("Кулер встановлено: сервер охолоджено.");
       } else {
@@ -2425,6 +2654,12 @@
         const x = t.x + ox, y = t.y - 9, bad = (t.id === 2 && idx === 1 && !gameState.pcFixed);
         const img = sprites.get(bad ? 'pc_bad' : 'pc_ok', (c, w, h) => generateComputer(c, w, h, bad), 72, 36);
         ctx.drawImage(img, x, y);
+        if (!bad) { // a working screen: lines of text scroll up (screen = 24,4,34,19)
+          for (let i = 0; i < 5; i++) {
+            const yy = 6 + ((tm / 180 + i * 4) % 16);
+            ctx.fillStyle = '#38bdf8'; ctx.fillRect(x + 27 + (i * 3) % 6, y + yy, 18 - (i * 5) % 8, 1);
+          }
+        }
         if (bad) { // broken PC: red cross and a wandering dot on the black screen (screen = 24,4,34,19)
           const R = (c, a, b, w, h) => { ctx.fillStyle = c; ctx.fillRect(x + a, y + b, w, h); };
           for (let i = 0; i < 14; i++) { R('#ef4444', 34 + i, 7 + i, 2, 1); R('#ef4444', 48 - i, 7 + i, 2, 1); }
@@ -2484,6 +2719,29 @@
       }
     }
 
+    // icons instead of words: the action (E on a keyboard, a tap on a touch screen), a check, a cross
+    const HAND_ROWS = ["..................", "..................", "........##........", "....##..##.##.....", "....##..##.##.....", "....##..##.##.##..", "....##..##.##.##..", "....############..", "..##############..", "..##############..", ".....##########...", ".....##########...", ".....##########...", ".......######.....", ".......######.....", ".......######.....", "..................", ".................."];
+    const TOUCH_UI = window.matchMedia('(pointer: coarse)').matches;
+    function drawHintIcon(kind, cx0, cy0) {
+      const x = Math.round(cx0), y = Math.round(cy0);
+      const col = kind === 'ok' ? '#4ade80' : kind === 'no' ? '#f87171' : '#38bdf8';
+      ctx.fillStyle = '#161b22'; ctx.fillRect(x - 11, y - 11, 22, 22);
+      ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.strokeRect(x - 10.5, y - 10.5, 21, 21);
+      ctx.fillStyle = col;
+      if (kind === 'act' && !TOUCH_UI) {
+        ctx.fillStyle = '#e0f2fe'; ctx.font = '8px "Press Start 2P", cursive';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('E', x, y + 1);
+        ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+      } else if (kind === 'act') { // a tap: a finger with two ripples
+        ctx.fillStyle = '#e0f2fe';
+        HAND_ROWS.forEach((r, ry) => { let rx = 0; while (rx < r.length) { if (r[rx] === '#') { let e = rx; while (e < r.length && r[e] === '#') e++; ctx.fillRect(x - 9 + rx, y - 9 + ry, e - rx, 1); rx = e; } else rx++; } });
+      } else if (kind === 'ok') {
+        [[-4, 0], [-3, 1], [-2, 2], [-1, 1], [0, 0], [1, -1], [2, -2], [3, -3]].forEach(([dx, dy]) => ctx.fillRect(x + dx, y + dy, 2, 2));
+      } else {
+        for (let i = -4; i <= 4; i += 2) { ctx.fillRect(x + i, y + i, 2, 2); ctx.fillRect(x + i, y - i, 2, 2); }
+      }
+    }
+
     function drawHint(text, hx, hy) {
       ctx.font = '8px "Press Start 2P", cursive';
       const hw = ctx.measureText(text).width;
@@ -2496,12 +2754,12 @@
       const g = gameState, p = g.player;
       if (!g.gameStarted || g.dialogueOpen || g.cutscene || g.pcOpen || g.cipherOpen) return;
       const cx = p.x + 12, cy = p.y + 12;
-      if (Math.hypot(cx - 16, cy - 224) < 64) drawHint(g.room === 1 ? 'E: ДВЕРІ' : 'E: НАЗАД', 8, 186);
-      if (g.room === 2 && !g.pcFixed && !p.carriedItem && Math.hypot(cx - 367, cy - 140) < 64) drawHint('E: ПОЛАГОДИТИ ПК', 290, 108);
+      if (Math.hypot(cx - 16, cy - 224) < 64) drawHintIcon('act', 14, 166);
+      if (g.room === 2 && !g.pcFixed && !p.carriedItem && Math.hypot(cx - 367, cy - 140) < 64) drawHintIcon('act', 367, 104);
       if (g.net === 'down' && Math.hypot(cx - SWITCH_CENTER.x, cy - SWITCH_CENTER.y) < 70) {
-        const c = p.carriedItem;
-        if (c && c.type === 'lancable') drawHint(c.plugged === g.room ? 'ЦЕЙ КІНЕЦЬ ВЖЕ ТУТ' : 'E: ПІДКЛЮЧИТИ КАБЕЛЬ', SWITCH.x - 150, SWITCH.y - 8);
-        else if (g.room === 2) drawHint('ПОТРІБЕН НОВИЙ КАБЕЛЬ', SWITCH.x - 160, SWITCH.y - 8);
+        const c = p.carriedItem, hx = SWITCH.x - 20, hy = SWITCH.y + 26;
+        if (c && c.type === 'lancable') drawHintIcon(c.plugged === g.room ? 'ok' : 'act', hx, hy);
+        else if (g.room === 2) drawHintIcon('no', hx, hy);
       }
     }
 
@@ -2562,14 +2820,22 @@
     }
 
     // --- RENDER PIPELINE ---
-    function render() {
-      ctx.clearRect(0, 0, V_WIDTH, V_HEIGHT);
-      ctx.save();
+    // camera transform, shared by render() and tap-to-walk
+    function viewTransform() {
       const par = getParallax();
       const z = camera.zoom * 1.05;
       const cx = Math.min(Math.max(camera.cx, V_WIDTH / (2 * z)), ROOM_W - V_WIDTH / (2 * z));
       const cy = Math.min(Math.max(camera.cy, V_HEIGHT / (2 * z)), ROOM_H - V_HEIGHT / (2 * z));
-      ctx.setTransform(z, 0, 0, z, V_WIDTH / 2 - cx * z - par.x * 8, V_HEIGHT / 2 - cy * z - par.y * 5);
+      return { z, cx, cy, ox: V_WIDTH / 2 - cx * z - par.x * 8, oy: V_HEIGHT / 2 - cy * z - par.y * 5 };
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, V_WIDTH, V_HEIGHT);
+      ctx.save();
+      const par = getParallax();
+      const vt = viewTransform();
+      const z = vt.z, cx = vt.cx, cy = vt.cy;
+      ctx.setTransform(z, 0, 0, z, vt.ox, vt.oy);
       ctx.imageSmoothingEnabled = false;
 
 
@@ -2595,6 +2861,24 @@
         64, 128
       );
       ctx.drawImage(serverRackImg, 32, 32);
+      {
+        const hot = gameState.room === 2 && !gameState.coolerDone;
+        const lit = hot ? 0 : gameState.currentTaskIdx, tm = Date.now();
+        for (let i = 0; i < 5; i++) {
+          const on = i < lit;
+          const blink = hot ? Math.floor(tm / 120) % 2 : (Math.floor((tm + i * 310) / 500) % 4 !== 0 ? 1 : 0);
+          ctx.fillStyle = on ? (blink ? '#86efac' : '#166534') : (blink ? '#fca5a5' : '#7f1d1d');
+          ctx.fillRect(82, 32 + 8 + i * 23 + 4, 3, 3);
+        }
+        if (gameState.coolerDone) { // the cooler fan, slow and steady
+          const a = (tm / 1500) * Math.PI * 2;
+          ctx.save(); ctx.translate(64, 96); ctx.rotate(a);
+          ctx.fillStyle = '#38bdf8';
+          for (let b = 0; b < 4; b++) { ctx.rotate(Math.PI / 2); ctx.fillRect(-1, -8, 2, 8); }
+          ctx.fillStyle = '#0b111c'; ctx.fillRect(-2, -2, 4, 4);
+          ctx.restore();
+        }
+      }
       if (gameState.room === 2 && !gameState.coolerDone) { // overheating effect
         const now = Date.now();
         ctx.fillStyle = `rgba(239,68,68,${0.15 + 0.12 * Math.sin(now * 0.01)})`;
@@ -2650,7 +2934,8 @@
       const pFrame = NPC.walking ? Math.floor(Date.now() / 140) % 4 : 0;
       const professorImg = sprites.get('prof_' + (NPC.dir || 'down') + '_' + pFrame, generateProfessorSprite, 32, 32);
       const joy = NPC.joy > 0 ? (NPC.joy--, Math.round(-Math.abs(Math.sin(Date.now() / 80)) * 6)) : 0;
-      const npcBob = ((NPC.walking && Math.floor(Date.now() / 120) % 2) ? -1 : 0) + joy;
+      const idle = (!NPC.walking && !gameState.dialogueOpen && (Date.now() % 4200) < 320) ? -1 : 0; // a small nod now and then
+      const npcBob = ((NPC.walking && Math.floor(Date.now() / 120) % 2) ? -1 : 0) + joy + idle;
       ctx.drawImage(professorImg, Math.round(NPC.x) - 4, Math.round(NPC.y) - 8 + npcBob);
       if (gameState.gameStarted && !gameState.dialogueOpen && !gameState.cutscene && !gameState.player.carriedItem &&
           isNearProfessor(gameState.player.x + 12, gameState.player.y + 12)) {
@@ -2724,6 +3009,11 @@
 
       drawFloaters();
       drawLighting(par, cx, cy);
+      if (gameState.net === 'down') { // the room is without network: the lights flicker
+        ctx.fillStyle = `rgba(0,0,0,${Math.random() < 0.15 ? 0.45 : 0.12})`;
+        ctx.fillRect(0, 0, ROOM_W, ROOM_H);
+      }
+      drawHintMarker();
       drawLamps(par);
       drawRoomHints();
       ctx.restore();
@@ -2743,19 +3033,22 @@
 
     // --- UI UPDATES & PAUSE LOGIC ---
     function updateTaskUI() {
-      if (gameState.room === 2) {
-        document.getElementById('status-text').innerText =
-          'РІВЕНЬ 2: ' + ((gameState.coolerDone ? 1 : 0) + (gameState.pcFixed ? 1 : 0) + (gameState.net === 'fixed' ? 1 : 0)) + '/3';
-        return;
+      const g = gameState;
+      let label, done, total;
+      if (g.room === 2) {
+        done = (g.coolerDone ? 1 : 0) + (g.pcFixed ? 1 : 0) + (g.net === 'fixed' ? 1 : 0); total = 3;
+        label = `Р2 ${done}/${total}`;
+      } else if (!g.level0Complete) {
+        total = g.items.filter(i => !i.installed).length; done = countItemsOnTables();
+        label = `Р0 ${done}/${total}`;
+      } else if (g.currentTaskIdx >= TASKS_DATA.length) {
+        done = total = 1; label = 'ГОТОВО';
+      } else {
+        done = g.currentTaskIdx; total = TASKS_DATA.length;
+        label = `Р1 ${done}/${total}`;
       }
-      const statusText = document.getElementById('status-text');
-      if (!gameState.level0Complete) {
-        const total = gameState.items.filter(i => !i.installed).length;
-        statusText.innerText = `РІВЕНЬ 0: НА СТОЛАХ ${countItemsOnTables()}/${total}`;
-        return;
-      }
-      if (gameState.currentTaskIdx >= TASKS_DATA.length) { statusText.innerText = 'СЕРВЕР ПРАЦЮЄ'; return; }
-      statusText.innerText = getLevelLabel();
+      document.getElementById('status-text').innerText = label;
+      document.getElementById('hud-bar-fill').style.width = (total ? Math.round(100 * done / total) : 0) + '%';
     }
 
     function togglePause() {
@@ -2810,14 +3103,66 @@
       talkToProfessor();
     }
 
-    // Start Game Button
-    document.getElementById('start-game-btn').addEventListener('click', () => {
+    // --- START MENU ---
+    function startGame() {
+      if (gameState.gameStarted) return;
+      sound.init();
       gameState.gameStarted = true;
+      document.body.classList.add('in-game');
       followCamera(true);
-      document.getElementById('intro-screen').classList.add('hidden');
+      document.getElementById('menu-screen').classList.add('hidden');
       document.getElementById('game-hud').classList.remove('invisible');
       talkToProfessor();
+    }
+
+    const MENU_PANELS = { how: 'menu-how', settings: 'menu-settings', about: 'menu-about' };
+    const menuItems = [...document.querySelectorAll('#menu-list [data-act]')];
+    let menuSel = 0;
+    function setMenuSel(i) {
+      menuSel = (i + menuItems.length) % menuItems.length;
+      menuItems.forEach((b, k) => b.setAttribute('aria-selected', String(k === menuSel)));
+    }
+    function showMenuPanel(name) {
+      document.getElementById('menu-main').classList.toggle('hidden', !!name);
+      for (const id of Object.values(MENU_PANELS)) document.getElementById(id).classList.add('hidden');
+      if (name) document.getElementById(MENU_PANELS[name]).classList.remove('hidden');
+    }
+    function menuAct(act) {
+      if (act === 'play') startGame();
+      else if (MENU_PANELS[act]) showMenuPanel(act);
+    }
+    menuItems.forEach((b, i) => {
+      b.addEventListener('click', () => { setMenuSel(i); menuAct(b.dataset.act); });
+      b.addEventListener('mouseenter', () => setMenuSel(i));
     });
+    document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => showMenuPanel(null)));
+    window.addEventListener('keydown', (e) => {
+      if (gameState.gameStarted) return;
+      if (document.getElementById('menu-main').classList.contains('hidden')) {
+        if (e.code === 'Escape' || e.code === 'Backspace') { e.preventDefault(); showMenuPanel(null); }
+        return;
+      }
+      if (e.code === 'ArrowDown' || e.code === 'KeyS') { e.preventDefault(); setMenuSel(menuSel + 1); }
+      else if (e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); setMenuSel(menuSel - 1); }
+      else if (e.code === 'Enter') { e.preventDefault(); menuAct(menuItems[menuSel].dataset.act); }
+    });
+
+    // --- SOUND SETTING (remembered in the browser) ---
+    const ICON_SOUND_ON = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8.5q2.5 3.5 0 7M18.8 5.5q4.5 6.5 0 13" fill="none" stroke="currentColor" stroke-width="2"/></svg>`, ICON_SOUND_OFF = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.4"/></svg>`;
+    const SOUND_KEY = 'serverroom.sound';
+    function setSound(on) {
+      sound.enabled = on;
+      sound.setHumOn(on);
+      try { localStorage.setItem(SOUND_KEY, on ? 'on' : 'off'); } catch (e) {}
+      const icon = on ? ICON_SOUND_ON : ICON_SOUND_OFF;
+      document.getElementById('pause-audio-toggle').innerHTML = icon;
+      document.getElementById('menu-sound-toggle').innerHTML = icon + (on ? ' ЗВУК: УВІМК' : ' ЗВУК: ВИМК');
+    }
+    let savedSound = 'on';
+    try { savedSound = localStorage.getItem(SOUND_KEY) || 'on'; } catch (e) {}
+    setSound(savedSound !== 'off');
+    document.getElementById('pause-audio-toggle').addEventListener('click', () => setSound(!sound.enabled));
+    document.getElementById('menu-sound-toggle').addEventListener('click', () => setSound(!sound.enabled));
 
     // Pause Controls
     document.getElementById('pause-btn').addEventListener('click', togglePause);
@@ -2832,12 +3177,6 @@
       controlsModal.classList.add('hidden');
     });
 
-    // Sound Toggle Button
-    const pauseAudioToggle = document.getElementById('pause-audio-toggle');
-    pauseAudioToggle.addEventListener('click', () => {
-      sound.enabled = !sound.enabled;
-      pauseAudioToggle.innerText = sound.enabled ? "ЗВУК: УВІМК" : "ЗВУК: ВИМК";
-    });
 
     document.getElementById('restart-btn').addEventListener('click', restartGame);
 
