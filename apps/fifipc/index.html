@@ -1203,6 +1203,8 @@ header{background:color-mix(in srgb,var(--page) 82%,transparent);border-bottom:1
 .pcsign input:focus{border-color:#6fa6d6;box-shadow:0 0 0 5px rgba(79,168,255,.3)}
 .pcsign input.done{border-color:#8fcfac;background:#effaf2}
 .pcicon.pccut{opacity:.45}
+.mapzoom .pn.dk .pf .fsay.dn{bottom:auto;top:calc(100% + 6px)}
+.mapzoom .pn.dk .pf .fsay.dn::after{top:auto;bottom:100%;left:var(--ax);right:auto;border-top-color:transparent;border-bottom-color:#fff}
 </style>
 <!-- BEGIN PLERDY CODE -->
 <script data-plerdy_code='1'>
@@ -4396,7 +4398,7 @@ function renderMap(focus){
   const groups=(()=>{
     return ['pcm','pck','parts'].map(cid=>{const c=CATS.pc.find(x=>x.id===cid);return {title:c.title,items:DIST.filter(d=>d.c===cid).map(d=>{let g=0;d.l.forEach(i=>g+=starsOf('pc',d.c,i));return {m:'pc',id:d.id,title:d.t,art:c.art,got:g,tot:d.l.length*3}})}});
   })();
-  const nodes=[],bands=[];let y=Math.round(250/Math.min(1,((sc.clientWidth||W+24)-24)/W));const STEP2=118;
+  const nodes=[],bands=[];let y=Math.round(250/(((sc.clientWidth||W+24)>=W+24)?1:Math.min(1.05,((sc.clientWidth||W+24)-16)/330)));const STEP2=118;
   groups.forEach((g,gi)=>{
     if(!g.items.length)return;
     if(gi>0){bands.push({y:y-10,title:g.title});y+=70;}
@@ -4425,7 +4427,7 @@ function renderMap(focus){
   box.innerHTML=`<div class="mapzoom" id="mapZoom">${line}${secs}${NODES}</div>`;
   (()=>{const pf=box.querySelector('.pn.now .pf');if(!pf)return;const N=nodes[cur];
     const fx=N.x+(N.x<CX?140:-76);
-    pf.insertAdjacentHTML('beforeend',`<span class="fsay ${N.x<CX?'l':'r'}" hidden></span>`);
+    pf.insertAdjacentHTML('beforeend',`<span class="fsay ${N.x<CX?'l':'r'}" data-s="${N.x<CX?'l':'r'}" hidden></span>`);
     const b=pf.querySelector('.fsay');pf.style.pointerEvents='auto';pf.style.cursor='pointer';pf.setAttribute('role','button');pf.title='Фіфі-помічниця';
     const first=nodes.every(n=>!n.got);
     const name=tx(N.title);
@@ -4435,7 +4437,7 @@ function renderMap(focus){
       'Білі кнопки — наступні рівні. Краще йти по черзі, згори вниз.',
       'Не знаєш, що робити? Натисни на мене — я підкажу!'];
     let ti=0;
-    const say=(t,ms=6000)=>{if(!document.contains(b))return;b.textContent=t;b.hidden=false;b.classList.remove('in');void b.offsetWidth;b.classList.add('in');pf.classList.remove('fhop');void pf.offsetWidth;pf.classList.add('fhop');clearTimeout(b._t);b._t=setTimeout(()=>{b.hidden=true;},ms);};
+    const say=(t,ms=6000)=>{if(!document.contains(b))return;b.textContent=t;b.hidden=false;b.classList.remove('in');void b.offsetWidth;b.classList.add('in');b.style.width=b.style.left=b.style.right='';b.classList.remove('dn');const kz=parseFloat(box.style.zoom)||1,rr=b.getBoundingClientRect();if(rr.left<6||rr.right>innerWidth-6){const pr=pf.getBoundingClientRect(),w=Math.min(220*kz,innerWidth-16),x0=Math.max(8,Math.min(innerWidth-8-w,pr.left+pr.width/2-w/2));b.classList.add('dn');b.style.width=(w/kz)+'px';b.style.left=((x0-pr.left)/kz)+'px';b.style.right='auto';b.style.setProperty('--ax',((pr.left+pr.width/2-x0)/kz-9)+'px');}pf.classList.remove('fhop');void pf.offsetWidth;pf.classList.add('fhop');clearTimeout(b._t);b._t=setTimeout(()=>{b.hidden=true;},ms);};
     window.__fifiSay={el:b,say};
     pf.addEventListener('click',e=>{e.stopPropagation();sfx.click();say(tips[ti++%tips.length]);});
     pf.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&b.hidden)say('Привіт! Натисни на мене, якщо не знаєш, що робити.',3500);});
@@ -4451,8 +4453,8 @@ function renderMap(focus){
   },true));
   box.querySelectorAll('.pn.lock').forEach(b=>b.onclick=e=>{e.stopPropagation();b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');});
   const avail=sc.clientWidth||W+24;
-  const k=Math.min(1,(avail-24)/W);
-  box.style.zoom=k;
+  const k=avail>=W+24?1:Math.min(1.05,(avail-16)/330);
+  box.style.zoom=k;box.style.marginLeft=((avail-W*k)/2/k)+'px';box.style.marginRight='0';
   const target=focus?nodes.find(n=>n.id===focus):(cur>0?nodes[cur]:null);
   sc.scrollTop=target?Math.max(0,target.y*k-sc.clientHeight/2):0;
 }
