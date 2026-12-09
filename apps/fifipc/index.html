@@ -1205,6 +1205,14 @@ header{background:color-mix(in srgb,var(--page) 82%,transparent);border-bottom:1
 .pcicon.pccut{opacity:.45}
 .mapzoom .pn.dk .pf .fsay.dn{bottom:auto;top:calc(100% + 6px)}
 .mapzoom .pn.dk .pf .fsay.dn::after{top:auto;bottom:100%;left:var(--ax);right:auto;border-top-color:transparent;border-bottom-color:#fff}
+#vk{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;flex-direction:column;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#2b2440;box-shadow:0 -6px 20px rgba(0,0,0,.2);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+body.vkon #vk{display:flex}
+#vk .vkr{display:flex;gap:6px;max-width:1100px;width:100%;margin:0 auto}
+#vk .vkk{position:relative;min-width:0;height:clamp(38px,6.2vh,54px);border:0;border-radius:9px;background:#fff;color:#3b3450;font:800 clamp(14px,2.2vh,20px) var(--font);box-shadow:0 3px 0 #b9b0cf;padding:0;cursor:pointer}
+#vk .vkk i{position:absolute;right:4px;top:2px;font-style:normal;font-size:11px;font-weight:700;color:#9a8e7e}
+#vk .vkk.mod{background:#e3dcf2;font-size:clamp(12px,1.8vh,16px)}
+#vk .vkk.stuck{background:#ffd84d;box-shadow:0 3px 0 #e0ad00}
+#vk .vkk.dn{transform:translateY(3px);box-shadow:none}
 </style>
 <!-- BEGIN PLERDY CODE -->
 <script data-plerdy_code='1'>
@@ -4592,12 +4600,88 @@ function win(st,extra){
   },900);
 }
 function layoutTop(){$('#screens').style.top=document.querySelector('header').offsetHeight+'px';}
+/* ---------- планшет: екранна клавіатура для рівнів із клавіатурою ---------- */
+const VKDEV=matchMedia('(any-pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches;
+const VK={shift:false,ctrl:false,alt:false,caps:false,el:null};
+const VKEN={Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/'};
+const VKROWS=[
+  [['Escape','Esc',1.3,1],...'1234567890'.split('').map(d=>['Digit'+d]),['Backspace','⌫',1.7,1]],
+  [['Tab','Tab',1.4,1],...'QWERTYUIOP'.split('').map(l=>['Key'+l]),['BracketLeft'],['BracketRight'],['Delete','Del',1.2,1]],
+  [['CapsLock','Caps',1.7,1],...'ASDFGHJKL'.split('').map(l=>['Key'+l]),['Semicolon'],['Quote'],['Enter','Enter',1.9,1]],
+  [['ShiftLeft','Shift',2.2,1],...'ZXCVBNM'.split('').map(l=>['Key'+l]),['Comma'],['Period'],['Slash'],['ShiftRight','Shift',1.7,1]],
+  [['ControlLeft','Ctrl',1.5,1],['AltLeft','Alt',1.3,1],['Space','Пробіл',5.2,1],['Home','Home',1.2,1],['End','End',1.2,1],['ArrowLeft','←',1,1],['ArrowUp','↑',1,1],['ArrowDown','↓',1,1],['ArrowRight','→',1,1]],
+];
+const vkEN=c=>/^Key[A-Z]$/.test(c)?c.slice(3):/^Digit\d$/.test(c)?c.slice(5):VKEN[c];
+const vkLang=()=>{const l=document.querySelector('#stage .pclang');return l&&l.textContent.trim()==='EN'?'EN':'UA';};
+function vkKeyOf(c){
+  if(c==='Space')return ' ';
+  const ua=/^(Key|Digit)/.test(c)||VKEN[c]?KLABEL[c]:null,en=vkEN(c);let ch=vkLang()==='EN'?en:(ua&&ua.length===1?ua:en);
+  if(!ch)return {ControlLeft:'Control',AltLeft:'Alt',ShiftLeft:'Shift',ShiftRight:'Shift'}[c]||c;
+  if(/[a-zа-яґєії]/i.test(ch))return (VK.shift!==VK.caps)?ch.toUpperCase():ch.toLowerCase();
+  return ch;
+}
+function vkBuild(){
+  const el=document.createElement('div');el.id='vk';el.setAttribute('aria-label','Екранна клавіатура');
+  el.innerHTML=VKROWS.map(r=>`<div class="vkr">${r.map(([c,l,w=1,mod])=>{const ua=KLABEL[c],en=vkEN(c);
+    const main=l||(ua&&ua.length===1&&ua!=="'"?ua:en);const sub=!l&&en&&en!==main?`<i>${en}</i>`:'';
+    return `<button type="button" tabindex="-1" class="vkk${mod?' mod':''}" data-c="${c}" style="flex:${w} 1 0">${main}${sub}</button>`;}).join('')}</div>`).join('');
+  document.body.appendChild(el);VK.el=el;
+  el.addEventListener('pointerdown',e=>{e.preventDefault();const b=e.target.closest('.vkk');if(!b)return;b.classList.add('dn');setTimeout(()=>b.classList.remove('dn'),140);vkTap(b.dataset.c);});
+  el.addEventListener('click',e=>e.preventDefault());
+}
+function vkMods(){if(!VK.el)return;[['ShiftLeft','shift'],['ShiftRight','shift'],['ControlLeft','ctrl'],['AltLeft','alt'],['CapsLock','caps']].forEach(([c,f])=>{const b=VK.el.querySelector(`[data-c="${c}"]`);b&&b.classList.toggle('stuck',VK[f]);});}
+function vkFire(type,c){
+  const a=document.activeElement,t=a&&a!==document.body&&stage.contains(a)?a:document.body;
+  const ev=new KeyboardEvent(type,{code:c,key:vkKeyOf(c),bubbles:true,cancelable:true,shiftKey:VK.shift,ctrlKey:VK.ctrl,altKey:VK.alt,modifierCapsLock:VK.caps});
+  return [t.dispatchEvent(ev),t];
+}
+function vkTap(c){
+  const MOD={ShiftLeft:'shift',ShiftRight:'shift',ControlLeft:'ctrl',AltLeft:'alt'}[c];
+  if(MOD){
+    const other=['shift','ctrl','alt'].some(f=>f!==MOD&&VK[f]);
+    if(VK[MOD]&&!other){VK[MOD]=false;vkMods();return;}
+    VK[MOD]=true;vkFire('keydown',c);vkFire('keyup',c);
+    if(other)VK.shift=VK.ctrl=VK.alt=false;
+    vkMods();return;
+  }
+  if(c==='CapsLock'){VK.caps=!VK.caps;vkFire('keydown',c);vkFire('keyup',c);vkMods();return;}
+  const [ok,t]=vkFire('keydown',c);
+  if(ok)vkDefault(c,t);
+  vkFire('keyup',c);
+  VK.shift=VK.ctrl=VK.alt=false;vkMods();
+}
+function vkDefault(c,t){
+  const inp=t.tagName==='INPUT'||t.tagName==='TEXTAREA',ce=t.isContentEditable;
+  if(!inp&&!ce)return;
+  if(VK.ctrl||VK.alt){
+    if(VK.ctrl&&c==='KeyA'){if(inp)t.select();else{const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);}}
+    return;
+  }
+  const k=vkKeyOf(c);
+  if(k.length===1){document.execCommand('insertText',false,k);return;}
+  if(c==='Backspace'){document.execCommand('delete');return;}
+  if(c==='Delete'){document.execCommand('forwardDelete');return;}
+  if(c==='Enter'){if(ce)document.execCommand('insertLineBreak');return;}
+  const mv={ArrowLeft:['backward','character'],ArrowRight:['forward','character'],ArrowUp:['backward','line'],ArrowDown:['forward','line'],Home:['backward','lineboundary'],End:['forward','lineboundary']}[c];
+  if(!mv)return;
+  if(inp){const n=t.value.length;let a=t.selectionStart,b=t.selectionEnd;const back=mv[0]==='backward';
+    let p=mv[1]==='character'?(back?Math.max(0,(VK.shift?b:a)-1):Math.min(n,(VK.shift?b:b)+1)):(back?0:n);
+    if(VK.shift){if(back)t.setSelectionRange(Math.min(p,a),a===b?b:Math.max(a,b),'backward');else t.setSelectionRange(a,p);}else t.setSelectionRange(p,p);return;}
+  getSelection().modify(VK.shift?'extend':'move',mv[0],mv[1]);
+}
+function vkSync(){
+  if(!VKDEV)return;
+  const want=S.screen==='game'&&S.cur&&S.cur.cid==='pck'&&!S.overlay&&!$('#ovWin').classList.contains('show');
+  if(want){if(!VK.el)vkBuild();stage.querySelectorAll('input,textarea,[contenteditable]').forEach(x=>x.setAttribute('inputmode','none'));}
+  if(document.body.classList.contains('vkon')!==!!want){document.body.classList.toggle('vkon',!!want);if(!want){VK.shift=VK.ctrl=VK.alt=false;vkMods();}fit();}
+}
+if(VKDEV){setInterval(vkSync,300);document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('input,textarea,[contenteditable]');if(t&&document.body.classList.contains('vkon'))t.setAttribute('inputmode','none');},true);}
 function fit(){
   layoutTop();if(S.screen!=='game')return;
-  const r=wrap.getBoundingClientRect(),pad=r.width<700?8:18;
-  SC=Math.min((r.width-pad*2)/W,(r.height-pad*2)/H);
+  const r=wrap.getBoundingClientRect(),pad=r.width<700?8:18,vh=document.body.classList.contains('vkon')&&VK.el?Math.max(0,r.bottom-VK.el.getBoundingClientRect().top):0,rh=r.height-vh;
+  SC=Math.min((r.width-pad*2)/W,(rh-pad*2)/H);
   stage.style.transform=`scale(${SC})`;
-  stage.style.left=((r.width-W*SC)/2)+'px';stage.style.top=((r.height-H*SC)/2)+'px';
+  stage.style.left=((r.width-W*SC)/2)+'px';stage.style.top=((rh-H*SC)/2)+'px';
 }
 addEventListener('resize',fit);
 stage.addEventListener('contextmenu',e=>e.preventDefault());

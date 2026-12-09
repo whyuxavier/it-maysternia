@@ -1164,6 +1164,8 @@ header{background:color-mix(in srgb,var(--page) 82%,transparent);border-bottom:1
 @media (prefers-reduced-motion:reduce){.mapzoom .pn.dk .pf .fsay.in,.mapzoom .pn.dk .pf.fhop svg{animation:none}}
 .mapzoom .pn.dk .pf .fsay.dn{bottom:auto;top:calc(100% + 6px)}
 .mapzoom .pn.dk .pf .fsay.dn::after{top:auto;bottom:100%;left:var(--ax);right:auto;border-top-color:transparent;border-bottom-color:#fff}
+.kb{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.kb .k.stuck{background:#ffd84d;box-shadow:0 4px 0 #e0ad00}
 </style>
 <!-- BEGIN PLERDY CODE -->
 <script data-plerdy_code='1'>
@@ -2175,6 +2177,18 @@ function onKey(fn){
     fn(e.code,e);
   });
 }
+/* ---------- планшет: клавіші на екрані натискаються пальцем ---------- */
+const VKS={shift:false};
+const vkKey=c=>{const l=/^(Key|Digit)|^(Backquote|Minus|Equal|Bracket|Backslash|Semicolon|Quote|Comma|Period|Slash)/.test(c)?KLABEL[c]:null;if(c==='Space')return ' ';if(l&&l.length===1)return VKS.shift?l.toUpperCase():l.toLowerCase();return c.replace(/(Left|Right)$/,'');};
+document.getElementById('world').addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'||e.defaultPrevented)return;
+  const d=e.target.closest('.kb .k');if(!d||!d.dataset.c||d.classList.contains('slot'))return;
+  e.preventDefault();const c=d.dataset.c;
+  if(c.startsWith('Shift')){VKS.shift=!VKS.shift;document.querySelectorAll('#world .k[data-c^="Shift"]').forEach(k=>k.classList.toggle('stuck',VKS.shift));}
+  const ev=new KeyboardEvent('keydown',{code:c,key:vkKey(c),shiftKey:VKS.shift,bubbles:true,cancelable:true});
+  window.dispatchEvent(ev);window.dispatchEvent(new KeyboardEvent('keyup',{code:c,key:vkKey(c),bubbles:true}));
+  if(!c.startsWith('Shift')&&VKS.shift){VKS.shift=false;document.querySelectorAll('#world .k.stuck').forEach(k=>k.classList.remove('stuck'));}
+});
 let hintT=null;
 function hintLater(kb,c,ms){clearTimeout(hintT);kb.hint(null);if(ms<=0){kb.hint(c);return;}const tok=S.token;hintT=setTimeout(()=>{if(tok===S.token)kb.hint(c)},ms);TM.push(hintT);}
 function accStars(ok,bad){const a=ok/Math.max(1,ok+bad);return a>=.95?3:a>=.8?2:1;}
