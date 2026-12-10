@@ -5,7 +5,7 @@ import { createKeyboard } from '../core/keyboard.js';
 import { keyName, SPECIAL, CHARS, scriptOf } from '../core/layouts.js';
 import { keyInfo, FIND_LEVELS, SAME_KEY } from '../content/keys.js';
 import { byId } from '../content/shortcuts.js';
-import { checkAchievements, activity } from '../core/stats.js';
+import { checkAchievements, activity, markDone } from '../core/stats.js';
 import { setLast } from '../core/nav.js';
 
 const NO_PREVENT = ['Tab', 'F11', 'F12', 'MetaLeft', 'MetaRight', 'PrintScreen'];
@@ -176,6 +176,7 @@ export function render(el, { query }) {
       if (store.data.settings.speech) speak(`Знайдіть клавішу ${keyName(target, lang)}`);
     }
     function end(finished) {
+      if (finished) markDone();
       active = false; clearTimeout(gameTimer);
       go.hidden = false; hintB.hidden = true; stop.hidden = true;
       go.innerHTML = `${icon('repeat')} Грати ще`;

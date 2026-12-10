@@ -3,7 +3,7 @@ import { store } from '../core/store.js';
 import { icon, esc, combo, speak, speechSupported } from '../core/ui.js';
 import { SHORTCUTS, CATEGORIES, LEVELS, OS_LABEL, byId } from '../content/shortcuts.js';
 import { createPractice, demoBlock, bindDemo } from '../core/practice.js';
-import { mastered, checkAchievements } from '../core/stats.js';
+import { mastered, checkAchievements, markDone } from '../core/stats.js';
 import { setLast } from '../core/nav.js';
 
 export function markPracticed(id) {
@@ -11,6 +11,7 @@ export function markPracticed(id) {
   r.ok++; r.at = Date.now();
   store.data.shortcuts[id] = r;
   store.save();
+  markDone();
   checkAchievements();
 }
 const statusPill = id => mastered(id) ? `<span class="pill green">${icon('check')} Освоєно</span>` : store.data.shortcuts[id]?.ok ? '<span class="pill amber">Практиковано</span>' : '';

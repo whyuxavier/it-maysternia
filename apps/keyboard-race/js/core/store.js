@@ -39,7 +39,8 @@ export function defaultData() {
     keys: [],             // вивчені в «Знайомстві з клавіатурою» клавіші
     practice: { total: 0, days: {} }, // секунди практики
     achievements: {},     // { id: "дата" }
-    daily: {},            // { "2026-11-08": true }
+    daily: {},            // { "2026-11-08": true } — щоденне тренування
+    done: {},             // { "2026-11-08": true } — день, коли пройдено хоч щось (для вогника)
     seq: {},              // позиції послідовних вправ
     last: null,           // { hash, title, at }
   };
@@ -100,6 +101,7 @@ export function sanitize(raw) {
   }
   if (isObj(raw.achievements)) for (const [k, v] of Object.entries(raw.achievements)) d.achievements[String(k).slice(0, 40)] = num(v);
   if (isObj(raw.daily)) for (const [k, v] of Object.entries(raw.daily)) if (/^\d{4}-\d\d-\d\d$/.test(k)) d.daily[k] = !!v;
+  if (isObj(raw.done)) for (const [k, v] of Object.entries(raw.done)) if (/^\d{4}-\d\d-\d\d$/.test(k)) d.done[k] = !!v;
   if (isObj(raw.seq)) for (const [k, v] of Object.entries(raw.seq)) d.seq[String(k).slice(0, 40)] = num(v);
   if (isObj(raw.last) && typeof raw.last.hash === 'string' && raw.last.hash.startsWith('#/')) d.last = { hash: raw.last.hash.slice(0, 80), title: String(raw.last.title || '').slice(0, 120), at: num(raw.last.at) };
   return d;

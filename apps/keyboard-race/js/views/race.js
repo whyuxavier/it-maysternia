@@ -2,7 +2,7 @@
 import { store } from '../core/store.js';
 import { icon, esc, sound, announce, toast, confirmDialog } from '../core/ui.js';
 import { createTypingBlock } from '../core/typing.js';
-import { checkAchievements, totalStars, raceStars, activity } from '../core/stats.js';
+import { checkAchievements, totalStars, raceStars, activity, markDone } from '../core/stats.js';
 import { TRACKS, GROUPS, RIVALS, BOTS } from '../content/tracks.js';
 import { CARS, COLORS, STAR_COLORS, EXCL_COLORS, COLOR_PRICE, carEl } from '../core/cars.js';
 import { fuel, hasCar, hasColor, myCar, myColor, buyCar, buyColor, fuelWord, grantLegacy, syncStarFuel } from '../core/fuel.js';
@@ -232,6 +232,7 @@ function renderRace(el, track, restart) {
   function finish(st) {
     if (finished) return;
     finished = true;
+    markDone();
     const ms = performance.now() - goAt;
     samples.push(1);
     activity();

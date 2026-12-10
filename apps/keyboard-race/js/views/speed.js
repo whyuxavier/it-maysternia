@@ -3,7 +3,7 @@ import { store } from '../core/store.js';
 import { icon, esc, fmtTime, announce, sound } from '../core/ui.js';
 import { createTypingBlock } from '../core/typing.js';
 import { generate, generateAdaptive } from '../core/generate.js';
-import { weakChars, checkAchievements } from '../core/stats.js';
+import { weakChars, checkAchievements, markDone } from '../core/stats.js';
 import { LANG_NAMES } from '../core/layouts.js';
 import { setLast } from '../core/nav.js';
 import { nextLessonIndex } from './home.js';
@@ -246,6 +246,7 @@ export function render(el, { query }) {
       if (d.speed.length > 500) d.speed.splice(0, d.speed.length - 500);
       if (!prev || st.wpm > prev.wpm) { d.records[meta.lang] = { wpm: st.wpm, cpm: st.cpm, acc: st.acc, at: Date.now() }; isRecord = !!prev; }
       store.save();
+      markDone();
     }
     // каністри: 1 за заїзд (від 15 секунд), +1 за точність від 90%, +1 за перше місце або новий рекорд
     let earned = 0;

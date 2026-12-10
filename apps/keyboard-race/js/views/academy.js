@@ -5,7 +5,7 @@ import { COURSES, PASS_ACCURACY, starsFor } from '../content/lessons.js';
 import { createTypingBlock, createScreenFit } from '../core/typing.js';
 import { createKeyboard, capitalize } from '../core/keyboard.js';
 import { FINGER_NAMES, FINGER_ORDER, LAYOUT_NAMES, LANG_NAMES, keyName } from '../core/layouts.js';
-import { computeStats, checkAchievements, activity } from '../core/stats.js';
+import { computeStats, checkAchievements, activity, markDone } from '../core/stats.js';
 import { setLast } from '../core/nav.js';
 import { syncStarFuel, fuelWord } from '../core/fuel.js';
 
@@ -158,6 +158,7 @@ function renderLesson(el, lang, idx) {
       anchor: bar,
       onFinish: (st) => {
         acc.k += st.keystrokes; acc.e += st.errors; acc.ms += st.ms;
+        markDone();
         ex++;
         if (ex >= total) return finish();
         saveDraft();
@@ -235,6 +236,7 @@ function renderLesson(el, lang, idx) {
   }
 
   function finish() {
+    markDone();
     if (block) { block.destroy(); block = null; }
     const st = computeStats({ keystrokes: acc.k, errors: acc.e, correct: acc.k - acc.e, uncorrected: 0, ms: Math.max(acc.ms, 1000) });
     const accPct = lesson.type === 'keys' ? 100 : st.acc;

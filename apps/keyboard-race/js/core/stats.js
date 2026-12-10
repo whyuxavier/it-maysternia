@@ -49,6 +49,15 @@ export function weakChars(lang, n = 5, src = null) {
 /* ---------- облік часу практики ---------- */
 let lastActivity = 0;
 export function activity() { lastActivity = Date.now(); }
+
+// Пройдено щось завершене (вправа, урок, заїзд, гра, комбінація) — запалюємо вогник на сьогодні.
+export function markDone() {
+  const k = dayKey();
+  if (store.data.done[k]) return;
+  store.data.done[k] = true;
+  store.save();
+  window.dispatchEvent(new Event('ka:flame'));
+}
 setInterval(() => {
   if (Date.now() - lastActivity < 15000 && document.visibilityState === 'visible') {
     const p = store.data.practice;
@@ -72,16 +81,17 @@ export function streak() {
   return n;
 }
 
-// Вогник: серія днів саме зі щоденним тренуванням. Пропущений день — вогник згасає.
+// Вогник: серія днів, коли пройдено хоч щось — урок чи вправу, заїзд, гру, тренування.
+// Просто відкрити сайт не досить. Пропущений день — вогник згасає.
 // state: lit — сьогодні виконано; risk — учора виконано, сьогодні ще ні; out — серію втрачено; new — ще не починали.
+const dayDone = k => !!(store.data.done[k] || store.data.daily[k]);
 export function dailyFlame() {
-  const daily = store.data.daily;
   const d = new Date();
-  const today = !!daily[dayKey(d)];
+  const today = dayDone(dayKey(d));
   if (!today) d.setDate(d.getDate() - 1);
   let n = 0;
-  while (daily[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
-  const had = Object.values(daily).some(Boolean);
+  while (dayDone(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  const had = Object.values(store.data.done).some(Boolean) || Object.values(store.data.daily).some(Boolean);
   return { n, state: today ? 'lit' : n ? 'risk' : had ? 'out' : 'new' };
 }
 
