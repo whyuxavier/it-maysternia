@@ -64,7 +64,7 @@ function renderList(el) {
     </div>`).join('')}
   </div>`;
   el.querySelector('[data-car]').appendChild(carEl(myCar().id, myColor(), 3));
-  el.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { store.data.settings.typingLang = b.dataset.lang; store.save(); renderList(el); }));
+  el.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { store.data.settings.typingLang = b.dataset.lang; store.save(); dispatchEvent(new Event('ka:lang')); renderList(el); }));
   el.querySelectorAll('[data-rival]').forEach(b => b.addEventListener('click', () => { R().rival = b.dataset.rival; store.save(); renderList(el); }));
 }
 

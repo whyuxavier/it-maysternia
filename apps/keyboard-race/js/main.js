@@ -4,6 +4,7 @@ import { $, $$, hydrateIcons, icon, modal, toast, stopSpeech, esc, sound, flameA
 import { checkAchievements, dailyFlame } from './core/stats.js';
 import { syncStarFuel } from './core/fuel.js';
 import { initPWA } from './core/pwa.js';
+import { mountPageVerges } from './core/scenery.js';
 import { REPO_URL } from './core/nav.js';
 import * as home from './views/home.js';
 import * as academy from './views/academy.js';
@@ -20,6 +21,7 @@ import * as help from './views/help.js';
 const ROUTES = { home, race, academy, speed, shortcuts, explorer, free, daily, achievements, settings, help };
 
 store.load();
+mountPageVerges();
 applySettings();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (store.data.settings.theme === 'system') applySettings(); });
 hydrateIcons();
@@ -52,6 +54,30 @@ $('#soundBtn').addEventListener('click', () => {
   applySettings();
 });
 $('#infoBtn').addEventListener('click', showInfo);
+
+/* ---------- швидкий перемикач мови друку (УКР / ENG) ---------- */
+const langSw = $('#langSw');
+function paintLang() {
+  const l = store.data.settings.typingLang;
+  langSw.setAttribute('aria-checked', String(l === 'en'));
+  langSw.querySelectorAll('.lang-t').forEach(t => t.classList.toggle('on', t.dataset.l === l));
+}
+export function setTypingLang(l) {
+  const s = store.data.settings;
+  if (s.typingLang === l) return paintLang();
+  s.typingLang = l;
+  if (s.speedCfg) s.speedCfg.lang = l;
+  store.save();
+  paintLang();
+  const { name, parts, query } = parse();
+  // В уроках і на сторінці з ?lang= — переходимо до списку уроків обраної мови.
+  if (name === 'academy' && (parts.length >= 2 || query.lang)) location.hash = `#/academy?lang=${l}`;
+  else route();
+}
+langSw.addEventListener('click', () => { setTypingLang(store.data.settings.typingLang === 'en' ? 'uk' : 'en'); sound('key'); });
+langSw.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); langSw.click(); } });
+window.addEventListener('ka:lang', paintLang);
+window.addEventListener('ka:settings', paintLang);
 
 const sidebar = $('#sidebar'), scrim = $('#scrim'), menuBtn = $('#menuBtn');
 function setMenu(open) {
@@ -120,9 +146,8 @@ export function showInfo() {
     b.querySelectorAll('[data-th]').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
   }));
   b.querySelectorAll('[data-lng]').forEach(btn => btn.addEventListener('click', () => {
-    s.typingLang = btn.dataset.lng; store.save();
     b.querySelectorAll('[data-lng]').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
-    route();
+    setTypingLang(btn.dataset.lng);
   }));
 }
 
@@ -155,6 +180,7 @@ export function renderFlame() {
 function route() {
   syncStarFuel();
   renderFlame();
+  paintLang();
   const { name, parts, query } = parse();
   const view = ROUTES[name] || home;
   const navName = name === 'race' && parts[0] === 'garage' ? 'garage' : name;

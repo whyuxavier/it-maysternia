@@ -301,3 +301,52 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 .fc-dot{position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:#e8590c;box-shadow:0 0 0 2px var(--surface)}
 [data-theme="dark"] .flame-chip.fl-lit{background:#4a3020;color:#ffd8b0}
 @media (max-width:640px){.flame-chip{height:40px;padding:0 .6rem 0 .45rem;font-size:1.05rem}}
+
+/* ---------- фон сайту — піксельна траса: асфальт, бордюри й трава з деревами по краях ---------- */
+:root{
+  --vg:clamp(10px,max(calc(3vw - 9px),calc((100vw - 1180px) / 2 - 12px)),150px);
+  --road:#e5e8ef; --road-dash:rgba(255,255,255,.95); --grass:#93cf6f;
+}
+[data-theme="dark"]{--road:#2a2734;--road-dash:rgba(255,255,255,.10);--grass:#527047}
+body::before{display:none}
+body{background-color:var(--road);background-image:
+  repeating-linear-gradient(180deg,#e8574f 0 14px,#fbfbfa 14px 28px),
+  repeating-linear-gradient(180deg,#e8574f 0 14px,#fbfbfa 14px 28px),
+  var(--vg-l),var(--vg-r),
+  linear-gradient(90deg,var(--grass) var(--vg),transparent var(--vg),transparent calc(100% - var(--vg)),var(--grass) calc(100% - var(--vg))),
+  repeating-linear-gradient(180deg,var(--road-dash) 0 22px,transparent 22px 48px),
+  repeating-linear-gradient(180deg,var(--road-dash) 0 22px,transparent 22px 48px);
+  background-size:5px 28px,5px 28px,120px 360px,120px 360px,100% 100%,4px 48px,4px 48px;
+  background-position:calc(var(--vg) - 5px) 0,calc(100% - var(--vg) + 5px) 0,calc(var(--vg) - 120px) 0,calc(100% - var(--vg) + 120px) 0,0 0,calc(33.3% - 2px) 0,calc(66.7% - 2px) 0;
+  background-repeat:repeat-y,repeat-y,repeat-y,repeat-y,no-repeat,repeat-y,repeat-y;
+  image-rendering:auto}
+[data-theme="dark"] body{background-image:
+  repeating-linear-gradient(180deg,#9c4842 0 14px,#bdb8c6 14px 28px),
+  repeating-linear-gradient(180deg,#9c4842 0 14px,#bdb8c6 14px 28px),
+  var(--vg-l-d),var(--vg-r-d),
+  linear-gradient(90deg,var(--grass) var(--vg),transparent var(--vg),transparent calc(100% - var(--vg)),var(--grass) calc(100% - var(--vg))),
+  repeating-linear-gradient(180deg,var(--road-dash) 0 22px,transparent 22px 48px),
+  repeating-linear-gradient(180deg,var(--road-dash) 0 22px,transparent 22px 48px)}
+.topbar{background:var(--surface)}
+/* сітку-підкладку в hero прибираємо — там тепер трава і траса */
+.hero::before{display:none}
+
+/* ---------- швидкий перемикач мови в шапці ---------- */
+.lang-sw{position:relative;display:flex;width:112px;height:44px;margin-left:.35rem;border-radius:14px;background:var(--surface);box-shadow:0 3px 0 var(--shadow-c),0 0 0 1px var(--line);cursor:pointer;user-select:none;-webkit-user-select:none;flex:none}
+.lang-knob{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:36px;border-radius:11px;background:var(--sky);box-shadow:0 2px 0 rgba(45,83,140,.35);transition:transform .3s cubic-bezier(.4,.1,.2,1)}
+.lang-sw[aria-checked="true"] .lang-knob{transform:translateX(100%)}
+.lang-t{flex:1;display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:.9rem;color:var(--muted);position:relative;z-index:1;transition:color .3s}
+.lang-t.on{color:#3b3450}
+.lang-sw:hover{transform:translateY(-1px)}
+.lang-sw:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.lang-knob{transition:none}}
+html[data-motion="reduce"] .lang-knob{transition:none}
+@media (max-width:420px){.lang-sw{width:96px}.lang-t{font-size:.8rem}}
+
+/* головна: 5 режимів в один ряд на широкому екрані */
+@media (min-width:641px){.grid.mods{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
+@media (min-width:361px) and (max-width:640px){.grid.mods > :last-child:nth-child(odd){grid-column:1 / -1}}
+
+/* «Швидкість друку»: машинка доїхала до краю — відкочується назад і мчить знову */
+.runner.bounce{transition:transform .55s cubic-bezier(.2,.9,.3,1.15)}
+.track.still .runner.bounce{transition:none}

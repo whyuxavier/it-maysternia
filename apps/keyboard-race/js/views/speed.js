@@ -1,6 +1,6 @@
 // Швидкість друку = заїзд на час: налаштування, тест на трасі з суперниками й привидом рекорду, результати, каністри.
 import { store } from '../core/store.js';
-import { icon, esc, fmtTime, announce } from '../core/ui.js';
+import { icon, esc, fmtTime, announce, sound } from '../core/ui.js';
 import { createTypingBlock } from '../core/typing.js';
 import { generate, generateAdaptive } from '../core/generate.js';
 import { weakChars, checkAchievements } from '../core/stats.js';
@@ -98,6 +98,7 @@ export function render(el, { query }) {
       const k = b.dataset.k; let v = b.dataset.v;
       if (k === 'duration') v = Number(v);
       if (k === 'rival') store.data.race.rival = v; else cfg[k] = v;
+      if (k === 'lang') { store.data.settings.typingLang = v; dispatchEvent(new Event('ka:lang')); }
       if (k === 'level' && v === 'custom' && !cfg.custom) cfg.custom = '';
       saveCfg();
       const focusKey = `[data-k="${k}"][data-v="${b.dataset.v}"]`;
@@ -174,9 +175,20 @@ export function render(el, { query }) {
     const scen = mountScenery(host.querySelector('.track'), still);
     let t0 = 0, last = 0, raf = 0, alive = true, you = 0, ended = false;
     const samples = [];
+    // На час: доїхав до краю — машинка відкочується назад і мчить знову (що швидше друкуєш, то частіше).
+    const BACK = 0.35;
     const place = r => {
       const w = r.el.parentElement.clientWidth - r.el.offsetLeft - r.el.offsetWidth - (timed ? 14 : 40);
-      r.el.style.transform = `translateX(${Math.min(1, r.chars / scale) * Math.max(0, w)}px)`;
+      let p = r.chars / scale - (r.back || 0);
+      if (timed && p >= 1) {
+        r.back = (r.back || 0) + BACK; p -= BACK; r.laps = (r.laps || 0) + 1;
+        r.el.classList.add('bounce');
+        clearTimeout(r.bt); r.bt = setTimeout(() => r.el.classList.remove('bounce'), 560);
+        const nm = r.el.parentElement.querySelector('.lane-name');
+        if (nm) nm.textContent = `${r.name} · коло ${r.laps + 1}`;
+        if (r.you) sound('success');
+      }
+      r.el.style.transform = `translateX(${Math.min(1, Math.max(0, p)) * Math.max(0, w)}px)`;
     };
     racers.forEach(place);
     function loop(now) {
