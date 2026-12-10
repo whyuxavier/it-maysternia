@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>404</title>
+<link rel="icon" id="favicon" href="data:,">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/fixel-display">
+<style>
+:root{
+  --bg:#f4f5fa;--bg-grad:#ecf1f8;--surface:rgba(255,255,255,.8);--border:rgba(60,64,100,.2);
+  --text:#23242e;--text-2:#55586c;--accent:#7c82d9;--accent-ink:#fff;
+  --blue:#4fae93;--star:#d9aa3c;--grid:rgba(124,130,217,.14);
+  --font:"Fixel Display","Fixel Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1b1d23;--bg-grad:#1f2229;--surface:rgba(39,42,51,.8);--border:rgba(255,255,255,.16);
+  --text:#e6e7ef;--text-2:#b4b6c4;--accent:#a7a6f0;--accent-ink:#14161c;
+  --blue:#6fcbb8;--star:#f0c96a;--grid:rgba(167,166,240,.1);
+}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:linear-gradient(135deg,var(--bg),var(--bg-grad));color:var(--text);font:16px/1.5 var(--font);
+  touch-action:none;-webkit-user-select:none;user-select:none}
+.grid{position:fixed;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;
+  -webkit-mask-image:radial-gradient(ellipse 65% 60% at 50% 40%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 65% 60% at 50% 40%,#000 15%,transparent 75%)}
+canvas{position:fixed;inset:0;width:100%;height:100%;cursor:grab}
+canvas.grab{cursor:grabbing}
+.msg{position:fixed;left:50%;top:56%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 40px));text-align:center;pointer-events:none}
+h1{margin:0 0 8px;font-size:clamp(26px,4.2vw,40px);line-height:1.15}
+p{margin:0 0 22px;color:var(--text-2);font-size:17px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+a{pointer-events:auto;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none;color:var(--text);
+  background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(8px);transition:transform .15s}
+a:hover{transform:translateY(-1px)}
+a.primary{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){a{transition:none}}
+</style>
+</head>
+<body>
+<div class="grid" aria-hidden="true"></div>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="msg">
+  <h1 id="t"></h1>
+  <p id="d"></p>
+  <div class="btns"><a class="primary" id="a1" href="/"></a><a id="a2" href="/it-maysternia/"></a></div>
+</div>
+<script>
+(() => {
+  /* мова браузера: українська → українська, будь-яка інша → англійська */
+  const uk = /^uk\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '');
+  const L = (u, e) => uk ? u : e;
+  document.documentElement.lang = uk ? 'uk' : 'en';
+  document.getElementById('t').textContent = L('Цього сайту тут уже немає', 'This site isn’t here anymore');
+  document.getElementById('d').textContent = L('Можливо, він переїхав на нову адресу або його прибрали.', 'It may have moved to a new address or been removed.');
+  const a1 = document.getElementById('a1'), a2 = document.getElementById('a2');
+  a1.textContent = L('Портфоліо', 'Portfolio'); a1.href = '/?lang=' + (uk ? 'uk' : 'en');
+  a2.textContent = L('ІТ-Майстерня', 'IT-Maysternia');
+
+  /* у ІТ-Майстерні: якщо адреса схожа на застосунок (пропущено apps/ або помилка в назві) — кнопка веде одразу до нього */
+  const parts = location.pathname.split('/').filter(Boolean).map(x => decodeURIComponent(x).toLowerCase());
+  if (parts[0] === 'it-maysternia'){
+    a1.className = ''; a2.className = 'primary'; a2.parentNode.insertBefore(a2, a1);   // головна кнопка тут — ІТ-Майстерня
+    const seg = parts[1] === 'apps' ? parts[2] : parts[1];
+    if (seg) suggestApp(seg);
+  }
+  function lev(a, b){
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  async function suggestApp(seg){
+    let name = null;
+    try {
+      const r = await fetch('https://api.github.com/repos/whyuxavier/it-maysternia/contents/apps');
+      if (r.ok){
+        let best = Infinity;
+        for (const it of await r.json()){
+          if (it.type !== 'dir') continue;
+          const n = it.name.toLowerCase(), sc = n === seg ? 0 : lev(seg, n);
+          if (sc < best){ best = sc; name = it.name; }
+        }
+        if (best > Math.max(2, Math.floor(seg.length / 3))) name = null;
+      }
+    } catch {}
+    if (!name){   // GitHub не відповів — перевіряємо точну назву на самому сайті
+      try { const r = await fetch('/it-maysternia/apps/' + encodeURIComponent(seg) + '/', { method: 'HEAD' }); if (r.ok) name = seg; } catch {}
+    }
+    if (!name) return;
+    const url = '/it-maysternia/apps/' + name + '/';
+    if (location.pathname.replace(/\/?$/, '/') === url) return;
+    a2.textContent = L('Відкрити застосунок', 'Open the app'); a2.href = url;
+  }
+
+  /* тема — за налаштуванням браузера (CSS prefers-color-scheme) */
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  function favicon(){
+    const bg = css('--accent'), fg = css('--accent-ink');
+    const px = [[0,0],[0,1],[0,2],[1,2],[2,0],[2,1],[2,2],[2,3],[2,4]];
+    const cells = px.map(([c, r]) => `<rect x="${18 + c * 10}" y="${10 + r * 10}" width="8" height="8" rx="2" fill="${fg}"/>`).join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${bg}"/>${cells}<rect x="46" y="44" width="8" height="8" rx="2" fill="${fg}" opacity=".55" transform="rotate(20 50 48)"/></svg>`;
+    document.getElementById('favicon').href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+  }
+
+  /* тихий звук: увімкнений, браузер дозволяє його після першого дотику */
+  let ac;
+  function tick(f = 520, vol = .018, d = .05){
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+      o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d);
+    } catch {}
+  }
+
+  /* пікселі 404 */
+  const FONT = {
+    4: ['10001','10001','10001','11111','00001','00001','00001'],
+    0: ['01110','10001','10011','10101','11001','10001','01110']
+  };
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, S, ps = [];
+
+  function layout(){
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function build(){
+    S = Math.max(10, Math.min(26, Math.floor(W / 24)));
+    const step = Math.round(S * 1.18), cols = 19;
+    const ox = (W - ((cols - 1) * step + S)) / 2 + S / 2;
+    const msgTop = document.querySelector('.msg').getBoundingClientRect().top;
+    const oy = Math.max(20 + S / 2, msgTop - 28 - 7 * step + S / 2);
+    ps = [];
+    '404'.split('').forEach((ch, di) => FONT[ch].forEach((row, r) => [...row].forEach((b, c) => {
+      if (b === '1') ps.push({ x: ox + (di * 7 + c) * step, y: oy + r * step, vx: 0, vy: 0, a: 0, va: 0, d: di });
+    })));
+  }
+  function paint(){
+    const colors = [css('--accent'), css('--blue'), css('--star')];
+    ctx.clearRect(0, 0, W, H);
+    for (const p of ps){
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+      ctx.fillStyle = colors[p.d];
+      ctx.beginPath(); ctx.roundRect(-S / 2, -S / 2, S, S, S * .22); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  /* фізика: гравітація, підлога, стіни, зіткнення */
+  let running = false, falling = false, drag = null, lastHit = 0, active = 0;
+  function step(){
+    const R = S * .5;
+    for (const p of ps){
+      if (drag && p === drag.p) continue;
+      p.vy += .55; p.vx *= .995; p.x += p.vx; p.y += p.vy; p.a += p.va; p.va *= .96;
+      if (p.y > H - R){
+        if (p.vy > 7 && performance.now() - lastHit > 80){ tick(260 + Math.random() * 160, .01, .04); lastHit = performance.now(); }
+        p.y = H - R; p.vy *= -.2; p.vx *= .8; p.va *= .5;
+      }
+      if (p.x < R){ p.x = R; p.vx *= -.5; }
+      if (p.x > W - R){ p.x = W - R; p.vx *= -.5; }
+    }
+    for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++){
+      const a = ps[i], b = ps[j], dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || .01, min = S;
+      if (dist >= min) continue;
+      const nx = dx / dist, ny = dy / dist, ka = drag && a === drag.p ? 0 : 1, kb = drag && b === drag.p ? 0 : 1, k = ka + kb || 1, o = min - dist;
+      a.x -= nx * o * ka / k; a.y -= ny * o * ka / k; b.x += nx * o * kb / k; b.y += ny * o * kb / k;
+      const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+      if (rv < 0){ const imp = rv * .6 / k; a.vx += imp * nx * ka; a.vy += imp * ny * ka; b.vx -= imp * nx * kb; b.vy -= imp * ny * kb; }
+    }
+  }
+  function loop(){
+    if (falling) for (let i = 0; i < 2; i++) step();
+    paint();
+    // цикл засинає, коли все лежить і ніхто нічого не тягне
+    if (drag || performance.now() - active < 4000) requestAnimationFrame(loop); else running = false;
+  }
+  function kick(){ active = performance.now(); if (!running){ running = true; requestAnimationFrame(loop); } }
+  function crumble(){
+    falling = true;
+    for (const p of ps){ p.vx = (Math.random() - .5) * 3; p.vy = -Math.random() * 3; p.va = (Math.random() - .5) * .2; }
+    kick();
+  }
+
+  /* перетягування */
+  cv.addEventListener('pointerdown', e => {
+    let best = null, bd = S * 1.1;
+    for (const p of ps){ const d = Math.hypot(p.x - e.clientX, p.y - e.clientY); if (d < bd){ bd = d; best = p; } }
+    if (!best) return;
+    if (!falling) crumble();
+    drag = { p: best, ox: best.x - e.clientX, oy: best.y - e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now() };
+    best.vx = best.vy = 0; cv.classList.add('grab'); cv.setPointerCapture(e.pointerId);
+    tick(660); kick();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const now = performance.now(), dt = Math.max(16, now - drag.t);
+    drag.p.vx = (e.clientX - drag.lx) / dt * 16; drag.p.vy = (e.clientY - drag.ly) / dt * 16;
+    drag.p.x = Math.min(W - S / 2, Math.max(S / 2, e.clientX + drag.ox)); drag.p.y = Math.min(H - S / 2, e.clientY + drag.oy);
+    drag.lx = e.clientX; drag.ly = e.clientY; drag.t = now; kick();
+  });
+  const drop = () => { if (!drag) return; drag.p.va = drag.p.vx * .02; drag = null; cv.classList.remove('grab'); kick(); };
+  cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
+
+  addEventListener('resize', () => {
+    layout();
+    if (!falling) build(); else ps.forEach(p => { p.x = Math.min(p.x, W - S / 2); p.y = Math.min(p.y, H - S / 2); });
+    kick();
+  });
+  dark.addEventListener('change', () => { favicon(); kick(); });
+
+  layout(); build(); favicon(); paint();
+  // одна анімація при завантаженні: напис розвалюється; без руху — пікселі одразу лежать унизу
+  if (reduced){ falling = true; for (let i = 0; i < 900; i++) step(); ps.forEach(p => { p.vx = p.vy = p.va = 0; }); paint(); }
+  else setTimeout(() => { crumble(); tick(220, .012, .12); }, 1000);
+})();
+</script>
+</body>
+</html>
