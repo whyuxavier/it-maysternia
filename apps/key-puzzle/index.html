@@ -39,6 +39,11 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
   font-size:19px;font-weight:800;box-shadow:0 4px 0 #c9d6e8;transition:transform .08s}
 .seg button[aria-pressed="true"]{background:var(--sky);color:#fff;box-shadow:0 4px 0 #2d83d6}
 .seg button:active{transform:translateY(3px)}
+.lay-track{position:relative;display:flex;width:240px;height:64px;margin:0 auto 24px;border-radius:999px;background:#eaf2ff;box-shadow:0 6px 0 #c9d6ea;cursor:pointer;user-select:none}
+.lay-knob{position:absolute;top:6px;left:6px;width:calc(50% - 6px);height:52px;border-radius:999px;background:var(--sky);box-shadow:0 4px 0 #2d83d6;transition:transform .35s cubic-bezier(.4,.1,.2,1)}
+.lay-track[aria-checked="true"] .lay-knob{transform:translateX(100%)}
+.lay-t{flex:1;display:grid;place-items:center;font-weight:900;font-size:20px;color:var(--muted);position:relative;z-index:1;transition:color .35s}
+.lay-t.on{color:#fff}
 .diffs{display:grid;gap:12px}
 .diff{display:flex;align-items:center;gap:14px;text-align:left;border:0;border-radius:16px;padding:14px 16px;
   color:var(--ink);transition:transform .08s,box-shadow .08s}
@@ -101,7 +106,12 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .menu-card{position:relative}
 .menu-card .info-btn{position:absolute;top:18px;right:18px}
 .menu-card .snd-btn{position:absolute;top:18px;right:70px}
-.menu-card h1{padding-right:120px}
+.menu-card h1{padding-right:0}
+.menu-card .top-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:-8px 0 10px}
+.menu-card .info-btn,.menu-card .snd-btn{position:static}
+.top-bar .lay-track{position:relative;width:132px;height:44px;margin:0;box-shadow:0 3px 0 #c9d6ea}
+.top-bar .lay-knob{top:4px;left:4px;width:calc(50% - 4px);height:36px;box-shadow:0 2px 0 #2d83d6}
+.top-bar .lay-t{font-size:15px}
 #info{position:fixed;inset:0;background:rgba(40,60,90,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:120}
 .i-card{position:relative;background:#fff;border-radius:26px;padding:0 0 26px;max-width:480px;width:100%;overflow:hidden;
   box-shadow:0 8px 0 #d3deef,0 30px 60px rgba(40,60,90,.35);animation:pop .3s ease-out}
@@ -181,16 +191,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <!-- ======== МЕНЮ ======== -->
 <main id="menu">
   <div class="menu-card">
-    <button class="snd-btn" type="button" data-snd aria-label="Звук">&#128266;</button>
-    <button class="info-btn" type="button" data-info aria-label="Про гру">i</button>
+    <div class="top-bar">
+      <div class="lay-track" id="laySw" role="switch" tabindex="0" aria-checked="false" aria-label="Розкладка: УКР або ENG">
+        <span class="lay-knob"></span>
+        <span class="lay-t on" data-lay="uk">УКР</span>
+        <span class="lay-t" data-lay="en">ENG</span>
+      </div>
+      <button class="snd-btn" type="button" data-snd aria-label="Звук">&#128266;</button>
+      <button class="info-btn" type="button" data-info aria-label="Про гру">i</button>
+    </div>
     <h1>Клавіатурний пазл</h1>
     <p>Деякі клавіші розлетілися. Поверни їх на місця!</p>
 
-    <h2>Розкладка</h2>
-    <div class="seg" id="layoutSeg">
-      <button type="button" data-layout="uk" aria-pressed="true">Українська</button>
-      <button type="button" data-layout="en" aria-pressed="false">Англійська</button>
-    </div>
 
     <h2>Складність</h2>
     <div class="diffs">
@@ -320,10 +332,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   document.querySelectorAll("[data-snd]").forEach(x => x.setAttribute("aria-pressed", String(!muted)));
 
   /* ---- меню ---- */
-  document.querySelectorAll("#layoutSeg button").forEach(b => b.onclick = () => {
-    layout = b.dataset.layout;
-    document.querySelectorAll("#layoutSeg button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  });
+  const laySw = document.getElementById("laySw");
+  function setLayout(l) {
+    layout = l;
+    laySw.setAttribute("aria-checked", String(l === "en"));
+    document.querySelectorAll(".lay-t").forEach(x => x.classList.toggle("on", x.dataset.lay === l));
+  }
+  laySw.onclick = () => setLayout(layout === "uk" ? "en" : "uk");
+  laySw.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); laySw.onclick(); } };
+  setLayout(layout);
   document.querySelectorAll(".diff").forEach(b => b.onclick = () => start(b.dataset.diff));
   const info = $("info");
   document.querySelectorAll("[data-info]").forEach(b => b.onclick = () => info.classList.remove("hidden"));
