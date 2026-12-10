@@ -3,8 +3,8 @@ import { store } from '../core/store.js';
 import { icon, esc, speak, speechSupported, sound, fmtDuration, announce, modal, toast } from '../core/ui.js';
 import { COURSES, PASS_ACCURACY, starsFor } from '../content/lessons.js';
 import { createTypingBlock, createScreenFit } from '../core/typing.js';
-import { createKeyboard, createHands, capitalize } from '../core/keyboard.js';
-import { FINGER, FINGER_NAMES, FINGER_ORDER, LAYOUT_NAMES, LANG_NAMES, keyName } from '../core/layouts.js';
+import { createKeyboard, capitalize } from '../core/keyboard.js';
+import { FINGER_NAMES, FINGER_ORDER, LAYOUT_NAMES, LANG_NAMES, keyName } from '../core/layouts.js';
 import { computeStats, checkAchievements, activity } from '../core/stats.js';
 import { setLast } from '../core/nav.js';
 import { syncStarFuel, fuelWord } from '../core/fuel.js';
@@ -40,7 +40,6 @@ function renderList(el, lang) {
       <summary style="cursor:pointer;font-weight:650;font-size:1.1rem;min-height:var(--tap);display:flex;align-items:center;gap:.5rem">${icon('hands')} Посібник: де лежать пальці</summary>
       <p class="muted" style="margin-top:.6rem">Кожен палець відповідає за свої клавіші — вони позначені однаковим кольором. Вказівні пальці лежать на клавішах із горбиками (${lang === 'uk' ? 'А та О' : 'F та J'}), великі — на пробілі. Shift натискаємо мізинцем протилежної руки.</p>
       <div data-kb></div>
-      <div data-hands style="margin-top:.8rem"></div>
       <div class="legend" aria-label="Кольори пальців">${FINGER_ORDER.map(f => `<span><i style="background:var(--f-${f})"></i>${capitalize(FINGER_NAMES[f])}</span>`).join('')}</div>
     </details>
     <h2>Уроки</h2>
@@ -69,8 +68,6 @@ function renderList(el, lang) {
     if (!guide.open || built) return;
     built = true;
     createKeyboard(guide.querySelector('[data-kb]'), { lang, fingers: true });
-    const h = createHands(guide.querySelector('[data-hands]'), { colored: true });
-    h.set(null, null, '');
   });
   el.querySelectorAll('.lesson-item.locked').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
@@ -184,14 +181,11 @@ function renderLesson(el, lang, idx) {
     const stepEl = exHost.querySelector('[data-step]'), zone = exHost.querySelector('.practice-zone'), fb = exHost.querySelector('.tb-feedback');
     const s = store.data.settings;
     const kb = createKeyboard(exHost.querySelector('[data-vis]'), { lang, fingers: s.showFingers });
-    const hands = createHands(exHost.querySelector('[data-vis]'), { colored: s.showFingers });
-    const screen = createScreenFit({ el: exHost.querySelector('.keys-step'), visual: exHost.querySelector('[data-vis]'), hands, anchor: bar });
+    const screen = createScreenFit({ el: exHost.querySelector('.keys-step'), visual: exHost.querySelector('[data-vis]'), anchor: bar });
     const show = () => {
       const st = lesson.steps[step];
       stepEl.textContent = st.text;
       kb.highlight([st.codes[0]].concat(st.codes[0] === 'ShiftLeft' ? ['ShiftRight'] : []));
-      const f = FINGER[st.codes[0]];
-      hands.set(f, null, f ? `Натискайте: ${FINGER_NAMES[f]}` : '');
       if (s.speech) speak(st.text);
       ex = step; paintProgress();
       screen.fit();

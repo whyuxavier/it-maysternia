@@ -1,6 +1,6 @@
 // Спільний блок набору тексту: показ тексту, перевірка введення, підсвітка клавіш і пальців, жива статистика.
-import { keyFor, FINGER, FINGER_NAMES, shiftFor, scriptOf, normalizeChar, charName, LANG_NAMES } from './layouts.js';
-import { createKeyboard, createHands, capitalize } from './keyboard.js';
+import { keyFor, shiftFor, scriptOf, normalizeChar, charName, LANG_NAMES } from './layouts.js';
+import { createKeyboard } from './keyboard.js';
 import { computeStats, recordChar, activity } from './stats.js';
 import { esc, sound, fmtTime, icon } from './ui.js';
 import { store } from './store.js';
@@ -22,8 +22,8 @@ export function layoutHelp(lang) {
 
 // Вміщує вправу з клавіатурою у вікно: підбирає розмір клавіатури й прокручує сторінку.
 // el — блок вправи, visual — контейнер клавіатури й рук, anchor — елемент над блоком, який теж має лишатися на екрані.
-const TOP_GAP = 8, BOTTOM_GAP = 12, MAX_U = 60, MIN_U = 26, FLOOR_U = 20, SIDE_HANDS_W = 260, HANDS_RATIO = 172 / 440;
-export function createScreenFit({ el, visual, hands = null, anchor = null }) {
+const TOP_GAP = 8, BOTTOM_GAP = 12, MAX_U = 60, FLOOR_U = 20;
+export function createScreenFit({ el, visual, anchor = null }) {
   const topbarHeight = () => document.querySelector('.topbar')?.offsetHeight || 0;
 
   function fit() {
@@ -31,24 +31,11 @@ export function createScreenFit({ el, visual, hands = null, anchor = null }) {
     if (!kbEl || !el.isConnected) return;
     const cols = +kbEl.style.getPropertyValue('--cols'), rows = +kbEl.style.getPropertyValue('--rows');
     const width = visual.clientWidth;
-    const gap = parseFloat(getComputedStyle(visual).rowGap) || 0;
     const anchorOffset = anchor ? el.getBoundingClientRect().top - anchor.getBoundingClientRect().top : 0;
     const height = innerHeight - topbarHeight() - TOP_GAP - BOTTOM_GAP - anchorOffset - (el.offsetHeight - visual.offsetHeight);
     const unit = (w, h) => Math.min(w / cols, MAX_U, h / rows);
 
-    let mode = '', u = unit(width, height);
-    if (hands) {
-      const svg = hands.el.querySelector('svg');
-      const caption = Math.max(hands.el.offsetHeight - svg.getBoundingClientRect().height, 28);
-      const stacked = unit(width, height - gap - Math.min(width, 420) * HANDS_RATIO - caption);
-      const fitsSide = height >= SIDE_HANDS_W * HANDS_RATIO + caption;
-      const side = fitsSide ? unit(width - SIDE_HANDS_W - gap, height) : 0;
-      if (stacked >= unit(width, Infinity) || (stacked >= side && stacked >= MIN_U)) u = stacked;
-      else if (side >= MIN_U) { mode = 'side'; u = side; }
-      else { mode = 'no-hands'; u = unit(width, height - gap - caption); }
-    }
-    visual.classList.toggle('side', mode === 'side');
-    visual.classList.toggle('no-hands', mode === 'no-hands');
+    const u = unit(width, height);
     visual.style.setProperty('--kb-max-u', Math.max(u, FLOOR_U) + 'px');
   }
 
@@ -71,7 +58,7 @@ export function createScreenFit({ el, visual, hands = null, anchor = null }) {
 
 export function createTypingBlock(root, opts) {
   const o = {
-    text: '', lang: 'uk', stopOnError: false, timeLimit: 0, keyboard: true, hands: true, stats: 'full',
+    text: '', lang: 'uk', stopOnError: false, timeLimit: 0, keyboard: true, stats: 'full',
     blind: false, onFinish: null, onProgress: null, extend: null, countChars: true, autoFocus: true,
     anchor: null,
     startLabel: 'Натисніть тут і почніть друкувати', ...opts,
@@ -112,11 +99,10 @@ export function createTypingBlock(root, opts) {
   boxEl.classList.toggle('dots', dotted);
   const layoutAlert = q('[data-layout]');
   const visual = q('.tb-visual');
-  let kb = null, hands = null;
+  let kb = null;
   if (o.keyboard) kb = createKeyboard(visual, { lang: kbLang, fingers: s.showFingers, blind: o.blind });
-  if (o.hands) hands = createHands(visual, { colored: s.showFingers });
 
-  const screen = createScreenFit({ el, visual, hands, anchor: o.anchor });
+  const screen = createScreenFit({ el, visual, anchor: o.anchor });
 
   function renderText() {
     textEl.innerHTML = '';
@@ -156,20 +142,13 @@ export function createTypingBlock(root, opts) {
 
   function guide() {
     const ch = text[pos];
-    if (ch === undefined) { kb && kb.highlight([]); hands && hands.set(null, null, ''); return; }
+    if (ch === undefined) { kb && kb.highlight([]); return; }
     const k = keyFor(o.lang, ch);
     sr.textContent = `Наступний символ: ${charName(ch)}`;
-    if (!k) { kb && kb.highlight([]); hands && hands.set(null, null, `Наберіть: ${charName(ch)}`); return; }
+    if (!k) { kb && kb.highlight([]); return; }
     const showHint = !o.blind || tried >= 2;
     const shiftCode = k.shift ? shiftFor(k.code) : null;
     if (kb) kb.highlight(showHint ? [k.code] : [], showHint && shiftCode ? [shiftCode] : []);
-    if (hands) {
-      if (!showHint) { hands.set(null, null, 'Друкуйте наосліп. Після двох помилок з’явиться підказка.'); return; }
-      const f = FINGER[k.code];
-      let txt = `«${ch === ' ' ? 'Пробіл' : ch}» — ${FINGER_NAMES[f] || ''}`;
-      if (shiftCode) txt += ` + Shift (${FINGER_NAMES[FINGER[shiftCode]]})`;
-      hands.set(f, shiftCode ? FINGER[shiftCode] : null, capitalize(txt));
-    }
   }
 
   function updateStats() {
@@ -212,7 +191,6 @@ export function createTypingBlock(root, opts) {
     samples.push({ t: Math.round(ms / 1000), wpm: current(ms).wpm });
     updateStats();
     kb && kb.highlight([]);
-    hands && hands.set(null, null, '');
     cap.blur();
     overlay.hidden = true;
     boxEl.classList.remove('focused');

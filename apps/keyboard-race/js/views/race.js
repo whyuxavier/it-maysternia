@@ -194,7 +194,7 @@ function renderRace(el, track, restart) {
     goAt = performance.now(); last = goAt;
     host.innerHTML = '';
     block = createTypingBlock(host, {
-      text, lang: l, stopOnError: true, hands: false, stats: false, countChars: true,
+      text, lang: l, stopOnError: true, stats: false, countChars: true,
       startLabel: 'Натисни тут і друкуй',
       onProgress: (p, len) => {
         youFrac = p / len;

@@ -207,19 +207,6 @@ button.key{cursor:pointer}
 [data-contrast="on"] .kb .key.target .cap{outline:3px solid var(--focus)}
 
 /* руки */
-.hands{display:flex;flex-direction:column;align-items:center;gap:.25rem}
-.hands svg{width:min(100%,420px);height:auto}
-.hands .finger,.hands .palm{fill:var(--surface-2);stroke:var(--border-strong);stroke-width:2}
-.hands .finger.on{fill:var(--blue);stroke:var(--blue)}
-.hands .finger.on2{fill:var(--violet);stroke:var(--violet)}
-.hands.colored .finger[data-f="LP"],.hands.colored .finger[data-f="RP"]{fill:var(--f-LP)}
-.hands.colored .finger[data-f="LR"],.hands.colored .finger[data-f="RR"]{fill:var(--f-LR)}
-.hands.colored .finger[data-f="LM"],.hands.colored .finger[data-f="RM"]{fill:var(--f-LM)}
-.hands.colored .finger[data-f="LI"]{fill:var(--f-LI)} .hands.colored .finger[data-f="RI"]{fill:var(--f-RI)}
-.hands.colored .finger[data-f="RP"]{fill:var(--f-RP)} .hands.colored .finger[data-f="RR"]{fill:var(--f-RR)} .hands.colored .finger[data-f="RM"]{fill:var(--f-RM)}
-.hands.colored .finger[data-f="TH"]{fill:var(--f-TH)}
-.hands.colored .finger.on{fill:var(--blue)} .hands.colored .finger.on2{fill:var(--violet)}
-.finger-cap{font-weight:600;min-height:1.6em;text-align:center}
 .legend{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.88rem;color:var(--muted)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:.35rem;border:2px solid var(--line)}
 
@@ -250,8 +237,6 @@ button.key{cursor:pointer}
 .tb-feedback{min-height:1.6em;font-weight:600;font-size:1.05rem}
 .tb-feedback.ok{color:var(--green)} .tb-feedback.bad{color:var(--red)} .tb-feedback.warn{color:var(--amber)}
 .tb-visual{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;align-items:center}
-.tb-visual.side{grid-template-columns:minmax(0,1fr) 260px}
-.tb-visual.no-hands .hands svg{display:none}
 /* Невисокі екрани: статистика в один рядок і менші відступи, щоб лишити місце клавіатурі. */
 @media (max-height:820px){
   .tb{gap:.5rem}

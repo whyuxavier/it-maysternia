@@ -1,4 +1,4 @@
-// Віртуальна клавіатура та схема рук.
+// Віртуальна клавіатура.
 import { CHARS, SPECIAL, FINGER, FINGER_NAMES, mainGeometry, fullGeometry, FULL_SIZE, MAIN_SIZE, keyName, scriptOf } from './layouts.js';
 import { esc } from './ui.js';
 
@@ -82,38 +82,4 @@ export function createKeyboard(host, opts = {}) {
   return api;
 }
 
-const FINGER_SHAPES = {
-  P: { x: 28, y: 56, w: 24, h: 64 },
-  R: { x: 57, y: 32, w: 26, h: 88 },
-  M: { x: 88, y: 20, w: 27, h: 100 },
-  I: { x: 120, y: 36, w: 27, h: 84 },
-};
-function handGroup(side) {
-  const p = side === 'L' ? 'L' : 'R';
-  const f = Object.entries(FINGER_SHAPES).map(([k, s]) =>
-    `<rect class="finger" data-f="${p}${k}" x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="12"/>`).join('');
-  return `${f}<rect class="palm" x="24" y="96" width="128" height="68" rx="30"/>
-    <rect class="finger" data-f="TH" x="148" y="92" width="26" height="62" rx="13" transform="rotate(-40 161 154)"/>`;
-}
-export function createHands(host, opts = {}) {
-  const box = document.createElement('div');
-  box.className = 'hands' + (opts.colored ? ' colored' : '');
-  box.innerHTML = `<svg viewBox="0 0 440 172" role="img" aria-label="Схема рук: підсвічено палець, яким треба натиснути клавішу">
-      <g>${handGroup('L')}</g>
-      <g transform="translate(440 0) scale(-1 1)">${handGroup('R')}</g>
-    </svg>
-    <div class="finger-cap" aria-live="polite"></div>`;
-  host.appendChild(box);
-  const cap = box.querySelector('.finger-cap');
-  return {
-    el: box,
-    set(finger, second = null, text = null) {
-      box.querySelectorAll('.finger').forEach(f => {
-        f.classList.toggle('on', f.dataset.f === finger);
-        f.classList.toggle('on2', !!second && f.dataset.f === second && f.dataset.f !== finger);
-      });
-      cap.textContent = text != null ? text : (finger ? capitalize(FINGER_NAMES[finger]) : '');
-    },
-  };
-}
 export const capitalize = s => s ? s[0].toUpperCase() + s.slice(1) : s;
