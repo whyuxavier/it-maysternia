@@ -917,6 +917,7 @@ const APPS = [
   {teacher:1, pin:1, title:'Матеріали на Всеосвіті', desc:'Розробки уроків, презентації й тести для вчителів', type:'Матеріали', art:'vseosvita', bg:'--peach', url:'https://vseosvita.ua/user/id2306166/library'},
   {teacher:1, same:1, title:'Інструменти для вчителя',  desc:'Добірка ресурсів та програм для уроків від інших розробників та освітян', type:'Бібліотека', art:'teacherlib', bg:'--butter', url:GH+'it-maysternia/apps/teacher-library/'},
   {teacher:1, title:'Генератор QR-кодів',        desc:'QR-код для посилання на весь екран',             type:'Інструмент',  art:'qr',        bg:'--butter', repo:'qr-creator'},
+  {teacher:1, title:'Сканер QR-кодів',           desc:'Читає QR-код із камери ноутбука',                 type:'Інструмент',  art:'qr',        bg:'--sky',    repo:'qr-scanner'},
   {teacher:1, title:'Колесо уроку',               desc:'Колесо імен і завдань, команди й таймер',        type:'Інструмент',  art:'randomizer',bg:'--mint',   repo:'class-randomizer', url:GH+'it-maysternia/apps/class-randomizer/'},
   {teacher:1, title:'Таймер для уроку',          desc:'Таймер на весь екран з темами',                  type:'Інструмент',  art:'timer',     bg:'--sky',    repo:'class-randomizer', url:GH+'it-maysternia/apps/class-randomizer/#timer'},
   {teacher:1, title:'Кібертурнір',               desc:'Турнірна сітка для шкільних змагань',            type:'Інструмент',  art:'cyber',     bg:'--lilac',  repo:'cyber-tournament', url:GH+'it-maysternia/apps/cyber-tournament/'},
@@ -926,9 +927,10 @@ const APPS = [
 /* ===== Обкладинки карток: м'яке 3D (полотно 320×200) ===== */
 let UID=0;
 /* картинки карток будуються один раз і кешуються: перемальовування сітки не перераховує градієнти */
-const ARTC={};function artSVG(k){return ARTC[k]||(ARTC[k]=(ART[k]||ART.default)())}
-/* копія картинки з префіксом id: на головній «Топ-3» інакше дублюються id градієнтів із каталогом */
-function artSVGP(k,p){return artSVG(k).replace(/id="/g,'id="'+p).replace(/url\(#/g,'url(#'+p)}
+const ARTC={};function artRaw(k){return ARTC[k]||(ARTC[k]=(ART[k]||ART.default)())}
+/* кожна вставка картинки отримує унікальні id градієнтів: однакові id у різних картках (і в прихованих блоках) ламають малювання */
+function artSVG(k){return artSVGP(k,'a'+(++UID)+'-')}
+function artSVGP(k,p){return artRaw(k).replace(/id="/g,'id="'+p).replace(/url\(#/g,'url(#'+p)}
 const lg=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const BGC={peri:['#eceeff','#d2d6fa'],sky:['#e8f3ff','#cfe3fb'],peach:['#fff1e8','#ffdcc8'],lilac:['#f1ecff','#ddd3fb'],mint:['#e4f8ee','#c6ecd8'],butter:['#fff6dc','#ffe6a8'],coral:['#ffece8','#ffd2c8']};
 const GR={w:['#ffffff','#e9e6f6'],v:['#b3a6ff','#6a57e8'],o:['#ffc0a0','#f48a6c'],y:['#ffe9a6','#f2c75a'],m:['#b9f0d4','#5fc796'],s:['#cfe6ff','#86b9ef'],k:['#655d93','#352f58'],p:['#ffd0e0','#f28fb3'],r:['#ffb3ad','#ec6a64'],n:['#e2b08a','#b0724a'],g:['#dedce8','#9d99b2']};
