@@ -861,11 +861,6 @@
       }
     }
 
-    function generatePlayerSprite(ctx, w, h, frame = 0, dir = 'down') {
-      ctx.fillStyle = 'rgba(0,0,0,0.4)';
-      ctx.fillRect(8, 27, 16, 3);
-      withOutline(ctx, w, h, (c) => drawTechnician(c, frame, dir));
-    }
 
     function drawProfessorBody(ctx, w, h) {
       const py = 2;
@@ -2958,12 +2953,9 @@
 
       // Render Player
       const p = gameState.player;
-      const playerCanvas = sprites.get(
-        `player_${p.dir}_${p.frame}`,
-        (c) => generatePlayerSprite(c, 32, 32, p.frame, p.dir),
-        32, 32
-      );
-      ctx.drawImage(playerCanvas, Math.round(p.x) - 4, Math.round(p.y) - 8);
+      // only the chibi boy from img/characters/player (no procedural fallback, so the look never switches)
+      const playerImg = imgFor(`player_${p.dir}_${p.frame}`) || imgFor(`player_${p.dir}_0`) || imgFor('player_down_0');
+      if (playerImg) ctx.drawImage(playerImg, Math.round(p.x) - 4, Math.round(p.y) - 8);
 
       if (npcInFront) drawProfessor();
 
