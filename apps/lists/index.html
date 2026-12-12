@@ -293,88 +293,70 @@ addEventListener('pointerdown',()=>Sound.unlock(),{once:false});
 
 /* ================= PIXEL ART ================= */
 function shade(hex,f){const n=parseInt(hex.slice(1),16);const c=[n>>16,n>>8&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(f>1?v+(255-v)*(f-1):v*f))));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');}
-function drawFace(cv,p){const N=24,g=Array.from({length:N},()=>Array(N).fill(null));
+function drawFace(cv,p){const N=32;cv.width=cv.height=N;const g=Array.from({length:N},()=>Array(N).fill(null));
   const set=(x,y,c)=>{if(x>=0&&y>=0&&x<N&&y<N)g[y][x]=c;};const row=(y,x0,x1,c)=>{for(let x=x0;x<=x1;x++)set(x,y,c);};
-  const pal=p.pal,OUT=p.type==='robot'?'#3b3f55':'#2d2f45';
-  // shirt + neck
-  const shirt=pal.b;row(22,5,18,shirt);row(23,4,19,shirt);row(22,5,6,shade(shirt,.85));row(23,4,6,shade(shirt,.85));
-  if(p.type==='robot'){
-    const m=pal.g,md=shade(m,.78),ml=shade(m,1.25);
-    row(20,9,14,md);row(21,9,14,md);
-    for(let y=4;y<=19;y++)row(y,4,19,m);row(4,5,18,ml);for(let y=5;y<=19;y++){set(18,y,md);set(19,y,md);}row(19,4,19,md);
-    for(let y=10;y<=13;y++){set(2,y,md);set(3,y,m);set(20,y,m);set(21,y,md);}
-    set(11,3,md);set(12,3,md);set(11,2,md);set(12,2,md);set(11,1,'#d0566a');set(12,1,'#d0566a');set(11,0,'#ff8a9a');set(12,0,'#e86a7e');
-    for(let y=8;y<=13;y++)row(y,6,17,'#1e2233');
-    const e=pal.c,el=shade(e,1.4);[[8,9],[14,15]].forEach(([a,b])=>{row(10,a,b,e);row(11,a,b,e);set(a,10,el);});row(12,7,10,shade(e,.45));row(12,13,16,shade(e,.45));
-    for(let x=8;x<=15;x++)set(x,16,x%2?'#1e2233':ml);row(17,8,15,md);
-    [[5,5],[18,5],[5,18],[18,18]].forEach(([x,y])=>set(x,y,ml));
-  }else if(p.type==='alien'){
-    const a=pal.a,ad=shade(a,.8),al=shade(a,1.25);
-    row(20,10,13,ad);row(21,10,13,ad);
-    const W={3:4,4:6,5:7,6:8,7:9,8:9,9:9,10:9,11:9,12:9,13:8,14:8,15:7,16:6,17:5,18:4,19:3};
-    for(const y in W){const w=W[y];row(+y,12-w,11+w,a);set(11+w,+y,ad);set(10+w,+y,ad);}
-    row(4,10,13,al);row(5,9,11,al);
-    [[7,0],[16,0]].forEach(([x])=>{set(x,1,ad);set(x,2,ad);});set(6,0,'#f0c75e');set(7,0,'#f0c75e');set(16,0,'#f0c75e');set(17,0,'#f0c75e');
-    const E='#14141f';row(10,7,10,E);row(11,6,10,E);row(12,6,10,E);row(13,7,9,E);row(10,13,16,E);row(11,13,17,E);row(12,13,17,E);row(13,14,16,E);
-    set(7,11,'#fff');set(8,11,'#cfd6ff');set(14,11,'#fff');set(15,11,'#cfd6ff');set(9,12,'#3a3d5c');set(16,12,'#3a3d5c');
-    row(16,11,12,'#2b5a2b');set(10,15,ad);set(13,15,ad);set(6,7,ad);set(17,6,ad);set(15,8,ad);
-  }else{
-    const sk=pal.s,sd=shade(sk,.86),sdd=shade(sk,.74),kid=p.type==='kid';
-    row(20,10,13,sd);row(21,10,13,sdd);row(22,9,14,sd);if(!kid){set(11,23,sd);set(12,23,sd);}
-    const W={5:5,6:7,7:8,8:8,9:8,10:8,11:8,12:8,13:8,14:8,15:8,16:7,17:7,18:6,19:4};
-    for(const y in W){const w=W[y];row(+y,12-w,11+w,sk);set(11+w,+y,sd);if(w>=7)set(10+w,+y,sd);}
-    row(19,9,14,sd);row(18,8,15,sk);set(15,18,sd);
-    for(let y=11;y<=14;y++){set(3,y,sk);set(20,y,sd);}set(3,12,sd);set(20,12,sdd);
-    // hair
-    const h=pal.h,hd=shade(h,.75),hl=shade(h,1.45);const st=p.hair;
-    row(3,7,16,h);row(4,5,18,h);for(let y=5;y<=7;y++)row(y,4,19,h);row(8,4,19,h);
-    [6,10,14].forEach(x=>set(x+(st==='long'?1:0),8,sk));set(7,8,sk);set(15,8,sk);
-    row(9,4,5,h);row(9,18,19,h);set(4,10,h);set(19,10,h);
-    row(4,8,10,hl);row(5,7,8,hl);set(13,4,hl);row(7,16,19,hd);row(8,17,19,hd);
-    if(st==='long'){for(let y=9;y<=20;y++){row(y,2,3+(y<15?1:0),h);row(y,20-(y<15?1:0),21,h);}for(let y=12;y<=20;y++){set(2,y,hd);set(21,y,hd);}}
-    if(st==='tails'){for(let y=9;y<=17;y++){row(y,2,3,h);row(y,20,21,h);}set(2,13,'#d0566a');set(3,13,'#d0566a');set(20,13,'#d0566a');set(21,13,'#d0566a');set(2,17,hd);set(21,17,hd);}
-    if(st==='bun'){row(0,10,13,h);row(1,9,14,h);row(2,9,14,h);set(10,0,hl);set(10,1,hl);set(11,1,hl);row(2,10,13,'#d0566a');}
-    if(st==='curly'){[5,8,11,14,17].forEach(x=>{set(x,2,h);set(x+1,2,h);});for(let y=9;y<=13;y++){set(3,y,h);set(20,y,h);}set(5,2,hl);set(11,2,hl);}
-    // brows
-    row(10,7,9,hd);row(10,14,16,hd);
-    // eyes
-    const ey=pal.ey,er=kid?[11,12,13]:[11,12];
-    er.forEach(y=>{row(y,7,9,'#ffffff');row(y,14,16,'#ffffff');});
-    er.forEach(y=>{row(y,8,9,ey);row(y,15,16,ey);});set(9,er[er.length-1],'#14141f');set(16,er[er.length-1],'#14141f');
-    set(8,11,'#ffffff');set(15,11,'#ffffff');
-    if(p.fem){set(6,11,'#14141f');set(6,10,'#14141f');set(17,11,'#14141f');set(17,10,'#14141f');}
-    if(p.glasses){const G='#3b3f55';row(10,6,10,G);row(10,13,17,G);row(13,6,10,G);row(13,13,17,G);for(let y=10;y<=13;y++){set(6,y,G);set(10,y,G);set(13,y,G);set(17,y,G);}row(11,11,12,G);}
-    // nose & cheeks
-    set(12,14,sd);set(12,15,sdd);set(11,15,sd);
-    const bl=shade('#e88a8a',1);set(6,15,bl);set(7,15,bl);set(16,15,bl);set(17,15,bl);
-    if(p.freckles){set(8,15,sdd);set(10,14,sdd);set(14,14,sdd);set(15,15,sdd);}
-    // mouth
-    const M=p.fem?'#c4475c':'#9a3b3b';
-    if(p.mouth==='open'){row(16,11,12,M);row(17,11,12,M);set(11,17,'#d46a6a');}
-    else if(p.mouth==='grin'){row(16,9,14,M);row(17,10,13,'#ffffff');row(18,10,13,M);set(9,17,M);set(14,17,M);}
-    else{set(9,16,M);set(14,16,M);row(17,10,13,M);}
-  }
-  // outline
-  const o=g.map(r=>r.slice());for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(g[y][x])continue;const nb=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>g[y+dy]&&g[y+dy][x+dx]);if(nb)o[y][x]=OUT;}
+  const pal=p.pal,sk=pal.s,sd=shade(sk,.88),sdd=shade(sk,.76),h=pal.h,hd=shade(h,.72),hl=shade(h,1.35),cl=pal.b,cd=shade(cl,.8),cdd=shade(cl,.65);
+  const OUT='#1c1d2b',st=p.hair,fem=p.fem;
+  /* одяг */
+  for(let y=26;y<N;y++){const w=y===26?9:y===27?11:12;row(y,16-w,15+w,cl);set(16-w,y,cd);set(15+w,y,cdd);set(17-w,y,cd);}
+  if(p.top==='hoodie'){row(26,10,21,cd);for(let y=26;y<=28;y++){set(10+(y-26),y,cdd);set(21-(y-26),y,cdd);}set(14,28,'#e8e8ee');set(14,29,'#e8e8ee');set(17,28,'#e8e8ee');set(17,29,'#e8e8ee');}
+  else if(p.top==='shirt'){row(26,12,19,'#f2f2f5');set(12,27,'#f2f2f5');set(13,27,'#dcdce4');set(19,27,'#f2f2f5');set(18,27,'#dcdce4');set(15,27,sd);set(16,27,sd);}
+  else{row(26,13,18,sdd);row(27,14,17,sdd);}
+  /* шия */
+  for(let y=22;y<=26;y++)row(y,13,18,y<24?sdd:sd);set(18,24,sdd);set(18,25,sdd);
+  /* голова */
+  const W={6:4,7:6,8:7,9:7,10:8,11:8,12:8,13:8,14:8,15:8,16:8,17:8,18:7,19:7,20:6,21:5,22:3};
+  for(const y in W){const w=W[y],Y=+y;row(Y,16-w,15+w,sk);set(15+w,Y,sd);set(14+w,Y,sd);if(Y>=19){set(16-w,Y,sd);}}
+  row(21,12,19,sd);row(22,13,18,sdd);
+  for(let y=13;y<=17;y++){set(7,y,sk);set(24,y,sd);}set(7,15,sd);set(24,15,sdd);
+  /* щетина */
+  if(p.beard){for(let y=18;y<=22;y++){const w=W[y]||3;for(let x=16-w;x<=15+w;x++){if(y<20&&x>12&&x<19)continue;set(x,y,(x+y)%3===0?hd:h);}}row(19,13,18,h);}
+  /* волосся */
+  const top=()=>{row(4,12,19,h);row(5,10,21,h);row(6,9,22,h);row(7,8,23,h);row(8,8,23,h);row(9,8,23,h);};
+  if(st==='short'){top();row(10,8,9,h);row(10,22,23,h);row(11,8,8,h);row(11,23,23,h);row(12,8,8,h);row(12,23,23,h);row(10,10,19,h);set(20,10,hd);row(5,12,15,hl);row(6,11,13,hl);row(9,17,21,hd);}
+  else if(st==='buzz'){row(5,11,20,hd);row(6,9,22,hd);row(7,8,23,hd);row(8,8,23,hd);row(9,8,9,hd);row(9,22,23,hd);row(10,8,8,hd);row(10,23,23,hd);for(let x=10;x<22;x+=2)set(x,7,h);}
+  else if(st==='quiff'){top();row(3,13,20,h);row(2,15,19,h);row(10,8,9,h);row(10,22,23,h);row(11,8,8,h);row(11,23,23,h);row(9,10,16,h);row(3,15,17,hl);row(4,13,15,hl);row(8,18,22,hd);}
+  else if(st==='curly'){top();[[9,3],[12,3],[15,2],[18,3],[21,4]].forEach(([x,y])=>{set(x,y,h);set(x+1,y,h);});for(let y=10;y<=13;y++){set(7,y,h);set(8,y,h);set(23,y,h);set(24,y,h);}row(10,9,22,h);[[10,6],[14,5],[18,6],[12,8],[20,8]].forEach(([x,y])=>set(x,y,hl));[[11,10],[16,10],[20,10]].forEach(([x,y])=>set(x,y,hd));}
+  else if(st==='long'||st==='pony'||st==='bun'||st==='bob'){top();row(10,8,10,h);row(10,21,23,h);row(9,10,15,h);
+    if(st==='long')for(let y=10;y<=27;y++){row(y,6,8,h);row(y,23,25,h);set(6,y,hd);set(25,y,hd);}
+    if(st==='bob')for(let y=10;y<=20;y++){row(y,6,8,h);row(y,23,25,h);set(25,y,hd);}
+    if(st==='pony'){for(let y=10;y<=13;y++){set(8,y,h);set(23,y,h);}for(let y=8;y<=20;y++){row(y,24,26,h);set(26,y,hd);}}
+    if(st==='bun'){for(let y=10;y<=12;y++){set(8,y,h);set(23,y,h);}row(0,14,17,h);row(1,13,18,h);row(2,13,18,h);row(3,14,17,hd);row(1,14,15,hl);}
+    row(5,12,15,hl);row(6,11,13,hl);row(8,17,22,hd);}
+  /* брови й очі */
+  const bc=st==='buzz'?shade(h,.6):hd;
+  if(fem){row(12,11,13,bc);set(10,13,bc);row(12,18,20,bc);set(21,13,bc);}else{row(12,10,13,bc);row(12,18,21,bc);row(13,10,10,bc);row(13,21,21,bc);}
+  const lid=shade(sk,.55),ey=pal.ey;
+  row(14,11,13,lid);row(14,18,20,lid);
+  row(15,11,13,'#f4f1ec');row(15,18,20,'#f4f1ec');set(12,15,ey);set(13,15,shade(ey,.55));set(19,15,ey);set(18,15,shade(ey,.55));
+  if(fem){set(10,14,lid);set(21,14,lid);}
+  row(16,11,13,sd);row(16,18,20,sd);
+  /* окуляри */
+  if(p.glasses){const G='#2a2b38';row(13,10,14,G);row(17,10,14,G);row(13,17,21,G);row(17,17,21,G);for(let y=13;y<=17;y++){set(10,y,G);set(14,y,G);set(17,y,G);set(21,y,G);}row(14,15,16,G);set(8,14,G);set(9,14,G);set(22,14,G);set(23,14,G);}
+  /* ніс */
+  set(16,16,sd);set(16,17,sd);set(15,18,sdd);set(16,18,sdd);set(17,18,sd);
+  /* рот */
+  const lip=fem?'#b85a62':shade(sk,.62);
+  if(p.mouth==='smile'){set(13,19,lip);row(20,14,17,lip);set(18,19,lip);}else{row(20,14,17,lip);}
+  if(fem)row(21,15,16,shade('#b85a62',1.25));
+  /* контур */
+  const o=g.map(r=>r.slice());for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(g[y][x])continue;if([[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>g[y+dy]&&g[y+dy][x+dx]))o[y][x]=OUT;}
   const c=cv.getContext('2d');c.clearRect(0,0,N,N);o.forEach((r,y)=>r.forEach((col,x)=>{if(col){c.fillStyle=col;c.fillRect(x,y,1,1);}}));}
-const HAIR=['#2b1a10','#7a4a2a','#d9a441','#c2410c','#111827','#f4e3b5'],SKIN=['#f2c39b','#d8a07a','#a86b45','#ffdcc0'],SUIT=['#6f8ad6','#8fd1bd','#d9aa3c','#d0566a','#a58be0','#4fae93'];
+const HAIR=['#2b1d14','#4a2f1f','#6b4a2f','#a87b4a','#c9a46a','#1a1a1f','#8a3b1e'],SKIN=['#e8c1a0','#d6a882','#b07e5a','#8a5a3c','#f1d1b5'],SUIT=['#3e4a6b','#5b6b8c','#2f3b4f','#6b4f4f','#3f5f55','#7a6a8a','#8a8f99'];
 function planetSprite(cv,L){cv.width=cv.height=12;const c=cv.getContext('2d');const [a,b]=L.planet;
   const rows=["....aaaa....","..aaaaaaaa..",".aaaaaaabba.",".aaaaaabbbb.","aaaaaaaabbba","aaaaaaaabbbb","aaaaaabbbbbb","aaaaabbbbbba",".aaabbbbbbb.",".aabbbbbbba.","..aaaaaaaa..","....aaaa...."];
   rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='.')return;c.fillStyle=ch==='a'?a:b;c.fillRect(x,y,1,1);}));
   if(L.ring){c.fillStyle='#eef1ff';c.fillRect(0,6,12,1);}}
 
 /* ================= PEOPLE ================= */
-const NAMES={kidF:['Софійка','Марта','Ярина','Злата'],kidM:['Данило','Остапчик','Назар','Тимко'],humanF:['Мирослава','Оксана','Маруся','Богдана'],humanM:['Олекса','Тарас','Зорян','Святослав']};
-const NAMES_ROBOT=['Робот Біп-7','Дроїд Гайка','Робот Ключик'];
-const NAMES_ALIEN=['Зорг з Плутона','Кі-Ла з Венери','Блуп'];
-function makePerson(L,v){const age=v.y;let type;
-  if(age!==undefined)type=age<14?'kid':'human';else{const r=Math.random();type=r<.18?'robot':r<.34?'alien':(Math.random()<.4?'kid':'human');}
-  const fem=Math.random()<.5;const name=type==='robot'?pick(NAMES_ROBOT):type==='alien'?pick(NAMES_ALIEN):pick(NAMES[type+(fem?'F':'M')]);
-  const role={kid:pick(['Юний астроном','Школяр-мандрівник','Мрійник із квитком']),human:pick(['Інженер станції','Турист','Космобіолог','Пілот у відпустці']),robot:'Сервісний дроїд',alien:'Гість галактики'}[type];
-  const pal={ey:pick(['#5a3b22','#3b6fb0','#3d8a5e','#6b4a2a','#2d2f45']),h:pick(HAIR),s:pick(SKIN),e:'#05061a',m:'#9a3b3b',b:pick(SUIT),y:'#ffd23f',k:'#2b3170',g:'#8f97b8',d:'#2b3170',c:'#8fd1bd',a:pick(['#7ee36b','#5fd3a8','#b8e35a'])};
-  if(type==='robot')pal.m='#8fd1bd';if(type==='alien'){pal.e='#05061a';pal.m='#2b5a2b';}
-  const hair=fem?pick(['long','bun','tails']):pick(['short','short','curly']);
-  return {type,name,role,pal,hair,fem:fem&&(type==='kid'||type==='human'),glasses:type==='human'&&Math.random()<.3,freckles:Math.random()<.3,mouth:pick(['smile','smile','grin','open'])};}
+const NAMES={F:['Мирослава','Оксана','Марія','Богдана','Софія','Ярина','Злата','Анна','Вікторія','Дарина'],M:['Олекса','Тарас','Зорян','Святослав','Данило','Назар','Тимофій','Максим','Остап','Андрій']};
+const ROLES={F:['Тестувальниця','Студентка','Розробниця','Дизайнерка','Учениця 9-А','Аналітикиня даних'],M:['Тестувальник','Студент','Розробник','Дизайнер','Учень 9-А','Аналітик даних']};
+const SPACE_ROLES={F:['Інженерка станції','Пасажирка','Космобіологиня','Пілотка у відпустці'],M:['Інженер станції','Пасажир','Космобіолог','Пілот у відпустці']};
+function makePerson(L,v){const fem=Math.random()<.5,G=fem?'F':'M';const young=v&&v.y!==undefined&&v.y<16;
+  const role=L?(young?(fem?'Учениця':'Учень')+(v.y>=11?` ${v.y-6}-го класу`:''):pick(SPACE_ROLES[G])):pick(ROLES[G]);
+  const pal={ey:pick(['#4a3222','#3b5f8a','#3d6e52','#5a4632','#2d2f45']),h:pick(HAIR),s:pick(SKIN),b:pick(SUIT)};
+  const hair=fem?pick(['long','long','bob','pony','bun']):pick(['short','short','buzz','quiff','curly']);
+  return {type:'human',name:pick(NAMES[G]),role,pal,hair,fem,glasses:Math.random()<.25,beard:!fem&&!young&&Math.random()<.35,top:pick(['hoodie','hoodie','shirt','tee']),mouth:pick(['smile','neutral'])};}
 
 
 /* ===== Python-формат значень ===== */
