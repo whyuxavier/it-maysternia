@@ -184,6 +184,13 @@ main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
 .mo .mw{margin:6px 0}
 .opts.wins .opt .mw{justify-self:center}
 
+.mdlg{width:230px}.mdb{display:flex;gap:10px;align-items:center;padding:12px 12px 6px;background:#fff;font-size:13px}
+.mdb b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px}
+.mdf{display:flex;justify-content:flex-end;gap:6px;padding:8px 10px;background:#fff}
+.mcv{display:block;max-width:100%;height:auto;border:1px solid #c9c9d2;border-radius:6px;justify-self:center}
+.stage{grid-template-columns:260px minmax(0,1fr)}.right,.codewin{min-width:0}
+@media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+
 .intro{position:fixed;inset:0;z-index:60;background:rgba(20,22,40,.45);display:grid;place-items:center;padding:16px}
 .intro .card{width:min(480px,100%);background:var(--sf);border:1px solid var(--bd);border-radius:20px;box-shadow:0 18px 50px rgba(20,22,60,.25);padding:24px}
 .intro h2{margin:0 0 16px;font-size:22px;background:linear-gradient(90deg,var(--ac),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -463,8 +470,15 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const pyRound=(x,d)=>{const v=Math.round(x*10**d)/10**d;return String(v);};
-const showOut=(q,o)=>q.kind==='win'?renderWin(JSON.parse(o)):`<pre>${esc(o)}</pre>`;
-function renderWin(w){const sc=.62;return `<div class="mw" style="width:${Math.round(w.w*sc)}px"><div class="mwt"><span>${esc(w.title||'tk')}</span><i></i><i></i><i></i></div><div class="mwb" style="height:${Math.round(w.h*sc)}px${w.bg?';background:'+w.bg:''}">${(w.items||[]).map(it=>it.t==='label'?`<div class="mwl" style="font-size:${Math.round((it.size||10)*1.3)}px${it.fg?';color:'+it.fg:''}${it.bg?';background:'+it.bg:''}">${esc(it.text)}</div>`:it.t==='button'?`<div class="mwbtn">${esc(it.text)}</div>`:`<div class="mwe">${esc(it.text||'')}</div>`).join('')}</div></div>`;}
+const showOut=(q,o)=>q.kind==='win'?renderWin(JSON.parse(o)):q.kind==='canvas'?renderCanvas(JSON.parse(o)):`<pre>${esc(o)}</pre>`;
+const CCOL={red:'#e5484d',green:'#30a46c',blue:'#3e63dd',yellow:'#f5d90a',orange:'#f76b15',black:'#1b1b1f',white:'#ffffff',lightblue:'#9fd3f5',gray:'#8b8d98',brown:'#8d5b3a',pink:'#f2a7c3',purple:'#8e4ec6'};
+const cc=c=>CCOL[c]||c||'none';
+function renderCanvas(w){const sc=Math.min(1,230/w.w);return `<svg class="mcv" viewBox="0 0 ${w.w} ${w.h}" width="${Math.round(w.w*sc)}" height="${Math.round(w.h*sc)}" style="background:${cc(w.bg||'white')}">${(w.shapes||[]).map(s=>{const [a,b,c,d]=s.c||[];
+  if(s.t==='line')return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${cc(s.fill||'black')}" stroke-width="${s.width||1}" stroke-linecap="butt"/>`;
+  if(s.t==='rect')return `<rect x="${Math.min(a,c)}" y="${Math.min(b,d)}" width="${Math.abs(c-a)}" height="${Math.abs(d-b)}" fill="${s.fill?cc(s.fill):'none'}" stroke="${cc(s.outline||'black')}" stroke-width="${s.width||1}"/>`;
+  if(s.t==='oval')return `<ellipse cx="${(a+c)/2}" cy="${(b+d)/2}" rx="${Math.abs(c-a)/2}" ry="${Math.abs(d-b)/2}" fill="${s.fill?cc(s.fill):'none'}" stroke="${cc(s.outline||'black')}" stroke-width="${s.width||1}"/>`;
+  if(s.t==='text')return `<text x="${s.x}" y="${s.y}" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,sans-serif" font-size="${s.size||14}" fill="${cc(s.fill||'black')}">${esc(s.text)}</text>`;return ''}).join('')}</svg>`;}
+function renderWin(w){if(w.dialog){const ic={info:['#3e63dd','i'],warning:['#f5a524','!'],error:['#e5484d','×'],question:['#3e63dd','?']}[w.icon||'info'];return `<div class="mw mdlg"><div class="mwt"><span>${esc(w.title)}</span><i></i></div><div class="mdb"><b style="background:${ic[0]}">${ic[1]}</b><span>${esc(w.text)}</span></div><div class="mdf">${(w.buttons||['OK']).map(x=>`<div class="mwbtn">${esc(x)}</div>`).join('')}</div></div>`;}const sc=.62;return `<div class="mw" style="width:${Math.round(w.w*sc)}px"><div class="mwt"><span>${esc(w.title||'tk')}</span><i></i><i></i><i></i></div><div class="mwb" style="height:${Math.round(w.h*sc)}px${w.bg?';background:'+cc(w.bg):''}">${(w.items||[]).map(it=>it.t==='label'?`<div class="mwl" style="font-size:${Math.round((it.size||10)*1.3)}px${it.fg?';color:'+it.fg:''}${it.bg?';background:'+it.bg:''}">${esc(it.text)}</div>`:it.t==='button'?`<div class="mwbtn">${esc(it.text)}</div>`:`<div class="mwe">${esc(it.text||'')}</div>`).join('')}</div></div>`;}
 function genRound(R,n=5){const tpl=shuffle(T[R.id]).slice(0,n);return tpl.map(f=>{let q;for(let k=0;k<80;k++){q=f();const all=[q.out,...q.wrong];if(new Set(all).size===all.length&&q.wrong.every(Boolean))break;}return q;});}
 
 /* ================= CODE VIEW ================= */
@@ -495,7 +509,7 @@ function loadQ(){const R=ROUNDS[S.rounds[S.ri]],q=S.qs[S.qi];S.hintUsed=false;S.
   $('code').innerHTML=q.code.map((l,i)=>`<div><i>${i+1}</i><span>${pyHL(l)}</span></div>`).join('');
   const act=q.act||(q.inp?`Користувач вводить: ${q.inp.map(x=>`<code>${esc(x)}</code>`).join(', потім ')}`:'');
   $('inp').innerHTML=act;$('inp').classList.toggle('hidden',!act);$('ask').textContent=q.ask||CFG.ask;
-  $('opts').className='opts'+(q.kind==='win'?' wins':'');
+  $('opts').className='opts'+(q.kind==='win'||q.kind==='canvas'?' wins':'');
   $('opts').innerHTML=S.cur.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="key">${i+1}</span>${showOut(q,o)}</button>`).join('');
   $('hintbox').classList.add('hidden');$('hintBtn').disabled=false;$('feedback').classList.add('hidden');renderProgress();updHud();}
 function renderProgress(){$('progress').innerHTML=S.qs.map((_,i)=>`<i class="${S.marks[i]||(i===S.qi?'cur':'')}"></i>`).join('');}

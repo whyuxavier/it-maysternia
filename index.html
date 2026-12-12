@@ -845,7 +845,7 @@ dialog{border-radius:16px}
         art   — картинка. Поки немає своєї — пиши 'default'
                 (або взагалі не пиши art — буде загальна картинка).
                 Готові: pctrainer, keys, pixel, academy, keyrace, mines, compass,
-                circle, alias, tangram, invaders, blocks, firstpc, flowchart, wordshaker, pryvyd, cyber, phishing, robot, snake, kosmoport, terminal, tkwin, loops, review8, lists, strdict, modules, python9, textdoc, data, iot, excel,
+                circle, alias, tangram, invaders, blocks, firstpc, flowchart, wordshaker, pryvyd, cyber, phishing, robot, snake, kosmoport, terminal, tkwin, loops, review8, lists, strdict, modules, lin7, br7, fn7, msg7, cv7, python9, textdoc, data, iot, excel,
                 bugs, ghost, server, qr, web, pybook, randomizer, timer, factcheck, wininstall
         bg    — колір фону картинки: '--peach' | '--mint' | '--lilac' |
                 '--sky' | '--butter' | '--coral'
@@ -887,6 +887,11 @@ const APPS = [
   {t:'algo',g:[8,8],   title:'Курс Python, 8 клас',                     desc:'17 уроків: умови, цикли, вікна на tkinter',                      type:'Курс',        art:'py8',       bg:'--mint',   repo:'learn-python-8',key:'Python з нуля · 8 клас'},
   {t:'algo',g:[9,9],   title:'Курс Python, 9 клас',                     desc:'Списки, словники, файли й власна гра',                      type:'Курс',        art:'py9',       bg:'--sky',    repo:'learn-python-9',key:'Python з нуля · 9 клас'},
   {t:'algo',g:[7,9],   title:'Roblox Studio: від блоків до гри',              desc:'30 уроків від першого блоку до власної гри',         type:'Курс',        art:'roblox',    bg:'--mint',   repo:'learn-roblox'},
+  {t:'algo',exam:1,g:[7,7],   title:'Лінійні програми: що виведе програма?', desc:'print, змінні, типи, input і f-рядки', type:'Тест', art:'lin7', bg:'--mint', repo:'it-maysternia', url:GH+'it-maysternia/apps/linear7/'},
+  {t:'algo',exam:1,g:[7,7],   title:'Розгалуження: що виведе програма?', desc:'Порівняння, if, else, elif і вкладені умови', type:'Тест', art:'br7', bg:'--sky', repo:'it-maysternia', url:GH+'it-maysternia/apps/branch7/'},
+  {t:'algo',exam:1,g:[7,7],   title:'Підпрограми: що виведе програма?', desc:'def, параметри, return і вікторина', type:'Тест', art:'fn7', bg:'--lilac', repo:'it-maysternia', url:GH+'it-maysternia/apps/func7/'},
+  {t:'algo',exam:1,g:[7,7],   title:'Вікна й події: що покаже tkinter?', desc:'Кнопки, поля, події й вікна повідомлень', type:'Тест', art:'msg7', bg:'--peach', repo:'it-maysternia', url:GH+'it-maysternia/apps/win7/'},
+  {t:'algo',exam:1,g:[7,7],   title:'Полотно: що намалює Canvas?', desc:'Лінії, фігури, кольори й клік мишею', type:'Тест', art:'cv7', bg:'--butter', repo:'it-maysternia', url:GH+'it-maysternia/apps/canvas7/'},
   {t:'algo',exam:1,g:[8,8],   title:'Термінал: що виведе Python?', desc:'print, input, числа й f-рядки',              type:'Тест',       art:'terminal',  bg:'--lilac',  repo:'it-maysternia', url:GH+'it-maysternia/apps/terminal/'},
   {t:'algo',exam:1,g:[8,8],   title:'Вікно: що покаже tkinter?',   desc:'Напис, кнопка, поле й «Купи слона»',          type:'Тест',       art:'tkwin',     bg:'--sky',    repo:'it-maysternia', url:GH+'it-maysternia/apps/tk-window/'},
   {t:'algo',exam:1,g:[8,8],   title:'Космопорт: логічний пропуск', desc:'and, or і not: пропусти пасажира чи ні',       type:'Тест',       art:'kosmoport', bg:'--sky',    repo:'it-maysternia', url:GH+'it-maysternia/apps/kosmoport/'},
@@ -1201,6 +1206,30 @@ const ART={
      <rect x="128" y="112" width="68" height="7" rx="3.5" fill="#e3dff5"/><rect x="128" y="126" width="54" height="7" rx="3.5" fill="#e3dff5"/><rect x="128" y="140" width="62" height="7" rx="3.5" fill="#e3dff5"/></g>
      <path d="M240 54h40M240 142h40" stroke="#352f58" stroke-width="8" stroke-linecap="round"/><path d="M244 58h32c0 20-14 26-14 40s14 20 14 40h-32c0-20 14-26 14-40s-14-20-14-40z" fill="${u('w')}"/><path d="M250 132h20l-10-16z" fill="${u('y')}"/><path d="M252 66h16l-8 12z" fill="${u('y')}"/>`,
     u=>spark(290,30,9,u('y'))+`<circle cx="36" cy="150" r="6" fill="${u('m')}"/>`)},
+  lin7(){return sc('mint',[270,150,42],u=>
+    `<rect x="40" y="26" width="160" height="148" rx="16" fill="${u('k')}"/><circle cx="56" cy="40" r="4" fill="#ec6a64"/><circle cx="68" cy="40" r="4" fill="#f2c75a"/><circle cx="80" cy="40" r="4" fill="#5fc796"/>`+
+    [0,1,2,3].map(i=>`<circle cx="62" cy="${66+i*28}" r="7" fill="${['#b3a6ff','#cfe6ff','#ffe9a6','#b9f0d4'][i]}"/><rect x="78" y="${62+i*28}" width="${[90,70,100,60][i]}" height="9" rx="4.5" fill="${['#b3a6ff','#cfe6ff','#ffe9a6','#b9f0d4'][i]}" opacity=".8"/>`).join('')+
+    `<path d="M62 73v10M62 101v10M62 129v10" stroke="#fff" stroke-width="3" opacity=".5"/><rect x="218" y="70" width="70" height="70" rx="16" fill="${u('w')}"/><path d="M253 86v34M241 108l12 12 12-12" stroke="#6a57e8" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+    u=>spark(292,40,9,u('y'))+`<ellipse cx="90" cy="38" rx="16" ry="5" fill="url(#gl${UID})"/>`)},
+  br7(){return sc('sky',[60,150,40],u=>
+    `<rect x="120" y="26" width="80" height="40" rx="12" fill="${u('v')}"/><text x="160" y="46" text-anchor="middle" dominant-baseline="central" font-family="monospace" font-weight="700" font-size="18" fill="#fff">if</text>`+
+    `<path d="M160 66v18M160 84L86 112M160 84l74 28" stroke="#655d93" stroke-width="5" fill="none" stroke-linecap="round"/>`+
+    `<rect x="40" y="112" width="92" height="52" rx="14" fill="${u('m')}"/><path d="M70 138l10 10 20-20" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
+    `<rect x="188" y="112" width="92" height="52" rx="14" fill="${u('r')}"/><path d="M222 126l24 24M246 126l-24 24" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
+    u=>spark(292,40,9,u('y'))+spark(30,60,7,u('y')))},
+  fn7(){return sc('lilac',[270,150,42],u=>
+    `<rect x="44" y="40" width="140" height="120" rx="18" fill="${u('v')}"/><text x="114" y="80" text-anchor="middle" dominant-baseline="central" font-family="monospace" font-weight="800" font-size="30" fill="#fff">def</text><rect x="70" y="110" width="88" height="12" rx="6" fill="#fff" opacity=".75"/><rect x="70" y="130" width="60" height="12" rx="6" fill="#fff" opacity=".5"/>`+
+    `<path d="M196 100h40" stroke="#655d93" stroke-width="6" stroke-linecap="round"/><path d="M228 88l14 12-14 12" stroke="#655d93" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="246" y="76" width="50" height="48" rx="12" fill="${u('y')}"/><text x="271" y="100" text-anchor="middle" dominant-baseline="central" font-family="monospace" font-weight="800" font-size="16" fill="#352f58">( )</text>`,
+    u=>`<ellipse cx="90" cy="52" rx="18" ry="5" fill="url(#gl${UID})"/>`+spark(30,40,8,u('y')))},
+  msg7(){return sc('peach',[64,150,40],u=>
+    `<rect x="40" y="30" width="170" height="130" rx="16" fill="${u('w')}"/><rect x="40" y="30" width="170" height="26" rx="13" fill="${u('s')}"/><rect x="40" y="44" width="170" height="12" fill="${u('s')}"/>`+
+    `<rect x="60" y="74" width="80" height="10" rx="5" fill="#e3dff5"/><rect x="60" y="94" width="120" height="22" rx="6" fill="#fff" stroke="#cfe6ff" stroke-width="3"/><rect x="60" y="126" width="56" height="20" rx="7" fill="${u('m')}"/>`+
+    `<g transform="rotate(4 250 110)"><rect x="190" y="70" width="110" height="80" rx="14" fill="${u('w')}"/><circle cx="216" cy="102" r="14" fill="${u('y')}"/><text x="216" y="102" text-anchor="middle" dominant-baseline="central" font-family="Rubik,sans-serif" font-weight="800" font-size="18" fill="#352f58">!</text><rect x="238" y="96" width="48" height="9" rx="4.5" fill="#e3dff5"/><rect x="250" y="122" width="38" height="18" rx="6" fill="${u('v')}"/></g>`,
+    u=>PCUR(96,134,1.1,'#352f58')+spark(292,36,9,u('y')))},
+  cv7(){return sc('butter',[270,46,42],u=>
+    `<rect x="44" y="30" width="200" height="140" rx="14" fill="#fff"/><rect x="44" y="30" width="200" height="140" rx="14" fill="none" stroke="#e3dff5" stroke-width="4"/>`+
+    `<circle cx="104" cy="82" r="28" fill="${u('y')}"/><rect x="140" y="96" width="76" height="52" rx="4" fill="${u('m')}"/><path d="M60 156l70-36" stroke="#6a57e8" stroke-width="7" stroke-linecap="round"/><ellipse cx="184" cy="66" rx="30" ry="16" fill="${u('r')}"/>`,
+    u=>`<g transform="translate(248 128) rotate(35)"><rect x="-6" y="-46" width="12" height="56" rx="4" fill="#ec6a64"/><path d="M-6 10h12l-6 14z" fill="#f2c75a"/></g>`+spark(292,40,9,u('y')))},
   review8(){return sc('butter',[270,46,42],u=>CLIP(u)+
     `<rect x="204" y="58" width="92" height="74" rx="14" fill="${u('k')}"/><path d="M220 82l8 7-8 7" stroke="#b9f0d4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="234" y="86" width="44" height="8" rx="4" fill="#ffe9a6"/><rect x="220" y="106" width="56" height="8" rx="4" fill="#b3a6ff"/>`,
     u=>`<ellipse cx="80" cy="40" rx="16" ry="5" fill="url(#gl${UID})"/>`+spark(286,170,9,u('y'))+`<circle cx="30" cy="140" r="6" fill="${u('o')}"/>`)},

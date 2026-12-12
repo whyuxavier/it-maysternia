@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Полотно: що намалює Canvas? — Python 7 клас</title>
+<meta name="description" content="Тест-самоперевірка для 7 класу: Canvas — лінії, прямокутники, овали, кольори, підпрограми й клік мишею.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='3' fill='%23fff' stroke='%236f8ad6' stroke-width='1.4'/%3E%3Ccircle cx='6' cy='6.5' r='2.5' fill='%23f0c75e'/%3E%3Crect x='8' y='8.5' width='5' height='4' fill='%238fd1bd'/%3E%3Cpath d='M3 13l4-3' stroke='%236f8ad6' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://fonts.cdnfonts.com/css/fixel-display" rel="stylesheet">
+<style>
+:root{--bg:#f4f5fa;--bg2:#ecf1f8;--sf:#fcfcfe;--sf2:#fbfcff;--text:#23242e;--mut:#676a7d;--bd:rgba(60,64,100,.13);
+  --ac:#6f8ad6;--yel:#d9aa3c;--gold:#f0c75e;--mint:#8fd1bd;--gr:#4fae93;--rd:#d0566a;--cn:#f7f8fc;--sh:0 4px 18px rgba(60,64,110,.08);
+  --c-k:#7a4fd0;--c-v:#1f7f9a;--c-n:#b5651d;--c-op:#23242e;--pv:#eef1fa;--stars:rgba(60,64,110,.18);
+  --mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+[data-theme=dark]{--bg:#1b1d23;--bg2:#1f2229;--sf:#24272f;--sf2:#2a2d36;--text:#e6e7ef;--mut:#9a9caf;--bd:rgba(255,255,255,.1);
+  --ac:#8fa6ee;--yel:#f0c96a;--gold:#f0c96a;--mint:#6fcbb8;--gr:#6fcbb8;--rd:#ff8a9a;--cn:#181a1f;--sh:0 4px 18px rgba(0,0,0,.3);
+  --c-k:#c4a7ff;--c-v:#5ed4c8;--c-n:#ffb86c;--c-op:#e6e7ef;--pv:#1e2026;--stars:rgba(200,205,230,.18)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:linear-gradient(135deg,var(--bg),var(--bg2)) fixed;color:var(--text);font:16px/1.5 "Fixel Display","Fixel Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+code,.mono,.codeline,.steps,.hintbox,.cell div,.cell small{font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0}
+.hidden{display:none!important}
+
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:8px 18px;min-height:56px;background:var(--sf);border-bottom:1px solid var(--bd)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:28px;height:28px}
+.logo b{font-size:17px;font-weight:700;background:linear-gradient(90deg,var(--ac),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-size:12px;color:var(--mut);line-height:1.2}
+.hud{margin-left:auto;display:flex;gap:8px;align-items:center}
+.chip{display:flex;align-items:center;gap:6px;padding:5px 11px;background:var(--sf2);border:1px solid var(--bd);border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap}
+.chip svg{width:15px;height:15px}
+.iconbtn{width:40px;height:40px;display:grid;place-items:center;background:var(--sf2);border:1px solid var(--bd);border-radius:10px;transition:.2s}
+.iconbtn:hover{border-color:var(--ac)}
+.iconbtn svg{width:20px;height:20px}
+.iconbtn svg path{fill:var(--text)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 20px;border:1px solid var(--bd);border-radius:12px;background:var(--sf2);font-weight:600;font-size:17px;box-shadow:var(--sh);transition:filter .15s,transform .1s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn svg path{fill:currentColor}
+.btn.yel{background:var(--ac);color:#fff;border-color:transparent}
+.btn.gr{background:var(--gr);color:#fff;border-color:transparent}
+.btn.rd{background:var(--rd);color:#fff;border-color:transparent}
+.btn:disabled{opacity:.5;pointer-events:none}
+.btn .tag{font-family:var(--mono);font-size:13px;opacity:.85;font-weight:500}
+
+main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
+.card,.rulebar,.pcard,.flight,.feedback,.bigcard,.box,.scanner{background:var(--sf);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--sh)}
+
+.sectitle{font-size:22px;font-weight:700;color:var(--ac);margin:6px 0 18px}
+.flights{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.flight{display:flex;flex-direction:column;gap:10px;padding:18px;text-align:left;transition:border-color .2s}
+.flight:hover{border-color:var(--ac)}
+.flight canvas{width:56px;height:56px;image-rendering:pixelated}
+.flight h3{margin:0;font-size:18px}
+.flight code{font-size:13px;background:var(--cn);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stars{display:flex;gap:4px}.stars svg{width:20px;height:20px}
+
+.rulebar{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-items:center;padding:14px 18px;margin-bottom:18px}
+.codeline{font-weight:700;font-size:16px;background:var(--cn);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;white-space:nowrap;overflow-x:auto}
+.rulebar .rule{font-size:14px;color:var(--mut);padding-left:12px;border-left:3px solid var(--yel)}
+.rulebar .rule b{color:var(--text)}
+.tk-kw{color:var(--c-k)}.tk-var{color:var(--c-v)}.tk-num{color:var(--c-n)}.tk-true{color:var(--gr)}.tk-false{color:var(--rd)}.tk-op{color:var(--c-op)}
+
+.stage{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:start}
+.pcard{text-align:center;padding:16px;overflow:hidden}
+.pview{position:relative;background:var(--pv);border-radius:12px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;
+  background-image:radial-gradient(circle,var(--stars) 1.2px,transparent 1.6px);background-size:22px 22px}
+.pview canvas{width:84%;height:84%;image-rendering:pixelated;transition:transform .55s steps(8),opacity .55s}
+.pview.go canvas{transform:translateX(130%);opacity:0}
+.pview.no canvas{animation:shake .45s steps(6)}
+.pview.enter canvas{animation:enter .4s steps(6)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes enter{from{transform:translateX(-120%);opacity:0}to{transform:none;opacity:1}}
+.pnum{display:inline-block;margin-top:12px;padding:1px 10px;color:var(--ac);border:1px solid var(--bd);border-radius:999px;font-size:12px;font-weight:600}
+.pname{font-size:21px;font-weight:700;margin:6px 0 0}
+.prole{font-size:14px;color:var(--mut)}
+.right{display:flex;flex-direction:column;gap:16px}
+.bubble{padding:14px 16px;background:var(--sf);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:12px;box-shadow:var(--sh);font-size:17px}
+.scanner{padding:12px}
+.scanner .head{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.scanner .leds{display:flex;gap:6px}.scanner .leds i{width:10px;height:10px;display:block;border-radius:50%}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.cell{background:var(--cn);border:1px solid var(--bd);border-radius:10px;padding:8px;text-align:center}
+.cell small{display:block;font-size:12px;color:var(--mut)}
+.cell div{font-size:21px;font-weight:700;margin-top:2px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hintbtn{padding:7px 14px;background:var(--sf2);color:var(--ac);border:1px solid var(--bd);border-radius:10px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center;transition:.2s}
+.hintbtn:hover{border-color:var(--ac)}
+.hintbtn svg{width:15px;height:15px}
+.hintbox{font-size:15px;background:var(--cn);border:1px dashed var(--yel);border-radius:10px;padding:10px 12px;line-height:1.7}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.answer .btn{padding:16px;font-size:19px}
+.feedback{margin-top:20px;padding:16px 18px}
+.feedback.ok{border-left:5px solid var(--gr)}.feedback.bad{border-left:5px solid var(--rd)}
+.feedback h4{margin:0 0 8px;font-size:19px}
+.feedback.ok h4{color:var(--gr)}.feedback.bad h4{color:var(--rd)}
+.feedback .steps{font-size:15px;line-height:1.8;background:var(--cn);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:nowrap}
+.feedback .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:12px}
+.progress{display:flex;gap:6px}
+.progress i{width:22px;height:8px;border-radius:8px;background:var(--bd)}
+.progress i.ok{background:var(--gr)}.progress i.bad{background:var(--rd)}.progress i.cur{background:linear-gradient(90deg,var(--ac),var(--mint))}
+
+.result{max-width:760px;margin:0 auto;text-align:center}
+.bigcard{padding:26px}
+.grade{font-size:60px;font-weight:800;background:linear-gradient(90deg,var(--ac),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0}
+.mist{text-align:left;margin-top:20px}
+.mist li{margin:0 0 10px;font-size:15px}
+.mist code{background:var(--cn);border-radius:5px;padding:1px 5px}
+
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(20,22,40,.35);display:flex;justify-content:flex-end}
+.panel{width:min(420px,100%);height:100%;overflow-y:auto;background:var(--bg);border-left:1px solid var(--bd);padding:18px;display:flex;flex-direction:column;gap:14px}
+.panel .ph{display:flex;align-items:center;justify-content:space-between}
+.panel h2{font-size:17px;color:var(--ac);margin:0}
+.box{padding:14px 16px}
+.box h3{margin:0 0 8px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.box p,.box li{font-size:15px;margin:0 0 6px}
+.box ul{margin:0;padding-left:18px}
+.kbd{font-family:var(--mono);background:var(--cn);border:1px solid var(--bd);border-radius:5px;padding:0 6px;font-size:13px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+.toggle{width:46px;height:26px;border:0;border-radius:999px;background:var(--bd);position:relative;flex:none;transition:.2s}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .2s}
+.toggle[aria-checked=true]{background:var(--ac)}
+.toggle[aria-checked=true]::after{left:23px}
+.gh{display:flex;align-items:center;gap:10px;font-weight:600;color:#fff;background:var(--ac);text-decoration:none;padding:12px 14px;border-radius:12px}
+.gh svg{width:18px;height:18px}.gh svg path{fill:var(--gold)}
+
+@media (max-width:860px){
+  .stage{grid-template-columns:1fr}
+  .pcard{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;text-align:left}
+  .pcard .pnum{margin-top:0}
+  .rulebar{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  header{padding:8px 10px;gap:8px}
+  .logo small{display:none}
+  .chip{padding:4px 8px;font-size:13px}
+  main{padding:14px 12px 30px}
+  .answer{gap:10px}
+  .answer .btn{padding:12px 8px;font-size:16px;flex-direction:column;gap:2px}
+  .codeline{font-size:14px}
+}
+.codewin{background:var(--sf);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.codewin .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--bd);font-size:12px;color:var(--mut);letter-spacing:.05em;text-transform:uppercase}
+.codewin .bar i{width:10px;height:10px;border-radius:50%;display:block}
+.codewin .bar span{margin-left:8px}
+#code{font-family:var(--mono);font-size:17px;line-height:1.75;padding:12px 4px;background:var(--cn);overflow-x:auto;white-space:pre}
+#code div{display:flex}#code i{font-style:normal;width:34px;flex:none;text-align:right;padding-right:12px;color:var(--mut);opacity:.6;user-select:none}
+.py-c{color:#8a8aa0;font-style:italic}.py-s{color:#2a8450}.py-f{color:#c2397f}.py-n{color:#b5651d}.py-b{color:#2f6fc0}.py-k{color:#7a4fd0}
+[data-theme=dark] .py-s{color:#8fd9a8}[data-theme=dark] .py-f{color:#ff8fb1}[data-theme=dark] .py-n{color:#ffb86c}[data-theme=dark] .py-b{color:#82aaff}[data-theme=dark] .py-k{color:#c4a7ff}
+.inp{padding:10px 14px;border-top:1px solid var(--bd);font-size:15px;color:var(--mut)}
+.inp code{background:var(--bd);border-radius:5px;padding:1px 7px;color:var(--text);font-weight:700}
+.q{font-weight:700;font-size:18px;margin:22px 0 10px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.opt{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;text-align:left;padding:12px 14px;background:#23262f;color:#e6e7ef;border:2px solid transparent;border-radius:14px;box-shadow:var(--sh);transition:border-color .15s,transform .1s;min-height:72px}
+.opt:hover{border-color:var(--ac)}.opt:active{transform:translateY(1px)}
+.opt pre{margin:0;min-width:0;font-family:var(--mono);font-size:16px;line-height:1.55;white-space:pre-wrap;word-break:break-word;font-variant-ligatures:none}
+.opt .key{flex:none;width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:13px;font-weight:700;color:#9a9caf}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.right{opacity:1;border-color:var(--gr);box-shadow:0 0 0 3px color-mix(in srgb,var(--gr) 35%,transparent)}
+.opt.wrong{opacity:1;border-color:var(--rd)}
+.feedback .why{margin:0;font-size:16px}
+.feedback .why code{background:var(--cn);border:1px solid var(--bd);border-radius:5px;padding:0 5px}
+.rnum{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--ac),var(--mint))}
+.rulebar{grid-template-columns:1fr}
+.mi{margin:0 0 14px}.mcode,.mo pre{font-family:var(--mono);font-size:14px;background:var(--cn);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;margin:6px 0;white-space:pre-wrap}
+.mo span{font-size:13px;color:var(--mut)}
+.stage .pcard{position:sticky;top:76px}
+@media (max-width:860px){.opts{grid-template-columns:1fr}.stage .pcard{position:static}}
+
+.mw{max-width:100%;border-radius:8px;overflow:hidden;background:#f0f0f0;border:1px solid #c9c9d2;color:#1b1b1f;font-family:"Segoe UI",system-ui,sans-serif}
+.mwt{display:flex;align-items:center;gap:6px;height:22px;padding:0 6px 0 8px;background:#fff;border-bottom:1px solid #d6d6de;font-size:11px}
+.mwt span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mwt i{width:9px;height:9px;border-radius:2px;background:#d6d6de}
+.mwb{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:6px;overflow:hidden}
+.mwl{padding:0 3px;line-height:1.25;text-align:center;font-size:13px;max-width:100%;overflow-wrap:anywhere}
+.mwbtn{padding:2px 10px;font-size:12px;background:#fdfdfd;border:1px solid #adadb8;border-radius:3px}
+.mwe{min-width:110px;height:20px;padding:1px 5px;font-size:12px;background:#fff;border:1px solid #8f8f9c;text-align:left}
+.opts.wins .opt{background:var(--cn);color:var(--text);border-color:var(--bd)}
+.opts.wins .opt .key{background:var(--bd);color:var(--mut)}
+.opts.wins .opt.right{border-color:var(--gr)}.opts.wins .opt.wrong{border-color:var(--rd)}
+.mo .mw{margin:6px 0}
+.opts.wins .opt .mw{justify-self:center}
+
+.mdlg{width:230px}.mdb{display:flex;gap:10px;align-items:center;padding:12px 12px 6px;background:#fff;font-size:13px}
+.mdb b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px}
+.mdf{display:flex;justify-content:flex-end;gap:6px;padding:8px 10px;background:#fff}
+.mcv{display:block;max-width:100%;height:auto;border:1px solid #c9c9d2;border-radius:6px;justify-self:center}
+.stage{grid-template-columns:260px minmax(0,1fr)}.right,.codewin{min-width:0}
+@media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+
+.intro{position:fixed;inset:0;z-index:60;background:rgba(20,22,40,.45);display:grid;place-items:center;padding:16px}
+.intro .card{width:min(480px,100%);background:var(--sf);border:1px solid var(--bd);border-radius:20px;box-shadow:0 18px 50px rgba(20,22,60,.25);padding:24px}
+.intro h2{margin:0 0 16px;font-size:22px;background:linear-gradient(90deg,var(--ac),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro ol{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:12px}
+.intro li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.intro li b{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--ac),var(--mint));font-size:14px}
+.intro .btn{width:100%}
+</style>
+<script data-goatcounter="https://whyuxavier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#fff" stroke="#6f8ad6" stroke-width="1.4"/><circle cx="6" cy="6.5" r="2.5" fill="#f0c75e"/><rect x="8" y="8.5" width="5" height="4" fill="#8fd1bd"/><path d="M3 13l4-3" stroke="#6f8ad6" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <span><b>Полотно</b><small>Графіка · 7 клас</small></span>
+  </div>
+  <div class="hud">
+    <div class="chip hidden" id="chipScore" title="Бали"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#f0c75e" d="M3 0h2v2h3v2h-1v1h1v3h-2v-1h-2v1h-2v-3h1v-1h-1v-2h3z"/></svg><span id="score">0</span></div>
+    <div class="chip hidden" id="chipHint" title="Використано підказок"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#f0c75e" d="M2 0h4v1h1v3h-1v1h-1v1h-2v-1h-1v-1h-1v-3h1z"/><path fill="#9a9caf" d="M3 6h2v2h-2z"/></svg><span id="hints">0</span></div>
+    <button class="iconbtn" id="menuBtn" aria-label="Меню і налаштування"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#eef1ff" d="M1 1h6v1h-6zM1 3.5h6v1h-6zM1 6h6v1h-6z"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section id="flights" class="hidden">
+    <div class="sectitle">Обери раунд</div>
+    <div class="flights" id="flightList"></div>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="rulebar"><div class="rule" id="rule"></div></div>
+    <div class="stage">
+      <div class="pcard">
+        <div class="pview" id="pview"><canvas id="pcanvas" width="24" height="24"></canvas></div>
+        <div><span class="pnum" id="pnum"></span><div class="pname" id="pname"></div><div class="prole" id="prole"></div></div>
+      </div>
+      <div class="right">
+        <div class="bubble" id="speech"></div>
+        <div class="codewin">
+          <div class="bar"><i style="background:#d0566a"></i><i style="background:#f0c75e"></i><i style="background:#4fae93"></i><span>program.py</span></div>
+          <div id="code"></div>
+          <div class="inp hidden" id="inp"></div>
+        </div>
+        <div class="tools">
+          <button class="hintbtn" id="hintBtn"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#f0c75e" d="M2 0h4v1h1v3h-1v1h-1v1h-2v-1h-1v-1h-1v-3h1z"/><path fill="#9a9caf" d="M3 6h2v2h-2z"/></svg>Підказка</button>
+          <div class="progress" id="progress"></div>
+        </div>
+        <div class="hintbox hidden" id="hintbox"></div>
+      </div>
+    </div>
+    <div class="q" id="ask"></div>
+    <div class="opts" id="opts"></div>
+    <div class="feedback hidden" id="feedback"></div>
+  </section>
+
+  <section id="result" class="hidden"></section>
+</main>
+
+<div class="overlay hidden" id="overlay" role="dialog" aria-modal="true" aria-label="Панель керування">
+  <div class="panel">
+    <div class="ph"><h2>Панель керування</h2><button class="iconbtn" id="closePanel" aria-label="Закрити"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#eef1ff" d="M1 1h1v1h1v1h2v-1h1v-1h1v1h-1v1h-1v2h1v1h1v1h-1v-1h-1v-1h-2v1h-1v1h-1v-1h1v-1h1v-2h-1v-1h-1z"/></svg></button></div>
+    <div class="box switch"><span>Темна тема</span><button class="toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Темна тема"></button></div>
+    <div class="box switch"><span>Звук</span><button class="toggle" id="soundToggle" role="switch" aria-checked="true" aria-label="Звук"></button></div>
+    <div class="box"><h3>Про тест</h3><p>Самоперевірка для 7 класу з теми «Графіка»: <code>create_line</code>, <code>create_rectangle</code>, <code>create_oval</code>, кольори й події.</p></div>
+    <div class="box"><h3>Правила</h3><ul>
+      <li>Прочитай код і подумай, що станеться після запуску.</li>
+      <li>Обери один із трьох варіантів.</li>
+      <li>Підказка підштовхує до відповіді. Відповідь із підказкою — пів бала.</li>
+      <li>Тест — 4 раунди по 5 завдань і оцінка з 12.</li>
+    </ul></div>
+    <div class="box"><h3>Керування</h3><ul>
+      <li>Миша або дотик — обери варіант.</li>
+      <li><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> — варіант відповіді</li>
+      <li><span class="kbd">H</span> — підказка, <span class="kbd">Enter</span> — далі</li>
+    </ul></div>
+    <a class="gh" href="https://github.com/whyuxavier/it-maysternia" target="_blank" rel="noopener"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#05061a" d="M3 0h2v2h3v2h-1v1h1v3h-2v-1h-2v1h-2v-3h1v-1h-1v-2h3z"/></svg>GitHub — постав зірку</a>
+  </div>
+</div>
+
+<div class="intro hidden" id="intro" role="dialog" aria-modal="true" aria-labelledby="introT"><div class="card"><h2 id="introT">Полотно: що намалює Canvas?</h2><ol><li><b>1</b><span>Читай код, що малює на полотні Canvas. Нуль координат — у лівому верхньому куті.</span></li><li><b>2</b><span>Обери, який малюнок вийде, — один із трьох варіантів.</span></li><li><b>3</b><span>Після відповіді побачиш пояснення. Попереду 4 раунди по 5 завдань і оцінка з 12. Підказка дає лише пів бала.</span></li></ol><button class="btn yel" id="introOk">Зрозуміло, почати</button></div></div>
+<script>
+'use strict';
+const CFG={"ask": "Що буде на полотні?", "perfect": "Жодної помилки — ти справжній художник Canvas!"};
+/* ================= STORAGE ================= */
+const KEY='canvas7.v1';
+const store=(()=>{let s={sound:true,best:{},dark:true};try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(typeof d.sound==='boolean')s.sound=d.sound;if(d.themeSet===true&&typeof d.dark==='boolean'){s.dark=d.dark;s.themeSet=true;}if(d.intro===true)s.intro=true;if(d.best&&typeof d.best==='object')s.best=d.best;}catch(e){}return s;})();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+
+/* ================= SOUND ================= */
+const Sound={ctx:null,
+  unlock(){if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume();},
+  tone(f,dur=.12,type='square',vol=.06,f2=null,delay=0){if(!store.sound||!this.ctx)return;const c=this.ctx,t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.02);},
+  ok(){this.tone(660,.09);this.tone(990,.14,'square',.06,null,.09);},
+  bad(){this.tone(220,.25,'sawtooth',.05,110);},
+  click(){this.tone(520,.05,'square',.035);},
+  win(){[523,659,784,1046].forEach((f,i)=>this.tone(f,.14,'square',.05,null,i*.11));}
+};
+addEventListener('pointerdown',()=>Sound.unlock(),{once:false});
+
+
+/* ================= PIXEL ART ================= */
+function shade(hex,f){const n=parseInt(hex.slice(1),16);const c=[n>>16,n>>8&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(f>1?v+(255-v)*(f-1):v*f))));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');}
+function drawFace(cv,p){const N=24,g=Array.from({length:N},()=>Array(N).fill(null));
+  const set=(x,y,c)=>{if(x>=0&&y>=0&&x<N&&y<N)g[y][x]=c;};const row=(y,x0,x1,c)=>{for(let x=x0;x<=x1;x++)set(x,y,c);};
+  const pal=p.pal,OUT=p.type==='robot'?'#3b3f55':'#2d2f45';
+  // shirt + neck
+  const shirt=pal.b;row(22,5,18,shirt);row(23,4,19,shirt);row(22,5,6,shade(shirt,.85));row(23,4,6,shade(shirt,.85));
+  if(p.type==='robot'){
+    const m=pal.g,md=shade(m,.78),ml=shade(m,1.25);
+    row(20,9,14,md);row(21,9,14,md);
+    for(let y=4;y<=19;y++)row(y,4,19,m);row(4,5,18,ml);for(let y=5;y<=19;y++){set(18,y,md);set(19,y,md);}row(19,4,19,md);
+    for(let y=10;y<=13;y++){set(2,y,md);set(3,y,m);set(20,y,m);set(21,y,md);}
+    set(11,3,md);set(12,3,md);set(11,2,md);set(12,2,md);set(11,1,'#d0566a');set(12,1,'#d0566a');set(11,0,'#ff8a9a');set(12,0,'#e86a7e');
+    for(let y=8;y<=13;y++)row(y,6,17,'#1e2233');
+    const e=pal.c,el=shade(e,1.4);[[8,9],[14,15]].forEach(([a,b])=>{row(10,a,b,e);row(11,a,b,e);set(a,10,el);});row(12,7,10,shade(e,.45));row(12,13,16,shade(e,.45));
+    for(let x=8;x<=15;x++)set(x,16,x%2?'#1e2233':ml);row(17,8,15,md);
+    [[5,5],[18,5],[5,18],[18,18]].forEach(([x,y])=>set(x,y,ml));
+  }else if(p.type==='alien'){
+    const a=pal.a,ad=shade(a,.8),al=shade(a,1.25);
+    row(20,10,13,ad);row(21,10,13,ad);
+    const W={3:4,4:6,5:7,6:8,7:9,8:9,9:9,10:9,11:9,12:9,13:8,14:8,15:7,16:6,17:5,18:4,19:3};
+    for(const y in W){const w=W[y];row(+y,12-w,11+w,a);set(11+w,+y,ad);set(10+w,+y,ad);}
+    row(4,10,13,al);row(5,9,11,al);
+    [[7,0],[16,0]].forEach(([x])=>{set(x,1,ad);set(x,2,ad);});set(6,0,'#f0c75e');set(7,0,'#f0c75e');set(16,0,'#f0c75e');set(17,0,'#f0c75e');
+    const E='#14141f';row(10,7,10,E);row(11,6,10,E);row(12,6,10,E);row(13,7,9,E);row(10,13,16,E);row(11,13,17,E);row(12,13,17,E);row(13,14,16,E);
+    set(7,11,'#fff');set(8,11,'#cfd6ff');set(14,11,'#fff');set(15,11,'#cfd6ff');set(9,12,'#3a3d5c');set(16,12,'#3a3d5c');
+    row(16,11,12,'#2b5a2b');set(10,15,ad);set(13,15,ad);set(6,7,ad);set(17,6,ad);set(15,8,ad);
+  }else{
+    const sk=pal.s,sd=shade(sk,.86),sdd=shade(sk,.74),kid=p.type==='kid';
+    row(20,10,13,sd);row(21,10,13,sdd);row(22,9,14,sd);if(!kid){set(11,23,sd);set(12,23,sd);}
+    const W={5:5,6:7,7:8,8:8,9:8,10:8,11:8,12:8,13:8,14:8,15:8,16:7,17:7,18:6,19:4};
+    for(const y in W){const w=W[y];row(+y,12-w,11+w,sk);set(11+w,+y,sd);if(w>=7)set(10+w,+y,sd);}
+    row(19,9,14,sd);row(18,8,15,sk);set(15,18,sd);
+    for(let y=11;y<=14;y++){set(3,y,sk);set(20,y,sd);}set(3,12,sd);set(20,12,sdd);
+    // hair
+    const h=pal.h,hd=shade(h,.75),hl=shade(h,1.45);const st=p.hair;
+    row(3,7,16,h);row(4,5,18,h);for(let y=5;y<=7;y++)row(y,4,19,h);row(8,4,19,h);
+    [6,10,14].forEach(x=>set(x+(st==='long'?1:0),8,sk));set(7,8,sk);set(15,8,sk);
+    row(9,4,5,h);row(9,18,19,h);set(4,10,h);set(19,10,h);
+    row(4,8,10,hl);row(5,7,8,hl);set(13,4,hl);row(7,16,19,hd);row(8,17,19,hd);
+    if(st==='long'){for(let y=9;y<=20;y++){row(y,2,3+(y<15?1:0),h);row(y,20-(y<15?1:0),21,h);}for(let y=12;y<=20;y++){set(2,y,hd);set(21,y,hd);}}
+    if(st==='tails'){for(let y=9;y<=17;y++){row(y,2,3,h);row(y,20,21,h);}set(2,13,'#d0566a');set(3,13,'#d0566a');set(20,13,'#d0566a');set(21,13,'#d0566a');set(2,17,hd);set(21,17,hd);}
+    if(st==='bun'){row(0,10,13,h);row(1,9,14,h);row(2,9,14,h);set(10,0,hl);set(10,1,hl);set(11,1,hl);row(2,10,13,'#d0566a');}
+    if(st==='curly'){[5,8,11,14,17].forEach(x=>{set(x,2,h);set(x+1,2,h);});for(let y=9;y<=13;y++){set(3,y,h);set(20,y,h);}set(5,2,hl);set(11,2,hl);}
+    // brows
+    row(10,7,9,hd);row(10,14,16,hd);
+    // eyes
+    const ey=pal.ey,er=kid?[11,12,13]:[11,12];
+    er.forEach(y=>{row(y,7,9,'#ffffff');row(y,14,16,'#ffffff');});
+    er.forEach(y=>{row(y,8,9,ey);row(y,15,16,ey);});set(9,er[er.length-1],'#14141f');set(16,er[er.length-1],'#14141f');
+    set(8,11,'#ffffff');set(15,11,'#ffffff');
+    if(p.fem){set(6,11,'#14141f');set(6,10,'#14141f');set(17,11,'#14141f');set(17,10,'#14141f');}
+    if(p.glasses){const G='#3b3f55';row(10,6,10,G);row(10,13,17,G);row(13,6,10,G);row(13,13,17,G);for(let y=10;y<=13;y++){set(6,y,G);set(10,y,G);set(13,y,G);set(17,y,G);}row(11,11,12,G);}
+    // nose & cheeks
+    set(12,14,sd);set(12,15,sdd);set(11,15,sd);
+    const bl=shade('#e88a8a',1);set(6,15,bl);set(7,15,bl);set(16,15,bl);set(17,15,bl);
+    if(p.freckles){set(8,15,sdd);set(10,14,sdd);set(14,14,sdd);set(15,15,sdd);}
+    // mouth
+    const M=p.fem?'#c4475c':'#9a3b3b';
+    if(p.mouth==='open'){row(16,11,12,M);row(17,11,12,M);set(11,17,'#d46a6a');}
+    else if(p.mouth==='grin'){row(16,9,14,M);row(17,10,13,'#ffffff');row(18,10,13,M);set(9,17,M);set(14,17,M);}
+    else{set(9,16,M);set(14,16,M);row(17,10,13,M);}
+  }
+  // outline
+  const o=g.map(r=>r.slice());for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(g[y][x])continue;const nb=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>g[y+dy]&&g[y+dy][x+dx]);if(nb)o[y][x]=OUT;}
+  const c=cv.getContext('2d');c.clearRect(0,0,N,N);o.forEach((r,y)=>r.forEach((col,x)=>{if(col){c.fillStyle=col;c.fillRect(x,y,1,1);}}));}
+const HAIR=['#2b1a10','#7a4a2a','#d9a441','#c2410c','#111827','#f4e3b5'],SKIN=['#f2c39b','#d8a07a','#a86b45','#ffdcc0'],SUIT=['#6f8ad6','#8fd1bd','#d9aa3c','#d0566a','#a58be0','#4fae93'];
+function planetSprite(cv,L){cv.width=cv.height=12;const c=cv.getContext('2d');const [a,b]=L.planet;
+  const rows=["....aaaa....","..aaaaaaaa..",".aaaaaaabba.",".aaaaaabbbb.","aaaaaaaabbba","aaaaaaaabbbb","aaaaaabbbbbb","aaaaabbbbbba",".aaabbbbbbb.",".aabbbbbbba.","..aaaaaaaa..","....aaaa...."];
+  rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='.')return;c.fillStyle=ch==='a'?a:b;c.fillRect(x,y,1,1);}));
+  if(L.ring){c.fillStyle='#eef1ff';c.fillRect(0,6,12,1);}}
+
+/* ================= PEOPLE ================= */
+const NAMES={kidF:['Софійка','Марта','Ярина','Злата'],kidM:['Данило','Остапчик','Назар','Тимко'],humanF:['Мирослава','Оксана','Маруся','Богдана'],humanM:['Олекса','Тарас','Зорян','Святослав']};
+const NAMES_ROBOT=['Робот Біп-7','Дроїд Гайка','Робот Ключик'];
+const NAMES_ALIEN=['Зорг з Плутона','Кі-Ла з Венери','Блуп'];
+function makePerson(L,v){const age=v.y;let type;
+  if(age!==undefined)type=age<14?'kid':'human';else{const r=Math.random();type=r<.18?'robot':r<.34?'alien':(Math.random()<.4?'kid':'human');}
+  const fem=Math.random()<.5;const name=type==='robot'?pick(NAMES_ROBOT):type==='alien'?pick(NAMES_ALIEN):pick(NAMES[type+(fem?'F':'M')]);
+  const role={kid:pick(['Юний астроном','Школяр-мандрівник','Мрійник із квитком']),human:pick(['Інженер станції','Турист','Космобіолог','Пілот у відпустці']),robot:'Сервісний дроїд',alien:'Гість галактики'}[type];
+  const pal={ey:pick(['#5a3b22','#3b6fb0','#3d8a5e','#6b4a2a','#2d2f45']),h:pick(HAIR),s:pick(SKIN),e:'#05061a',m:'#9a3b3b',b:pick(SUIT),y:'#ffd23f',k:'#2b3170',g:'#8f97b8',d:'#2b3170',c:'#8fd1bd',a:pick(['#7ee36b','#5fd3a8','#b8e35a'])};
+  if(type==='robot')pal.m='#8fd1bd';if(type==='alien'){pal.e='#05061a';pal.m='#2b5a2b';}
+  const hair=fem?pick(['long','bun','tails']):pick(['short','short','curly']);
+  return {type,name,role,pal,hair,fem:fem&&(type==='kid'||type==='human'),glasses:type==='human'&&Math.random()<.3,freckles:Math.random()<.3,mouth:pick(['smile','smile','grin','open'])};}
+
+
+/* ===== Python-формат значень ===== */
+const pyv=v=>typeof v==='string'?`'${v}'`:typeof v==='boolean'?(v?'True':'False'):String(v);
+const pyl=a=>'['+a.map(pyv).join(', ')+']';
+const pyd=o=>'{'+Object.entries(o).map(([k,v])=>`${pyv(k)}: ${pyv(v)}`).join(', ')+'}';
+const pyf1=x=>{const v=Math.round(x*10)/10;return Number.isInteger(v)?v+'.0':String(v);};
+const nums=(n,a,b)=>{const r=new Set();while(r.size<n)r.add(rnd(a,b));return [...r];};
+
+/* ================= ROUNDS: 7 КЛАС — ПОЛОТНО ================= */
+const C=(shapes,bg='white',w=300,h=200)=>JSON.stringify({w,h,bg,shapes});
+const CH=['from tkinter import *','root = Tk()','c = Canvas(root, width=300, height=200, bg="white")','c.pack()'];
+const T={
+shapes:[
+ ()=>{const y=rnd(40,160);
+  return {kind:'canvas',ask:'Що буде на полотні?',code:[...CH,`c.create_line(20, ${y}, 280, ${y}, width=3)`],out:C([{t:'line',c:[20,y,280,y],width:3}]),wrong:[C([{t:'line',c:[y,20,y,180],width:3}]),C([{t:'line',c:[20,20,280,180],width:3}])],
+  hint:'create_line(x1, y1, x2, y2): дві точки — початок і кінець.',why:`Обидві точки мають однакову y = ${y}, тож лінія горизонтальна.`}},
+ ()=>{const x=rnd(40,140),y=rnd(30,80),w=rnd(60,120),h=rnd(40,80);
+  return {kind:'canvas',ask:'Що буде на полотні?',code:[...CH,`c.create_rectangle(${x}, ${y}, ${x+w}, ${y+h}, fill="blue")`],out:C([{t:'rect',c:[x,y,x+w,y+h],fill:'blue'}]),wrong:[C([{t:'oval',c:[x,y,x+w,y+h],fill:'blue'}]),C([{t:'rect',c:[x,y,x+h,y+w>200?195:y+w],fill:'blue'}])],
+  hint:'Перші два числа — лівий верхній кут, другі — правий нижній.',why:`Прямокутник від точки (${x}, ${y}) до (${x+w}, ${y+h}): ширина ${w}, висота ${h}.`}},
+ ()=>{const x=rnd(60,180),y=rnd(40,90),r=rnd(25,45);
+  return {kind:'canvas',ask:'Що буде на полотні?',code:[...CH,`c.create_oval(${x}, ${y}, ${x+2*r}, ${y+2*r}, fill="yellow")`],out:C([{t:'oval',c:[x,y,x+2*r,y+2*r],fill:'yellow'}]),wrong:[C([{t:'rect',c:[x,y,x+2*r,y+2*r],fill:'yellow'}]),C([{t:'oval',c:[x,y,x+3*r,y+r],fill:'yellow'}])],
+  hint:'create_oval малює овал, вписаний у прямокутник.',why:`Квадрат ${2*r}×${2*r} — тому овал виходить колом.`}},
+ ()=>{return {kind:'canvas',ask:'Що буде на полотні?',code:[...CH,'c.create_line(150, 20, 150, 180)','c.create_line(20, 100, 280, 100)'],out:C([{t:'line',c:[150,20,150,180]},{t:'line',c:[20,100,280,100]}]),wrong:[C([{t:'line',c:[20,20,280,180]},{t:'line',c:[280,20,20,180]}]),C([{t:'line',c:[150,20,150,180]}])],
+  hint:'Перша лінія: x однаковий — вертикальна.',why:'Перша лінія вертикальна (x = 150), друга горизонтальна (y = 100) — разом хрест.'}},
+ ()=>{const t=pick(['Привіт!','Python','7 клас']);const x=rnd(80,220),y=rnd(40,160);
+  return {kind:'canvas',ask:'Що буде на полотні?',code:[...CH,`c.create_text(${x}, ${y}, text="${t}", font=("Arial", 20))`],out:C([{t:'text',x,y,text:t,size:20}]),wrong:[C([{t:'text',x:y>150?y:x,y:x>190?190:x,text:t,size:20}]),C([{t:'text',x,y,text:'text',size:20}])],
+  hint:'Текст ставиться центром у точку (x, y).',why:`Текст «${t}» з'являється з центром у точці (${x}, ${y}).`}}
+],
+color:[
+ ()=>{const [f,o]=pick([['red','black'],['green','blue']]);
+  return {kind:'canvas',ask:'Що буде на полотні?',code:[...CH,`c.create_rectangle(50, 50, 250, 150, fill="${f}", outline="${o}", width=4)`],out:C([{t:'rect',c:[50,50,250,150],fill:f,outline:o,width:4}]),wrong:[C([{t:'rect',c:[50,50,250,150],fill:o,outline:f,width:4}]),C([{t:'rect',c:[50,50,250,150],outline:o,width:4}])],
+  hint:'fill — заливка, outline — контур.',why:`<code>fill="${f}"</code> зафарбовує всередині, <code>outline="${o}"</code> — колір рамки.`}},
+ ()=>{const w=pick([1,8]);
+  return {kind:'canvas',ask:'Що буде на полотні?',code:[...CH,`c.create_line(30, 100, 270, 100, fill="red", width=${w})`],out:C([{t:'line',c:[30,100,270,100],fill:'red',width:w}]),wrong:[C([{t:'line',c:[30,100,270,100],fill:'red',width:w===1?8:1}]),C([{t:'line',c:[30,100,270,100],width:w}])],
+  hint:'width — товщина лінії, fill — її колір.',why:`Для лінії <code>fill</code> — це колір, а <code>width=${w}</code> — товщина.`}},
+ ()=>{const bg=pick(['lightblue','yellow']);
+  return {kind:'canvas',ask:'Що буде на полотні?',code:['from tkinter import *','root = Tk()',`c = Canvas(root, width=300, height=200, bg="${bg}")`,'c.pack()','c.create_oval(120, 70, 180, 130, fill="white")'],out:C([{t:'oval',c:[120,70,180,130],fill:'white'}],bg),wrong:[C([{t:'oval',c:[120,70,180,130],fill:bg}],'white'),C([{t:'oval',c:[120,70,180,130],fill:'white'}],'white')],
+  hint:'bg задає колір усього полотна.',why:`Полотно має фон ${bg}, а коло — біле.`}},
+ ()=>{return {kind:'canvas',ask:'Що буде на полотні?',code:[...CH,'c.create_rectangle(50, 50, 200, 150, fill="red")','c.create_oval(100, 80, 250, 180, fill="blue")'],out:C([{t:'rect',c:[50,50,200,150],fill:'red'},{t:'oval',c:[100,80,250,180],fill:'blue'}]),wrong:[C([{t:'oval',c:[100,80,250,180],fill:'blue'},{t:'rect',c:[50,50,200,150],fill:'red'}]),C([{t:'rect',c:[50,50,200,150],fill:'blue'},{t:'oval',c:[100,80,250,180],fill:'red'}])],
+  hint:'Що намальовано пізніше — те лежить зверху.',why:'Фігури лягають одна на одну в порядку малювання: синій овал — поверх червоного прямокутника.'}},
+ ()=>{const f=pick(['orange','purple']);
+  return {kind:'canvas',ask:'Що буде на полотні?',code:[...CH,`c.create_oval(100, 50, 200, 150, outline="${f}", width=5)`],out:C([{t:'oval',c:[100,50,200,150],outline:f,width:5}]),wrong:[C([{t:'oval',c:[100,50,200,150],fill:f,width:5}]),C([{t:'rect',c:[100,50,200,150],outline:f,width:5}])],
+  hint:'Без fill фігура всередині порожня.',why:`Задано лише контур <code>outline="${f}"</code>, тож коло порожнє всередині.`}}
+],
+func:[
+ ()=>{const x=rnd(60,120),x2=rnd(170,240);
+  return {kind:'canvas',ask:'Що буде на полотні?',code:[...CH,'def tree(x, y):','    c.create_rectangle(x - 5, y, x + 5, y + 30, fill="brown")','    c.create_oval(x - 25, y - 40, x + 25, y + 5, fill="green")',`tree(${x}, 120)`,`tree(${x2}, 120)`],
+  out:C([[x,120],[x2,120]].flatMap(([a,b])=>[{t:'rect',c:[a-5,b,a+5,b+30],fill:'brown'},{t:'oval',c:[a-25,b-40,a+25,b+5],fill:'green'}])),
+  wrong:[C([[x,120]].flatMap(([a,b])=>[{t:'rect',c:[a-5,b,a+5,b+30],fill:'brown'},{t:'oval',c:[a-25,b-40,a+25,b+5],fill:'green'}])),C([[x,120],[x2,120]].flatMap(([a,b])=>[{t:'rect',c:[a-5,b-40,a+5,b-10],fill:'brown'},{t:'oval',c:[a-25,b-10,a+25,b+35],fill:'green'}]))],
+  hint:'Функцію викликали двічі з різними x.',why:'Кожен виклик <code>tree(x, y)</code> малює окреме дерево в новому місці.'}},
+ ()=>{const y=rnd(60,140);
+  return {kind:'canvas',ask:'Що буде на полотні?',code:[...CH,'def sun(x, y):','    c.create_oval(x - 30, y - 30, x + 30, y + 30, fill="yellow")',`sun(150, ${y})`],out:C([{t:'oval',c:[120,y-30,180,y+30],fill:'yellow'}]),wrong:[C([{t:'oval',c:[150,y,210,y+60],fill:'yellow'}]),C([])],
+  hint:'(x, y) — центр сонця.',why:`Від центру (150, ${y}) відкладаємо по 30 у кожен бік — коло з центром у цій точці.`}},
+ ()=>{return {kind:'canvas',ask:'Що буде на полотні?',code:[...CH,'def square(x, y, color):','    c.create_rectangle(x, y, x + 50, y + 50, fill=color)','square(40, 70, "red")','square(125, 70, "green")','square(210, 70, "blue")'],
+  out:C([[40,'red'],[125,'green'],[210,'blue']].map(([x,f])=>({t:'rect',c:[x,70,x+50,120],fill:f}))),wrong:[C([[40,'blue'],[125,'green'],[210,'red']].map(([x,f])=>({t:'rect',c:[x,70,x+50,120],fill:f}))),C([[40,'red'],[125,'green']].map(([x,f])=>({t:'rect',c:[x,70,x+50,120],fill:f})))],
+  hint:'Колір передається третім параметром.',why:'Три виклики — три квадрати зліва направо: червоний, зелений, синій.'}},
+ ()=>{return {kind:'canvas',ask:'Що буде на полотні?',code:[...CH,'def house(x, y):','    c.create_rectangle(x, y, x + 80, y + 60, fill="yellow")','    c.create_line(x, y, x + 40, y - 40, x + 80, y, width=3)','house(110, 110)'],
+  out:C([{t:'rect',c:[110,110,190,170],fill:'yellow'},{t:'line',c:[110,110,150,70],width:3},{t:'line',c:[150,70,190,110],width:3}]),wrong:[C([{t:'rect',c:[110,110,190,170],fill:'yellow'}]),C([{t:'rect',c:[110,110,190,170],fill:'yellow'},{t:'line',c:[110,170,150,210],width:3},{t:'line',c:[150,210,190,170],width:3}])],
+  hint:'Лінія може мати кілька точок — це ламана.',why:'Ламана з трьох точок над прямокутником утворює дах будиночка.'}},
+ ()=>{return {kind:'canvas',ask:'Що буде на полотні?',code:[...CH,'def eye(x):','    c.create_oval(x, 60, x + 40, 100, fill="white")','    c.create_oval(x + 12, 72, x + 28, 88, fill="black")','eye(90)','eye(170)'],
+  out:C([90,170].flatMap(x=>[{t:'oval',c:[x,60,x+40,100],fill:'white'},{t:'oval',c:[x+12,72,x+28,88],fill:'black'}])),wrong:[C([90,170].flatMap(x=>[{t:'oval',c:[x+12,72,x+28,88],fill:'black'},{t:'oval',c:[x,60,x+40,100],fill:'white'}])),C([90].flatMap(x=>[{t:'oval',c:[x,60,x+40,100],fill:'white'},{t:'oval',c:[x+12,72,x+28,88],fill:'black'}]))],
+  hint:'Порядок малювання: спершу біле, потім чорне.',why:'Зіниця малюється після білка, тому вона зверху. Функцію викликано двічі — два ока.'}}
+],
+ev:[
+ ()=>{const x=rnd(50,250),y=rnd(40,160);
+  return {kind:'canvas',ask:'Що буде на полотні після кліку?',act:`Користувач клікає по полотну в точці (${x}, ${y})`,code:[...CH,'def click(event):','    x, y = event.x, event.y','    c.create_oval(x - 10, y - 10, x + 10, y + 10, fill="red")','c.bind("<Button-1>", click)'],
+  out:C([{t:'oval',c:[x-10,y-10,x+10,y+10],fill:'red'}]),wrong:[C([{t:'oval',c:[y-10,x-10>180?170:x-10,y+10,x+10>200?190:x+10],fill:'red'}]),C([])],
+  hint:'event.x і event.y — місце кліку.',why:`Коло малюється з центром там, де клікнули: (${x}, ${y}).`}},
+ ()=>{return {kind:'canvas',ask:'Що буде на полотні після кліку?',act:'Користувач клікає по полотну один раз',code:[...CH,'c.create_rectangle(50, 50, 250, 150, fill="green")','def clear(event):','    c.delete("all")','c.bind("<Button-1>", clear)'],
+  out:C([]),wrong:[C([{t:'rect',c:[50,50,250,150],fill:'green'}]),C([{t:'rect',c:[50,50,250,150]}])],
+  hint:'delete("all") прибирає все з полотна.',why:'Клік викликає <code>clear</code>, а <code>c.delete("all")</code> стирає всі фігури.'}},
+ ()=>{const pts=[[rnd(40,120),rnd(40,90)],[rnd(160,260),rnd(110,170)]];
+  return {kind:'canvas',ask:'Що буде на полотні після кліків?',act:`Користувач клікає двічі: (${pts[0].join(', ')}), потім (${pts[1].join(', ')})`,code:[...CH,'def click(event):','    c.create_oval(event.x - 15, event.y - 15, event.x + 15, event.y + 15, fill="blue")','c.bind("<Button-1>", click)'],
+  out:C(pts.map(([x,y])=>({t:'oval',c:[x-15,y-15,x+15,y+15],fill:'blue'}))),wrong:[C([pts[1]].map(([x,y])=>({t:'oval',c:[x-15,y-15,x+15,y+15],fill:'blue'}))),C([{t:'line',c:[...pts[0],...pts[1]],fill:'blue',width:3}])],
+  hint:'Кожен клік — новий виклик функції.',why:'Кожен клік малює нове коло, старі не зникають.'}},
+ ()=>{return {kind:'canvas',ask:'Що буде на полотні одразу після запуску?',code:[...CH,'def click(event):','    c.create_oval(event.x - 10, event.y - 10, event.x + 10, event.y + 10, fill="red")','c.create_text(150, 100, text="Клікни!")','c.bind("<Button-1>", click)'],
+  out:C([{t:'text',x:150,y:100,text:'Клікни!'}]),wrong:[C([{t:'text',x:150,y:100,text:'Клікни!'},{t:'oval',c:[140,90,160,110],fill:'red'}]),C([])],
+  hint:'Без кліку обробник не спрацює.',why:'Поки ніхто не клікнув, на полотні лише текст.'}},
+ ()=>{const x=rnd(60,240);
+  return {kind:'canvas',ask:'Що буде на полотні після кліку?',act:`Користувач клікає в точці (${x}, 150)`,code:[...CH,'def click(event):','    c.delete("all")','    c.create_line(event.x, 0, event.x, 200, fill="red", width=2)','c.create_line(150, 0, 150, 200, fill="red", width=2)','c.bind("<Button-1>", click)'],
+  out:C([{t:'line',c:[x,0,x,200],fill:'red',width:2}]),wrong:[C([{t:'line',c:[150,0,150,200],fill:'red',width:2},{t:'line',c:[x,0,x,200],fill:'red',width:2}]),C([{t:'line',c:[150,0,150,200],fill:'red',width:2}])],
+  hint:'Спершу delete("all"), потім нова лінія.',why:'Обробник стирає стару лінію й малює нову там, де клікнули.'}}
+]};
+const ROUNDS=[
+ {id:'shapes',name:'Фігури й координати',tip:'<code>create_line</code>, <code>create_rectangle</code>, <code>create_oval</code>, <code>create_text</code>.',lines:['Малюю на полотні. Що вийде?','Де з\'явиться фігура?','Перевір мій малюнок!']},
+ {id:'color',name:'Кольори й товщина',tip:'<code>fill</code>, <code>outline</code>, <code>width</code>, <code>bg</code>.',lines:['Розфарбовую. Яким буде малюнок?','Який колір і де?','Перевір мої кольори!']},
+ {id:'func',name:'Малюємо підпрограмами',tip:'<code>def tree(x, y)</code> і кілька викликів.',lines:['Функція малює. Що буде на полотні?','Скільки разів спрацює моя функція?','Перевір мій малюнок!']},
+ {id:'ev',name:'Клік по полотну',tip:'<code>bind</code>, <code>event.x</code>, <code>event.y</code>, <code>delete("all")</code>.',lines:['Клікаю по полотну. Що з\'явиться?','Малюю мишкою. Що вийде?','Перевір мій малюнок!']}
+];
+
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pyRound=(x,d)=>{const v=Math.round(x*10**d)/10**d;return String(v);};
+const showOut=(q,o)=>q.kind==='win'?renderWin(JSON.parse(o)):q.kind==='canvas'?renderCanvas(JSON.parse(o)):`<pre>${esc(o)}</pre>`;
+const CCOL={red:'#e5484d',green:'#30a46c',blue:'#3e63dd',yellow:'#f5d90a',orange:'#f76b15',black:'#1b1b1f',white:'#ffffff',lightblue:'#9fd3f5',gray:'#8b8d98',brown:'#8d5b3a',pink:'#f2a7c3',purple:'#8e4ec6'};
+const cc=c=>CCOL[c]||c||'none';
+function renderCanvas(w){const sc=Math.min(1,230/w.w);return `<svg class="mcv" viewBox="0 0 ${w.w} ${w.h}" width="${Math.round(w.w*sc)}" height="${Math.round(w.h*sc)}" style="background:${cc(w.bg||'white')}">${(w.shapes||[]).map(s=>{const [a,b,c,d]=s.c||[];
+  if(s.t==='line')return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${cc(s.fill||'black')}" stroke-width="${s.width||1}" stroke-linecap="butt"/>`;
+  if(s.t==='rect')return `<rect x="${Math.min(a,c)}" y="${Math.min(b,d)}" width="${Math.abs(c-a)}" height="${Math.abs(d-b)}" fill="${s.fill?cc(s.fill):'none'}" stroke="${cc(s.outline||'black')}" stroke-width="${s.width||1}"/>`;
+  if(s.t==='oval')return `<ellipse cx="${(a+c)/2}" cy="${(b+d)/2}" rx="${Math.abs(c-a)/2}" ry="${Math.abs(d-b)/2}" fill="${s.fill?cc(s.fill):'none'}" stroke="${cc(s.outline||'black')}" stroke-width="${s.width||1}"/>`;
+  if(s.t==='text')return `<text x="${s.x}" y="${s.y}" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,sans-serif" font-size="${s.size||14}" fill="${cc(s.fill||'black')}">${esc(s.text)}</text>`;return ''}).join('')}</svg>`;}
+function renderWin(w){if(w.dialog){const ic={info:['#3e63dd','i'],warning:['#f5a524','!'],error:['#e5484d','×'],question:['#3e63dd','?']}[w.icon||'info'];return `<div class="mw mdlg"><div class="mwt"><span>${esc(w.title)}</span><i></i></div><div class="mdb"><b style="background:${ic[0]}">${ic[1]}</b><span>${esc(w.text)}</span></div><div class="mdf">${(w.buttons||['OK']).map(x=>`<div class="mwbtn">${esc(x)}</div>`).join('')}</div></div>`;}const sc=.62;return `<div class="mw" style="width:${Math.round(w.w*sc)}px"><div class="mwt"><span>${esc(w.title||'tk')}</span><i></i><i></i><i></i></div><div class="mwb" style="height:${Math.round(w.h*sc)}px${w.bg?';background:'+cc(w.bg):''}">${(w.items||[]).map(it=>it.t==='label'?`<div class="mwl" style="font-size:${Math.round((it.size||10)*1.3)}px${it.fg?';color:'+it.fg:''}${it.bg?';background:'+it.bg:''}">${esc(it.text)}</div>`:it.t==='button'?`<div class="mwbtn">${esc(it.text)}</div>`:`<div class="mwe">${esc(it.text||'')}</div>`).join('')}</div></div>`;}
+function genRound(R,n=5){const tpl=shuffle(T[R.id]).slice(0,n);return tpl.map(f=>{let q;for(let k=0;k<80;k++){q=f();const all=[q.out,...q.wrong];if(new Set(all).size===all.length&&q.wrong.every(Boolean))break;}return q;});}
+
+/* ================= CODE VIEW ================= */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function pyHL(line){return esc(line).replace(/(#.*$)|(f?"[^"]*")|(\b\d+(?:\.\d+)?\b)|(\b(?:print|input|int|float|len|round|str|range|Tk|Label|Button|Entry)\b)|(\.(?:upper|lower|title|strip|pack|config|get|delete|insert|geometry|mainloop)\b)|(\b(?:sep|end|text|font|fg|bg|command)\b(?==)|\b(?:if|elif|else|for|in|while|def|global|break|from|import|True|False|not|and|or)\b)/g,(m,c,s,n,b,me,kw)=>{
+  if(c)return `<span class="py-c">${c}</span>`;
+  if(s)return `<span class="py-s">${s.replace(/\{[^}]*\}/g,x=>s[0]==='f'?`<span class="py-f">${x}</span>`:x)}</span>`;
+  if(n)return `<span class="py-n">${n}</span>`;if(b)return `<span class="py-b">${b}</span>`;if(me)return `.<span class="py-b">${me.slice(1)}</span>`;return `<span class="py-k">${kw}</span>`;});}
+
+/* ================= UI ================= */
+const $=id=>document.getElementById(id);
+const screens=['flights','game','result'];
+function show(id){screens.forEach(s=>$(s).classList.toggle('hidden',s!==id));const g=id==='game';$('chipScore').classList.toggle('hidden',!g);$('chipHint').classList.toggle('hidden',!g);scrollTo(0,0);}
+const starSvg=on=>`<svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="${on?'#f0c75e':'rgba(120,125,160,.3)'}" d="M3 0h2v2h3v2h-1v1h1v3h-2v-1h-2v1h-2v-3h1v-1h-1v-2h3z"/></svg>`;
+function renderFlights(){const box=$('flightList');box.innerHTML='';
+  ROUNDS.forEach((R,i)=>{const b=document.createElement('button');b.className='flight';const best=store.best[R.id]||0;
+    b.innerHTML=`<div class="rnum">${i+1}</div><h3>${R.name}</h3><div style="color:var(--mut);font-size:14px">${R.tip}</div><div class="stars">${[1,2,3].map(k=>starSvg(k<=best)).join('')}</div>`;
+    b.onclick=()=>{Sound.click();startRun('practice',[i]);};box.appendChild(b);});}
+let S=null;
+function startRun(mode,rounds){S={mode,rounds,ri:0,qi:0,points:0,hints:0,log:[],busy:false,hintUsed:false,qs:[],marks:[]};loadRound();show('game');}
+function loadRound(){const R=ROUNDS[S.rounds[S.ri]];S.qs=genRound(R,5);S.qi=0;S.marks=[];
+  $('rule').innerHTML=`<b>Раунд ${S.rounds[S.ri]+1}. ${R.name}.</b> ${R.tip}`;loadQ();}
+function loadQ(){const R=ROUNDS[S.rounds[S.ri]],q=S.qs[S.qi];S.hintUsed=false;S.busy=false;
+  const p=makePerson(null,{});S.cur={q,p,opts:shuffle([q.out,...q.wrong])};
+  drawFace($('pcanvas'),p);const pv=$('pview');pv.className='pview';void pv.offsetWidth;pv.classList.add('enter');
+  $('pnum').textContent=`Завдання ${S.qi+1} з ${S.qs.length}`;$('pname').textContent=p.name;$('prole').textContent=p.role;
+  $('speech').textContent='«'+pick(R.lines)+'»';
+  $('code').innerHTML=q.code.map((l,i)=>`<div><i>${i+1}</i><span>${pyHL(l)}</span></div>`).join('');
+  const act=q.act||(q.inp?`Користувач вводить: ${q.inp.map(x=>`<code>${esc(x)}</code>`).join(', потім ')}`:'');
+  $('inp').innerHTML=act;$('inp').classList.toggle('hidden',!act);$('ask').textContent=q.ask||CFG.ask;
+  $('opts').className='opts'+(q.kind==='win'||q.kind==='canvas'?' wins':'');
+  $('opts').innerHTML=S.cur.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="key">${i+1}</span>${showOut(q,o)}</button>`).join('');
+  $('hintbox').classList.add('hidden');$('hintBtn').disabled=false;$('feedback').classList.add('hidden');renderProgress();updHud();}
+function renderProgress(){$('progress').innerHTML=S.qs.map((_,i)=>`<i class="${S.marks[i]||(i===S.qi?'cur':'')}"></i>`).join('');}
+function updHud(){$('score').textContent=String(S.points).replace('.',',');$('hints').textContent=S.hints;}
+function hint(){if(!S||S.busy||S.hintUsed)return;S.hintUsed=true;S.hints++;updHud();Sound.click();
+  $('hintbox').textContent=S.cur.q.hint;$('hintbox').classList.remove('hidden');$('hintBtn').disabled=true;}
+function answer(i){if(!S||S.busy)return;S.busy=true;const q=S.cur.q,val=S.cur.opts[i],ok=val===q.out;
+  S.points+=ok?(S.hintUsed?.5:1):0;S.marks[S.qi]=ok?'ok':'bad';
+  S.log.push({round:ROUNDS[S.rounds[S.ri]].name,q,ok,user:val});
+  document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;const o=S.cur.opts[k];if(o===q.out)b.classList.add('right');else if(k===i)b.classList.add('wrong');});
+  $('hintBtn').disabled=true;$('pview').classList.add(ok?'go':'no');ok?Sound.ok():Sound.bad();
+  const last=S.qi===S.qs.length-1,fb=$('feedback');fb.className='feedback '+(ok?'ok':'bad');
+  fb.innerHTML=`<h4>${ok?'Правильно!':'Помилка'}${ok&&S.hintUsed?' <span style="font-size:14px;color:var(--mut);font-weight:400">(+0,5 за підказку)</span>':''}</h4><p class="why">${q.why}</p>
+    <div class="row"><span></span><button class="btn yel" id="nextBtn">${last?'Завершити раунд':'Далі'} <span class="tag">Enter</span></button></div>`;
+  fb.classList.remove('hidden');renderProgress();updHud();$('nextBtn').onclick=next;$('nextBtn').focus({preventScroll:true});
+  fb.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});}
+function next(){if(!S||!S.busy)return;Sound.click();
+  if(S.qi<S.qs.length-1){S.qi++;loadQ();return;}
+  const R=ROUNDS[S.rounds[S.ri]],right=S.marks.filter(m=>m==='ok').length,stars=right>=5?3:right>=4?2:right>=3?1:0;
+  if(stars>(store.best[R.id]||0)){store.best[R.id]=stars;persist();}
+  if(S.ri<S.rounds.length-1){S.ri++;loadRound();return;}finish();}
+function finish(){Sound.win();const total=S.log.length,pts=S.points,right=S.log.filter(x=>x.ok).length,R=$('result');
+  const mist=S.log.filter(x=>!x.ok);
+  const mlist=mist.length?`<div class="mist"><h3>Розбір помилок</h3>${mist.map(x=>`<div class="mi"><b>${x.round}</b><pre class="mcode">${x.q.code.map(pyHL).join('\n')}</pre><div class="mo"><span>Правильно:</span>${showOut(x.q,x.q.out)}</div></div>`).join('')}</div>`:'<p>'+CFG.perfect+'</p>';
+  let head;
+  if(S.mode==='mission'){const grade=Math.max(1,Math.round(pts/total*12));head=`<div style="color:var(--mut)">Оцінка за тест</div><div class="grade">${grade}/12</div><p>Правильно: ${right} з ${total} · підказок: ${S.hints} · балів: ${String(pts).replace('.',',')}</p>`;}
+  else{const stars=right>=5?3:right>=4?2:right>=3?1:0;head=`<div class="sectitle" style="margin:0">${ROUNDS[S.rounds[0]].name}</div><div class="stars" style="justify-content:center;margin:14px 0">${[1,2,3].map(k=>starSvg(k<=stars)).join('').replace(/20px/g,'34px')}</div><p>Правильно: ${right} з ${total} · підказок: ${S.hints}</p>`;}
+  R.innerHTML=`<div class="result"><div class="bigcard">${head}${mlist}<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px"><button class="btn yel" id="againBtn">Ще раз</button><button class="btn" id="toFlights">Інші раунди</button></div></div></div>`;
+  const prev={mode:S.mode,rounds:S.rounds};S=null;show('result');
+  $('againBtn').onclick=()=>{Sound.click();startRun(prev.mode,prev.rounds);};$('toFlights').onclick=()=>{Sound.click();renderFlights();show('flights');};}
+
+/* ================= PANEL ================= */
+function setSoundUI(){$('soundToggle').setAttribute('aria-checked',String(store.sound));$('themeToggle').setAttribute('aria-checked',String(store.dark));document.documentElement.dataset.theme=store.dark?'dark':'light';}
+$('themeToggle').onclick=()=>{store.dark=!store.dark;store.themeSet=true;persist();setSoundUI();Sound.click();};
+$('menuBtn').onclick=()=>{$('overlay').classList.remove('hidden');Sound.click();};
+$('closePanel').onclick=()=>$('overlay').classList.add('hidden');
+$('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')$('overlay').classList.add('hidden');});
+$('soundToggle').onclick=()=>{store.sound=!store.sound;persist();setSoundUI();Sound.unlock();Sound.click();};
+
+
+/* ================= INPUT ================= */
+$('hintBtn').onclick=hint;
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.i);});
+addEventListener('keydown',e=>{if(!$('intro').classList.contains('hidden')){if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();closeIntro();}return;}
+  if(e.key==='Escape'){$('overlay').classList.add('hidden');return;}
+  if(!$('overlay').classList.contains('hidden')||!S||$('game').classList.contains('hidden'))return;
+  const k=e.key.toLowerCase();
+  if(!S.busy){if(['1','2','3'].includes(k)){e.preventDefault();answer(+k-1);}else if(k==='h'||k==='р')hint();}
+  else if(k==='enter'||k===' '){e.preventDefault();next();}});
+
+/* ================= INIT ================= */
+function closeIntro(){$('intro').classList.add('hidden');store.intro=true;persist();Sound.unlock();Sound.click();}
+$('introOk').onclick=closeIntro;
+if(!store.intro){$('intro').classList.remove('hidden');setTimeout(()=>$('introOk').focus(),50);}
+setSoundUI();
+(()=>{const r=new URLSearchParams(location.search).get('round');const i=ROUNDS.findIndex(R=>R.id===r);
+  if(i>=0)startRun('practice',[i]);else startRun('mission',[0,1,2,3]);})();
+</script>
+</body>
+</html>
