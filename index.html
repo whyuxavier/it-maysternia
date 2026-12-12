@@ -558,6 +558,19 @@ dialog{border-radius:16px}
 .btn:hover{transform:translateY(-1px)}
 .btn.main{box-shadow:0 6px 14px rgba(124,130,217,.22)}
 .side{transform:none}
+/* стоси тестів одного класу й теми на головній */
+.card.stack{font:inherit;color:inherit;text-align:left;border:0;width:100%;cursor:pointer;-webkit-appearance:none;appearance:none}
+.secs .card.stack,.secs .card.stack:nth-child(n){box-shadow:7px 7px 0 -2px var(--card),7px 7px 0 -1px var(--line),14px 14px 0 -4px var(--card),14px 14px 0 -3px var(--line),var(--soft),0 0 0 1px var(--line)}
+.secs .card.stack:nth-child(n):hover{transform:translateY(-4px);box-shadow:7px 7px 0 -2px var(--card),7px 7px 0 -1px var(--line),14px 14px 0 -4px var(--card),14px 14px 0 -3px var(--line),var(--soft2),0 0 0 1px var(--line)}
+.secs .card.stack[aria-expanded="true"],.secs .card.stack[aria-expanded="true"]:hover{box-shadow:var(--soft),0 0 0 2px var(--acc)}
+.card.stack .cnt{position:absolute;top:18px;right:18px;z-index:3;min-width:36px;height:36px;padding:0 10px;border-radius:12px;display:grid;place-items:center;font:800 16px Nunito,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--card) 92%,transparent);box-shadow:0 2px 0 var(--shadow),0 0 0 1px var(--line)}
+.card.stack .chev{display:inline-flex;align-items:center;gap:4px}
+.card.stack .chev svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.card.stack[aria-expanded="true"] .chev svg{transform:rotate(180deg)}
+.gmem[hidden]{display:none!important}.gmem:not([hidden]){display:contents}
+.subh{display:flex;align-items:center;gap:8px;margin:26px 0 14px;font-size:17px;color:var(--muted)}
+.subh:first-of-type{margin-top:4px}.subh::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot)}
+@media (max-width:600px){.secs .card.stack,.secs .card.stack:nth-child(n){box-shadow:4px 4px 0 -1px var(--card),4px 4px 0 0 var(--line),8px 8px 0 -2px var(--card),8px 8px 0 -1px var(--line),var(--soft),0 0 0 1px var(--line)}.card.stack .cnt{top:12px;right:12px;min-width:30px;height:30px;font-size:14px;border-radius:10px}}
 </style>
 <!-- BEGIN PLERDY CODE -->
 <script data-plerdy_code='1'>
@@ -1449,7 +1462,7 @@ const TIPS={
  'Танграм':['Просторове мислення.','Перерва або останні 5 хв уроку.','Самостійно; швидші допомагають іншим.','Ігрова.'],
  'Намалюй коло':['Точність руху мишею чи пальцем.','Розминка на 2 хв.','Можна змагання «хто ближче до 100%».','Ігрова.'],
  'Block Puzzle':['Логіка й планування ходів.','Перерва або нагорода наприкінці уроку.','Самостійно.','Ігрова.'],
- 'Сапер':['Логічне мислення й висновки з підказок.','Перерва; на гуртку — обговорення стратегії.','Попросіть пояснити, чому клітинка безпечна.','Ігрова.'],
+ 'Сапер':['Логічне мислення й висновки з підказок; режим «Формули» — адреси клітинок, як в Excel.','Перерва; на гуртку — обговорення стратегії; перед таблицями — розминка в режимі «Формули».','Попросіть пояснити, чому клітинка безпечна.','Ігрова.'],
  'WordShaker':['Словниковий запас і швидкість мислення.','Перерва або змагання в парах.','Укр/англ режими — можна поєднати з англійською.','Ігрова.'],
  'Привид':['Правопис, словниковий запас і стратегічне мислення.','Перерва, розминка на початку уроку або 10 хв наприкінці; добре йде на інтерактивній панелі.','Удвох за одним екраном або пара проти пари; на панелі — клас ділиться на дві команди. Проти комп\'ютера — самостійно, від легкого рівня.','Ігрова. Можна відзначити найдовше слово уроку.'],
  'Інформатичний Еліас':['Повторення IT-термінів через пояснення своїми словами.','Наприкінці теми, 10–15 хв, на проєкторі.','Розділіть клас на команди (допоможе Колесо уроку), гра по черзі.','Чи вміють учні пояснити термін без підказок.'],
@@ -1495,7 +1508,7 @@ const HELP={
  'Танграм':['Обери фігуру: тварину, будиночок чи вітрильник.','Перетягуй і повертай сім частинок, щоб заповнити силует.','Частинки не мають налазити одна на одну.'],
  'Намалюй коло':['Обери фігуру й складність.','Намалюй її одним рухом мишкою чи пальцем.','Подивись відсоток точності й спробуй побити рекорд.'],
  'Block Puzzle':['Перетягуй блоки на поле.','Заповнений рядок або стовпець ламається й дає бали.','Гра закінчується, коли блок нікуди поставити.'],
- 'Сапер':['Обери розмір поля, наприклад 9×9.','Відкривай клітинки: число показує, скільки мін поруч.','Познач міни прапорцем (права кнопка миші) і відкрий усі безпечні клітинки.'],
+ 'Сапер':['Обери розмір поля, наприклад 9×9.','Відкривай клітинки: число показує, скільки мін поруч. Познач міни прапорцем (права кнопка миші).','У налаштуваннях увімкни режим «Формули» й керуй полем командами з адресою клітинки, як в Excel: open(A4).'],
  'WordShaker':['Обери мову гри.','Складай слова із сусідніх літер на дошці 4×4.','Знайди якомога більше слів за 3 хвилини.'],
  'Привид':['Обери гру проти комп\'ютера або удвох. Гра покаже першу літеру.','По черзі додавайте по літері, задумуючи своє слово. Хто закінчить слово, яке вже не продовжити, отримує літеру П-Р-И-В-И-Д.','Не віриш, що суперник має слово? Тисни «Перевірка!» — він має його назвати.'],
  'Інформатичний Еліас':['Додай команди, обери складність і час.','Поясни IT-термін своїй команді, не називаючи слова.','Тисни «Відгадано» чи «Пропустити» — виграє команда з більшою кількістю балів.'],
@@ -1696,7 +1709,28 @@ const ageBar=document.createElement('div');ageBar.className='agebar';gridEl.pare
 function renderAge(show){ageBar.hidden=!show;ageBar.innerHTML='<span class="al">Клас:</span>'+[['all','Усі'],['1-4','1–4'],['5-9','5–9'],['10-12','10–12']].map(([k,l])=>`<button type="button" data-age="${k}" aria-pressed="${AGE===k}">${l}</button>`).join('')+'<button type="button" class="fltico" data-flt aria-label="Фільтри" title="Фільтри"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>'}
 ageBar.addEventListener('click',e=>{const f=e.target.closest('[data-flt]');if(f){setMenu(false);syncFlt();fltDlg.showModal();return}const b=e.target.closest('[data-age]');if(!b)return;AGE=AGE===b.dataset.age&&b.dataset.age!=='all'?'all':b.dataset.age;try{localStorage.setItem('itm-age',AGE)}catch(e){}renderGrid();renderSide()});
 const TEACHERS=()=>APPS.filter(a=>a.teacher).sort((a,b)=>(b.pin||0)-(a.pin||0)||(a.o||0)-(b.o||0));
-const EXAMS=()=>section('Тести','LCheck','--lilac',APPS.filter(a=>a.exam&&fitA(a)));
+/* тести: спершу тема (порядок TOPICS), далі клас від молодших до старших; у межах класу — як у списку APPS */
+const TOPIC_I=id=>{const i=TOPICS.findIndex(t=>t.id===id);return i<0?99:i};
+const examList=()=>APPS.map((a,i)=>[a,i]).filter(([a])=>a.exam&&fitA(a)).sort(([a,i],[b,j])=>TOPIC_I(a.t)-TOPIC_I(b.t)||(a.g?a.g[0]:0)-(b.g?b.g[0]:0)||(a.g?a.g[1]:0)-(b.g?b.g[1]:0)||i-j).map(([a])=>a);
+const STACK_NAME={algo:'Тести з Python',data:'Тести з даних'};
+function stackCard(list,gid){const a=list[0],n=list.length,w=n%10===1&&n%100!==11?'тест':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'тести':'тестів';
+  return `<button type="button" class="card stack" aria-expanded="false" aria-controls="${gid}" style="--cbg:var(--lilac);--tone:var(${TONE_OF.iot})">
+    <div class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">${artSVG(a.art)}</svg></div>
+    <span class="cnt" aria-hidden="true">${n}</span>
+    <div class="txt"><h3>${STACK_NAME[a.t]||(TOPICS.find(t=>t.id===a.t)||{}).label||'Тести'}, ${grades(a)}</h3><p>${n} ${w}: ${list.map(x=>/^Тест:/.test(x.title)?x.title.replace(/^Тест:\s*/,''):x.title.replace(/:.*$/,'')).join(', ')}</p><span class="tags"><span class="tag chev">Розгорнути<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></span></div></button>`}
+/* головна: тести одного класу й теми зібрані в стос, що розгортається на місці */
+function EXAMS_MAIN(){const list=examList();if(!list.length)return'';const groups=[];
+  list.forEach(a=>{const k=a.t+'|'+(a.g?a.g.join('-'):'');const last=groups[groups.length-1];if(last&&last.k===k)last.items.push(a);else groups.push({k,items:[a]})});
+  const body=groups.map((g,i)=>g.items.length<2?card(g.items[0],'--lilac'):stackCard(g.items,'gm'+i)+`<div class="gmem" id="gm${i}" hidden>${g.items.map(a=>card(a,'--lilac')).join('')}</div>`).join('');
+  return `<div class="sec fold"><h2 class="sech" style="--dot:var(--lilac)"><span class="ic"><svg viewBox="0 0 24 24">${ICX.LCheck||''}</svg></span>Тести<span class="n">${list.length}</span></h2><div class="grid">${body}</div></div>`}
+/* вкладка «Тести»: усе видно, з підзаголовками тем */
+function EXAMS(){const list=examList();if(!list.length)return'';
+  const parts=TOPICS.map(t=>[t,list.filter(a=>a.t===t.id)]).filter(([,l])=>l.length);
+  const rest=list.filter(a=>!TOPICS.some(t=>t.id===a.t));
+  const one=parts.length+(rest.length?1:0)<2;
+  return `<div class="sec"><h2 class="sech" style="--dot:var(--lilac)"><span class="ic"><svg viewBox="0 0 24 24">${ICX.LCheck||''}</svg></span>Тести<span class="n">${list.length}</span></h2>${
+    one?`<div class="grid">${list.map(a=>card(a,'--lilac')).join('')}</div>`:
+    parts.map(([t,l])=>`<h3 class="subh" style="--dot:var(${t.color})">${t.label}</h3><div class="grid">${l.map(a=>card(a,'--lilac')).join('')}</div>`).join('')+(rest.length?`<h3 class="subh" style="--dot:var(--lilac)">Інше</h3><div class="grid">${rest.map(a=>card(a,'--lilac')).join('')}</div>`:'')}</div>`}
 function renderGrid(){
   const id=current;let html='';
   if(id==='exams'){renderAge(true);html=EXAMS()}
@@ -1706,16 +1740,22 @@ function renderGrid(){
   else{renderAge(true);
     const tps=id==='all'?TOPICS:TOPICS.filter(t=>t.id===id);
     html+=tps.map(t=>section(t.label,t.ic,t.color,APPS.filter(a=>a.t===t.id&&!a.exam&&fitA(a)))).join('');
-    if(id==='all')html+=EXAMS().replace('<div class="sec">','<div class="sec fold">')+section('Ігри для перерви','LGame','--coral',APPS.filter(a=>a.fun&&fitA(a)))+section('Для вчителя','LCap','--butter',TEACHERS())}
+    if(id==='all')html+=EXAMS_MAIN()+section('Ігри для перерви','LGame','--coral',APPS.filter(a=>a.fun&&fitA(a)))+section('Для вчителя','LCap','--butter',TEACHERS())}
   if(!html)html='<p class="empty">Для цього класу тут поки нічого немає — обери інший клас.</p>';
   gridEl.classList.toggle('settled',!!gridEl.dataset.r);gridEl.dataset.r=1;gridEl.innerHTML=html;fold();
 }
 /* у «Усе одразу» тести — один рядок і кнопка «Показати всі» */
-function fold(){gridEl.querySelectorAll('.sec.fold').forEach(sec=>{const g=sec.querySelector('.grid'),it=[...g.children];it.forEach(e=>e.classList.remove('fh'));
+const foldItems=g=>[...g.children].flatMap(e=>e.classList.contains('gmem')?(e.hidden?[]:[...e.children]):[e]);
+function fold(){gridEl.querySelectorAll('.sec.fold').forEach(sec=>{const g=sec.querySelector('.grid'),it=foldItems(g);it.forEach(e=>e.classList.remove('fh'));
   const top=it[0]?it[0].offsetTop:0,hid=it.filter(e=>e.offsetTop>top+4);hid.forEach(e=>e.classList.add('fh'));
   let b=sec.querySelector('.more');if(!hid.length){if(b)b.remove();return}
-  if(!b){b=document.createElement('button');b.type='button';b.className='more';b.onclick=()=>{sec.classList.remove('fold');it.forEach(e=>e.classList.remove('fh'));b.remove()};sec.appendChild(b)}
+  if(!b){b=document.createElement('button');b.type='button';b.className='more';b.onclick=()=>{sec.classList.remove('fold');foldItems(g).forEach(e=>e.classList.remove('fh'));b.remove()};sec.appendChild(b)}
   b.innerHTML=`Показати всі <span>${it.length}</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>`})}
+/* клік по стосу: розгорнути/згорнути тести на цій же сторінці */
+gridEl.addEventListener('click',e=>{const st=e.target.closest('.card.stack');if(!st)return;e.preventDefault();
+  const m=document.getElementById(st.getAttribute('aria-controls'));if(!m)return;const open=st.getAttribute('aria-expanded')!=='true';
+  st.setAttribute('aria-expanded',open);m.hidden=!open;const c=st.querySelector('.chev');if(c)c.firstChild.textContent=open?'Згорнути':'Розгорнути';
+  const sec=st.closest('.sec');if(open&&sec&&sec.classList.contains('fold')){sec.classList.remove('fold');sec.querySelectorAll('.fh').forEach(x=>x.classList.remove('fh'));const b=sec.querySelector('.more');if(b)b.remove()}else fold()});
 let foldT;addEventListener('resize',()=>{clearTimeout(foldT);foldT=setTimeout(fold,150)});
 function navCount(n){if(n.id==='exams')return APPS.filter(a=>a.exam&&fitA(a)).length;if(n.id==='games')return APPS.filter(a=>a.fun&&fitA(a)).length;if(n.id==='teacher')return APPS.filter(a=>a.teacher).length;if(n.id==='all')return APPS.filter(a=>a.teacher||fitA(a)).length;return APPS.filter(a=>a.t===n.id&&!a.exam&&fitA(a)).length}
 function renderSide(){const mc=document.getElementById('mcur');if(mc){const t=NAV.find(x=>x.id===current);mc.textContent=t?t.label:'';mc.hidden=current!=='all'}document.getElementById('mside').innerHTML=sideEl.innerHTML=NAV.map(t=>`<a href="#${t.id}" style="--dot:var(${t.color})"${t.id===current?' aria-current="true"':''}><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICX[t.ic]||''}</svg></span><span class="lb">${t.label}</span><span class="n">${navCount(t)}</span></a>`).join('')};
