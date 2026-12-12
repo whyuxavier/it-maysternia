@@ -152,6 +152,56 @@ main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
 .intro li b{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--ac),var(--mint));font-size:14px}
 .intro .btn{width:100%}
 .pview{background:none!important}.pview canvas{width:100%!important;height:100%!important;border-radius:12px}
+/* ===== v2: іконки, прогрес, покроково, учень ===== */
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip .ic{width:15px;height:15px}
+.hintbtn .half{font-weight:800;font-size:15px}
+.half{display:inline-block;padding:0 7px;border-radius:999px;background:color-mix(in srgb,var(--yel) 25%,transparent);color:var(--yel);font-size:14px;font-weight:800;vertical-align:2px}
+.feedback h4{display:flex;align-items:center;gap:8px}
+.nextbtn{min-width:120px}.nextbtn .ic{width:26px;height:26px}
+#code div.hl{background:color-mix(in srgb,var(--yel) 22%,transparent);box-shadow:inset 3px 0 0 var(--yel)}
+.stepper{margin-top:14px;border:1px solid var(--bd);border-radius:12px;padding:12px;background:var(--cn)}
+.sthead{display:flex;align-items:center;gap:8px;margin-bottom:8px}.sthead .ic{color:var(--ac)}.sthead span{margin-left:auto;font-family:var(--mono);color:var(--mut);font-size:14px}
+.stvars{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.stvars span{font-family:var(--mono);font-size:14px;padding:3px 9px;border-radius:8px;background:var(--sf);border:1px solid var(--bd)}.stvars b{color:var(--c-v)}.stvars .mut{color:var(--mut);font-family:inherit}
+.stout{margin:0 0 10px;font-family:var(--mono);font-size:14px;background:#23262f;color:#e6e7ef;border-radius:8px;padding:8px 10px;min-height:20px;white-space:pre-wrap}.stout.empty{opacity:.5}
+.stctl{display:flex;gap:8px}.stctl .iconbtn{width:44px;height:40px}
+.pspeech{display:none}
+.intro .card{width:min(460px,100%)}
+.intro details{margin:0 0 14px}.intro summary{cursor:pointer;color:var(--ac);font-weight:600;margin-bottom:10px}
+.pform{display:grid;grid-template-columns:1fr 96px;gap:10px;margin-bottom:10px}
+.pform label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.pform input{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--cn);color:var(--text)}
+.pform input:focus{outline:2px solid var(--ac);outline-offset:1px}
+.pcode{font-family:var(--mono);font-size:14px;background:var(--cn);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin:0 0 14px;line-height:1.6}
+.intro .btn:disabled{opacity:.45}
+.who{display:flex;align-items:center;justify-content:center;gap:8px;font-size:20px}.who .ic{color:var(--ac)}
+.cls{padding:2px 10px;border-radius:999px;background:var(--cn);border:1px solid var(--bd);font-size:15px;font-weight:700}
+.when{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mut);font-size:14px;margin-top:4px}.when .ic{width:16px;height:16px}
+.sum{display:flex;align-items:center;justify-content:center;gap:6px}.sum .ic{color:var(--gr)}
+.resbtns{display:flex;gap:14px;justify-content:center;margin-top:20px}.resbtns .btn{min-width:72px}.resbtns .ic{width:24px;height:24px}
+details.mi{border:1px solid var(--bd);border-radius:12px;padding:8px 12px;margin:0 0 8px;background:var(--cn)}
+details.mi summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:15px}details.mi summary::-webkit-details-marker{display:none}
+details.mi summary .ic{color:var(--rd);width:18px;height:18px}details.mi summary code{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.mo{display:grid;gap:4px}
+/* великий шрифт для інтерактивної панелі */
+.big #code{font-size:24px}.big .opt pre{font-size:22px}.big .q{font-size:24px}.big .feedback .why{font-size:20px}.big .rule{font-size:17px}.big .bubble{font-size:20px}.big .inp{font-size:18px}
+.big .mw{zoom:1.3}.big .mcv{zoom:1.25}
+@media (max-width:860px){
+  .bubble{display:none}
+  .pcard{grid-template-columns:72px 1fr;padding:10px 12px;gap:12px}
+  .pspeech{display:block;margin-top:4px;font-size:15px;color:var(--text)}
+  .pname{font-size:17px;margin:2px 0 0}.prole{font-size:13px}.pnum{font-size:11px}
+  body.fbopen main{padding-bottom:96px}
+  .feedback .row .nextbtn{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+}
+header .logo{min-width:0;flex:1 1 auto}header .logo span{min-width:0;overflow:hidden}header .logo b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud{flex:none}
+.stline{display:block;font-family:var(--mono);font-size:13px;color:var(--mut);margin:-2px 0 8px;white-space:pre;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:520px){.hud{gap:5px}.chip{padding:4px 7px;gap:4px}.chip .ic,.chip svg{width:13px;height:13px}.nextbtn .tag{display:none}}
+
+.big .codeline{font-size:22px}.big .cell div{font-size:28px}.big .feedback .steps{font-size:19px}.big .answer .btn{font-size:24px}
+@media (max-width:860px){.answer .btn .tag{display:none}}
+.ic path,.ic rect,.ic circle{fill:none!important}
 </style>
 <script data-goatcounter="https://whyuxavier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -162,6 +212,7 @@ main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
     <span><b>Космопорт</b><small>Логічний пропуск · 8 клас</small></span>
   </div>
   <div class="hud">
+    <div class="chip hidden" id="chipProg"><svg viewBox="0 0 24 24" class="ic"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span id="prog">1/20</span></div>
     <div class="chip hidden" id="chipScore" title="Бали"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#f0c75e" d="M3 0h2v2h3v2h-1v1h1v3h-2v-1h-2v1h-2v-3h1v-1h-1v-2h3z"/></svg><span id="score">0</span></div>
     <div class="chip hidden" id="chipHint" title="Використано підказок"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#f0c75e" d="M2 0h4v1h1v3h-1v1h-1v1h-2v-1h-1v-1h-1v-3h1z"/><path fill="#9a9caf" d="M3 6h2v2h-2z"/></svg><span id="hints">0</span></div>
     <button class="iconbtn" id="menuBtn" aria-label="Меню і налаштування"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#eef1ff" d="M1 1h6v1h-6zM1 3.5h6v1h-6zM1 6h6v1h-6z"/></svg></button>
@@ -184,7 +235,7 @@ main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
     <div class="stage">
       <div class="pcard">
         <div class="pview" id="pview"><canvas id="pcanvas" width="24" height="24"></canvas></div>
-        <div><span class="pnum" id="pnum"></span><div class="pname" id="pname"></div><div class="prole" id="prole"></div></div>
+        <div><span class="pnum" id="pnum"></span><div class="pname" id="pname"></div><div class="prole" id="prole"></div><div class="pspeech" id="pspeech"></div></div>
       </div>
       <div class="right">
         <div class="bubble" id="speech"></div>
@@ -193,7 +244,7 @@ main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
           <div class="cells" id="cells"></div>
         </div>
         <div class="tools">
-          <button class="hintbtn" id="hintBtn"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#f0c75e" d="M2 0h4v1h1v3h-1v1h-1v1h-2v-1h-1v-1h-1v-3h1z"/><path fill="#9a9caf" d="M3 6h2v2h-2z"/></svg>Підказка: підстав значення</button>
+          <button class="hintbtn" id="hintBtn" title="Підказка: підставити значення (відповідь дасть лише ½ бала)" aria-label="Підказка, відповідь дасть лише пів бала"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#f0c75e" d="M2 0h4v1h1v3h-1v1h-1v1h-2v-1h-1v-1h-1v-3h1z"/><path fill="#9a9caf" d="M3 6h2v2h-2z"/></svg><span class="half">½</span></button>
           <div class="progress" id="progress"></div>
         </div>
         <div class="hintbox hidden" id="hintbox"></div>
@@ -214,6 +265,7 @@ main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
   <div class="panel">
     <div class="ph"><h2>Панель керування</h2><button class="iconbtn" id="closePanel" aria-label="Закрити"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#eef1ff" d="M1 1h1v1h1v1h2v-1h1v-1h1v1h-1v1h-1v2h1v1h1v1h-1v-1h-1v-1h-2v1h-1v1h-1v-1h1v-1h1v-2h-1v-1h-1z"/></svg></button></div>
     <div class="box switch"><span>Темна тема</span><button class="toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Темна тема"></button></div>
+    <div class="box switch"><span>Великий шрифт (для панелі)</span><button class="toggle" id="bigToggle" role="switch" aria-checked="false" aria-label="Великий шрифт"></button></div>
     <div class="box switch"><span>Звук</span><button class="toggle" id="soundToggle" role="switch" aria-checked="true" aria-label="Звук"></button></div>
     <div class="box"><h3>Про гру</h3><p>Тренажер логічних виразів Python для 8 класу: кон'юнкція (<code>and</code>), диз'юнкція (<code>or</code>) і заперечення (<code>not</code>). Чотири рейси, у кожного — своя умова пропуску.</p></div>
     <div class="box"><h3>Правила</h3><ul>
@@ -233,12 +285,17 @@ main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
   </div>
 </div>
 
-<div class="intro hidden" id="intro" role="dialog" aria-modal="true" aria-labelledby="introT"><div class="card"><h2 id="introT">Космопорт: логічний пропуск</h2><ol><li><b>1</b><span>Ти — диспетчер космопорту. У кожного рейсу є умова пропуску, записана на Python.</span></li><li><b>2</b><span>Підстав у вираз дані сканера й обчисли <code>t</code>.</span></li><li><b>3</b><span><code>True</code> — «Пропустити», <code>False</code> — «Не пропускати». Попереду 4 рейси по 5 пасажирів і оцінка з 12. Підказка дає лише пів бала.</span></li></ol><button class="btn yel" id="introOk">Зрозуміло, почати</button></div></div>
+<div class="intro hidden" id="intro" role="dialog" aria-modal="true" aria-labelledby="introT"><div class="card"><h2 id="introT">Космопорт: логічний пропуск</h2>
+<details id="introSteps"><summary>Як це працює</summary><ol><li><b>1</b><span>Ти — диспетчер космопорту. У кожного рейсу є умова пропуску, записана на Python.</span></li><li><b>2</b><span>Підстав у вираз дані сканера й обчисли <code>t</code>.</span></li><li><b>3</b><span><code>True</code> — «Пропустити», <code>False</code> — «Не пропускати». Попереду 4 рейси по 5 пасажирів і оцінка з 12. Підказка дає лише пів бала.</span></li></ol></details>
+<div class="pform"><label><span>Ім'я та прізвище</span><input id="pName" autocomplete="off" maxlength="40"></label><label><span>Клас</span><input id="pCls" autocomplete="off" maxlength="8"></label></div>
+<pre class="pcode"><span class="py-k">student</span> = <span class="py-s" id="pyName">""</span>
+<span class="py-k">klas</span> = <span class="py-s" id="pyCls">""</span></pre>
+<button class="btn yel" id="introOk" disabled><svg viewBox="0 0 24 24" class="ic"><path d="M8 5v14l11-7z"/></svg>Почати</button></div></div>
 <script>
 'use strict';
 /* ================= STORAGE ================= */
 const KEY='kosmoport.v1';
-const store=(()=>{let s={sound:true,best:{},dark:true};try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(typeof d.sound==='boolean')s.sound=d.sound;if(d.themeSet===true&&typeof d.dark==='boolean'){s.dark=d.dark;s.themeSet=true;}if(d.intro===true)s.intro=true;if(d.best&&typeof d.best==='object')s.best=d.best;}catch(e){}return s;})();
+const store=(()=>{let s={sound:true,best:{},dark:true};try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(typeof d.sound==='boolean')s.sound=d.sound;if(d.themeSet===true&&typeof d.dark==='boolean'){s.dark=d.dark;s.themeSet=true;}if(d.intro===true)s.intro=true;if(d.big===true)s.big=true;if(d.best&&typeof d.best==='object')s.best=d.best;}catch(e){}return s;})();
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 
 /* ================= SOUND ================= */
@@ -400,7 +457,7 @@ function makePerson(L,v){const age=v.y;let type;
 /* ================= UI ================= */
 const $=id=>document.getElementById(id);
 const screens=['flights','game','result'];
-function show(id){screens.forEach(s=>$(s).classList.toggle('hidden',s!==id));const inGame=id==='game';$('chipScore').classList.toggle('hidden',!inGame);$('chipHint').classList.toggle('hidden',!inGame);scrollTo(0,0);}
+function show(id){screens.forEach(s=>$(s).classList.toggle('hidden',s!==id));const inGame=id==='game';$('chipScore').classList.toggle('hidden',!inGame);$('chipProg').classList.toggle('hidden',!inGame);$('chipHint').classList.toggle('hidden',!inGame);scrollTo(0,0);}
 const starSvg=on=>`<svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="${on?'#f0c75e':'rgba(120,125,160,.3)'}" d="M3 0h2v2h3v2h-1v1h1v3h-2v-1h-2v1h-2v-3h1v-1h-1v-2h3z"/></svg>`;
 const OPN={and:'and — кон\'юнкція',or:'or — диз\'юнкція',not:'not — заперечення',all:'усе разом'};
 function renderFlights(){const box=$('flightList');box.innerHTML='';
@@ -411,17 +468,17 @@ function renderFlights(){const box=$('flightList');box.innerHTML='';
 let S=null;
 function startRun(mode,levels){S={mode,levels,li:0,ci:0,points:0,hints:0,log:[],busy:false,hintUsed:false,cases:[],marks:[]};loadLevel();show('game');}
 function loadLevel(){const L=LEVELS[S.levels[S.li]];S.cases=genCases(L,5);S.ci=0;S.marks=[];
-  $('codeline').innerHTML=hl('t = '+L.expr);$('rule').innerHTML=`<b>${L.name}.</b> ${L.rule}`;loadCase(true);}
+  $('codeline').innerHTML=hl('t = '+L.expr);$('rule').innerHTML=`<b>Рейс ${S.li+1} з ${S.levels.length}. ${L.name}.</b> ${L.rule}`;loadCase(true);}
 function loadCase(first){const L=LEVELS[S.levels[S.li]],v=S.cases[S.ci];S.cur={v,p:makePerson(L,v),answer:ev(L.ast,v)};S.hintUsed=false;S.busy=false;
   const p=S.cur.p;drawFace($('pcanvas'),p);
   const pv=$('pview');pv.className='pview';void pv.offsetWidth;pv.classList.add('enter');
-  $('pnum').textContent=`Пасажир ${S.ci+1} з ${S.cases.length}`;$('pname').textContent=p.name;$('prole').textContent=p.role;
-  $('speech').textContent='«'+L.speak(v)+'»';
+  $('pnum').textContent=`Пасажир ${S.li*5+S.ci+1} з ${S.levels.length*5}`;$('pname').textContent=p.name;$('prole').textContent=p.role;
+  $('speech').textContent='«'+L.speak(v)+'»';$('pspeech').textContent=$('speech').textContent;
   $('cells').innerHTML=L.vars.map(d=>`<div class="cell"><small>${d.label}</small><div>${hl(d.n+' = '+lit(v[d.n]))}</div></div>`).join('');
   $('hintbox').classList.add('hidden');$('hintBtn').disabled=false;$('feedback').classList.add('hidden');$('answer').classList.remove('hidden');
-  $('btnYes').disabled=$('btnNo').disabled=false;renderProgress();updHud();}
+  $('btnYes').disabled=$('btnNo').disabled=false;document.body.classList.remove('fbopen');renderProgress();updHud();}
 function renderProgress(){$('progress').innerHTML=S.cases.map((_,i)=>`<i class="${S.marks[i]||(i===S.ci?'cur':'')}"></i>`).join('');}
-function updHud(){$('score').textContent=String(S.points).replace('.',',');$('hints').textContent=S.hints;}
+function updHud(){$('score').textContent=String(S.points).replace('.',',');$('hints').textContent=S.hints;const d=S.li*5+S.ci+1,t=S.levels.length*5;$('prog').textContent=`${d}/${t}`;$('chipProg').title=`Рейс ${S.li+1} з ${S.levels.length}, пасажир ${d} з ${t}`;}
 function hint(){if(!S||S.busy||S.hintUsed)return;const L=LEVELS[S.levels[S.li]];const st=steps(L.expr,S.cur.v);S.hintUsed=true;S.hints++;updHud();Sound.click();
   $('hintbox').innerHTML=hl('t = '+st[0])+(st.length>3?'<br>'+hl('t = '+st[1]):'')+'<br><span style="color:var(--mut)"># далі порахуй сам</span>';$('hintbox').classList.remove('hidden');$('hintBtn').disabled=true;}
 function answer(val){if(!S||S.busy)return;S.busy=true;const L=LEVELS[S.levels[S.li]],ok=val===S.cur.answer;
@@ -430,13 +487,13 @@ function answer(val){if(!S||S.busy)return;S.busy=true;const L=LEVELS[S.levels[S.
   $('btnYes').disabled=$('btnNo').disabled=true;$('hintBtn').disabled=true;
   const pv=$('pview');pv.classList.remove('enter');pv.classList.add(S.cur.answer?'go':'no');
   ok?Sound.ok():Sound.bad();
-  const st=steps(L.expr,S.cur.v);const last=S.ci===S.cases.length-1;
+  const st=steps(L.expr,S.cur.v);const last=S.ci===S.cases.length-1&&S.li===S.levels.length-1;
   const fb=$('feedback');fb.className='feedback '+(ok?'ok':'bad');
-  fb.innerHTML=`<h4>${ok?'Правильно!':'Помилка'}${ok&&S.hintUsed?' <span style="font-size:14px;color:var(--mut);font-weight:400">(+0,5 за підказку)</span>':''}</h4>
+  fb.innerHTML=`<h4>${ok?'<svg viewBox="0 0 24 24" class="ic"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'<svg viewBox="0 0 24 24" class="ic"><path d="M6 6l12 12M18 6L6 18"/></svg>'}${ok?'Правильно!':'Помилка'}${ok&&S.hintUsed?' <span class="half">+½</span>':''}</h4>
     <div class="steps">${st.map((s,i)=>(i?'→ ':'')+hl('t = '+s)).join('<br>')}</div>
     <div class="row"><span>${S.cur.answer?'<b style="color:var(--gr)">True</b> — пасажир летить.':'<b style="color:var(--rd)">False</b> — пасажир лишається на Землі.'}</span>
-    <button class="btn yel" id="nextBtn">${last?'Завершити рейс':'Далі'} <span class="tag">Enter</span></button></div>`;
-  $('answer').classList.add('hidden');fb.classList.remove('hidden');renderProgress();updHud();
+    <button class="btn yel nextbtn" id="nextBtn" title="${last?'Завершити місію':'Далі'} (Enter)" aria-label="${last?'Завершити місію':'Далі'}">${last?'<svg viewBox="0 0 24 24" class="ic"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'<svg viewBox="0 0 24 24" class="ic"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'}<span class="tag">Enter</span></button></div>`;
+  $('answer').classList.add('hidden');fb.classList.remove('hidden');document.body.classList.add('fbopen');renderProgress();updHud();
   $('nextBtn').onclick=next;$('nextBtn').focus({preventScroll:true});
   fb.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});}
 function next(){if(!S||!S.busy)return;Sound.click();
@@ -445,17 +502,23 @@ function next(){if(!S||!S.busy)return;Sound.click();
   if(stars>(store.best[L.id]||0)){store.best[L.id]=stars;persist();}
   if(S.li<S.levels.length-1){S.li++;loadLevel();return;}
   finish();}
-function finish(){Sound.win();const total=S.log.length,pts=S.points;const right=S.log.filter(x=>x.ok).length;const R=$('result');
+function finish(){Sound.win();document.body.classList.remove('fbopen');const total=S.log.length,pts=S.points;const right=S.log.filter(x=>x.ok).length;const R=$('result');
+  const IB='<svg viewBox="0 0 24 24" class="ic"><path d="M6 6l12 12M18 6L6 18"/></svg>',IO='<svg viewBox="0 0 24 24" class="ic"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const mistakes=S.log.filter(x=>!x.ok);
-  const mlist=mistakes.length?`<div class="mist"><h3>Розбір помилок</h3><ul>${mistakes.map(x=>`<li><b>${x.level}</b>, ${x.name}: <code>${hl(Object.entries(x.v).map(([k,v])=>k+' = '+lit(v)).join(', '))}</code> → <code>${hl('t = '+lit(x.right))}</code></li>`).join('')}</ul></div>`:'<p>Жодної помилки — бездоганний диспетчер!</p>';
+  const mlist=mistakes.length?`<div class="mist"><h3>Розбір помилок</h3>${mistakes.map(x=>`<details class="mi"><summary>${IB}<b>${x.level}</b><code>${esc(x.name)}</code></summary><div class="mo"><span>Код:</span><code>${hl('t = '+x.expr)}</code><span>Дані сканера:</span><code>${hl(Object.entries(x.v).map(([k,v])=>k+' = '+lit(v)).join(', '))}</code><span>Розв'язок:</span><div class="steps">${steps(x.expr,x.v).map((s,i)=>(i?'→ ':'')+hl('t = '+s)).join('<br>')}</div></div></details>`).join('')}</div>`:'<p>Жодної помилки — бездоганний диспетчер!</p>';
+  const now=new Date(),dt=now.toLocaleDateString('uk-UA')+' · '+now.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
+  const who=`<div class="who"><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><b>${esc(PUPIL.name||'—')}</b>${PUPIL.cls?`<span class="cls">${esc(PUPIL.cls)}</span>`:''}</div><div class="when"><svg viewBox="0 0 24 24" class="ic"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${dt} · Космопорт: логічний пропуск</div>`;
   let head;
   if(S.mode==='mission'){const grade=Math.max(1,Math.round(pts/total*12));
-    head=`<div style="color:var(--mut)">Оцінка за місію</div><div class="grade">${grade}/12</div><p>Правильно: ${right} з ${total} · підказок: ${S.hints} · балів: ${String(pts).replace('.',',')}</p>`;}
-  else{const stars=right>=5?3:right>=4?2:right>=3?1:0;head=`<div class="sectitle" style="margin:0">${LEVELS[S.levels[0]].name}</div><div class="stars" style="justify-content:center;margin:14px 0">${[1,2,3].map(k=>starSvg(k<=stars)).join('').replace(/20px/g,'34px')}</div><p>Правильно: ${right} з ${total} · підказок: ${S.hints}</p>`;}
-  R.innerHTML=`<div class="result"><div class="bigcard">${head}${mlist}<div class="actions" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px">
-    <button class="btn yel" id="againBtn">Ще раз</button><button class="btn" id="toFlights">Інші рейси</button></div></div></div>`;
+    head=`${who}<div class="grade">${grade}/12</div><p class="sum">${IO}${right} з ${total} · підказок: ${S.hints} · балів: ${String(pts).replace('.',',')}</p>`;}
+  else{const stars=right>=5?3:right>=4?2:right>=3?1:0;head=`${who}<div class="sectitle" style="margin:6px 0 0">${LEVELS[S.levels[0]].name}</div><div class="stars" style="justify-content:center;margin:14px 0">${[1,2,3].map(k=>starSvg(k<=stars)).join('').replace(/20px/g,'34px')}</div><p class="sum">${IO}${right} з ${total} · підказок: ${S.hints}</p>`;}
+  R.innerHTML=`<div class="result"><div class="bigcard">${head}${mlist}<div class="resbtns"><button class="btn yel" id="againBtn" title="Пройти ще раз" aria-label="Пройти ще раз"><svg viewBox="0 0 24 24" class="ic"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button><button class="btn" id="toFlights" title="Обрати рейс" aria-label="Обрати рейс"><svg viewBox="0 0 24 24" class="ic"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button></div></div></div>`;
   const prev={mode:S.mode,levels:S.levels};S=null;show('result');
-  $('againBtn').onclick=()=>{Sound.click();startRun(prev.mode,prev.levels);};$('toFlights').onclick=()=>{Sound.click();renderFlights();show('flights');};}
+  $('againBtn').onclick=()=>{Sound.click();openStart(()=>startRun(prev.mode,prev.levels));};$('toFlights').onclick=()=>{Sound.click();renderFlights();show('flights');};}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+let PUPIL={name:'',cls:''},onStart=null;
+function syncPupil(){const n=$('pName').value.trim(),c=$('pCls').value.trim();PUPIL={name:n,cls:c};$('pyName').textContent=`"${n}"`;$('pyCls').textContent=`"${c}"`;$('introOk').disabled=n.length<2||!c;}
+function openStart(cb){onStart=cb;$('introSteps').open=!store.intro;$('intro').classList.remove('hidden');syncPupil();setTimeout(()=>$('pName').focus(),60);}
 
 /* ================= PANEL ================= */
 function setSoundUI(){$('soundToggle').setAttribute('aria-checked',String(store.sound));$('themeToggle').setAttribute('aria-checked',String(store.dark));document.documentElement.dataset.theme=store.dark?'dark':'light';}
@@ -467,19 +530,20 @@ $('soundToggle').onclick=()=>{store.sound=!store.sound;persist();setSoundUI();So
 
 /* ================= INPUT ================= */
 $('btnYes').onclick=()=>answer(true);$('btnNo').onclick=()=>answer(false);$('hintBtn').onclick=hint;
-addEventListener('keydown',e=>{if(!$('intro').classList.contains('hidden')){if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();closeIntro();}return;}if(e.key==='Escape'){$('overlay').classList.add('hidden');return;}
+addEventListener('keydown',e=>{if(!$('intro').classList.contains('hidden')){if(e.key==='Enter'&&!$('introOk').disabled){e.preventDefault();closeIntro();}return;}if(e.key==='Escape'){$('overlay').classList.add('hidden');return;}
   if(!$('overlay').classList.contains('hidden')||!S||$('game').classList.contains('hidden'))return;
   const k=e.key.toLowerCase();
   if(!S.busy){if(k==='arrowright'||k==='d'||k==='в'){e.preventDefault();answer(true);}else if(k==='arrowleft'||k==='a'||k==='ф'){e.preventDefault();answer(false);}else if(k==='h'||k==='р')hint();}
   else if(k==='enter'||k===' '){e.preventDefault();next();}});
 
 /* ================= INIT ================= */
-function closeIntro(){$('intro').classList.add('hidden');store.intro=true;persist();Sound.unlock();Sound.click();}
-$('introOk').onclick=closeIntro;
-if(!store.intro){$('intro').classList.remove('hidden');setTimeout(()=>$('introOk').focus(),50);}
-setSoundUI();
+function closeIntro(){if($('introOk').disabled)return;$('intro').classList.add('hidden');store.intro=true;persist();Sound.unlock();Sound.click();const f=onStart;onStart=null;if(f)f();}
+$('introOk').onclick=closeIntro;$('pName').oninput=syncPupil;$('pCls').oninput=syncPupil;
+function setBig(){document.documentElement.classList.toggle('big',!!store.big);$('bigToggle').setAttribute('aria-checked',String(!!store.big));}
+$('bigToggle').onclick=()=>{store.big=!store.big;persist();setBig();Sound.click();};
+setSoundUI();setBig();
 (()=>{const f=new URLSearchParams(location.search).get('flight');const i=LEVELS.findIndex(L=>L.id===f);
-  if(i>=0)startRun('practice',[i]);else startRun('mission',[0,1,2,3]);})();
+  openStart(()=>i>=0?startRun('practice',[i]):startRun('mission',[0,1,2,3]));})();
 </script>
 </body>
 </html>
