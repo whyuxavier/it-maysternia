@@ -143,6 +143,14 @@ main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
   .answer .btn{padding:12px 8px;font-size:16px;flex-direction:column;gap:2px}
   .codeline{font-size:14px}
 }
+
+.intro{position:fixed;inset:0;z-index:60;background:rgba(20,22,40,.45);display:grid;place-items:center;padding:16px}
+.intro .card{width:min(480px,100%);background:var(--sf);border:1px solid var(--bd);border-radius:20px;box-shadow:0 18px 50px rgba(20,22,60,.25);padding:24px}
+.intro h2{margin:0 0 16px;font-size:22px;background:linear-gradient(90deg,var(--ac),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro ol{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:12px}
+.intro li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.intro li b{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--ac),var(--mint));font-size:14px}
+.intro .btn{width:100%}
 </style>
 <script data-goatcounter="https://whyuxavier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -224,11 +232,12 @@ main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
   </div>
 </div>
 
+<div class="intro hidden" id="intro" role="dialog" aria-modal="true" aria-labelledby="introT"><div class="card"><h2 id="introT">Космопорт: логічний пропуск</h2><ol><li><b>1</b><span>Ти — диспетчер космопорту. У кожного рейсу є умова пропуску, записана на Python.</span></li><li><b>2</b><span>Підстав у вираз дані сканера й обчисли <code>t</code>.</span></li><li><b>3</b><span><code>True</code> — «Пропустити», <code>False</code> — «Не пропускати». Попереду 4 рейси по 5 пасажирів і оцінка з 12. Підказка дає лише пів бала.</span></li></ol><button class="btn yel" id="introOk">Зрозуміло, почати</button></div></div>
 <script>
 'use strict';
 /* ================= STORAGE ================= */
 const KEY='kosmoport.v1';
-const store=(()=>{let s={sound:true,best:{},dark:false};try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(typeof d.sound==='boolean')s.sound=d.sound;if(typeof d.dark==='boolean')s.dark=d.dark;if(d.best&&typeof d.best==='object')s.best=d.best;}catch(e){}return s;})();
+const store=(()=>{let s={sound:true,best:{},dark:false};try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(typeof d.sound==='boolean')s.sound=d.sound;if(typeof d.dark==='boolean')s.dark=d.dark;if(d.intro===true)s.intro=true;if(d.best&&typeof d.best==='object')s.best=d.best;}catch(e){}return s;})();
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 
 /* ================= SOUND ================= */
@@ -479,13 +488,16 @@ $('soundToggle').onclick=()=>{store.sound=!store.sound;persist();setSoundUI();So
 
 /* ================= INPUT ================= */
 $('btnYes').onclick=()=>answer(true);$('btnNo').onclick=()=>answer(false);$('hintBtn').onclick=hint;
-addEventListener('keydown',e=>{if(e.key==='Escape'){$('overlay').classList.add('hidden');return;}
+addEventListener('keydown',e=>{if(!$('intro').classList.contains('hidden')){if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();closeIntro();}return;}if(e.key==='Escape'){$('overlay').classList.add('hidden');return;}
   if(!$('overlay').classList.contains('hidden')||!S||$('game').classList.contains('hidden'))return;
   const k=e.key.toLowerCase();
   if(!S.busy){if(k==='arrowright'||k==='d'||k==='в'){e.preventDefault();answer(true);}else if(k==='arrowleft'||k==='a'||k==='ф'){e.preventDefault();answer(false);}else if(k==='h'||k==='р')hint();}
   else if(k==='enter'||k===' '){e.preventDefault();next();}});
 
 /* ================= INIT ================= */
+function closeIntro(){$('intro').classList.add('hidden');store.intro=true;persist();Sound.unlock();Sound.click();}
+$('introOk').onclick=closeIntro;
+if(!store.intro){$('intro').classList.remove('hidden');setTimeout(()=>$('introOk').focus(),50);}
 setSoundUI();
 (()=>{const f=new URLSearchParams(location.search).get('flight');const i=LEVELS.findIndex(L=>L.id===f);
   if(i>=0)startRun('practice',[i]);else startRun('mission',[0,1,2,3]);})();
