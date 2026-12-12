@@ -1204,7 +1204,7 @@ const ART={
   loops(){return sc('mint',[268,46,42],u=>
     `<rect x="36" y="34" width="150" height="132" rx="16" fill="${u('k')}"/><circle cx="52" cy="48" r="4" fill="#ec6a64"/><circle cx="64" cy="48" r="4" fill="#f2c75a"/><circle cx="76" cy="48" r="4" fill="#5fc796"/>`+
     `<rect x="52" y="66" width="24" height="8" rx="4" fill="#b3a6ff"/><rect x="82" y="66" width="60" height="8" rx="4" fill="#cfe6ff"/><rect x="68" y="84" width="70" height="8" rx="4" fill="#ffe9a6"/><rect x="68" y="102" width="50" height="8" rx="4" fill="#b9f0d4"/><rect x="52" y="124" width="64" height="8" rx="4" fill="#ffc0a0"/><rect x="52" y="142" width="40" height="8" rx="4" fill="#cfe6ff"/>`+
-    `<path d="M214 70a44 44 0 1 1-4 66" stroke="${u('v')}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M196 124l14 16 18-12z" fill="#6a57e8"/><circle cx="252" cy="104" r="16" fill="${u('w')}"/><path d="M246 104h12M252 98v12" stroke="#6a57e8" stroke-width="4" stroke-linecap="round"/>`,
+    `<path d="M214 70a44 44 0 1 1-4 66" stroke="${u('v')}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M192 118l30 10-18 20z" fill="#6a57e8"/><circle cx="252" cy="104" r="16" fill="${u('w')}"/><path d="M246 104h12M252 98v12" stroke="#6a57e8" stroke-width="4" stroke-linecap="round"/>`,
     u=>`<ellipse cx="86" cy="44" rx="18" ry="5" fill="url(#gl${UID})"/>`+spark(292,40,9,u('y'))+spark(204,176,7,u('y')))},
   terminal(){return sc('lilac',[268,150,42],u=>
     `<rect x="40" y="28" width="200" height="140" rx="16" fill="${u('k')}"/><rect x="40" y="28" width="200" height="26" rx="13" fill="${u('v')}"/><rect x="40" y="42" width="200" height="12" fill="${u('v')}"/><circle cx="56" cy="41" r="4" fill="#ec6a64"/><circle cx="68" cy="41" r="4" fill="#f2c75a"/><circle cx="80" cy="41" r="4" fill="#5fc796"/>`+
@@ -1703,7 +1703,7 @@ info.addEventListener('click',e=>{if(e.target===info)info.close()});
    Записи лежать у файлі updates.json (поруч з index.html).
    Додавати й видаляти їх можна прямо на сайті: режим вчителя → сторінка «Оновлення» → «Адмінка».
    Публікація йде через GitHub API з особистим токеном (fine-grained, лише репо it-maysternia, Contents: Read and write).
-   Формат: [{date:'РРРР-ММ-ДД', items:[{id, k:'new'|'upd'|'msg', t:'назва картки з APPS' або h:'заголовок', n:'текст'}]}] */
+   Формат: [{date:'РРРР-ММ-ДД', items:[{id, k:'new'|'upd'|'msg', t:'назва картки з APPS' або h:'заголовок', n:'текст'; для запису-посилання на розділ сайту: go:'exams', art, bg}]}] */
 let UPDATES=[];
 const MONTHS=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
 const UKIND={new:['Нове','--mint'],upd:['Оновлено','--butter'],msg:['Оголошення','--sky']};
@@ -1718,10 +1718,11 @@ function renderUpdates(){
 function updItem(it){
   const kind=UKIND[it.k]||UKIND.msg;
   const app=it.t&&APPS.find(x=>KEY(x)===it.t);
-  const a=app||{title:it.h||it.t||'Оголошення',desc:'',bg:it.k==='msg'?'--sky':'--bg2',art:it.k==='msg'?'notice':'default'};
-  const tab=app&&navOf(app);
+  const a=app||{title:it.h||it.t||'Оголошення',desc:'',bg:it.bg||(it.k==='msg'?'--sky':'--bg2'),art:it.art||(it.k==='msg'?'notice':'default')};
+  const tab=app?navOf(app):it.go&&NAV.find(n=>n.id===it.go);
   const inner=`<div class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">${artSVG(a.art)}</svg></div>
         <div><h3>${esc(app?a.title:a.title)}</h3><p>${esc(it.n||a.desc)}</p><span class="ubadge" style="background:var(${kind[1]})">${kind[0]}</span>${tab?` <span class="ubadge" style="background:color-mix(in srgb,var(${tab.color}) 60%,transparent)">${tab.label}</span>`:''}</div>`;
+  if(!app&&tab)return `<a class="uitem" href="#${tab.id}" style="--cbg:var(${a.bg})">${inner}</a>`;
   return app?`<a class="uitem" href="${app.url||GH+app.repo+'/'}" target="_blank" rel="noopener" style="--cbg:var(${a.bg})">${inner}</a>`:`<div class="uitem umsg" style="--cbg:var(${a.bg})">${inner}</div>`}
 const latest=()=>updDays()[0]?.date||'';
 function seenUpd(){try{return localStorage.getItem('itm-upd')||''}catch(e){return''}}
