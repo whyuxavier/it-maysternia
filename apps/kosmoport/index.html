@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Космопорт: логічний пропуск — and, or, not у Python</title>
+<meta name="description" content="Гра для 8 класу: диспетчер космопорту обчислює логічні вирази Python з and, or, not і вирішує, кого пропустити на рейс.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23f4f5fa'/%3E%3Crect x='7' y='1' width='2' height='2' fill='%236f8ad6'/%3E%3Crect x='6' y='3' width='4' height='8' fill='%23ffffff' stroke='%23c9cfe6' stroke-width='.3'/%3E%3Crect x='7' y='5' width='2' height='2' fill='%238fd1bd'/%3E%3Crect x='4' y='9' width='2' height='3' fill='%236f8ad6'/%3E%3Crect x='10' y='9' width='2' height='3' fill='%236f8ad6'/%3E%3Crect x='7' y='11' width='2' height='2' fill='%23f0c75e'/%3E%3Crect x='7' y='13' width='2' height='2' fill='%23d9aa3c'/%3E%3C/svg%3E">
+<link href="https://fonts.cdnfonts.com/css/fixel-display" rel="stylesheet">
+<style>
+:root{--bg:#f4f5fa;--bg2:#ecf1f8;--sf:#fcfcfe;--sf2:#fbfcff;--text:#23242e;--mut:#676a7d;--bd:rgba(60,64,100,.13);
+  --ac:#6f8ad6;--yel:#d9aa3c;--gold:#f0c75e;--mint:#8fd1bd;--gr:#4fae93;--rd:#d0566a;--cn:#f7f8fc;--sh:0 4px 18px rgba(60,64,110,.08);
+  --c-k:#7a4fd0;--c-v:#1f7f9a;--c-n:#b5651d;--c-op:#23242e;--pv:#eef1fa;--stars:rgba(60,64,110,.18);
+  --mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+[data-theme=dark]{--bg:#1b1d23;--bg2:#1f2229;--sf:#24272f;--sf2:#2a2d36;--text:#e6e7ef;--mut:#9a9caf;--bd:rgba(255,255,255,.1);
+  --ac:#8fa6ee;--yel:#f0c96a;--gold:#f0c96a;--mint:#6fcbb8;--gr:#6fcbb8;--rd:#ff8a9a;--cn:#181a1f;--sh:0 4px 18px rgba(0,0,0,.3);
+  --c-k:#c4a7ff;--c-v:#5ed4c8;--c-n:#ffb86c;--c-op:#e6e7ef;--pv:#1e2026;--stars:rgba(200,205,230,.18)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:linear-gradient(135deg,var(--bg),var(--bg2)) fixed;color:var(--text);font:16px/1.5 "Fixel Display","Fixel Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+code,.mono,.codeline,.steps,.hintbox,.cell div,.cell small{font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0}
+.hidden{display:none!important}
+
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:8px 18px;min-height:56px;background:var(--sf);border-bottom:1px solid var(--bd)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:28px;height:28px}
+.logo b{font-size:17px;font-weight:700;background:linear-gradient(90deg,var(--ac),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-size:12px;color:var(--mut);line-height:1.2}
+.hud{margin-left:auto;display:flex;gap:8px;align-items:center}
+.chip{display:flex;align-items:center;gap:6px;padding:5px 11px;background:var(--sf2);border:1px solid var(--bd);border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap}
+.chip svg{width:15px;height:15px}
+.iconbtn{width:40px;height:40px;display:grid;place-items:center;background:var(--sf2);border:1px solid var(--bd);border-radius:10px;transition:.2s}
+.iconbtn:hover{border-color:var(--ac)}
+.iconbtn svg{width:20px;height:20px}
+.iconbtn svg path{fill:var(--text)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 20px;border:1px solid var(--bd);border-radius:12px;background:var(--sf2);font-weight:600;font-size:17px;box-shadow:var(--sh);transition:filter .15s,transform .1s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn svg path{fill:currentColor}
+.btn.yel{background:var(--ac);color:#fff;border-color:transparent}
+.btn.gr{background:var(--gr);color:#fff;border-color:transparent}
+.btn.rd{background:var(--rd);color:#fff;border-color:transparent}
+.btn:disabled{opacity:.5;pointer-events:none}
+.btn .tag{font-family:var(--mono);font-size:13px;opacity:.85;font-weight:500}
+
+main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
+.card,.rulebar,.pcard,.flight,.feedback,.bigcard,.box,.scanner{background:var(--sf);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--sh)}
+
+.sectitle{font-size:22px;font-weight:700;color:var(--ac);margin:6px 0 18px}
+.flights{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.flight{display:flex;flex-direction:column;gap:10px;padding:18px;text-align:left;transition:border-color .2s}
+.flight:hover{border-color:var(--ac)}
+.flight canvas{width:56px;height:56px;image-rendering:pixelated}
+.flight h3{margin:0;font-size:18px}
+.flight code{font-size:13px;background:var(--cn);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stars{display:flex;gap:4px}.stars svg{width:20px;height:20px}
+
+.rulebar{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-items:center;padding:14px 18px;margin-bottom:18px}
+.codeline{font-weight:700;font-size:16px;background:var(--cn);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;white-space:nowrap;overflow-x:auto}
+.rulebar .rule{font-size:14px;color:var(--mut);padding-left:12px;border-left:3px solid var(--yel)}
+.rulebar .rule b{color:var(--text)}
+.tk-kw{color:var(--c-k)}.tk-var{color:var(--c-v)}.tk-num{color:var(--c-n)}.tk-true{color:var(--gr)}.tk-false{color:var(--rd)}.tk-op{color:var(--c-op)}
+
+.stage{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:start}
+.pcard{text-align:center;padding:16px;overflow:hidden}
+.pview{position:relative;background:var(--pv);border-radius:12px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;
+  background-image:radial-gradient(circle,var(--stars) 1.2px,transparent 1.6px);background-size:22px 22px}
+.pview canvas{width:84%;height:84%;image-rendering:pixelated;transition:transform .55s steps(8),opacity .55s}
+.pview.go canvas{transform:translateX(130%);opacity:0}
+.pview.no canvas{animation:shake .45s steps(6)}
+.pview.enter canvas{animation:enter .4s steps(6)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes enter{from{transform:translateX(-120%);opacity:0}to{transform:none;opacity:1}}
+.pnum{display:inline-block;margin-top:12px;padding:1px 10px;color:var(--ac);border:1px solid var(--bd);border-radius:999px;font-size:12px;font-weight:600}
+.pname{font-size:21px;font-weight:700;margin:6px 0 0}
+.prole{font-size:14px;color:var(--mut)}
+.right{display:flex;flex-direction:column;gap:16px}
+.bubble{padding:14px 16px;background:var(--sf);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:12px;box-shadow:var(--sh);font-size:17px}
+.scanner{padding:12px}
+.scanner .head{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.scanner .leds{display:flex;gap:6px}.scanner .leds i{width:10px;height:10px;display:block;border-radius:50%}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.cell{background:var(--cn);border:1px solid var(--bd);border-radius:10px;padding:8px;text-align:center}
+.cell small{display:block;font-size:12px;color:var(--mut)}
+.cell div{font-size:21px;font-weight:700;margin-top:2px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hintbtn{padding:7px 14px;background:var(--sf2);color:var(--ac);border:1px solid var(--bd);border-radius:10px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center;transition:.2s}
+.hintbtn:hover{border-color:var(--ac)}
+.hintbtn svg{width:15px;height:15px}
+.hintbox{font-size:15px;background:var(--cn);border:1px dashed var(--yel);border-radius:10px;padding:10px 12px;line-height:1.7}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.answer .btn{padding:16px;font-size:19px}
+.feedback{margin-top:20px;padding:16px 18px}
+.feedback.ok{border-left:5px solid var(--gr)}.feedback.bad{border-left:5px solid var(--rd)}
+.feedback h4{margin:0 0 8px;font-size:19px}
+.feedback.ok h4{color:var(--gr)}.feedback.bad h4{color:var(--rd)}
+.feedback .steps{font-size:15px;line-height:1.8;background:var(--cn);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:nowrap}
+.feedback .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:12px}
+.progress{display:flex;gap:6px}
+.progress i{width:22px;height:8px;border-radius:8px;background:var(--bd)}
+.progress i.ok{background:var(--gr)}.progress i.bad{background:var(--rd)}.progress i.cur{background:linear-gradient(90deg,var(--ac),var(--mint))}
+
+.result{max-width:760px;margin:0 auto;text-align:center}
+.bigcard{padding:26px}
+.grade{font-size:60px;font-weight:800;background:linear-gradient(90deg,var(--ac),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0}
+.mist{text-align:left;margin-top:20px}
+.mist li{margin:0 0 10px;font-size:15px}
+.mist code{background:var(--cn);border-radius:5px;padding:1px 5px}
+
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(20,22,40,.35);display:flex;justify-content:flex-end}
+.panel{width:min(420px,100%);height:100%;overflow-y:auto;background:var(--bg);border-left:1px solid var(--bd);padding:18px;display:flex;flex-direction:column;gap:14px}
+.panel .ph{display:flex;align-items:center;justify-content:space-between}
+.panel h2{font-size:17px;color:var(--ac);margin:0}
+.box{padding:14px 16px}
+.box h3{margin:0 0 8px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.box p,.box li{font-size:15px;margin:0 0 6px}
+.box ul{margin:0;padding-left:18px}
+.kbd{font-family:var(--mono);background:var(--cn);border:1px solid var(--bd);border-radius:5px;padding:0 6px;font-size:13px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+.toggle{width:46px;height:26px;border:0;border-radius:999px;background:var(--bd);position:relative;flex:none;transition:.2s}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .2s}
+.toggle[aria-checked=true]{background:var(--ac)}
+.toggle[aria-checked=true]::after{left:23px}
+.gh{display:flex;align-items:center;gap:10px;font-weight:600;color:#fff;background:var(--ac);text-decoration:none;padding:12px 14px;border-radius:12px}
+.gh svg{width:18px;height:18px}.gh svg path{fill:var(--gold)}
+
+@media (max-width:860px){
+  .stage{grid-template-columns:1fr}
+  .pcard{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;text-align:left}
+  .pcard .pnum{margin-top:0}
+  .rulebar{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  header{padding:8px 10px;gap:8px}
+  .logo small{display:none}
+  .chip{padding:4px 8px;font-size:13px}
+  main{padding:14px 12px 30px}
+  .answer{gap:10px}
+  .answer .btn{padding:12px 8px;font-size:16px;flex-direction:column;gap:2px}
+  .codeline{font-size:14px}
+}
+</style>
+<script data-goatcounter="https://whyuxavier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="2" fill="#6f8ad6"/><rect x="6" y="3" width="4" height="8" fill="#dfe5f7"/><rect x="7" y="5" width="2" height="2" fill="#8fd1bd"/><rect x="4" y="9" width="2" height="3" fill="#6f8ad6"/><rect x="10" y="9" width="2" height="3" fill="#6f8ad6"/><rect x="7" y="11" width="2" height="2" fill="#f0c75e"/><rect x="7" y="13" width="2" height="2" fill="#d9aa3c"/></svg>
+    <span><b>Космопорт</b><small>Логічний пропуск · 8 клас</small></span>
+  </div>
+  <div class="hud">
+    <div class="chip hidden" id="chipScore" title="Бали"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#f0c75e" d="M3 0h2v2h3v2h-1v1h1v3h-2v-1h-2v1h-2v-3h1v-1h-1v-2h3z"/></svg><span id="score">0</span></div>
+    <div class="chip hidden" id="chipHint" title="Використано підказок"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#f0c75e" d="M2 0h4v1h1v3h-1v1h-1v1h-2v-1h-1v-1h-1v-3h1z"/><path fill="#9a9caf" d="M3 6h2v2h-2z"/></svg><span id="hints">0</span></div>
+    <button class="iconbtn" id="menuBtn" aria-label="Меню і налаштування"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#eef1ff" d="M1 1h6v1h-6zM1 3.5h6v1h-6zM1 6h6v1h-6z"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <!-- FLIGHTS -->
+  <section id="flights" class="hidden">
+    <div class="sectitle">Обери рейс</div>
+    <div class="flights" id="flightList"></div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="hidden">
+    <div class="rulebar">
+      <div class="codeline" id="codeline"></div>
+      <div class="rule" id="rule"></div>
+    </div>
+    <div class="stage">
+      <div class="pcard">
+        <div class="pview" id="pview"><canvas id="pcanvas" width="24" height="24"></canvas></div>
+        <div><span class="pnum" id="pnum"></span><div class="pname" id="pname"></div><div class="prole" id="prole"></div></div>
+      </div>
+      <div class="right">
+        <div class="bubble" id="speech"></div>
+        <div class="scanner">
+          <div class="head"><span>Сканер Python</span><span class="leds"><i style="background:#d0566a"></i><i style="background:#f0c75e"></i><i style="background:#4fae93"></i></span></div>
+          <div class="cells" id="cells"></div>
+        </div>
+        <div class="tools">
+          <button class="hintbtn" id="hintBtn"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#f0c75e" d="M2 0h4v1h1v3h-1v1h-1v1h-2v-1h-1v-1h-1v-3h1z"/><path fill="#9a9caf" d="M3 6h2v2h-2z"/></svg>Підказка: підстав значення</button>
+          <div class="progress" id="progress"></div>
+        </div>
+        <div class="hintbox hidden" id="hintbox"></div>
+      </div>
+    </div>
+    <div class="answer" id="answer">
+      <button class="btn gr" id="btnYes"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#05061a" d="M6 1h1v2h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h1v1h1v-1h1v-1h1v-1h1z"/></svg>Пропустити <span class="tag">True</span></button>
+      <button class="btn rd" id="btnNo"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#05061a" d="M1 1h2v1h2v-1h2v2h-1v2h1v2h-2v-1h-2v1h-2v-2h1v-2h-1z"/></svg>Не пропускати <span class="tag">False</span></button>
+    </div>
+    <div class="feedback hidden" id="feedback"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden"></section>
+</main>
+
+<div class="overlay hidden" id="overlay" role="dialog" aria-modal="true" aria-label="Панель керування">
+  <div class="panel">
+    <div class="ph"><h2>Панель керування</h2><button class="iconbtn" id="closePanel" aria-label="Закрити"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#eef1ff" d="M1 1h1v1h1v1h2v-1h1v-1h1v1h-1v1h-1v2h1v1h1v1h-1v-1h-1v-1h-2v1h-1v1h-1v-1h1v-1h1v-2h-1v-1h-1z"/></svg></button></div>
+    <div class="box switch"><span>Темна тема</span><button class="toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Темна тема"></button></div>
+    <div class="box switch"><span>Звук</span><button class="toggle" id="soundToggle" role="switch" aria-checked="true" aria-label="Звук"></button></div>
+    <div class="box"><h3>Про гру</h3><p>Тренажер логічних виразів Python для 8 класу: кон'юнкція (<code>and</code>), диз'юнкція (<code>or</code>) і заперечення (<code>not</code>). Чотири рейси, у кожного — своя умова пропуску.</p></div>
+    <div class="box"><h3>Правила</h3><ul>
+      <li>Прочитай умову рейсу і рядок коду.</li>
+      <li>Підстав у вираз дані сканера й обчисли <code>t</code>.</li>
+      <li><code>True</code> — пропускаєш, <code>False</code> — ні.</li>
+      <li>Підказка підставляє значення у вираз. Відповідь із підказкою — пів бала.</li>
+      <li>Місія — усі 4 рейси по 5 пасажирів і оцінка з 12.</li>
+    </ul></div>
+    <div class="box"><h3>Керування</h3><ul>
+      <li>Миша або дотик — кнопки на екрані.</li>
+      <li><span class="kbd">→</span> / <span class="kbd">D</span> — пропустити</li>
+      <li><span class="kbd">←</span> / <span class="kbd">A</span> — не пропускати</li>
+      <li><span class="kbd">H</span> — підказка, <span class="kbd">Enter</span> — далі</li>
+    </ul></div>
+    <a class="gh" href="https://github.com/whyuxavier/it-maysternia" target="_blank" rel="noopener"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#05061a" d="M3 0h2v2h3v2h-1v1h1v3h-2v-1h-2v1h-2v-3h1v-1h-1v-2h3z"/></svg>GitHub — постав зірку</a>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ================= STORAGE ================= */
+const KEY='kosmoport.v1';
+const store=(()=>{let s={sound:true,best:{},dark:false};try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(typeof d.sound==='boolean')s.sound=d.sound;if(typeof d.dark==='boolean')s.dark=d.dark;if(d.best&&typeof d.best==='object')s.best=d.best;}catch(e){}return s;})();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+
+/* ================= SOUND ================= */
+const Sound={ctx:null,
+  unlock(){if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume();},
+  tone(f,dur=.12,type='square',vol=.06,f2=null,delay=0){if(!store.sound||!this.ctx)return;const c=this.ctx,t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.02);},
+  ok(){this.tone(660,.09);this.tone(990,.14,'square',.06,null,.09);},
+  bad(){this.tone(220,.25,'sawtooth',.05,110);},
+  click(){this.tone(520,.05,'square',.035);},
+  win(){[523,659,784,1046].forEach((f,i)=>this.tone(f,.14,'square',.05,null,i*.11));}
+};
+addEventListener('pointerdown',()=>Sound.unlock(),{once:false});
+
+/* ================= MINI PYTHON (bool expressions) ================= */
+function tokenize(s){const re=/\s*(>=|<=|==|!=|>|<|\(|\)|\d+|[A-Za-z_]\w*)/y;const out=[];re.lastIndex=0;let m;while(re.lastIndex<s.length&&(m=re.exec(s)))out.push(m[1]);return out;}
+function parse(src){const tk=tokenize(src);let i=0;const peek=()=>tk[i],eat=()=>tk[i++];
+  function pOr(){let a=pAnd();while(peek()==='or'){eat();a={t:'or',a,b:pAnd()};}return a;}
+  function pAnd(){let a=pNot();while(peek()==='and'){eat();a={t:'and',a,b:pNot()};}return a;}
+  function pNot(){if(peek()==='not'){eat();return {t:'not',a:pNot()};}return pCmp();}
+  function pCmp(){let a=pAtom();if(['>=','<=','==','!=','>','<'].includes(peek())){const op=eat();a={t:'cmp',op,a,b:pAtom()};}return a;}
+  function pAtom(){const x=eat();if(x==='('){const n=pOr();eat();n.par=true;return n;}if(x==='True'||x==='False')return {t:'lit',v:x==='True'};if(/^\d+$/.test(x))return {t:'lit',v:+x};return {t:'var',n:x};}
+  return pOr();}
+const isLit=n=>n.t==='lit';
+function ev(n,env){switch(n.t){case'lit':return n.v;case'var':return env[n.n];case'not':return !ev(n.a,env);case'and':return ev(n.a,env)&&ev(n.b,env);case'or':return ev(n.a,env)||ev(n.b,env);case'cmp':{const a=ev(n.a,env),b=ev(n.b,env);return {'>=':a>=b,'<=':a<=b,'==':a===b,'!=':a!==b,'>':a>b,'<':a<b}[n.op];}}}
+function subst(n,env){if(n.t==='var')return {t:'lit',v:env[n.n],par:n.par};const c={...n};if(n.a)c.a=subst(n.a,env);if(n.b)c.b=subst(n.b,env);return c;}
+function reduce(n){if(isLit(n))return n;const kids=[n.a,n.b].filter(Boolean);if(kids.every(isLit))return {t:'lit',v:ev(n,{})};const c={...n};if(n.a)c.a=reduce(n.a);if(n.b)c.b=reduce(n.b);return c;}
+function lit(v){return typeof v==='boolean'?(v?'True':'False'):String(v);}
+function pr(n){let s;switch(n.t){case'lit':s=lit(n.v);break;case'var':s=n.n;break;case'not':s='not '+pr(n.a);break;case'and':s=pr(n.a)+' and '+pr(n.b);break;case'or':s=pr(n.a)+' or '+pr(n.b);break;case'cmp':s=pr(n.a)+' '+n.op+' '+pr(n.b);break;}return n.par&&!isLit(n)?'('+s+')':s;}
+function steps(src,env){let n=subst(parse(src),env);const out=[pr(n)];let g=0;while(!isLit(n)&&g++<20){n=reduce(n);out.push(pr(n));}return out;}
+function hl(s){return s.replace(/(>=|<=|==|!=|[()=><]|\b(?:and|or|not)\b|\bTrue\b|\bFalse\b|\d+|\b[a-z]\b)/g,m=>{
+  if(/^(and|or|not)$/.test(m))return `<span class="tk-kw">${m}</span>`;
+  if(m==='True')return `<span class="tk-true">True</span>`;if(m==='False')return `<span class="tk-false">False</span>`;
+  if(/^\d+$/.test(m))return `<span class="tk-num">${m}</span>`;if(/^[a-z]$/.test(m))return `<span class="tk-var">${m}</span>`;
+  return `<span class="tk-op">${m.replace('>','&gt;').replace('<','&lt;')}</span>`;});}
+
+/* ================= LEVELS ================= */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const LEVELS=[
+ {id:'moon',name:'Рейс на Місяць',op:'and',planet:['#d8dcf0','#9aa0c4'],
+  vars:[{n:'z',label:'квиток',type:'bool'},{n:'k',label:'кисень, %',type:'num',min:20,max:100,edge:50}],
+  expr:'z and k >= 50',
+  rule:'Потрібен квиток (<code>z</code>) <b>І</b> кисню в балоні щонайменше 50 %.',
+  speak(v){
+    if(v.z&&v.k===50)return 'Кисню рівно 50 %. Знак >= же рахує і 50, так?';
+    if(!v.z&&v.k>=50)return 'Квиток я забув удома, зате балон повнісінький!';
+    if(v.z&&v.k===49)return 'Квиток є, кисню 49 %. Один відсоток — це ж дрібниця?';
+    if(v.z&&v.k<50)return 'Квиток ось! А кисень... на Місяці докачаю.';
+    if(!v.z)return 'Я лише подивитися на ракету зблизька...';
+    return pick(['Квиток і повний балон — я готовий!','Усе перевірив двічі. Летимо?']);}},
+ {id:'mars',name:'Рейс на Марс',op:'or',planet:['#ff7a4d','#c44a2a'],
+  vars:[{n:'y',label:'вік, років',type:'num',min:8,max:40,edge:14},{n:'d',label:'з дорослим',type:'bool'}],
+  expr:'y >= 14 or d',
+  rule:'Самостійно — з 14 років, <b>АБО</b> молодших пропускають, якщо вони з дорослим (<code>d</code>).',
+  speak(v){
+    if(v.y===14&&!v.d)return 'Мені вчора виповнилося 14! Лечу сам.';
+    if(v.y===13&&!v.d)return 'Мені 13 — майже 14. Це ж рахується?';
+    if(v.y<14&&v.d)return 'Я з мамою, вона вже чекає на борту.';
+    if(v.y<14)return `Мені ${v.y}, але я дуже дорослий, чесно!`;
+    if(v.d)return 'Летимо всією родиною на марсіанські канікули.';
+    return pick(['Лечу у відрядження на марсіанську станцію.','Квиток в один бік — дослідити червоні дюни.']);}},
+ {id:'jupiter',name:'Рейс до Юпітера',op:'not',planet:['#e8b67a','#b0763f'],
+  vars:[{n:'z',label:'квиток',type:'bool'},{n:'w',label:'багаж, кг',type:'num',min:5,max:35,edge:20}],
+  expr:'z and not (w > 20)',
+  rule:'Потрібен квиток (<code>z</code>) <b>І</b> багаж <b>НЕ</b> важчий за 20 кг.',
+  speak(v){
+    if(v.w===20)return 'Валіза рівно 20 кг — зважував тричі!';
+    if(v.w===21)return 'Лише 21 кг. Один кілограм ніхто не помітить?';
+    if(!v.z)return 'Квитка немає, зате валіза легесенька.';
+    if(v.w>20)return `Везу бабусі на Юпітер варення — ${v.w} кг.`;
+    return pick(['Квиток є, у рюкзаку лише бутерброди.','Подорожую налегке, як справжній космонавт.']);}},
+ {id:'saturn',name:'Рейс на Сатурн',op:'all',planet:['#ffd23f','#c9a227'],ring:true,
+  vars:[{n:'z',label:'квиток',type:'bool'},{n:'v',label:'запрошення пілота',type:'bool'},{n:'w',label:'багаж, кг',type:'num',min:5,max:35,edge:20}],
+  expr:'(z or v) and not (w > 20)',
+  rule:'Квиток <b>АБО</b> запрошення пілота (<code>v</code>), <b>І</b> багаж <b>НЕ</b> важчий за 20 кг.',
+  speak(v){
+    if(!v.z&&v.v&&v.w>20)return `Пілот мене запросив! І телескоп беру — ${v.w} кг.`;
+    if(!v.z&&v.v)return 'Квитка немає, але пілот запросив мене особисто!';
+    if(!v.z&&!v.v)return 'А можна без квитка? Я тихенько, у куточку.';
+    if(v.w===20)return 'Квиток є, валіза рівно 20 кг.';
+    if(v.w>20)return `Беру з собою телескоп — ${v.w} кг.`;
+    return pick(['Хочу побачити кільця Сатурна на власні очі!','Квиток є, багаж легкий — усе як треба.']);}}
+];
+LEVELS.forEach(L=>L.ast=parse(L.expr));
+
+function genValue(vd){if(vd.type==='bool')return Math.random()<.5;
+  const r=Math.random();if(r<.28)return vd.edge;if(r<.45)return vd.edge-1;if(r<.55)return vd.edge+1;return rnd(vd.min,vd.max);}
+function genCases(L,n=5){
+  for(let tries=0;tries<600;tries++){const list=[],keys=new Set();
+    while(list.length<n){const v={};L.vars.forEach(d=>v[d.n]=genValue(d));const k=JSON.stringify(v);if(keys.has(k))continue;keys.add(k);list.push(v);}
+    const res=list.map(v=>ev(L.ast,v)),t=res.filter(Boolean).length;
+    const edge=list.some(v=>L.vars.some(d=>d.type==='num'&&(v[d.n]===d.edge||v[d.n]===d.edge+1||v[d.n]===d.edge-1)));
+    if(t>=2&&n-t>=2&&edge)return list;}
+  return [];}
+
+/* ================= PIXEL ART ================= */
+function shade(hex,f){const n=parseInt(hex.slice(1),16);const c=[n>>16,n>>8&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(f>1?v+(255-v)*(f-1):v*f))));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');}
+function drawFace(cv,p){const N=24,g=Array.from({length:N},()=>Array(N).fill(null));
+  const set=(x,y,c)=>{if(x>=0&&y>=0&&x<N&&y<N)g[y][x]=c;};const row=(y,x0,x1,c)=>{for(let x=x0;x<=x1;x++)set(x,y,c);};
+  const pal=p.pal,OUT=p.type==='robot'?'#3b3f55':'#2d2f45';
+  // shirt + neck
+  const shirt=pal.b;row(22,5,18,shirt);row(23,4,19,shirt);row(22,5,6,shade(shirt,.85));row(23,4,6,shade(shirt,.85));
+  if(p.type==='robot'){
+    const m=pal.g,md=shade(m,.78),ml=shade(m,1.25);
+    row(20,9,14,md);row(21,9,14,md);
+    for(let y=4;y<=19;y++)row(y,4,19,m);row(4,5,18,ml);for(let y=5;y<=19;y++){set(18,y,md);set(19,y,md);}row(19,4,19,md);
+    for(let y=10;y<=13;y++){set(2,y,md);set(3,y,m);set(20,y,m);set(21,y,md);}
+    set(11,3,md);set(12,3,md);set(11,2,md);set(12,2,md);set(11,1,'#d0566a');set(12,1,'#d0566a');set(11,0,'#ff8a9a');set(12,0,'#e86a7e');
+    for(let y=8;y<=13;y++)row(y,6,17,'#1e2233');
+    const e=pal.c,el=shade(e,1.4);[[8,9],[14,15]].forEach(([a,b])=>{row(10,a,b,e);row(11,a,b,e);set(a,10,el);});row(12,7,10,shade(e,.45));row(12,13,16,shade(e,.45));
+    for(let x=8;x<=15;x++)set(x,16,x%2?'#1e2233':ml);row(17,8,15,md);
+    [[5,5],[18,5],[5,18],[18,18]].forEach(([x,y])=>set(x,y,ml));
+  }else if(p.type==='alien'){
+    const a=pal.a,ad=shade(a,.8),al=shade(a,1.25);
+    row(20,10,13,ad);row(21,10,13,ad);
+    const W={3:4,4:6,5:7,6:8,7:9,8:9,9:9,10:9,11:9,12:9,13:8,14:8,15:7,16:6,17:5,18:4,19:3};
+    for(const y in W){const w=W[y];row(+y,12-w,11+w,a);set(11+w,+y,ad);set(10+w,+y,ad);}
+    row(4,10,13,al);row(5,9,11,al);
+    [[7,0],[16,0]].forEach(([x])=>{set(x,1,ad);set(x,2,ad);});set(6,0,'#f0c75e');set(7,0,'#f0c75e');set(16,0,'#f0c75e');set(17,0,'#f0c75e');
+    const E='#14141f';row(10,7,10,E);row(11,6,10,E);row(12,6,10,E);row(13,7,9,E);row(10,13,16,E);row(11,13,17,E);row(12,13,17,E);row(13,14,16,E);
+    set(7,11,'#fff');set(8,11,'#cfd6ff');set(14,11,'#fff');set(15,11,'#cfd6ff');set(9,12,'#3a3d5c');set(16,12,'#3a3d5c');
+    row(16,11,12,'#2b5a2b');set(10,15,ad);set(13,15,ad);set(6,7,ad);set(17,6,ad);set(15,8,ad);
+  }else{
+    const sk=pal.s,sd=shade(sk,.86),sdd=shade(sk,.74),kid=p.type==='kid';
+    row(20,10,13,sd);row(21,10,13,sdd);row(22,9,14,sd);if(!kid){set(11,23,sd);set(12,23,sd);}
+    const W={5:5,6:7,7:8,8:8,9:8,10:8,11:8,12:8,13:8,14:8,15:8,16:7,17:7,18:6,19:4};
+    for(const y in W){const w=W[y];row(+y,12-w,11+w,sk);set(11+w,+y,sd);if(w>=7)set(10+w,+y,sd);}
+    row(19,9,14,sd);row(18,8,15,sk);set(15,18,sd);
+    for(let y=11;y<=14;y++){set(3,y,sk);set(20,y,sd);}set(3,12,sd);set(20,12,sdd);
+    // hair
+    const h=pal.h,hd=shade(h,.75),hl=shade(h,1.45);const st=p.hair;
+    row(3,7,16,h);row(4,5,18,h);for(let y=5;y<=7;y++)row(y,4,19,h);row(8,4,19,h);
+    [6,10,14].forEach(x=>set(x+(st==='long'?1:0),8,sk));set(7,8,sk);set(15,8,sk);
+    row(9,4,5,h);row(9,18,19,h);set(4,10,h);set(19,10,h);
+    row(4,8,10,hl);row(5,7,8,hl);set(13,4,hl);row(7,16,19,hd);row(8,17,19,hd);
+    if(st==='long'){for(let y=9;y<=20;y++){row(y,2,3+(y<15?1:0),h);row(y,20-(y<15?1:0),21,h);}for(let y=12;y<=20;y++){set(2,y,hd);set(21,y,hd);}}
+    if(st==='tails'){for(let y=9;y<=17;y++){row(y,2,3,h);row(y,20,21,h);}set(2,13,'#d0566a');set(3,13,'#d0566a');set(20,13,'#d0566a');set(21,13,'#d0566a');set(2,17,hd);set(21,17,hd);}
+    if(st==='bun'){row(0,10,13,h);row(1,9,14,h);row(2,9,14,h);set(10,0,hl);set(10,1,hl);set(11,1,hl);row(2,10,13,'#d0566a');}
+    if(st==='curly'){[5,8,11,14,17].forEach(x=>{set(x,2,h);set(x+1,2,h);});for(let y=9;y<=13;y++){set(3,y,h);set(20,y,h);}set(5,2,hl);set(11,2,hl);}
+    // brows
+    row(10,7,9,hd);row(10,14,16,hd);
+    // eyes
+    const ey=pal.ey,er=kid?[11,12,13]:[11,12];
+    er.forEach(y=>{row(y,7,9,'#ffffff');row(y,14,16,'#ffffff');});
+    er.forEach(y=>{row(y,8,9,ey);row(y,15,16,ey);});set(9,er[er.length-1],'#14141f');set(16,er[er.length-1],'#14141f');
+    set(8,11,'#ffffff');set(15,11,'#ffffff');
+    if(p.fem){set(6,11,'#14141f');set(6,10,'#14141f');set(17,11,'#14141f');set(17,10,'#14141f');}
+    if(p.glasses){const G='#3b3f55';row(10,6,10,G);row(10,13,17,G);row(13,6,10,G);row(13,13,17,G);for(let y=10;y<=13;y++){set(6,y,G);set(10,y,G);set(13,y,G);set(17,y,G);}row(11,11,12,G);}
+    // nose & cheeks
+    set(12,14,sd);set(12,15,sdd);set(11,15,sd);
+    const bl=shade('#e88a8a',1);set(6,15,bl);set(7,15,bl);set(16,15,bl);set(17,15,bl);
+    if(p.freckles){set(8,15,sdd);set(10,14,sdd);set(14,14,sdd);set(15,15,sdd);}
+    // mouth
+    const M=p.fem?'#c4475c':'#9a3b3b';
+    if(p.mouth==='open'){row(16,11,12,M);row(17,11,12,M);set(11,17,'#d46a6a');}
+    else if(p.mouth==='grin'){row(16,9,14,M);row(17,10,13,'#ffffff');row(18,10,13,M);set(9,17,M);set(14,17,M);}
+    else{set(9,16,M);set(14,16,M);row(17,10,13,M);}
+  }
+  // outline
+  const o=g.map(r=>r.slice());for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(g[y][x])continue;const nb=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>g[y+dy]&&g[y+dy][x+dx]);if(nb)o[y][x]=OUT;}
+  const c=cv.getContext('2d');c.clearRect(0,0,N,N);o.forEach((r,y)=>r.forEach((col,x)=>{if(col){c.fillStyle=col;c.fillRect(x,y,1,1);}}));}
+const HAIR=['#2b1a10','#7a4a2a','#d9a441','#c2410c','#111827','#f4e3b5'],SKIN=['#f2c39b','#d8a07a','#a86b45','#ffdcc0'],SUIT=['#6f8ad6','#8fd1bd','#d9aa3c','#d0566a','#a58be0','#4fae93'];
+function planetSprite(cv,L){cv.width=cv.height=12;const c=cv.getContext('2d');const [a,b]=L.planet;
+  const rows=["....aaaa....","..aaaaaaaa..",".aaaaaaabba.",".aaaaaabbbb.","aaaaaaaabbba","aaaaaaaabbbb","aaaaaabbbbbb","aaaaabbbbbba",".aaabbbbbbb.",".aabbbbbbba.","..aaaaaaaa..","....aaaa...."];
+  rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='.')return;c.fillStyle=ch==='a'?a:b;c.fillRect(x,y,1,1);}));
+  if(L.ring){c.fillStyle='#eef1ff';c.fillRect(0,6,12,1);}}
+
+/* ================= PEOPLE ================= */
+const NAMES={kidF:['Софійка','Марта','Ярина','Злата'],kidM:['Данило','Остапчик','Назар','Тимко'],humanF:['Мирослава','Оксана','Маруся','Богдана'],humanM:['Олекса','Тарас','Зорян','Святослав']};
+const NAMES_ROBOT=['Робот Біп-7','Дроїд Гайка','Робот Ключик'];
+const NAMES_ALIEN=['Зорг з Плутона','Кі-Ла з Венери','Блуп'];
+function makePerson(L,v){const age=v.y;let type;
+  if(age!==undefined)type=age<14?'kid':'human';else{const r=Math.random();type=r<.18?'robot':r<.34?'alien':(Math.random()<.4?'kid':'human');}
+  const fem=Math.random()<.5;const name=type==='robot'?pick(NAMES_ROBOT):type==='alien'?pick(NAMES_ALIEN):pick(NAMES[type+(fem?'F':'M')]);
+  const role={kid:pick(['Юний астроном','Школяр-мандрівник','Мрійник із квитком']),human:pick(['Інженер станції','Турист','Космобіолог','Пілот у відпустці']),robot:'Сервісний дроїд',alien:'Гість галактики'}[type];
+  const pal={ey:pick(['#5a3b22','#3b6fb0','#3d8a5e','#6b4a2a','#2d2f45']),h:pick(HAIR),s:pick(SKIN),e:'#05061a',m:'#9a3b3b',b:pick(SUIT),y:'#ffd23f',k:'#2b3170',g:'#8f97b8',d:'#2b3170',c:'#8fd1bd',a:pick(['#7ee36b','#5fd3a8','#b8e35a'])};
+  if(type==='robot')pal.m='#8fd1bd';if(type==='alien'){pal.e='#05061a';pal.m='#2b5a2b';}
+  const hair=fem?pick(['long','bun','tails']):pick(['short','short','curly']);
+  return {type,name,role,pal,hair,fem:fem&&(type==='kid'||type==='human'),glasses:type==='human'&&Math.random()<.3,freckles:Math.random()<.3,mouth:pick(['smile','smile','grin','open'])};}
+
+/* ================= UI ================= */
+const $=id=>document.getElementById(id);
+const screens=['flights','game','result'];
+function show(id){screens.forEach(s=>$(s).classList.toggle('hidden',s!==id));const inGame=id==='game';$('chipScore').classList.toggle('hidden',!inGame);$('chipHint').classList.toggle('hidden',!inGame);scrollTo(0,0);}
+const starSvg=on=>`<svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="${on?'#f0c75e':'rgba(120,125,160,.3)'}" d="M3 0h2v2h3v2h-1v1h1v3h-2v-1h-2v1h-2v-3h1v-1h-1v-2h3z"/></svg>`;
+const OPN={and:'and — кон\'юнкція',or:'or — диз\'юнкція',not:'not — заперечення',all:'усе разом'};
+function renderFlights(){const box=$('flightList');box.innerHTML='';
+  LEVELS.forEach((L,i)=>{const b=document.createElement('button');b.className='flight';const best=store.best[L.id]||0;
+    b.innerHTML=`<canvas></canvas><h3>${L.name}</h3><div style="color:var(--mut);font-size:14px">${OPN[L.op]}</div><code>${hl('t = '+L.expr)}</code><div class="stars">${[1,2,3].map(k=>starSvg(k<=best)).join('')}</div>`;
+    planetSprite(b.querySelector('canvas'),L);b.onclick=()=>{Sound.click();startRun('practice',[i]);};box.appendChild(b);});}
+
+let S=null;
+function startRun(mode,levels){S={mode,levels,li:0,ci:0,points:0,hints:0,log:[],busy:false,hintUsed:false,cases:[],marks:[]};loadLevel();show('game');}
+function loadLevel(){const L=LEVELS[S.levels[S.li]];S.cases=genCases(L,5);S.ci=0;S.marks=[];
+  $('codeline').innerHTML=hl('t = '+L.expr);$('rule').innerHTML=`<b>${L.name}.</b> ${L.rule}`;loadCase(true);}
+function loadCase(first){const L=LEVELS[S.levels[S.li]],v=S.cases[S.ci];S.cur={v,p:makePerson(L,v),answer:ev(L.ast,v)};S.hintUsed=false;S.busy=false;
+  const p=S.cur.p;drawFace($('pcanvas'),p);
+  const pv=$('pview');pv.className='pview';void pv.offsetWidth;pv.classList.add('enter');
+  $('pnum').textContent=`Пасажир ${S.ci+1} з ${S.cases.length}`;$('pname').textContent=p.name;$('prole').textContent=p.role;
+  $('speech').textContent='«'+L.speak(v)+'»';
+  $('cells').innerHTML=L.vars.map(d=>`<div class="cell"><small>${d.label}</small><div>${hl(d.n+' = '+lit(v[d.n]))}</div></div>`).join('');
+  $('hintbox').classList.add('hidden');$('hintBtn').disabled=false;$('feedback').classList.add('hidden');$('answer').classList.remove('hidden');
+  $('btnYes').disabled=$('btnNo').disabled=false;renderProgress();updHud();}
+function renderProgress(){$('progress').innerHTML=S.cases.map((_,i)=>`<i class="${S.marks[i]||(i===S.ci?'cur':'')}"></i>`).join('');}
+function updHud(){$('score').textContent=String(S.points).replace('.',',');$('hints').textContent=S.hints;}
+function hint(){if(!S||S.busy||S.hintUsed)return;const L=LEVELS[S.levels[S.li]];const st=steps(L.expr,S.cur.v);S.hintUsed=true;S.hints++;updHud();Sound.click();
+  $('hintbox').innerHTML=hl('t = '+st[0])+(st.length>3?'<br>'+hl('t = '+st[1]):'')+'<br><span style="color:var(--mut)"># далі порахуй сам</span>';$('hintbox').classList.remove('hidden');$('hintBtn').disabled=true;}
+function answer(val){if(!S||S.busy)return;S.busy=true;const L=LEVELS[S.levels[S.li]],ok=val===S.cur.answer;
+  const gain=ok?(S.hintUsed?.5:1):0;S.points+=gain;S.marks[S.ci]=ok?'ok':'bad';
+  S.log.push({level:L.name,expr:L.expr,v:S.cur.v,name:S.cur.p.name,ok,user:val,right:S.cur.answer,hint:S.hintUsed});
+  $('btnYes').disabled=$('btnNo').disabled=true;$('hintBtn').disabled=true;
+  const pv=$('pview');pv.classList.remove('enter');pv.classList.add(S.cur.answer?'go':'no');
+  ok?Sound.ok():Sound.bad();
+  const st=steps(L.expr,S.cur.v);const last=S.ci===S.cases.length-1;
+  const fb=$('feedback');fb.className='feedback '+(ok?'ok':'bad');
+  fb.innerHTML=`<h4>${ok?'Правильно!':'Помилка'}${ok&&S.hintUsed?' <span style="font-size:14px;color:var(--mut);font-weight:400">(+0,5 за підказку)</span>':''}</h4>
+    <div class="steps">${st.map((s,i)=>(i?'→ ':'')+hl('t = '+s)).join('<br>')}</div>
+    <div class="row"><span>${S.cur.answer?'<b style="color:var(--gr)">True</b> — пасажир летить.':'<b style="color:var(--rd)">False</b> — пасажир лишається на Землі.'}</span>
+    <button class="btn yel" id="nextBtn">${last?'Завершити рейс':'Далі'} <span class="tag">Enter</span></button></div>`;
+  $('answer').classList.add('hidden');fb.classList.remove('hidden');renderProgress();updHud();
+  $('nextBtn').onclick=next;$('nextBtn').focus({preventScroll:true});
+  fb.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});}
+function next(){if(!S||!S.busy)return;Sound.click();
+  if(S.ci<S.cases.length-1){S.ci++;loadCase();return;}
+  const L=LEVELS[S.levels[S.li]];const right=S.marks.filter(m=>m==='ok').length;const stars=right>=5?3:right>=4?2:right>=3?1:0;
+  if(stars>(store.best[L.id]||0)){store.best[L.id]=stars;persist();}
+  if(S.li<S.levels.length-1){S.li++;loadLevel();return;}
+  finish();}
+function finish(){Sound.win();const total=S.log.length,pts=S.points;const right=S.log.filter(x=>x.ok).length;const R=$('result');
+  const mistakes=S.log.filter(x=>!x.ok);
+  const mlist=mistakes.length?`<div class="mist"><h3>Розбір помилок</h3><ul>${mistakes.map(x=>`<li><b>${x.level}</b>, ${x.name}: <code>${hl(Object.entries(x.v).map(([k,v])=>k+' = '+lit(v)).join(', '))}</code> → <code>${hl('t = '+lit(x.right))}</code></li>`).join('')}</ul></div>`:'<p>Жодної помилки — бездоганний диспетчер!</p>';
+  let head;
+  if(S.mode==='mission'){const grade=Math.max(1,Math.round(pts/total*12));
+    head=`<div style="color:var(--mut)">Оцінка за місію</div><div class="grade">${grade}/12</div><p>Правильно: ${right} з ${total} · підказок: ${S.hints} · балів: ${String(pts).replace('.',',')}</p>`;}
+  else{const stars=right>=5?3:right>=4?2:right>=3?1:0;head=`<div class="sectitle" style="margin:0">${LEVELS[S.levels[0]].name}</div><div class="stars" style="justify-content:center;margin:14px 0">${[1,2,3].map(k=>starSvg(k<=stars)).join('').replace(/20px/g,'34px')}</div><p>Правильно: ${right} з ${total} · підказок: ${S.hints}</p>`;}
+  R.innerHTML=`<div class="result"><div class="bigcard">${head}${mlist}<div class="actions" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px">
+    <button class="btn yel" id="againBtn">Ще раз</button><button class="btn" id="toFlights">Інші рейси</button></div></div></div>`;
+  const prev={mode:S.mode,levels:S.levels};S=null;show('result');
+  $('againBtn').onclick=()=>{Sound.click();startRun(prev.mode,prev.levels);};$('toFlights').onclick=()=>{Sound.click();renderFlights();show('flights');};}
+
+/* ================= PANEL ================= */
+function setSoundUI(){$('soundToggle').setAttribute('aria-checked',String(store.sound));$('themeToggle').setAttribute('aria-checked',String(store.dark));document.documentElement.dataset.theme=store.dark?'dark':'light';}
+$('themeToggle').onclick=()=>{store.dark=!store.dark;persist();setSoundUI();Sound.click();};
+$('menuBtn').onclick=()=>{$('overlay').classList.remove('hidden');Sound.click();};
+$('closePanel').onclick=()=>$('overlay').classList.add('hidden');
+$('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')$('overlay').classList.add('hidden');});
+$('soundToggle').onclick=()=>{store.sound=!store.sound;persist();setSoundUI();Sound.unlock();Sound.click();};
+
+/* ================= INPUT ================= */
+$('btnYes').onclick=()=>answer(true);$('btnNo').onclick=()=>answer(false);$('hintBtn').onclick=hint;
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('overlay').classList.add('hidden');return;}
+  if(!$('overlay').classList.contains('hidden')||!S||$('game').classList.contains('hidden'))return;
+  const k=e.key.toLowerCase();
+  if(!S.busy){if(k==='arrowright'||k==='d'||k==='в'){e.preventDefault();answer(true);}else if(k==='arrowleft'||k==='a'||k==='ф'){e.preventDefault();answer(false);}else if(k==='h'||k==='р')hint();}
+  else if(k==='enter'||k===' '){e.preventDefault();next();}});
+
+/* ================= INIT ================= */
+setSoundUI();
+(()=>{const f=new URLSearchParams(location.search).get('flight');const i=LEVELS.findIndex(L=>L.id===f);
+  if(i>=0)startRun('practice',[i]);else startRun('mission',[0,1,2,3]);})();
+</script>
+</body>
+</html>
