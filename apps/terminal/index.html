@@ -143,7 +143,6 @@ main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
   .answer .btn{padding:12px 8px;font-size:16px;flex-direction:column;gap:2px}
   .codeline{font-size:14px}
 }
-
 .codewin{background:var(--sf);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
 .codewin .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--bd);font-size:12px;color:var(--mut);letter-spacing:.05em;text-transform:uppercase}
 .codewin .bar i{width:10px;height:10px;border-radius:50%;display:block}
@@ -171,6 +170,19 @@ main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
 .mo span{font-size:13px;color:var(--mut)}
 .stage .pcard{position:sticky;top:76px}
 @media (max-width:860px){.opts{grid-template-columns:1fr}.stage .pcard{position:static}}
+
+.mw{max-width:100%;border-radius:8px;overflow:hidden;background:#f0f0f0;border:1px solid #c9c9d2;color:#1b1b1f;font-family:"Segoe UI",system-ui,sans-serif}
+.mwt{display:flex;align-items:center;gap:6px;height:22px;padding:0 6px 0 8px;background:#fff;border-bottom:1px solid #d6d6de;font-size:11px}
+.mwt span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mwt i{width:9px;height:9px;border-radius:2px;background:#d6d6de}
+.mwb{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:6px;overflow:hidden}
+.mwl{padding:0 3px;line-height:1.25;text-align:center;font-size:13px;max-width:100%;overflow-wrap:anywhere}
+.mwbtn{padding:2px 10px;font-size:12px;background:#fdfdfd;border:1px solid #adadb8;border-radius:3px}
+.mwe{min-width:110px;height:20px;padding:1px 5px;font-size:12px;background:#fff;border:1px solid #8f8f9c;text-align:left}
+.opts.wins .opt{background:var(--cn);color:var(--text);border-color:var(--bd)}
+.opts.wins .opt .key{background:var(--bd);color:var(--mut)}
+.opts.wins .opt.right{border-color:var(--gr)}.opts.wins .opt.wrong{border-color:var(--rd)}
+.mo .mw{margin:6px 0}
+.opts.wins .opt .mw{justify-self:center}
 
 .intro{position:fixed;inset:0;z-index:60;background:rgba(20,22,40,.45);display:grid;place-items:center;padding:16px}
 .intro .card{width:min(480px,100%);background:var(--sf);border:1px solid var(--bd);border-radius:20px;box-shadow:0 18px 50px rgba(20,22,60,.25);padding:24px}
@@ -222,7 +234,7 @@ main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
         <div class="hintbox hidden" id="hintbox"></div>
       </div>
     </div>
-    <div class="q">Що з'явиться в терміналі?</div>
+    <div class="q" id="ask"></div>
     <div class="opts" id="opts"></div>
     <div class="feedback hidden" id="feedback"></div>
   </section>
@@ -237,8 +249,8 @@ main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
     <div class="box switch"><span>Звук</span><button class="toggle" id="soundToggle" role="switch" aria-checked="true" aria-label="Звук"></button></div>
     <div class="box"><h3>Про тест</h3><p>Самоперевірка для 8 класу з теми «Введення й виведення даних»: <code>print</code>, <code>input</code>, рядки, числа й f-рядки.</p></div>
     <div class="box"><h3>Правила</h3><ul>
-      <li>Прочитай код і подумай, що з'явиться в терміналі.</li>
-      <li>Обери один із трьох варіантів виводу.</li>
+      <li>Прочитай код і подумай, що станеться після запуску.</li>
+      <li>Обери один із трьох варіантів.</li>
       <li>Підказка підштовхує до відповіді. Відповідь із підказкою — пів бала.</li>
       <li>Тест — 4 раунди по 5 завдань і оцінка з 12.</li>
     </ul></div>
@@ -254,6 +266,7 @@ main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
 <div class="intro hidden" id="intro" role="dialog" aria-modal="true" aria-labelledby="introT"><div class="card"><h2 id="introT">Термінал: що виведе Python?</h2><ol><li><b>1</b><span>Читай код програми. Якщо вона щось питає, поруч буде написано, що ввів користувач.</span></li><li><b>2</b><span>Обери, що з'явиться в терміналі — один із трьох варіантів.</span></li><li><b>3</b><span>Після відповіді побачиш пояснення. Попереду 4 раунди по 5 завдань і оцінка з 12. Підказка допоможе, але дає лише пів бала.</span></li></ol><button class="btn yel" id="introOk">Зрозуміло, почати</button></div></div>
 <script>
 'use strict';
+const CFG={"ask": "Що з'явиться в терміналі?", "perfect": "Жодної помилки — ти справжній знавець терміналу!"};
 /* ================= STORAGE ================= */
 const KEY='terminal.v1';
 const store=(()=>{let s={sound:true,best:{},dark:false};try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(typeof d.sound==='boolean')s.sound=d.sound;if(typeof d.dark==='boolean')s.dark=d.dark;if(d.intro===true)s.intro=true;if(d.best&&typeof d.best==='object')s.best=d.best;}catch(e){}return s;})();
@@ -358,10 +371,6 @@ function makePerson(L,v){const age=v.y;let type;
 
 
 /* ================= ROUNDS ================= */
-const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-const pyRound=(x,d)=>{const v=Math.round(x*10**d)/10**d;return String(v);};
 const T={
 print:[
  ()=>{const [l,u]=pick([['Ціна:','грн'],['Вага:','кг'],['Бали:','з 12'],['Швидкість:','км/год']]),n=rnd(5,99);
@@ -466,11 +475,18 @@ const ROUNDS=[
  {id:'numbers',name:'Числа й обчислення',tip:'<code>//</code>, <code>%</code>, <code>round</code>, <code>int()</code> і <code>float()</code>.',lines:['Рахую в Python. Яка відповідь?','Тут є підступ із типами. Що виведе?','Порахуй разом зі мною: що на екрані?']},
  {id:'check',name:'Чек буфету',tip:'Усе разом: введення, обчислення й f-рядки в чеку.',lines:['Тестую чек для шкільного буфету. Що він надрукує?','Покупець ввів дані. Який чек вийде?','Перевір мій чек, будь ласка!']}
 ];
+
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pyRound=(x,d)=>{const v=Math.round(x*10**d)/10**d;return String(v);};
+const showOut=(q,o)=>q.kind==='win'?renderWin(JSON.parse(o)):`<pre>${esc(o)}</pre>`;
+function renderWin(w){const sc=.62;return `<div class="mw" style="width:${Math.round(w.w*sc)}px"><div class="mwt"><span>${esc(w.title||'tk')}</span><i></i><i></i><i></i></div><div class="mwb" style="height:${Math.round(w.h*sc)}px${w.bg?';background:'+w.bg:''}">${(w.items||[]).map(it=>it.t==='label'?`<div class="mwl" style="font-size:${Math.round((it.size||10)*1.3)}px${it.fg?';color:'+it.fg:''}${it.bg?';background:'+it.bg:''}">${esc(it.text)}</div>`:it.t==='button'?`<div class="mwbtn">${esc(it.text)}</div>`:`<div class="mwe">${esc(it.text||'')}</div>`).join('')}</div></div>`;}
 function genRound(R,n=5){const tpl=shuffle(T[R.id]).slice(0,n);return tpl.map(f=>{let q;for(let k=0;k<20;k++){q=f();const all=[q.out,...q.wrong];if(new Set(all).size===all.length&&q.wrong.every(Boolean))break;}return q;});}
 
 /* ================= CODE VIEW ================= */
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-function pyHL(line){return esc(line).replace(/(#.*$)|(f?"[^"]*")|(\b\d+(?:\.\d+)?\b)|(\b(?:print|input|int|float|len|round|str)\b)|(\.(?:upper|lower|title|strip)\b)|(\b(?:sep|end)\b(?==))/g,(m,c,s,n,b,me,kw)=>{
+function pyHL(line){return esc(line).replace(/(#.*$)|(f?"[^"]*")|(\b\d+(?:\.\d+)?\b)|(\b(?:print|input|int|float|len|round|str|range|Tk|Label|Button|Entry)\b)|(\.(?:upper|lower|title|strip|pack|config|get|delete|insert|geometry|mainloop)\b)|(\b(?:sep|end|text|font|fg|bg|command)\b(?==)|\b(?:if|elif|else|for|in|while|def|global|break|from|import|True|False|not|and|or)\b)/g,(m,c,s,n,b,me,kw)=>{
   if(c)return `<span class="py-c">${c}</span>`;
   if(s)return `<span class="py-s">${s.replace(/\{[^}]*\}/g,x=>s[0]==='f'?`<span class="py-f">${x}</span>`:x)}</span>`;
   if(n)return `<span class="py-n">${n}</span>`;if(b)return `<span class="py-b">${b}</span>`;if(me)return `.<span class="py-b">${me.slice(1)}</span>`;return `<span class="py-k">${kw}</span>`;});}
@@ -494,8 +510,10 @@ function loadQ(){const R=ROUNDS[S.rounds[S.ri]],q=S.qs[S.qi];S.hintUsed=false;S.
   $('pnum').textContent=`Завдання ${S.qi+1} з ${S.qs.length}`;$('pname').textContent=p.name;$('prole').textContent=p.role;
   $('speech').textContent='«'+pick(R.lines)+'»';
   $('code').innerHTML=q.code.map((l,i)=>`<div><i>${i+1}</i><span>${pyHL(l)}</span></div>`).join('');
-  $('inp').innerHTML=q.inp?`Користувач вводить: ${q.inp.map(x=>`<code>${esc(x)}</code>`).join(', потім ')}`:'';$('inp').classList.toggle('hidden',!q.inp);
-  $('opts').innerHTML=S.cur.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="key">${i+1}</span><pre>${esc(o)}</pre></button>`).join('');
+  const act=q.act||(q.inp?`Користувач вводить: ${q.inp.map(x=>`<code>${esc(x)}</code>`).join(', потім ')}`:'');
+  $('inp').innerHTML=act;$('inp').classList.toggle('hidden',!act);$('ask').textContent=q.ask||CFG.ask;
+  $('opts').className='opts'+(q.kind==='win'?' wins':'');
+  $('opts').innerHTML=S.cur.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="key">${i+1}</span>${showOut(q,o)}</button>`).join('');
   $('hintbox').classList.add('hidden');$('hintBtn').disabled=false;$('feedback').classList.add('hidden');renderProgress();updHud();}
 function renderProgress(){$('progress').innerHTML=S.qs.map((_,i)=>`<i class="${S.marks[i]||(i===S.qi?'cur':'')}"></i>`).join('');}
 function updHud(){$('score').textContent=String(S.points).replace('.',',');$('hints').textContent=S.hints;}
@@ -518,7 +536,7 @@ function next(){if(!S||!S.busy)return;Sound.click();
   if(S.ri<S.rounds.length-1){S.ri++;loadRound();return;}finish();}
 function finish(){Sound.win();const total=S.log.length,pts=S.points,right=S.log.filter(x=>x.ok).length,R=$('result');
   const mist=S.log.filter(x=>!x.ok);
-  const mlist=mist.length?`<div class="mist"><h3>Розбір помилок</h3>${mist.map(x=>`<div class="mi"><b>${x.round}</b><pre class="mcode">${x.q.code.map(pyHL).join('\n')}</pre><div class="mo"><span>Правильно:</span><pre>${esc(x.q.out)}</pre></div></div>`).join('')}</div>`:'<p>Жодної помилки — ти справжній знавець терміналу!</p>';
+  const mlist=mist.length?`<div class="mist"><h3>Розбір помилок</h3>${mist.map(x=>`<div class="mi"><b>${x.round}</b><pre class="mcode">${x.q.code.map(pyHL).join('\n')}</pre><div class="mo"><span>Правильно:</span>${showOut(x.q,x.q.out)}</div></div>`).join('')}</div>`:'<p>'+CFG.perfect+'</p>';
   let head;
   if(S.mode==='mission'){const grade=Math.max(1,Math.round(pts/total*12));head=`<div style="color:var(--mut)">Оцінка за тест</div><div class="grade">${grade}/12</div><p>Правильно: ${right} з ${total} · підказок: ${S.hints} · балів: ${String(pts).replace('.',',')}</p>`;}
   else{const stars=right>=5?3:right>=4?2:right>=3?1:0;head=`<div class="sectitle" style="margin:0">${ROUNDS[S.rounds[0]].name}</div><div class="stars" style="justify-content:center;margin:14px 0">${[1,2,3].map(k=>starSvg(k<=stars)).join('').replace(/20px/g,'34px')}</div><p>Правильно: ${right} з ${total} · підказок: ${S.hints}</p>`;}
@@ -538,7 +556,8 @@ $('soundToggle').onclick=()=>{store.sound=!store.sound;persist();setSoundUI();So
 /* ================= INPUT ================= */
 $('hintBtn').onclick=hint;
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.i);});
-addEventListener('keydown',e=>{if(!$('intro').classList.contains('hidden')){if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();closeIntro();}return;}if(e.key==='Escape'){$('overlay').classList.add('hidden');return;}
+addEventListener('keydown',e=>{if(!$('intro').classList.contains('hidden')){if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();closeIntro();}return;}
+  if(e.key==='Escape'){$('overlay').classList.add('hidden');return;}
   if(!$('overlay').classList.contains('hidden')||!S||$('game').classList.contains('hidden'))return;
   const k=e.key.toLowerCase();
   if(!S.busy){if(['1','2','3'].includes(k)){e.preventDefault();answer(+k-1);}else if(k==='h'||k==='р')hint();}
