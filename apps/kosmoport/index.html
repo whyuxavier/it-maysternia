@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -237,7 +237,7 @@ main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
 'use strict';
 /* ================= STORAGE ================= */
 const KEY='kosmoport.v1';
-const store=(()=>{let s={sound:true,best:{},dark:false};try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(typeof d.sound==='boolean')s.sound=d.sound;if(typeof d.dark==='boolean')s.dark=d.dark;if(d.intro===true)s.intro=true;if(d.best&&typeof d.best==='object')s.best=d.best;}catch(e){}return s;})();
+const store=(()=>{let s={sound:true,best:{},dark:true};try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(typeof d.sound==='boolean')s.sound=d.sound;if(d.themeSet===true&&typeof d.dark==='boolean'){s.dark=d.dark;s.themeSet=true;}if(d.intro===true)s.intro=true;if(d.best&&typeof d.best==='object')s.best=d.best;}catch(e){}return s;})();
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 
 /* ================= SOUND ================= */
@@ -480,7 +480,7 @@ function finish(){Sound.win();const total=S.log.length,pts=S.points;const right=
 
 /* ================= PANEL ================= */
 function setSoundUI(){$('soundToggle').setAttribute('aria-checked',String(store.sound));$('themeToggle').setAttribute('aria-checked',String(store.dark));document.documentElement.dataset.theme=store.dark?'dark':'light';}
-$('themeToggle').onclick=()=>{store.dark=!store.dark;persist();setSoundUI();Sound.click();};
+$('themeToggle').onclick=()=>{store.dark=!store.dark;store.themeSet=true;persist();setSoundUI();Sound.click();};
 $('menuBtn').onclick=()=>{$('overlay').classList.remove('hidden');Sound.click();};
 $('closePanel').onclick=()=>$('overlay').classList.add('hidden');
 $('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')$('overlay').classList.add('hidden');});
