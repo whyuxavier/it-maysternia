@@ -240,6 +240,13 @@ dialog::backdrop{background:rgba(8,10,14,.55)}
 .flog .src{font-weight:700}
 .flog li.err{color:#d23b2a}
 .board.ro{pointer-events:none}
+/* рамка з адресами (як у таблиці) — лише в режимі формул */
+.sheet{display:grid;grid-template-columns:auto auto;width:max-content;margin-inline:auto;gap:4px}
+.sheet:not(.on)>.corner,.sheet:not(.on)>.colh,.sheet:not(.on)>.rowh{display:none}
+.colh,.rowh{display:grid;gap:var(--gap);font:700 12px/1 var(--mono);color:var(--frame-ink)}
+.colh{grid-auto-flow:column;grid-auto-columns:var(--cell,32px);height:20px}
+.rowh{grid-auto-rows:var(--cell,32px);width:24px}
+.colh span,.rowh span{display:grid;place-items:center;border-radius:4px;background:color-mix(in srgb,var(--frame-ink) 12%,transparent);opacity:.85}
 
 @media (max-width:640px){
   .top .brand{margin-right:auto}
@@ -307,7 +314,7 @@ dialog::backdrop{background:rgba(8,10,14,.55)}
         <input id="fInput" type="text" placeholder="open(A4)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Формула: команда з адресою клітинки">
         <button type="submit">Ввід</button>
       </form>
-      <div class="board-wrap" id="wrap"><div class="board" id="board" tabindex="0" role="grid" aria-label="Ігрове поле"></div></div>
+      <div class="board-wrap" id="wrap"><div class="sheet" id="sheet"><span class="corner" aria-hidden="true"></span><div class="colh" id="colh" aria-hidden="true"></div><div class="rowh" id="rowh" aria-hidden="true"></div><div class="board" id="board" tabindex="0" role="grid" aria-label="Ігрове поле"></div></div></div>
       <ol class="flog" id="flog" aria-live="polite" hidden></ol>
       <div class="banner" id="banner"role="status" hidden><b id="bTitle"></b><span id="bText"></span><button class="btn primary" id="bAgain" type="button">Ще раз</button></div>
     </div>
@@ -525,6 +532,9 @@ function newGame(){
   let html = '';
   for (let i = 0; i < game.n; i++) html += `<div class="cell c" role="gridcell" data-i="${i}"></div>`;
   board.innerHTML = html;
+  const colName = k => { let t = ''; k++; while (k) { k--; t = String.fromCharCode(65 + k % 26) + t; k = Math.floor(k / 26); } return t; };
+  $('#colh').innerHTML = Array.from({length:c}, (_, k) => `<span>${colName(k)}</span>`).join('');
+  $('#rowh').innerHTML = Array.from({length:r}, (_, k) => `<span>${k + 1}</span>`).join('');
   game.cells = board.children;
   for (let i = 0; i < game.n; i++) paint(i);
   setFace('smile'); counters();
@@ -754,6 +764,7 @@ function syncPlay(){
   fForm.hidden = !fo;
   flog.hidden = !fo;
   board.classList.toggle('ro', fo);
+  const sh = $('#sheet'); if (sh.classList.contains('on') !== fo) { sh.classList.toggle('on', fo); fit(); }
   board.tabIndex = fo ? -1 : 0;
   fInput.disabled = !!game.over;
   fInput.placeholder = game.over ? 'гра завершена' : 'open(A4)';
@@ -769,12 +780,13 @@ function availW(){
 function fit(){
   if (!game.c) return;
   const gap = parseFloat(getComputedStyle(board).columnGap) || 0;
-  const byW = Math.floor((availW() - (game.c - 1) * gap) / game.c);
+  const hw = play === 'formula' ? 28 : 0, hh = play === 'formula' ? 24 : 0;
+  const byW = Math.floor((availW() - hw - (game.c - 1) * gap) / game.c);
   const top = $('.board-wrap').getBoundingClientRect().top + window.scrollY;
-  const byH = Math.floor((window.innerHeight - top - 30 - (game.r - 1) * gap) / game.r);
+  const byH = Math.floor((window.innerHeight - top - 30 - hh - (game.r - 1) * gap) / game.r);
   let s = Math.min(byW, Math.max(byH, 26));
   s = Math.max(18, Math.min(46, s));
-  board.style.setProperty('--cell', s + 'px');
+  $('#sheet').style.setProperty('--cell', s + 'px');
 }
 
 /* ---------- input ---------- */
