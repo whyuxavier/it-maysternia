@@ -937,9 +937,9 @@ const APPS = [
   {fun:1,g:[5,12], title:'WordShaker',                   desc:'Знайди якомога більше слів за 3 хвилини',        type:'Гра',         art:'wordshaker',bg:'--sky',    repo:'wordshaker', url:GH+'it-maysternia/apps/wordshaker/'},
   {fun:1,g:[5,12], title:'Привид',                       desc:'Додавай по літері й не закінчуй слово',         type:'Гра',         art:'pryvyd',    bg:'--lilac',  repo:'pryvyd', url:GH+'it-maysternia/apps/ghost-words/'},
   {fun:1,g:[5,12], title:'Інформатичний Еліас',          desc:'Поясни IT-термін команді',                       type:'Гра',         art:'alias',     bg:'--lilac',  repo:'it-alias', url:GH+'it-maysternia/apps/it-alias/'},
-  {fun:1,g:[5,12], title:'Пастка',                       desc:'Вікторина: вигадай брехню і вгадай правду',      type:'Гра',         art:'default',   bg:'--peri',   repo:'pastka'},
+  {fun:1,g:[5,12], title:'Пастка',                       desc:'Вікторина: вигадай брехню і вгадай правду',      type:'Гра',         art:'default',   bg:'--mint',   tone:'--mint', repo:'pastka'},
   {fun:1,g:[5,12], title:'AI Invaders',                  desc:'Збий хвилі ChatGPT і переможи GPT-∞',            type:'Гра',         art:'invaders',  bg:'--mint',   repo:'ai-invaders'},
-  {fun:1,g:[7,12], title:'SERVER ROOM',                  desc:'Полагодь серверну разом з професором',           type:'Гра',         art:'server',    bg:'--lilac',  repo:'server-room', url:GH+'it-maysternia/apps/server-room/'},
+  {fun:1,g:[7,12], title:'SERVER ROOM',                  desc:'Полагодь серверну разом з професором',           type:'Гра',         art:'server',    bg:'--mint',   tone:'--mint', repo:'server-room', url:GH+'it-maysternia/apps/server-room/'},
 
   /* — Для вчителя — (pin:1 — закріплена картка, завжди перша) */
   {teacher:1, pin:1, title:'Матеріали на Всеосвіті', desc:'Розробки уроків, презентації й тести для вчителів', type:'Матеріали', art:'vseosvita', bg:'--peach', url:'https://vseosvita.ua/user/id2306166/library'},
@@ -1704,7 +1704,7 @@ const isGreen=a=>a.type==='Курс';
 /* фон як у «Робот-кур\'єр 2.0» */
 const likeRobot2=a=>['Ghost in HTML','Баг-шторм'].includes(a.title);
 function card(a,color,pfx=''){const tag=a.type;
-  const h=`<a class="card${a.pin?' pinned':''}" href="${a.url||GH+a.repo+'/'}"${a.same?'':' target="_blank"'}${relOf(a.url||GH+a.repo+'/')} style="--cbg:var(${isGreen(a)?'--leaf':likeRobot2(a)?'--peri':a.type==='Тест'?'--lilac':a.bg});--tone:var(${isGreen(a)?'--leaf':likeRobot2(a)?TONE_OF.robot2:a.type==='Тест'?TONE_OF.iot:(TONE_OF[a.art]||a.bg)});--tape:var(${color})">
+  const h=`<a class="card${a.pin?' pinned':''}" href="${a.url||GH+a.repo+'/'}"${a.same?'':' target="_blank"'}${relOf(a.url||GH+a.repo+'/')} style="--cbg:var(${isGreen(a)?'--leaf':likeRobot2(a)?'--peri':a.type==='Тест'?'--lilac':a.bg});--tone:var(${isGreen(a)?'--leaf':likeRobot2(a)?TONE_OF.robot2:a.type==='Тест'?TONE_OF.iot:(a.tone||TONE_OF[a.art]||a.bg)});--tape:var(${color})">
     <div class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">${pfx?artSVGP(a.art,pfx):artSVG(a.art)}</svg></div>
     ${HELP[KEY(a)]?`<span class="hlp" role="button" tabindex="0" title="Як користуватися" aria-label="Як користуватися: ${a.title.replace(/"/g,'&quot;')}" data-help="${KEY(a).replace(/"/g,'&quot;')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 9.4a2.8 2.8 0 1 1 3.9 2.5c-.8.4-1.2 1-1.2 1.8v.5M12 17.9h.01"/></svg></span>`:''}
     <span class="cpy" role="button" tabindex="0" title="Скопіювати посилання" aria-label="Скопіювати посилання: ${a.title.replace(/"/g,'&quot;')}" data-url="${a.url||GH+a.repo+'/'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/><path class="k" d="M5.5 12.5l4.5 4.5L18.5 8"/></svg></span>
