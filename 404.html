@@ -158,7 +158,28 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   }
 
   /* фізика: гравітація, підлога, стіни, зіткнення */
-  let running = false, falling = false, drag = null, lastHit = 0, active = 0;
+  let running = false, falling = false, drag = null, lastHit = 0, active = 0, boxes = [];
+  /* кнопки — тверді перешкоди: пікселі на них падають і лежать */
+  const btnEls = [document.getElementById('a1'), document.getElementById('a2')];
+  function readBoxes(){ boxes = btnEls.map(el => el.getBoundingClientRect()).filter(b => b.width && b.height); }
+  function hitBoxes(p, R){
+    for (const b of boxes){
+      const cx = Math.max(b.left, Math.min(p.x, b.right)), cy = Math.max(b.top, Math.min(p.y, b.bottom));
+      let dx = p.x - cx, dy = p.y - cy, d = Math.hypot(dx, dy);
+      if (d >= R) continue;
+      let nx, ny;
+      if (d < .001){   // центр усередині кнопки — виштовхуємо найкоротшим шляхом
+        const o = [[p.y - b.top, 0, -1], [b.bottom - p.y, 0, 1], [p.x - b.left, -1, 0], [b.right - p.x, 1, 0]].sort((u, v) => u[0] - v[0])[0];
+        nx = o[1]; ny = o[2]; p.x += nx * (o[0] + R); p.y += ny * (o[0] + R);
+      } else { nx = dx / d; ny = dy / d; p.x += nx * (R - d); p.y += ny * (R - d); }
+      const vn = p.vx * nx + p.vy * ny;
+      if (vn < 0){
+        if (vn < -7 && performance.now() - lastHit > 80){ tick(300 + Math.random() * 160, .01, .04); lastHit = performance.now(); }
+        p.vx -= 1.2 * vn * nx; p.vy -= 1.2 * vn * ny;
+        if (ny < -.5){ p.vx *= .8; p.va *= .5; }   // тертя об верх кнопки
+      }
+    }
+  }
   function step(){
     const R = S * .5;
     for (const p of ps){
@@ -170,18 +191,20 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
       }
       if (p.x < R){ p.x = R; p.vx *= -.5; }
       if (p.x > W - R){ p.x = W - R; p.vx *= -.5; }
+      hitBoxes(p, R);
     }
     for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++){
       const a = ps[i], b = ps[j], dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || .01, min = S;
       if (dist >= min) continue;
       const nx = dx / dist, ny = dy / dist, ka = drag && a === drag.p ? 0 : 1, kb = drag && b === drag.p ? 0 : 1, k = ka + kb || 1, o = min - dist;
       a.x -= nx * o * ka / k; a.y -= ny * o * ka / k; b.x += nx * o * kb / k; b.y += ny * o * kb / k;
+      hitBoxes(a, S * .5); hitBoxes(b, S * .5);
       const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
       if (rv < 0){ const imp = rv * .6 / k; a.vx += imp * nx * ka; a.vy += imp * ny * ka; b.vx -= imp * nx * kb; b.vy -= imp * ny * kb; }
     }
   }
   function loop(){
-    if (falling) for (let i = 0; i < 2; i++) step();
+    if (falling){ readBoxes(); for (let i = 0; i < 2; i++) step(); }
     paint();
     // цикл засинає, коли все лежить і ніхто нічого не тягне
     if (drag || performance.now() - active < 4000) requestAnimationFrame(loop); else running = false;
@@ -222,7 +245,7 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
   layout(); build(); favicon(); paint();
   // одна анімація при завантаженні: напис розвалюється; без руху — пікселі одразу лежать унизу
-  if (reduced){ falling = true; for (let i = 0; i < 900; i++) step(); ps.forEach(p => { p.vx = p.vy = p.va = 0; }); paint(); }
+  if (reduced){ falling = true; readBoxes(); for (let i = 0; i < 900; i++) step(); ps.forEach(p => { p.vx = p.vy = p.va = 0; }); paint(); }
   else setTimeout(() => { crumble(); tick(220, .012, .12); }, 1000);
 })();
 </script>
