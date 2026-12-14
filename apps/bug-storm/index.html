@@ -58,6 +58,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 .lead{color:var(--muted);font-size:18px;max-width:42ch;margin:0 0 20px}
 .selrow{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
 .fcard .selrow{justify-content:center;margin:0}
+.tlock #tstart .selrow,.tlock #tstart [data-home]{display:none}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
 .chip{font:700 14px var(--mono);padding:4px 11px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);white-space:nowrap}
 .art{width:100%;max-width:560px;justify-self:center}
@@ -442,6 +443,9 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
       <li>12 завдань, одна спроба, оцінка /12 і звіт.</li>
       <li>Перехід на іншу вкладку фіксується.</li>
     </ul>
+    <h3>Посилання для учнів</h3>
+    <p class="muted" style="margin:0 0 8px">Відкриває одразу тестування з обраною мовою — зручно для Classroom.</p>
+    <div class="links"><button type="button" class="btn sec" data-tlink="html">Тест HTML і CSS</button><button type="button" class="btn sec" data-tlink="python">Тест Python</button></div>
     <h3>Керування</h3>
     <ul>
       <li><kbd>Enter</kbd> перевірити · <kbd>Tab</kbd> взяти рядок · <kbd>Esc</kbd> пауза</li>
@@ -876,9 +880,10 @@ HC.forEach((q,i)=>q.pat='sh'+i);CP[8].forEach((q,i)=>q.pat='s8'+i);CP[9].forEach
 const CH={html:[...HC,...GENQ.html],py:[...CP[8],...CP[9],...GENQ.py8,...GENQ.py9]};
 const CATS={html:['HTML','Атрибути','CSS'],py:['Основи','Розгалуження','Цикли','Tkinter','Списки','Рядки','Функції','Модулі']};
 
-/* ---------- мова і клас (посилання: ?t=html або ?t=python) ---------- */
+/* ---------- мова (посилання: ?t=html або ?t=python; одразу тестування: ?test=html або ?test=python) ---------- */
 const QP=new URLSearchParams(location.search);
-let track=QP.get('t')==='html'?'html':QP.get('t')==='python'?'py':store.get('bs_track','html');
+const TL=(QP.get('test')||'').toLowerCase(),TLOCK=TL==='html'?'html':TL==='python'||TL==='py'?'py':null;
+let track=TLOCK||(QP.get('t')==='html'?'html':QP.get('t')==='python'?'py':store.get('bs_track','html'));
 const key=()=>track==='html'?'html':'py';
 const label=k=>k==='html'?'HTML і CSS':'Python';
 function paintSel(){
@@ -1135,6 +1140,13 @@ function finishTest(){
   TS=null;show('result');sfx.lvl();
 }
 paintSel();
+/* посилання з Classroom: одразу тестування з обраною вчителем мовою, без вибору мови */
+if(TLOCK){document.body.classList.add('tlock');qs('#tstart h2').textContent='Тестування · '+label(TLOCK);show('tstart');if(!coarse)qs('#tsName').focus()}
+/* [i]: посилання на тестування для учнів */
+document.querySelectorAll('[data-tlink]').forEach(b=>b.addEventListener('click',async()=>{
+  const u=location.origin+location.pathname+'?test='+b.dataset.tlink;
+  try{await navigator.clipboard.writeText(u)}catch(_){const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+  const o=b.textContent;b.textContent='✓ Скопійовано';setTimeout(()=>b.textContent=o,1500)}));
 /* сітка на головній підсвічується навколо курсора */
 (()=>{const hero=qs('#home');if(!hero||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   let tx=null,ty=null,cx=null,cy=null,raf=0;
