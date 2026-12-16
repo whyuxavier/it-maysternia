@@ -270,6 +270,23 @@ body.home .hero-grid{width:100%}
 #lwStage.done .lw-time{animation:blink .5s 6}
 @media (max-width:560px){.lesson-top{flex-direction:column;gap:12px}.lw-prev{align-self:center;width:min(250px,80vw)}.lw-side{min-width:0;width:100%}.lw-nm{min-width:0;padding:9px 8px;font-size:15px}.lw-mn{width:54px}.lw-em{width:40px;height:40px;font-size:20px}.lw-row{gap:5px}}
 
+/* рефлексія */
+.rf{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:30px;align-items:center;padding:8px}
+.rf-qr{display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:#fff;cursor:pointer;box-shadow:0 4px 0 var(--shadow),0 0 0 1px var(--line)}
+.rf-qr svg{display:block;width:100%;height:auto}
+.rf-mon{display:flex;gap:4px;margin-left:-10px}
+.rf-mon img{width:108px;height:108px;image-rendering:pixelated}
+.rf h2{font-size:clamp(24px,3.4vw,34px);margin:8px 0}
+.rf p{margin:0 0 14px;color:var(--muted);font-weight:700}
+.rf-url{width:100%;margin-bottom:14px;padding:12px 14px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:700 15px Nunito;box-shadow:0 0 0 2px var(--line);text-overflow:ellipsis}
+.rf a.btn{color:var(--ink);text-decoration:none}
+.rf .btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.rf-stage{position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;padding:2vmin;background:#fff;color:var(--ink);cursor:pointer}
+.rf-stage b{font:800 clamp(26px,6vmin,64px)/1.1 Rubik;text-align:center}
+.rf-stage svg.q,.rf-stage>div svg{display:block;width:min(92vw,78vh);height:auto}
+.rf-stage .close{top:16px;right:16px;width:48px;height:48px}
+@media (max-width:760px){.rf{grid-template-columns:minmax(0,1fr);gap:16px;padding:2px}.rf-qr{max-width:230px;margin:0 auto}.rf-mon{justify-content:center;margin:0}.rf-mon img{width:84px;height:84px}.rf h2,.rf p{text-align:center}.rf .btn{width:100%}}
+
 /* dialogs */
 dialog{border:0;border-radius:22px;padding:0;max-width:480px;width:calc(100% - 28px);background:var(--card);color:var(--ink);box-shadow:0 6px 0 var(--shadow),0 30px 60px -20px rgba(0,0,0,.4)}
 dialog::backdrop{background:rgba(30,25,45,.45)}
@@ -357,6 +374,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <button class="tab" role="tab" data-tab="wheel" style="--tc:var(--butter)"><svg viewBox="0 0 24 24"><use href="#i-wheel"/></svg>Колесо імен</button>
       <button class="tab" role="tab" data-tab="tasks" style="--tc:var(--lilac)"><svg viewBox="0 0 24 24"><use href="#i-task"/></svg>Колесо варіантів</button>
       <button class="tab" role="tab" data-tab="timer" style="--tc:var(--sky)"><svg viewBox="0 0 24 24"><use href="#i-timer"/></svg>Таймер</button>
+      <button class="tab" role="tab" data-tab="refl" style="--tc:var(--mint)"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 3.2a8.8 8.8 0 1 1 0 17.6 8.8 8.8 0 0 1 0-17.6zM8 14.2c1.8 2.6 6.2 2.6 8 0M9 9.4v.2M15 9.4v.2"/></svg>Рефлексія</button>
     </div>
     <div class="tool" id="tool">
       <aside class="panel" id="listPanel">
@@ -450,6 +468,22 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
             <div class="btn-row" style="margin-top:14px"><button class="btn main" id="lwStart"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg>Почати урок на весь екран</button></div>
           </div>
         </div>
+        <div class="panel" id="p-refl" hidden>
+          <div class="rf">
+            <button class="rf-qr" id="rfQr" type="button" title="QR-код на весь екран" aria-label="Показати QR-код на весь екран"><svg role="img" aria-label="QR-код з посиланням на рефлексію" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39"><path fill="#fff" d="M0 0h39v39h-39z"/><path stroke="#2f2a40" d="M3 3.5h7m1 0h2m1 0h1m1 0h1m2 0h2m1 0h3m1 0h1m2 0h7m-33 1h1m5 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m4 0h1m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m3 0h1m2 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m2 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m5 0h3m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m4 0h1m1 0h1m4 0h2m2 0h1m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m7 0h1m4 0h2m-24 1h1m1 0h2m1 0h3m1 0h4m1 0h1m1 0h4m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m-32 1h1m1 0h1m3 0h4m1 0h1m1 0h1m3 0h6m2 0h2m1 0h2m1 0h1m-31 1h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m5 0h2m1 0h4m1 0h2m-33 1h3m4 0h3m1 0h1m1 0h3m4 0h1m1 0h1m1 0h4m1 0h1m-29 1h2m3 0h2m1 0h1m1 0h1m6 0h1m3 0h1m1 0h2m2 0h2m1 0h2m-33 1h1m2 0h2m5 0h2m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m-32 1h1m1 0h2m1 0h2m1 0h1m3 0h1m1 0h3m2 0h3m2 0h1m1 0h4m-29 1h2m5 0h1m2 0h1m1 0h1m2 0h1m1 0h4m1 0h1m1 0h2m2 0h2m-31 1h2m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m2 0h5m1 0h3m1 0h1m1 0h1m-30 1h1m2 0h1m2 0h5m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1m1 0h2m1 0h2m-31 1h1m2 0h3m1 0h2m1 0h6m7 0h4m1 0h2m-32 1h1m1 0h1m4 0h3m2 0h1m1 0h1m4 0h1m2 0h2m4 0h1m2 0h2m-33 1h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m2 0h3m5 0h2m1 0h1m-33 1h1m4 0h1m4 0h2m2 0h2m2 0h3m2 0h2m1 0h1m5 0h1m-31 1h7m1 0h2m1 0h2m1 0h3m4 0h4m4 0h2m-32 1h1m2 0h2m4 0h4m2 0h1m1 0h1m1 0h1m5 0h4m-30 1h1m3 0h4m3 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h6m1 0h1m-24 1h2m4 0h4m1 0h3m2 0h1m3 0h2m-30 1h7m1 0h3m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m-32 1h1m5 0h1m1 0h1m5 0h1m1 0h1m2 0h1m1 0h4m3 0h3m-31 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m2 0h9m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h4m3 0h1m1 0h1m1 0h1m4 0h1m4 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m1 0h3m3 0h2m1 0h1m-30 1h1m5 0h1m3 0h3m1 0h4m4 0h3m2 0h2m3 0h1m-33 1h7m1 0h4m1 0h5m2 0h2m1 0h1m4 0h3"/></svg></button>
+            <div class="rf-side">
+              <div class="rf-mon" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAACSElEQVR4AeyWQSuEURSGL3/AD7BUykI2rFhKiQVrCym/Yday5CdQsrCxYWVKygIrUrJQynLKwsZmtvR8zakz173nnlujpFHv3HPvec97n/mMzGj4Yz9DoNIvZPiE/vcTmp9d+0Kldyl9vEj2ntX9GSL48mgs3LZXA3UpHA9eZqhLfum7gWSg+34jZXGt8UqYG+ju4XxkaeszIGoJyK148CLqnC8+dwMxWBOMH9XOVAHJBXwmPKqFIb8aCBAGW+1W0Fo8XAtovDUdEB7xUnvlBiIcCUTugqnJiYCAQsygnD8+dwERmAJ57LwGURwMFAIKkRF7UvsiEEHA6OEchPZIDRS1F8oEimFqQIAQ1UCZQBLICgzrbysLpJ9ODLMzsxlQDo4e0n3vU8oC6TBdc9HC3HpzRN0U6oUzq6+sybIaSFLkUtnHa6kf+2VfDbTzdBxu788aUUuQrJxZffHl1iJQ/PkhiEsRdUr0UKpXOisClQIG3TeBTq7byfuuts+DR8nhwqEJZM3K5yS3WrNWLwvEV4fO3nN4eX37Mc9/df6KLpc3wuf+QZ84o4dHD0oOmWTrnq6zQNokYfqMC3c/umHl9KJPnNHT3praBOKddPaemzygULPpvXBxSr12szCD2JSeDh4TCIOGYk84oraEB4nHA4O3CIRJoAhlj7jMEh7EDCKDfUkuIEIIRIQjzizhQcwgy6t7biCG+AbAFy3EZZbwIGaY9aoKiHcqEFzAPiV64qPP3qsqIEK5QMQ+JemzpvrWWTWQFTaI3jcAAAD//xSDkWMAAAAGSURBVAMA4w2uWC9EXkoAAAAASUVORK5CYII=" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAB3ElEQVR4AeyUMUoEQRBFWy/gFRZBEDFcI2+giZGpuWbiMWQzxdRI0EQEvYGBuIkgIgqyuZEnUN7Ah6ao7p6eZWFXRvh0Vf3qX39qxl0Oc/bXGyq9kH5D/YZKGyjx/Tc0sw1tD/d+cygNTvHVr0wmBoO1kIP6UoNT9daGNEAmEJxMPoMHOPXpHrU2aGUIUQ1AVCYuRjdBOD44D4J4enUPDfISioYQQhQhDZIJah8v3wEQCyljaKkndWYNIRCbKRmxQzC2s3XSvFY4tNAkTiFrSJfYDGbI2QYgboP1jdUQmyrdSRrSk2BGIjVGdCc+pSXtmFPsGuLC2XAl3O9vNqB5GjNsCQ3poc0MahauIdtk89HlYQC2rhwOKK85qw0xiI8VENth1OAAseVLebWhkuC0fLUhnlxD49irebz6Uqdr6HF8u3Q0/gm7168NugjbgfzrSw9tZtgectcQhC7o94dajNz3keIwhYa0iS2Shmyjzdkagz3A2f62eWdDDGCwB7iumMpQ16G5ewtpKLy/fTWIn8yrwXt1anBtsHgburt6Cg/Ppw14UsGrwXl11f7fhvgB4+k4AbFADpTrpAaUc5IDxblNFb8hhCRALHg1OK8e1xSnzqKh1MVZ1efO0B8AAAD//9FsuEYAAAAGSURBVAMAkE9wWDpr4AcAAAAASUVORK5CYII=" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAACMElEQVR4AeyVLUtEQRSGR6PZH+AHJqsm/QOyRa3aDW4wmA1mBRENglGLQS2LTRDWpMGySdQFm2xb2Ko8Fw7MDndmzsysYFB4d+bMec85z7173Ttu/tjfP1DsCxnJHVpaWP1GsWGafDEQIO2nG4PYa4aGPEVAAAAiA9hzJnHOWgTEwO7XwNjirETZQNyJhd0Ds9nYGBJn5HKhsoFkIAC25Dx3LQbKHeyrywLiK5lc3zbd949akcPjGxo6zwIKNSzNJQNx5TwzUzPTJiQ8eFMBk4AYwCDtELzUaP34koAo8D03vnNqUqQC4ioRjXvXpyZF1FCL2McUBaLRReuyeleF1lCOVwp5ehUDxRqMOh+9Qwzk9bC8uFa9InyrxkOvmFRA7eNDg+62dszJcmNInNmqy8tZDIZ8EIjvHBCM/c4nS5Zm5+eqOsDoWQWejyBQXU2z3TK2XI+dY+/mY7EXiCupuzv8x9hyB9g59pLX3iUvkDRy1/75g7GVmnf9bhwEerm6NyXPjjtMEweBNA3wrJwdGcS+VF6gx+fbMR7Kt85rcAYge5MTBrH3maUPPent83mB7AJpZp/91j4IxJU0261qtg+KH8X93sAg9pXZ+ZDa2N2hLAiEwYWS5uREgCCJZcWLiDUw+KJAmGwoYoZohBdpYfCqgDAKFM2JNcKLqNX48aiBMCPeRwzRCC81KUoC4koBkQHEdZI8XvISa9YkIBoyQERcJ8mz1uVDZ8lAoWajyP0AAAD//0DplEsAAAAGSURBVAMAilPXWPG1J8YAAAAASUVORK5CYII=" alt=""></div>
+              <h2>Хто ти сьогодні?</h2>
+              <p>Учні відкривають посилання й збирають персонажа під свій настрій.</p>
+              <input class="rf-url" id="rfUrl" readonly value="https://whyuxavier.github.io/it-maysternia/apps/mood/" aria-label="Посилання для учнів">
+              <div class="btn-row">
+                <button class="btn main" id="rfCopy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M9 9h11v11H9zM15 9V4H4v11h5"/></svg>Скопіювати посилання</button>
+                <button class="btn" id="rfFull" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>QR на весь екран</button>
+                <a class="btn" href="https://whyuxavier.github.io/it-maysternia/apps/mood/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>Відкрити</a>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="panel" id="p-timer" hidden>
           <div id="tQuick">
             <h3>Тема</h3>
@@ -494,18 +528,20 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </div>
 
 <dialog id="winDlg"><div class="dlg winner" id="winBody"></div></dialog>
+<div class="rf-stage" id="rfStage" role="dialog" aria-modal="true" aria-label="QR-код рефлексії" hidden><b>Хто ти сьогодні?</b><div id="rfBig"></div><button class="close" id="rfX" type="button" aria-label="Закрити">×</button></div>
 <div class="toast" id="toast"></div>
 
 <dialog id="info" aria-labelledby="infoT">
   <div class="dlg">
     <button class="close" type="button" data-close aria-label="Закрити">×</button>
     <h2 id="infoT">Колесо уроку</h2>
-    <p>Інструмент для вчителя: етапи уроку з таймером, колесо імен, колесо варіантів і таймер на весь екран.</p>
+    <p>Інструмент для вчителя: етапи уроку з таймером, колесо імен, колесо варіантів, таймер на весь екран і рефлексія для учнів.</p>
     <h3>Як користуватися</h3>
     <ul>
       <li><b>Колесо імен:</b> впиши імена в список праворуч (можна одразу через кому) або продиктуй у мікрофон. Списки зберігаються для кожного класу.</li>
       <li><b>Колесо варіантів:</b> обери готове колесо (Країни, Рефлексія, терміни з теми…) або впиши свої варіанти в поле — кожен з нового рядка. «Учень + завдання» спершу обирає учня.</li>
       <li><b>Етапи уроку:</b> склади план уроку — таймер сам перемикатиме етапи.</li>
+      <li><b>Рефлексія:</b> скинь учням посилання або покажи QR-код — кожен збере персонажа під свій настрій.</li>
     </ul>
     <h3>Керування</h3>
     <ul>
@@ -1159,17 +1195,28 @@ $('tFull').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().
 
 /* ===================== ВКЛАДКИ ===================== */
 let tab='wheel';
-const TABS=['lesson','wheel','tasks','timer'];
+const TABS=['lesson','wheel','tasks','timer','refl'];
 function setTab(t){
   tab=t;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
   TABS.forEach(k=>$('p-'+k).hidden=k!==t);
-  $('listPanel').hidden=t!=='wheel';$('taskPanel').hidden=t!=='tasks';$('tool').classList.toggle('single',t==='timer'||t==='lesson');
+  $('listPanel').hidden=t!=='wheel';$('taskPanel').hidden=t!=='tasks';$('tool').classList.toggle('single',t==='timer'||t==='lesson'||t==='refl');
   if(t==='lesson')lwRender();if(t==='wheel')drawWheel();if(t==='tasks')renderTasks();if(t==='timer')renderTimerSetup();
+  const on=document.querySelector('.tab[aria-selected="true"]'),bar=on.parentNode;bar.scrollLeft=on.offsetLeft-bar.offsetLeft-(bar.clientWidth-on.offsetWidth)/2;
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.tab);setTab(b.dataset.tab)});
-/* відкриваємо одразу інструмент: #lesson (за замовчуванням), #wheel, #tasks, #timer */
+/* відкриваємо одразу інструмент: #lesson (за замовчуванням), #wheel, #tasks, #timer, #refl */
 function route(){const h=location.hash.slice(1),t=TABS.includes(h)?h:'lesson';setTab(t);scrollTo(0,0)}
 addEventListener('hashchange',route);
+
+/* ===================== РЕФЛЕКСІЯ ===================== */
+$('rfCopy').onclick=async()=>{const u=$('rfUrl');try{await navigator.clipboard.writeText(u.value);toast('Посилання скопійовано')}
+  catch(e){u.focus();u.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}toast(ok?'Посилання скопійовано':'Скопіюй виділене посилання')}};
+$('rfUrl').onclick=e=>e.target.select();
+function rfOpen(){$('rfBig').innerHTML=$('rfQr').innerHTML;$('rfStage').hidden=false;$('rfX').focus();if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}
+function rfClose(){if($('rfStage').hidden)return;$('rfStage').hidden=true;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('rfFull').focus()}
+$('rfQr').onclick=$('rfFull').onclick=rfOpen;$('rfStage').onclick=rfClose;
+document.addEventListener('keydown',e=>{if(!$('rfStage').hidden&&e.key==='Escape')rfClose()});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)rfClose()});
 
 /* ===================== КЛАВІАТУРА ===================== */
 document.addEventListener('keydown',e=>{

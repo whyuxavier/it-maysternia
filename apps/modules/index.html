@@ -327,6 +327,186 @@ header .logo{min-width:0;flex:1 1 auto}header .logo span{min-width:0;overflow:hi
 <pre class="pcode"><span class="py-k">student</span> = <span class="py-s" id="pyName">""</span>
 <span class="py-k">klas</span> = <span class="py-s" id="pyCls">""</span></pre>
 <button class="btn yel" id="introOk" disabled><svg viewBox="0 0 24 24" class="ic"><path d="M8 5v14l11-7z"/></svg>Почати</button></div></div>
+<!-- MOOD-START: конструктор «Хто ти сьогодні?» — moodInvite(елемент) показує запрошення на екрані результату; нічого не зберігає й не додає у звіт -->
+<style>
+.md-invite,.md-screen{--mi:#3b3450;--mc:#fbfbfa;--ml:rgba(59,52,80,.13);--ms:rgba(60,56,72,.18);--mb:#e9e6f0;font-family:Nunito,"Fixel Display","Fixel Variable",system-ui,sans-serif;color:var(--mi)}
+:is(html[data-theme=dark],body.dark) :is(.md-invite,.md-screen){--mi:#ece8f5;--mc:#2e2a3b;--ml:rgba(236,232,245,.12);--ms:rgba(8,6,14,.45);--mb:#433e53}
+.md-invite *,.md-screen *{box-sizing:border-box}
+.md-invite{display:flex;align-items:center;gap:16px;margin:18px 0;padding:12px 16px;border-radius:18px;background:rgba(150,185,235,.16);box-shadow:0 0 0 1px var(--ml);text-align:left}
+.md-invite canvas{width:72px;height:72px;flex:none;image-rendering:pixelated}
+.md-invite b{flex:1;font:800 19px/1.25 Rubik,Nunito,"Fixel Display",system-ui,sans-serif;color:var(--mi)}
+.md-b{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin:0;border:0;border-radius:16px;padding:13px 20px;cursor:pointer;font:700 17px/1.2 Nunito,"Fixel Display",system-ui,sans-serif;background:#eba497;color:#3b3450;box-shadow:0 4px 0 var(--ms),0 0 0 1px var(--ml);transition:transform .15s,box-shadow .15s}
+.md-b.alt{background:var(--mc);color:var(--mi)}
+.md-b:hover{transform:translateY(-2px)}.md-b:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ms),0 0 0 1px var(--ml)}
+.md-b svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.md-screen{position:fixed;inset:0;z-index:99980;overflow:auto;display:grid;padding:16px;background:#eef3fb;background-image:radial-gradient(circle at 8% 10%,#ffe3dc 0,transparent 32%),radial-gradient(circle at 92% 12%,#d9ecff 0,transparent 34%),radial-gradient(circle at 85% 95%,#e6dcff 0,transparent 32%),radial-gradient(circle at 10% 92%,#d8f6e6 0,transparent 30%)}
+:is(html[data-theme=dark],body.dark) .md-screen{background:#24212e;background-image:radial-gradient(circle at 8% 10%,rgba(255,180,160,.12) 0,transparent 32%),radial-gradient(circle at 92% 12%,rgba(150,200,255,.12) 0,transparent 34%),radial-gradient(circle at 85% 95%,rgba(190,160,255,.12) 0,transparent 32%)}
+.md-screen.md-page{position:static;background:none!important;min-height:calc(100vh - 66px)}
+.md{margin:auto;width:100%;max-width:860px;padding:26px;border-radius:22px;background:var(--mc);box-shadow:0 5px 0 var(--ms),0 0 0 1px var(--ml)}
+.md h1{margin:0 0 16px;font:800 clamp(26px,4.5vw,38px)/1.15 Rubik,Nunito,"Fixel Display",system-ui,sans-serif;color:var(--mi);outline:0;text-align:left}
+.md-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.md-stage{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1;background:#d9ecff}
+.md-stage canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.md-stage canvas.pop{animation:mdPop .26s ease-out}
+@keyframes mdPop{0%{transform:scale(1.04,.94)}60%{transform:scale(.98,1.03)}100%{transform:none}}
+.md-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.md-tabs button{min-height:44px;border:0;border-radius:14px;cursor:pointer;padding:0 4px;background:var(--mb);color:var(--mi);font:800 16px Nunito,sans-serif}
+.md-tabs button[aria-selected=true]{background:#bddcf3;color:#3b3450}
+.md-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.md-opts button{padding:0;border:0;border-radius:14px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:#e9f2fb;box-shadow:0 0 0 1px var(--ml)}
+.md-opts canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.md-opts button[aria-pressed=true]{box-shadow:0 0 0 4px #eba497}
+.md-tabs button:focus-visible,.md-opts button:focus-visible{outline:3px solid #9d8fd0;outline-offset:3px}
+.md-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.md-acts .sp{flex:1}
+.md-full{position:fixed;inset:0;z-index:99990;display:grid;place-items:center;background:#d9ecff;cursor:pointer}
+.md-full canvas{width:min(100vw,100vh);height:min(100vw,100vh);width:min(100vw,100dvh);height:min(100vw,100dvh);image-rendering:pixelated}
+.md-full button{position:absolute;right:16px;top:16px;width:48px;height:48px;border:0;border-radius:14px;cursor:pointer;background:#fbfbfa;color:#3b3450;display:grid;place-items:center}
+.md-full button svg{width:24px;height:24px;stroke:currentColor;stroke-width:2.8;stroke-linecap:round}
+@media(max-width:720px){.md-screen{padding:12px}.md{padding:18px}.md-grid{grid-template-columns:minmax(0,1fr);gap:14px}.md-stage{width:min(100%,270px);margin:0 auto}.md-acts{display:grid;grid-template-columns:1fr 1fr}.md-acts .sp{display:none}.md-page #mdSave{grid-column:1/-1}.md-acts .md-b{padding:12px 8px;font-size:15px}.md-invite{flex-wrap:wrap}.md-invite b{min-width:150px}.md-invite .md-b{width:100%}}
+@media(prefers-reduced-motion:reduce){.md-stage canvas.pop{animation:none}}
+@media print{.md-invite{display:none}}
+</style>
+<script>
+(function(){
+const G=36,INK='#3b3450',W='#ffffff';
+/* колір: [основний, тінь, світло, тло] */
+const COL=[['Кораловий','#f08a7c','#d0685f','#ffb3a6','#d9ecff'],['Персиковий','#f7b07a','#da8a55','#ffd2a8','#dff3ea'],['Жовтий','#f5d35f','#d6ab3c','#ffeb9c','#e6dcff'],['М’ятний','#7fd0a0','#56aa7d','#b1ebc6','#ffe9d6'],['Блакитний','#78b8ec','#5290cb','#b0daff','#fdeecb'],['Бузковий','#ad93e6','#8569c4','#d3c2fb','#dff3ea'],['Рожевий','#f29bc0','#cf709b','#ffc6dd','#d9ecff'],['Сірий','#a9a7ba','#807e95','#cfcddc','#ffe9d6']];
+const ell=(cy,rx,ry)=>y=>{const d=1-((y-cy)/ry)**2;return d<=0?0:Math.round(rx*Math.sqrt(d))};
+/* форми: t — верх, b — низ, f — рядок очей, h(y) — півширина */
+const SHAPE=[
+ {n:'Круглий',t:12,b:31,f:20,h:ell(21.5,11.4,10)},
+ {n:'Квадратний',t:12,b:31,f:19,h:y=>y==12||y==31?9:y==13||y==30?10:11},
+ {n:'Краплина',t:8,b:31,f:21,h:y=>y<22?Math.round(1+10*Math.pow((y-7)/15,.85)):ell(22,11.4,10)(y)},
+ {n:'Привид',t:11,b:31,f:19,ghost:1,h:y=>y<20?ell(20.5,10.4,10)(y):10},
+ {n:'Високий',t:10,b:31,f:17,h:y=>y==10?4:y==11?6:y==31?6:7},
+ {n:'Широкий',t:15,b:31,f:21,h:ell(23,14.4,8.6)}
+];
+const EYES=['Круглі','Одне велике','Три','Сонні','Примружені','Зірки','З бровами','Зі сльозинкою'];
+const MOUTH=['Усмішка','Широка усмішка','Рівний','Хвилястий','Здивований','Дужкою вниз','З язиком','З іклами'];
+const TOP=['Нічого','Роги','Котячі вуха','Заячі вуха','Антени','Гребінь'];
+const ACC=['Нічого','Навушники','Окуляри','Темні окуляри','Шапка','Корона','Метелик','Шарф'];
+const PARTS=[['s','Тіло',SHAPE.map(x=>x.n)],['c','Колір',COL.map(x=>x[0])],['e','Очі',EYES],['m','Рот',MOUTH],['t','Роги й вуха',TOP],['a','Речі',ACC]];
+
+function paint(o){
+ const buf=Array.from({length:G},()=>Array(G).fill(null));
+ const S=SHAPE[o.s],[,C,D,L]=COL[o.c],f=S.f;
+ const put=(x,y,c)=>{if(x>=0&&y>=0&&x<G&&y<G)buf[y][x]=c};
+ const mir=(k,y,c)=>{put(17-k,y,c);put(18+k,y,c)};           /* k — відстань від осі */
+ const inB=(x,y)=>{if(y<S.t||y>S.b)return false;const k=x<18?17-x:x-18;if(k>=S.h(y))return false;
+  return !(S.ghost&&y>29&&[2,3,7,8].includes(k))};
+ const surf=k=>{for(let y=S.t;y<=S.b;y++)if(S.h(y)>k)return y;return S.t};
+ const layer=cells=>{const set=new Set(cells.map(c=>c[0]+','+c[1]));
+  cells.forEach(([x,y])=>[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{if(!set.has((x+a)+','+(y+b)))put(x+a,y+b,INK)}));
+  cells.forEach(c=>put(...c))};
+ const both=a=>a.flatMap(([k,y,c])=>[[17-k,y,c],[18+k,y,c]]);
+
+ /* роги, вуха, антени */
+ if(o.t==1){const y=surf(7);layer(both([[5,y,'#fff3cf'],[6,y,'#fff3cf'],[7,y,'#f3d79a'],[6,y-1,'#fff3cf'],[7,y-1,'#f3d79a'],[7,y-2,'#fff3cf'],[8,y-2,'#f3d79a'],[8,y-3,'#fff3cf'],[6,y+1,C],[7,y+1,C]]))}
+ if(o.t==2){const y=surf(5),a=[];for(let i=0;i<6;i++)for(let k=6-Math.ceil(i/2);k<=6+Math.floor(i/2);k++)a.push([k,y-4+i,i>1&&k==6?'#ffc6dd':C]);layer(both(a))}
+ if(o.t==3){const y=surf(4),a=[];for(let i=-8;i<3;i++)for(let k=3;k<6;k++)if(!(i==-8&&k!=4))a.push([k,y+i,k==4&&i>-7?'#ffc6dd':C]);layer(both(a))}
+ if(o.t==4){const y=surf(4);both([[4,y,0],[4,y-1,0],[4,y-2,0],[5,y-3,0],[5,y-4,0]]).forEach(c=>put(c[0],c[1],INK));
+  layer(both([[5,y-6,'#ffeb9c'],[6,y-6,'#f5d35f'],[5,y-5,'#f5d35f'],[6,y-5,'#f5d35f']]))}
+ if(o.t==5){const a=[];for(let k=0;k<5;k++){const y=surf(k),h=[6,4,5,2,3][k];for(let i=-h;i<2;i++)a.push([k,y+i,k%2?'#8fe0d0':'#5fc2b0'])}layer(both(a))}
+
+ /* тіло */
+ const body=[];for(let y=0;y<G;y++)for(let x=0;x<G;x++)if(inB(x,y)){
+  const c=!inB(x+2,y)||!inB(x,y+2)?D:(!inB(x-2,y)&&y<f+2)||!inB(x-1,y-2)&&x<18?L:C;body.push([x,y,c])}
+ if(!S.ghost)layer(both([[3,32,D],[4,32,D],[5,32,D]]));
+ layer(body);
+
+ /* очі */
+ const round=()=>{for(let y=f-2;y<f+2;y++)for(let k=2;k<6;k++)if(!((y==f-2||y==f+1)&&(k==2||k==5)))mir(k,y,W);
+  [[3,f-1],[3,f],[4,f-1],[4,f]].forEach(([k,y])=>mir(k,y,INK));put(14,f-1,W);put(22,f-1,W)};
+ if([0,3,6,7].includes(o.e))round();
+ if(o.e==1){for(let y=f-4;y<f+3;y++)for(let k=0;k<4;k++)if(!((y==f-4||y==f+2)&&k==3))mir(k,y,W);
+  for(let y=f-2;y<f+2;y++)for(let k=0;k<2;k++)mir(k,y,INK);put(17,f-2,W)}
+ if(o.e==2){const e=(x,y)=>{for(let i=0;i<9;i++)put(x+i%3,y+(i/3|0),W);put(x+1,y+1,INK)};e(11,f-1);e(22,f-1);for(let y=f-4;y<f-1;y++)for(let k=0;k<2;k++)mir(k,y,W);mir(0,f-3,INK)}
+ if(o.e==3){for(let k=2;k<6;k++){mir(k,f-2,D);mir(k,f-1,D);mir(k,f,INK)}mir(2,f+1,W);mir(5,f+1,W)}
+ if(o.e==4)[[2,f],[3,f-1],[4,f-1],[5,f],[2,f+1],[5,f+1]].forEach(([k,y])=>mir(k,y,INK));
+ if(o.e==5)['..a..','.aaa.','aaaaa','.aaa.','.a.a.'].forEach((r,j)=>[...r].forEach((q,i)=>{if(q=='a')mir(i+1,f-3+j,i==2&&j==1?W:'#ffe27a')}));
+ if(o.e==5)[[3,f-4],[2,f-3],[4,f-3],[1,f-2],[5,f-2],[0,f-1],[6,f-1],[1,f],[5,f],[1,f+1],[5,f+1],[3,f+1],[2,f+2],[4,f+2]].forEach(([k,y])=>mir(k,y,INK));
+ if(o.e==6)[[2,f-2],[3,f-3],[4,f-3],[5,f-4],[2,f-3],[4,f-4]].forEach(([k,y])=>mir(k,y,INK));
+ if(o.e==7)[[12,f+2],[12,f+3],[11,f+3],[12,f+4],[11,f+4]].forEach(([x,y],i)=>put(x,y,i%2?'#e4f6ff':'#8fd0f7'));
+
+ /* рот */
+ const y=f+4,k2=a=>a.forEach(([k,j,c])=>mir(k,y+j,c||INK));
+ if(o.m==0)k2([[3,0],[2,1],[1,1],[0,1]]);
+ if(o.m==1)k2([[4,0],[3,0],[2,0],[1,0],[0,0],[4,1],[3,1,W],[2,1,W],[1,1,W],[0,1,W],[3,2],[2,2,'#b9485a'],[1,2,'#f08a9a'],[0,2,'#f08a9a'],[2,3],[1,3],[0,3]]);
+ if(o.m==2)k2([[2,1],[1,1],[0,1]]);
+ if(o.m==3)[0,1,1,0,0,1,1,0].forEach((j,i)=>put(14+i,y+j,INK));
+ if(o.m==4)k2([[0,0],[1,1],[1,2],[0,3],[0,1,'#b9485a'],[0,2,'#b9485a']]);
+ if(o.m==5)k2([[3,2],[2,1],[1,1],[0,1]]);
+ if(o.m==6){k2([[3,0],[2,1],[1,1],[0,1]]);[[18,2],[19,2],[18,3],[19,3]].forEach(([x,j])=>put(x,y+j,'#f0708a'))}
+ if(o.m==7)k2([[4,0],[3,1],[2,1],[1,1],[0,1],[2,2,W],[2,3,W]]);
+
+ /* речі */
+ const A=o.a;
+ if(A==1){const b=[];for(let j=0;j<f-1;j++)for(let x=0;x<G;x++)if(!inB(x,j)){let n=false;for(let a=-1;a<2;a++)for(let q=-1;q<2;q++)if(inB(x+a,j+q))n=true;if(n)b.push([x,j,'#5b5475'])}
+  layer(b);const h=S.h(f),c=[];for(let j=f-2;j<f+3;j++)for(let k=h-1;k<h+2;k++)c.push([k,j,k==h+1?'#d0685f':'#f08a7c']);layer(both(c))}
+ if(A==2||A==3){const dark=A==3;for(let j=f-3;j<f+3;j++)for(let k=1;k<7;k++){const e=j==f-3||j==f+2||k==1||k==6;if((j==f-3||j==f+2)&&(k==1||k==6))continue;
+   if(dark)mir(k,j,"#2b2640");else if(e)mir(k,j,'#c2506a')}
+  mir(0,f-1,dark?'#2b2640':'#c2506a');for(let k=7;k<S.h(f);k++)mir(k,f-1,dark?'#2b2640':'#c2506a');
+  if(dark)[[12,f-1],[13,f-2],[20,f-1],[21,f-2]].forEach(([x,j])=>put(x,j,'#8a83ad'))}
+ if(A==4){const r=f-5,a=[],H='#6fa8dc',H2='#4f86bb';for(let j=S.t-1;j<r;j++){const h=Math.max(S.h(Math.max(j,S.t)),3);for(let k=0;k<h;k++)a.push([k,j,(j-S.t)%4>1?H2:H])}
+  layer(both(a));const h=S.h(r+1)+1,b=[];for(let j=r;j<r+2;j++)for(let k=0;k<h;k++)b.push([k,j,k%2?'#ffffff':'#dfe9f5']);layer(both(b));
+  layer(both([[0,S.t-4,W],[0,S.t-3,W],[0,S.t-2,'#dfe9f5'],[1,S.t-3,W],[1,S.t-2,'#dfe9f5']]))}
+ if(A==5){const q=surf(4),a=[];for(let j=q-3;j<=q;j++)for(let k=0;k<6;k++)if(j>q-2||(j==q-2&&k!=2)||(j==q-3&&(k==0||k==5)))a.push([k,j,j==q?'#d6ab3c':'#ffd95a']);
+  a.push([0,q-4,'#ffeb9c']);layer(both(a));mir(0,q-1,'#f0708a');mir(3,q-1,'#78b8ec')}
+ if(A==6){const q=Math.min(f+10,30);layer(both([[0,q,'#a83c55'],[0,q+1,'#a83c55'],[1,q,'#e0607c'],[1,q+1,'#e0607c'],[2,q-1,'#e0607c'],[2,q,'#e0607c'],[2,q+1,'#e0607c'],[2,q+2,'#e0607c'],[3,q-1,'#e0607c'],[3,q,'#f08a9a'],[3,q+1,'#e0607c'],[3,q+2,'#e0607c']]))}
+ if(A==7){const q=Math.min(f+8,28),a=[];for(let j=q;j<q+2;j++)for(let k=0;k<S.h(j)+1;k++)a.push([17-k,j,(k>>1)%2?'#ffffff':'#e0607c'],[18+k,j,(k>>1)%2?'#ffffff':'#e0607c']);
+  layer(a);const b=[];for(let j=q+1;j<q+6;j++)for(let x=22;x<25;x++)b.push([x,j,(j-q)%2?'#e0607c':'#ffffff']);layer(b)}
+ return buf}
+
+function draw(cv,o,opt){opt=opt||{};const px=opt.px||4,b=paint(o),x=cv.getContext('2d');cv.width=cv.height=G*px;
+ if(opt.bg){x.fillStyle=COL[o.c][4];x.fillRect(0,0,G*px,G*px);x.fillStyle='rgba(59,52,80,.14)';x.fillRect(7*px,33*px,22*px,px);x.fillRect(9*px,34*px,18*px,px)}
+ b.forEach((r,j)=>r.forEach((c,i)=>{if(c){x.fillStyle=c;x.fillRect(i*px,j*px,px,px)}}))}
+const rnd=()=>{const o={};PARTS.forEach(([k,,l])=>o[k]=Math.random()*l.length|0);return o};
+const I={dice:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01"/>',full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',save:'<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+let cur=rnd(),tab=0,touched=false;
+
+function full(host){const d=document.createElement('div');d.className='md-full';d.style.background=COL[cur.c][4];d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Персонаж на весь екран');
+ d.innerHTML='<canvas></canvas><button type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+ const from=document.activeElement,root=document.documentElement;let was=false;
+ const close=()=>{document.removeEventListener('keydown',key,true);document.removeEventListener('fullscreenchange',fs);d.remove();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(from)from.focus()};
+ const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}else if(e.key==='Tab'){e.preventDefault();d.lastChild.focus()}};
+ const fs=()=>{if(document.fullscreenElement)was=true;else if(was)close()};
+ host.appendChild(d);draw(d.firstChild,cur,{px:24,bg:1});d.onclick=close;d.lastChild.focus();
+ document.addEventListener('keydown',key,true);document.addEventListener('fullscreenchange',fs);
+ if(root.requestFullscreen)root.requestFullscreen().catch(()=>{})}
+
+function savePng(){const c=document.createElement('canvas');draw(c,cur,{px:30,bg:1});c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mii-personazh.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)})}
+
+function openMood(back,host){
+ const app=document.createElement('div'),q=x=>app.querySelector(x),from=document.activeElement,others=[...document.body.children].filter(e=>!e.inert),ov=document.documentElement.style.overflow;
+ app.className='md-screen';if(host)app.classList.add('md-page');else{app.setAttribute('role','dialog');app.setAttribute('aria-modal','true');app.setAttribute('aria-label','Хто ти сьогодні?')}
+ app.innerHTML=`<section class="md"><h1 tabindex="-1">Хто ти сьогодні?</h1><div class="md-grid"><div class="md-stage"><canvas role="img"></canvas></div>
+ <div><div class="md-tabs" role="tablist" aria-label="Частини персонажа">${PARTS.map((p,i)=>`<button type="button" role="tab" data-i="${i}">${p[1]}</button>`).join('')}</div><div class="md-opts" role="tabpanel"></div></div></div>
+ <div class="md-acts"><button class="md-b alt" type="button" id="mdRnd">${ic('dice')}Випадковий</button><button class="md-b alt" type="button" id="mdFull">${ic('full')}На весь екран</button><button class="md-b alt" type="button" id="mdSave">${ic('save')}Зберегти</button><span class="sp"></span><button class="md-b" type="button" id="mdEnd"></button></div></section>`;
+ const big=q('.md-stage canvas');
+ const show=pop=>{draw(big,cur,{px:20,bg:1});big.setAttribute('aria-label',PARTS.map(([k,n,l])=>n+': '+l[cur[k]].toLowerCase()).join(', '));
+  if(!host)q('#mdEnd').textContent=touched?'Готово':'Пропустити';if(pop){big.classList.remove('pop');void big.offsetWidth;big.classList.add('pop')}};
+ const opts=()=>{const [k,,l]=PARTS[tab],box=q('.md-opts');app.querySelectorAll('.md-tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===tab));
+  box.innerHTML=l.map((n,i)=>`<button type="button" aria-label="${n}" title="${n}" aria-pressed="${cur[k]===i}"><canvas></canvas></button>`).join('');
+  [...box.children].forEach((b,i)=>{draw(b.firstChild,{...cur,[k]:i},{px:4});b.onclick=()=>{cur[k]=i;touched=true;show(1);[...box.children].forEach((z,j)=>z.setAttribute('aria-pressed',j===i))}})};
+ app.querySelectorAll('.md-tabs button').forEach((b,i)=>b.onclick=()=>{tab=i;opts()});
+ q('#mdRnd').onclick=()=>{cur=rnd();touched=true;show(1);opts()};
+ const close=()=>{others.forEach(e=>e.inert=false);document.documentElement.style.overflow=ov;app.remove();back();if(from)from.focus({preventScroll:true})};
+ if(host){host.appendChild(app);q('#mdEnd').remove();q('#mdSave').classList.remove('alt')}else{
+ app.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')close()});
+ others.forEach(e=>e.inert=true);document.documentElement.style.overflow='hidden';document.body.appendChild(app);q('#mdEnd').onclick=close}
+ q('#mdFull').onclick=()=>full(app);q('#mdSave').onclick=savePng;
+ show();opts();if(!host)q('h1').focus({preventScroll:true})}
+/* окрема сторінка apps/mood */
+window.moodPage=host=>openMood(null,host);
+/* запрошення на екрані результату */
+window.moodInvite=function(el){cur=rnd();tab=0;touched=false;el.className='md-invite';
+ el.innerHTML='<canvas aria-hidden="true"></canvas><b>Хто ти сьогодні?</b><button class="md-b" type="button">Зібрати персонажа</button>';
+ const upd=()=>draw(el.firstChild,cur,{px:4});upd();el.lastChild.onclick=()=>openMood(upd)};
+})();
+</script>
+<!-- MOOD-END -->
 <script>
 'use strict';
 const CFG={"ask": "Що з'явиться в терміналі?", "perfect": "Жодної помилки — модулі тобі під силу!"};
@@ -707,10 +887,11 @@ function finish(){Sound.win();document.body.classList.remove('fbopen');const tot
   const now=new Date(),dt=now.toLocaleDateString('uk-UA')+' · '+now.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
   const who=`<div class="who">${IC.user}<b>${esc(PUPIL.name||'—')}</b>${PUPIL.cls?`<span class="cls">${esc(PUPIL.cls)}</span>`:''}</div><div class="when">${IC.cal}${dt} · ${esc(document.title.split(' — ')[0])}</div>`;
   let head;
-  if(S.mode==='mission'){const grade=Math.max(1,Math.round(pts/total*12));head=`${who}<div class="grade">${grade}/12</div><p class="sum">${IC.ok}${right} з ${total} · підказок: ${S.hints} · балів: ${String(pts).replace('.',',')}</p>`;}
+  if(S.mode==='mission'){const grade=Math.max(1,Math.round(pts/total*12));head=`${who}<div class="grade">${grade}/12</div><p class="sum">${IC.ok}${right} з ${total} · підказок: ${S.hints} · балів: ${String(pts).replace('.',',')}</p><div id="mood"></div>`;}
   else{const stars=right>=5?3:right>=4?2:right>=3?1:0;head=`${who}<div class="sectitle" style="margin:6px 0 0">${ROUNDS[S.rounds[0]].name}</div><div class="stars" style="justify-content:center;margin:14px 0">${[1,2,3].map(k=>starSvg(k<=stars)).join('').replace(/20px/g,'34px')}</div><p class="sum">${IC.ok}${right} з ${total} · підказок: ${S.hints}</p>`;}
   R.innerHTML=`<div class="result"><div class="bigcard">${head}${mlist}<div class="resbtns"><button class="btn yel" id="againBtn" title="Пройти ще раз" aria-label="Пройти ще раз">${IC.again}</button><button class="btn" id="toFlights" title="Обрати раунд" aria-label="Обрати раунд">${IC.grid}</button></div></div></div>`;
   const prev={mode:S.mode,rounds:S.rounds};S=null;show('result');
+  if($('mood'))moodInvite($('mood'));
   $('againBtn').onclick=()=>{Sound.click();openStart(()=>startRun(prev.mode,prev.rounds));};$('toFlights').onclick=()=>{Sound.click();renderFlights();show('flights');};}
 /* ================= ХТО ПРОХОДИТЬ ================= */
 let PUPIL={name:'',cls:''},onStart=null;
