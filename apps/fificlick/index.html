@@ -424,6 +424,18 @@ header{height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;backg
 .mapbreak{position:sticky;left:12px;top:calc(100% - 82px);float:left;margin:-78px 0 0 12px;z-index:3;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:#fff;box-shadow:0 4px 0 rgba(59,52,80,.18);font:800 15px Nunito,sans-serif;color:#3b3450;cursor:pointer}
 .mapbreak .mbk{width:48px;height:48px;border-radius:50%;background:#e3f3ea;display:grid;place-items:center;overflow:hidden}
 .mapbreak .mbk svg{width:36px;height:36px}
+/* сповіщення для вчителя в куточку мапи */
+.tnote{position:fixed;right:18px;bottom:18px;z-index:6;width:300px;display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:center;padding:14px 46px 16px 14px;border-radius:20px;background:#fffaf2;color:#3b3450;text-align:left;box-shadow:3px 6px 0 rgba(59,52,80,.18)}
+.tnote[hidden]{display:none}
+.tnote .tf-ic{width:54px;height:54px}.tnote .tf-ic svg{width:100%;height:100%;display:block}
+.tnote a{color:inherit;text-decoration:none;font:700 15px/1.3 Nunito,sans-serif}
+.tnote a::before{content:"";position:absolute;inset:0;border-radius:20px}
+.tnote a b{display:block;font:800 17px/1.25 Rubik,sans-serif;margin-bottom:2px}
+.tnote a u{color:#2f6da3;text-underline-offset:3px;font-weight:800}
+.tnote button{position:absolute;right:4px;top:4px;width:40px;height:40px;border-radius:12px;background:none;color:#6f6787;font:800 17px Nunito,sans-serif;cursor:pointer}
+.tnote button:hover{background:#f1eadf}
+:root[data-mode="dark"] .tnote{background:#2b2739;color:#ece8f5}:root[data-mode="dark"] .tnote a u{color:#9cc8f0}:root[data-mode="dark"] .tnote button{color:#b5aeca}:root[data-mode="dark"] .tnote button:hover{background:#3a354f}
+@media (max-width:600px){#s-map:has(.tnote:not([hidden])){padding-bottom:92px}.tnote{left:12px;right:12px;bottom:12px;width:auto;grid-template-columns:42px 1fr;padding:10px 46px 12px 12px}.tnote .tf-ic{width:42px;height:42px}.tnote button{top:50%;margin-top:-20px}}
 #crumb .hstar{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin-right:6px}#crumb .hstar svg{width:100%;height:100%}
 .mhello{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;background:#fff;border-radius:22px;padding:8px 18px 8px 8px;box-shadow:0 6px 0 rgba(59,52,80,.16);font:800 18px Nunito,sans-serif;color:#3b3450;cursor:pointer;animation:mpop .35s ease-out}
 .mhello .mhk{width:68px;height:68px;flex:none}.mhello .mhk svg{width:100%;height:100%}
@@ -1216,7 +1228,7 @@ body.novoice .vrow{display:none}
       <div class="hero-art" id="heroArt"></div>
     </div>
   </section>
-  <section class="screen" id="s-map"><div class="mapbox" id="mapBox"></div></section>
+  <section class="screen" id="s-map"><div class="mapbox" id="mapBox"></div><aside class="tnote" id="tNote" aria-label="Для вчителя" hidden><span class="tf-ic" id="tNoteIc" aria-hidden="true"></span><a href="vchytel/" target="_blank" rel="noopener" data-goatcounter-click="fifi-notice"><b>Для вчителя</b>Я підготувала картки й сертифікат. <u>Подивитися</u></a><button type="button" id="tNoteX" aria-label="Закрити сповіщення">✕</button></aside></section>
   <section class="screen" id="s-mouse"><div class="menu"><h1><span class="mkit"></span>Мишка</h1><p>Обери вправу. Наступний рівень відкривається після проходження попереднього.</p><div class="mtools"><button class="repbtn" data-rep="1"><svg viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1" fill="#6fa6d6"/><rect x="10" y="7" width="4" height="13" rx="1" fill="#8fcfac"/><rect x="16" y="4" width="4" height="16" rx="1" fill="#ee9384"/></svg>Звіт для вчителя</button></div><div class="cats" id="mouseCats"></div></div></section>
   <section class="screen" id="s-keys"><div class="menu"><h1><span class="mkit"></span>Клавіатура</h1><p>Обери гру. Натискай справжні клавіші на клавіатурі.</p><div class="mtools"><button class="repbtn" data-rep="1"><svg viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1" fill="#6fa6d6"/><rect x="10" y="7" width="4" height="13" rx="1" fill="#8fcfac"/><rect x="16" y="4" width="4" height="16" rx="1" fill="#ee9384"/></svg>Звіт для вчителя</button><a class="repbtn" href="../key-puzzle/" target="_blank" rel="noopener"><span class="kchip kp">А</span>Окремий «Клавіатурний пазл»<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="#6fa6d6" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="cats" id="keyCats"></div></div></section>
   <section class="screen" id="s-game">
@@ -1246,6 +1258,7 @@ body.novoice .vrow{display:none}
       </div>
       <details class="s-group s-teach"><summary>Для вчителя</summary>
         <div class="s-row"><span>Відкрити всі рівні</span><button type="button" class="sw" id="bTeacher" role="switch" aria-label="Відкрити всі рівні"></button></div>
+        <div class="s-row"><span>Картки й сертифікат</span><a class="s-btn" href="vchytel/" target="_blank" rel="noopener" style="text-decoration:none">Відкрити</a></div>
         <div class="s-row"><span>Звіт про прогрес</span><button type="button" class="s-btn" data-rep="1">Відкрити</button></div>
         <div class="s-row"><span>Скинути прогрес</span><button type="button" class="s-btn danger" id="bReset"><span id="resetLbl">Скинути</span></button></div>
       </details>
@@ -3891,6 +3904,10 @@ function applyTheme(){
 
 $('#bResume').innerHTML=ICON.play+'<span>Продовжити</span>';
 applyTheme();renderSound();renderLefty();showScreen('map');
+/* сповіщення для вчителя: ключ itm-* спільний для всього комп'ютера, тому не повертається після зміни учня */
+(()=>{const K='itm-fifi-tnote',n=$('#tNote');let off=null;try{off=localStorage.getItem(K)}catch(e){}if(off)return;
+  $('#tNoteIc').innerHTML=SK().logo;n.hidden=false;
+  $('#tNoteX').onclick=()=>{n.hidden=true;try{localStorage.setItem(K,'1')}catch(e){}};})();
 const CERT_APP={next:window.top!==window.self?null:{href:'../virtual-pc/',name:'Віртуальний ПК',done:'Ти освоїв мишку й клавіатуру! Далі — Мій перший ПК',idle:'Далі — Мій перший ПК: віртуальний комп’ютер'},name:'Фіфіклік · тренажер мишки та клавіатури',allSkill:'Тепер ти справжній майстер мишки й клавіатури!'};
 const CERT_PARTS=[
  {key:'mouse',m:'mouse',title:'Мишка',what:'всіх рівнів розділу «Мишка»',skill:'Тепер ти впевнено керуєш мишкою!',cats:()=>CATS.mouse},
