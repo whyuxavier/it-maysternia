@@ -441,6 +441,11 @@ header{background:color-mix(in srgb,var(--bg) 95%,transparent);}
 .top3 .card .rank{transform:none;background:linear-gradient(150deg,#ffc9b0,#cdbff0);box-shadow:0 8px 16px rgba(60,50,140,.18),inset 0 2px 0 rgba(255,255,255,.45)}
 .top3>:nth-child(2) .rank{background:linear-gradient(150deg,#ffe9a6,#f2c75a)}
 .top3>:nth-child(3) .rank{background:linear-gradient(150deg,#b9f0d4,#5fc796)}
+.top3 .card .rank.rnd{background:linear-gradient(150deg,#e6dcff,#b3a6ff)}.rank.rnd svg{width:24px;height:24px}
+/* 3 + 2 картки: ряд із п'яти на ПК, 3+2 на планшеті, 1+2+2 на телефоні */
+#hTop{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media(max-width:1060px){#hTop{grid-template-columns:repeat(6,minmax(0,1fr))}#hTop>*{grid-column:span 2}#hTop>:nth-child(n+4){grid-column:span 3}}
+@media(max-width:640px){#hTop{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#hTop>:nth-child(n){grid-column:auto}#hTop>:first-child{grid-column:1/-1}}
 /* бічне меню і заголовки секцій */
 @media (min-width:1024px){.side{transform:none;border-radius:26px;background:color-mix(in srgb,var(--card) 95%,transparent);box-shadow:var(--soft),0 0 0 1px var(--line)}}
 .side a{border-radius:16px}
@@ -738,7 +743,7 @@ dialog{border-radius:16px}
   <section class="homex" aria-label="Що нового">
     <div class="wrap">
       <div class="hblock">
-        <div class="hhead"><div><h2>Топ-3 тижня</h2><p>Що варто спробувати цього тижня.</p></div></div>
+        <div class="hhead"><div><h2>Топ-3 тижня</h2><p>Найпопулярніше за тиждень і ще два випадкові ресурси.</p></div></div>
         <div class="grid top3" id="hTop"></div>
       </div>
       <div class="hblock">
@@ -860,7 +865,7 @@ dialog{border-radius:16px}
                 (або взагалі не пиши art — буде загальна картинка).
                 Готові: pctrainer, keys, pixel, academy, keyrace, mines, compass,
                 circle, alias, tangram, invaders, blocks, firstpc, flowchart, wordshaker, pryvyd, cyber, phishing, robot, snake, kosmoport, terminal, tkwin, loops, review8, lists, strdict, modules, lin7, br7, fn7, msg7, cv7, python9, textdoc, data, iot, excel,
-                bugs, ghost, server, qr, web, pybook, randomizer, timer, factcheck, wininstall
+                bugs, lift, ghost, server, qr, web, pybook, randomizer, timer, factcheck, wininstall
         bg    — колір фону картинки: '--peach' | '--mint' | '--lilac' |
                 '--sky' | '--butter' | '--coral'
         repo  — назва репозиторію на GitHub (посилання збереться саме:
@@ -938,6 +943,7 @@ const APPS = [
   {fun:1,g:[5,12], title:'Сапер',                        desc:'Знайди всі міни й не підірвись',                 type:'Гра',         art:'mines',     bg:'--sky',    repo:'minesweeper', url:GH+'it-maysternia/apps/minesweeper/'},
   {fun:1,g:[5,12], title:'WordShaker',                   desc:'Знайди якомога більше слів за 3 хвилини',        type:'Гра',         art:'wordshaker',bg:'--sky',    repo:'wordshaker', url:GH+'it-maysternia/apps/wordshaker/'},
   {fun:1,g:[5,12], title:'Привид',                       desc:'Додавай по літері й не закінчуй слово',         type:'Гра',         art:'pryvyd',    bg:'--lilac',  repo:'pryvyd', url:GH+'it-maysternia/apps/ghost-words/'},
+  {fun:1,g:[5,12], title:'Нижче нуля',                   desc:'Що рідкісніша відповідь, то глибше падає ліфт',  type:'Гра',         art:'lift',      bg:'--mint',   tone:'--mint', repo:'it-maysternia', url:GH+'it-maysternia/apps/below-zero/'},
   {fun:1,g:[5,12], title:'Інформатичний Еліас',          desc:'Поясни IT-термін команді',                       type:'Гра',         art:'alias',     bg:'--lilac',  repo:'it-alias', url:GH+'it-maysternia/apps/it-alias/'},
   {fun:1,g:[5,12], title:'Пастка',                       desc:'Вікторина: вигадай брехню і вгадай правду',      type:'Гра',         art:'default',   bg:'--mint',   tone:'--mint', repo:'pastka'},
   {fun:1,g:[5,12], title:'AI Invaders',                  desc:'Збий хвилі ChatGPT і переможи GPT-∞',            type:'Гра',         art:'invaders',  bg:'--mint',   repo:'ai-invaders'},
@@ -1345,6 +1351,14 @@ const ART={
      <path d="M230 30h36v12a18 18 0 0 1-36 0z" fill="${u('y')}"/><path d="M230 34h-8a8 8 0 0 0 8 12M266 34h8a8 8 0 0 1-8 12" stroke="#e5b84a" stroke-width="3" fill="none"/>
      <rect x="244" y="58" width="8" height="10" fill="${u('y')}"/><rect x="236" y="66" width="24" height="8" rx="4" fill="${u('y')}"/>`,
     u=>`<ellipse cx="236" cy="34" rx="8" ry="4" fill="url(#gl${UID})"/>`+spark(292,84,8,u('y'))+`<circle cx="24" cy="44" r="6" fill="${u('o')}"/>`)},
+  lift(){return sc('mint',[52,50,46],u=>
+    `<rect x="34" y="28" width="252" height="146" rx="20" fill="${u('k')}"/>
+     ${[0,1,2].map(r=>[46,206].map(x=>`<rect x="${x}" y="${42+r*42}" width="68" height="34" rx="8" fill="${u(['s','v','y'][r])}"/>`+[0,1,2].map(k=>`<rect x="${x+9+k*19}" y="${51+r*42}" width="12" height="16" rx="3" fill="#fff" opacity=".6"/>`).join('')).join('')).join('')}
+     <rect x="124" y="28" width="72" height="146" fill="#211d3b"/><path d="M148 28v48M172 28v48" stroke="#b9b3dc" stroke-width="3"/>
+     <rect x="128" y="70" width="64" height="62" rx="12" fill="${u('o')}"/><rect x="136" y="79" width="48" height="43" rx="7" fill="#fff3d6"/>
+     <rect x="144" y="90" width="32" height="24" rx="8" fill="${u('v')}"/><circle cx="153" cy="102" r="3.6" fill="#fff"/><circle cx="167" cy="102" r="3.6" fill="#fff"/>
+     <path d="M146 141l14 10 14-10M146 154l14 10 14-10" stroke="#7cf0c0" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+    u=>spark(300,44,9,u('y')))},
   bugs(){const W=(x,y,w,h,t='')=>`<g ${t}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${'url(#w'+UID+')'}"/><rect x="${x}" y="${y}" width="${w}" height="24" rx="12" fill="url(#r${UID})"/><rect x="${x}" y="${y+12}" width="${w}" height="12" fill="url(#r${UID})"/><path d="M${x+w-20} ${y+7}l9 9m0-9l-9 9" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>`;
     return sc('coral',[276,150,50],u=>
       W(40,30,126,84,'transform="rotate(-8 103 72)"')+W(104,66,140,96)+`<circle cx="134" cy="114" r="16" fill="${u('y')}"/><rect x="132" y="104" width="4" height="12" rx="2" fill="#fff"/><circle cx="134" cy="121" r="2.4" fill="#fff"/><rect x="160" y="104" width="66" height="8" rx="4" fill="#e3dff5"/><rect x="160" y="118" width="48" height="8" rx="4" fill="#e3dff5"/><rect x="120" y="140" width="56" height="12" rx="6" fill="${u('v')}"/>
@@ -1488,6 +1502,7 @@ const TIPS={
  'WordShaker':['Словниковий запас і швидкість мислення.','Перерва або змагання в парах.','Укр/англ режими — можна поєднати з англійською.','Ігрова.'],
  'Привид':['Правопис, словниковий запас і стратегічне мислення.','Перерва, розминка на початку уроку або 10 хв наприкінці; добре йде на інтерактивній панелі.','Удвох за одним екраном або пара проти пари; на панелі — клас ділиться на дві команди. Проти комп\'ютера — самостійно, від легкого рівня.','Ігрова. Можна відзначити найдовше слово уроку.'],
  'Інформатичний Еліас':['Повторення IT-термінів через пояснення своїми словами.','Наприкінці теми, 10–15 хв, на проєкторі.','Розділіть клас на команди (допоможе Колесо уроку), гра по черзі.','Чи вміють учні пояснити термін без підказок.'],
+ 'Нижче нуля':['Словниковий запас з інформатики: комп\'ютер, програми, ШІ, ігри.','Підсумковий урок або розминка на 10–15 хв.','По черзі біля панелі або кожен за своїм ПК, далі порівняйте рейтинг.','Ігрова.'],
  'SERVER ROOM':['Пригода про будову серверної для 7+ класу.','Позаурочно, гурток або нагорода.','Самостійно, у своєму темпі.','Ігрова.'],
  'AI Invaders':['Реакція й координація, робота з клавіатурою.','Перерва або нагорода наприкінці уроку.','Самостійно; рекорд зберігається на пристрої.','Ігрова.'],
  'Колесо уроку':['Справедливий вибір учня, поділ на команди, таймер.','Будь-який етап уроку.','Внесіть список класу один раз — він збережеться в браузері.','—'],
@@ -1536,6 +1551,7 @@ const HELP={
  'WordShaker':['Обери мову гри.','Складай слова із сусідніх літер на дошці 4×4.','Знайди якомога більше слів за 3 хвилини.'],
  'Привид':['Обери гру проти комп\'ютера або удвох. Гра покаже першу літеру.','По черзі додавайте по літері, задумуючи своє слово. Хто закінчить слово, яке вже не продовжити, отримує літеру П-Р-И-В-И-Д.','Не віриш, що суперник має слово? Тисни «Перевірка!» — він має його назвати.'],
  'Інформатичний Еліас':['Додай команди, обери складність і час.','Поясни IT-термін своїй команді, не називаючи слова.','Тисни «Відгадано» чи «Пропустити» — виграє команда з більшою кількістю балів.'],
+ 'Нижче нуля':['Прочитай запитання й поглянь на прапорець: він підкаже мову.','Встигни написати відповідь, про яку мало хто подумає.','Бережи три серця й спускайся якомога глибше.'],
  'SERVER ROOM':['Розгорни гру на весь екран і слухай професора.','Досліджуй серверну й виконуй завдання рівнів.','Вводь відповіді й заробляй XP.'],
  'AI Invaders':['Рухайся стрілками ← → або A і D, на телефоні — кнопками ◀ ▶.','Стріляй пробілом, Enter, кліком чи кнопкою FIRE. Пауза — P або Esc.','Збий три хвилі ChatGPT, потім боса GPT-∞ і суперрівень GPT + Gemini.'],
  'Колесо уроку':['Внеси список класу — він збережеться в браузері.','Крутни колесо, щоб обрати учня, або поділи клас на команди.','Увімкни таймер на весь екран для завдання.'],
@@ -1619,9 +1635,9 @@ document.addEventListener('click',e=>{
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=`результати-${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
   if(e.target.closest('#resClr')&&confirm('Видалити всі результати квестів на цьому комп\'ютері? Профілі учнів лишаться.')){try{localStorage.removeItem('itm-results')}catch(err){}renderGrid()}
 });
-/* Топ-3 тижня: впиши дату понеділка й три назви карток. Через 7 днів, якщо не оновити,
-   сайт сам щотижня обиратиме три інші ресурси. */
-const TOP3={from:'2026-11-16',items:['Робот-кур\'єр','Фішинг-детектор','Баг-шторм']};
+/* Топ-3 тижня: popular.json, який щодня оновлює GitHub Actions за даними GoatCounter (tools/popular.js).
+   Поруч — дві випадкові картки, нові при кожному відкритті сайту. */
+let TOPW=null;
 /* ===== Учні на цьому комп'ютері. Профіль = ім'я + клас; усе зберігається лише в браузері цього ПК.
    Після 90 хв без дій сайт знову спитає «Хто за комп'ютером?» — зручно, коли змінюється клас. ===== */
 let PROF={};try{PROF=JSON.parse(localStorage.getItem('itm-profiles')||'{}')||{}}catch(e){}
@@ -1685,14 +1701,18 @@ const linkOf=a=>a.url||GH+a.repo+'/';
 const relOf=u=>u.startsWith(GH)?'':' rel="noopener"';
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[target="_blank"]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||!a.href.startsWith(GH))return;e.preventDefault();window.open(a.href,'_blank');});
 const cls=g=>g[0]+'–'+g[1]+' клас';
-function weekTop(){
-  const now=new Date(),from=new Date(TOP3.from+'T00:00:00');
-  if(now-from>=0&&now-from<7*864e5)return TOP3.items.map(appBy).filter(Boolean);
-  /* автоматичний вибір: однаковий для всіх протягом тижня */
-  const wk=Math.floor((now-new Date('2026-01-05T00:00:00'))/(7*864e5)),pool=APPS.filter(a=>!a.teacher&&!a.exam);
-  const out=[];for(let i=0;out.length<3&&i<pool.length*3;i++){const a=pool[(wk*7+i*11)%pool.length];if(!out.includes(a))out.push(a)}return out}
+const TOPJ=fetch('popular.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const DICE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="9" cy="9" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="15" cy="15" r="1.7" fill="currentColor"/></svg>';
+async function weekTop(){
+  if(TOPW)return TOPW;
+  const d=await TOPJ,pool=APPS.filter(a=>!a.teacher&&!a.exam),rnd=l=>l.splice(Math.floor(Math.random()*l.length),1)[0];
+  const top=((d&&d.top)||[]).map(x=>pool.find(a=>gcSlug(linkOf(a))===x.p)).filter(Boolean).slice(0,3);
+  /* запасний варіант, якщо файлу немає: однаковий для всіх вибір на тиждень */
+  const wk=Math.floor((Date.now()-new Date('2026-01-05T00:00:00'))/(7*864e5));
+  for(let i=0;top.length<3&&i<pool.length*3;i++){const a=pool[(wk*7+i*11)%pool.length];if(!top.includes(a))top.push(a)}
+  const rest=pool.filter(a=>!top.includes(a));return TOPW=[...top,rnd(rest),rnd(rest)]}
 function renderHome(){
-  document.getElementById('hTop').innerHTML=weekTop().map((a,i)=>card(a,'--coral','h').replace('<div class="pic">',`<span class="rank">${i+1}</span><div class="pic">`)).join('');
+  weekTop().then(l=>{document.getElementById('hTop').innerHTML=l.map((a,i)=>card(a,'--coral','h'+i).replace('<div class="pic">',i<3?`<span class="rank">${i+1}</span><div class="pic">`:`<span class="rank rnd" title="Випадковий ресурс">${DICE}</span><div class="pic">`)).join('')});
   document.getElementById('hNew').innerHTML=UPDATES.flatMap(u=>u.items).slice(0,4).map(updItem).join('');
 }
 /* підпис розділу картки — для сторінки оновлень */

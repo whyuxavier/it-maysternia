@@ -1,0 +1,28 @@
+name: Топ тижня
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: popular
+jobs:
+  top:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/popular.js
+      - name: Зберегти й оновити сайт
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add popular.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Топ тижня: нові дані'
+          git pull --rebase
+          git push
+          # коміт від Actions сам не запускає збірку Pages, тому просимо окремо
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

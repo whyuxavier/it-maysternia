@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<script data-goatcounter="https://whyuxavier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Нижче нуля — гра з інформатики на найрідкіснішу відповідь</title>
+<meta name="description" content="Гра з інформатики для 5–12 класу: що рідкісніша твоя відповідь, то глибше падає ліфт дата-центру.">
+<link rel="canonical" href="https://whyuxavier.github.io/it-maysternia/apps/below-zero/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Нижче нуля — гра з інформатики на найрідкіснішу відповідь">
+<meta property="og:description" content="Гра з інформатики для 5–12 класу: що рідкісніша твоя відповідь, то глибше падає ліфт дата-центру.">
+<meta property="og:url" content="https://whyuxavier.github.io/it-maysternia/apps/below-zero/">
+<meta name="theme-color" content="#14182b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23232a4a'/%3E%3Cpath d='M32 4v14' stroke='%238f9ac9' stroke-width='4'/%3E%3Crect x='14' y='16' width='36' height='28' rx='6' fill='%23ffb59f'/%3E%3Crect x='20' y='22' width='11' height='16' rx='2' fill='%23232a4a'/%3E%3Crect x='33' y='22' width='11' height='16' rx='2' fill='%23232a4a'/%3E%3Cpath d='M22 50l10 9 10-9' fill='none' stroke='%237cf0c0' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14182b;--panel:#20264266;--card:#222945;--card2:#2c3457;--ink:#f3f4ff;--muted:#aab3d8;--line:rgba(190,202,255,.16);--shadow:rgba(5,7,18,.55);
+--coral:#ffb59f;--mint:#7cf0c0;--lilac:#c9a4ff;--sky:#7fd0ff;--butter:#ffd166;--hot:#ff6f91;--dark:#1b2038}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:700 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.num{font-family:Rubik,system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.01em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+svg.i{width:22px;height:22px;flex:none}
+[hidden]{display:none!important}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:12px max(16px,env(safe-area-inset-left))}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px Rubik,sans-serif;background:none;padding:4px}
+.brand svg{width:34px;height:34px}
+.sp{flex:1}
+.ib{width:44px;height:44px;border-radius:14px;background:var(--card);display:grid;place-items:center;box-shadow:0 3px 0 var(--shadow),0 0 0 1px var(--line)}
+.ib:active{transform:translateY(2px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;border-radius:16px;font:800 18px Nunito,sans-serif;background:var(--card2);box-shadow:0 4px 0 var(--shadow),0 0 0 1px var(--line);transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+.btn.main{background:var(--coral);color:var(--dark)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.scr{position:relative;z-index:5;min-height:100dvh;padding:76px 20px 28px;display:flex;align-items:center;justify-content:center}
+/* home */
+#home{overflow:hidden}
+#home::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(140,160,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(140,160,255,.13) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 62% 50%,#000 5%,transparent 68%);mask-image:radial-gradient(ellipse at 62% 50%,#000 5%,transparent 68%)}
+.hero{position:relative;width:min(1140px,100%);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(46px,7.2vw,92px)}
+.hero p{font-size:clamp(18px,1.7vw,22px);color:#d4daf5;margin:18px 0 28px;max-width:26em}
+.hero .btn{font-size:20px;padding:16px 28px}
+.hero svg.art{width:100%;height:auto;max-height:76dvh;display:block}
+#hl{animation:go 2s cubic-bezier(.6,0,.15,1) both}
+@keyframes go{from{transform:translateY(-268px)}to{transform:none}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:22px}.hero svg.art{max-height:48dvh}#home{align-items:flex-start}}
+/* join */
+.box{width:min(620px,100%);background:var(--card);border-radius:24px;padding:28px;box-shadow:0 6px 0 var(--shadow),0 0 0 1px var(--line)}
+.box h2{font-size:30px;margin-bottom:18px}
+.fl{display:grid;grid-template-columns:1fr 120px;gap:12px}
+label span{display:block;font-size:15px;color:var(--muted);margin-bottom:6px}
+.inp{width:100%;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:#171c33;font-weight:800;font-size:19px;outline:0}
+.inp:focus{border-color:var(--mint)}
+.sets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 22px}
+.sets button{padding:12px 6px;border-radius:14px;background:#171c33;box-shadow:inset 0 0 0 2px var(--line);font-weight:800;font-size:15px;min-height:58px;line-height:1.2}
+.sets button.on{background:var(--butter);color:var(--dark);box-shadow:0 0 22px #ffd16655}
+.sets button:disabled{color:#8b94bd;cursor:default;font-size:14px}
+.sets small{display:block;font-size:12px}
+.sets .w{grid-column:span 2}
+.lab{font-size:15px;color:var(--muted);margin-top:18px}
+@media(max-width:520px){.sets{grid-template-columns:repeat(2,1fr)}.box{padding:20px}.fl{grid-template-columns:1fr 92px}}
+/* game */
+#game{position:fixed;inset:0;z-index:5;pointer-events:none}
+#game>*{pointer-events:auto}
+.hud{position:absolute;top:66px;left:16px;display:flex;flex-direction:column;gap:8px}
+.hud{background:#12162be0;border-radius:20px;padding:12px 16px;box-shadow:0 0 0 1px var(--line)}
+.hearts{display:flex;gap:6px}.hearts svg{width:34px;height:34px;transition:.3s}
+.hearts svg.off{opacity:.25;filter:grayscale(1);transform:scale(.8)}
+.hearts svg.hit{animation:hit .7s both}
+@keyframes hit{30%{transform:scale(1.7) rotate(-14deg)}60%{transform:scale(.6) rotate(10deg)}100%{transform:scale(.8)}}
+.sc{font:800 clamp(34px,4.4vw,60px)/1 Rubik,sans-serif;text-shadow:0 3px 0 #0008}
+.who{color:var(--muted);font-size:16px}
+#qc{position:absolute;left:50%;top:clamp(168px,21dvh,230px);transform:translateX(-50%);width:min(820px,calc(100% - 32px));background:#1c2240f5;border-radius:26px;padding:clamp(18px,2.6vw,32px);box-shadow:0 8px 0 var(--shadow),0 0 0 2px var(--line);text-align:center;animation:qi .35s both}
+#qc.out{animation:qo .25s both}
+#qc.bad{animation:bad .4s both}
+@keyframes qi{from{opacity:0;transform:translate(-50%,-40px) scale(.95)}}
+@keyframes qo{to{opacity:0;transform:translate(-50%,-70px) scale(.9)}}
+@keyframes bad{20%{transform:translate(calc(-50% - 14px),0)}45%{transform:translate(calc(-50% + 12px),0)}70%{transform:translate(calc(-50% - 7px),0)}}
+#qt{font:800 clamp(25px,3.4vw,44px)/1.16 Rubik,sans-serif;text-wrap:balance}
+#ql{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:14px;font-size:clamp(17px,1.7vw,22px);color:#dfe4ff}
+#ql svg{width:36px;height:24px;border-radius:5px;flex:none}
+@media(max-width:600px){#ql{font-size:15px;white-space:nowrap;gap:7px}#ql svg{width:30px;height:20px}}
+#qm{color:var(--butter);font-size:clamp(17px,1.8vw,23px);margin-top:10px}
+#cd{height:96px;display:grid;place-items:center;font:800 78px/1 Rubik,sans-serif;color:var(--butter);margin-top:10px}
+#cd b{animation:pop .9s both}
+@keyframes pop{0%{transform:scale(2.2);opacity:0}25%{transform:scale(1);opacity:1}80%{opacity:1}100%{opacity:.15;transform:scale(.8)}}
+#af{margin-top:20px}
+.ar{display:flex;gap:10px}
+#ai{font-size:clamp(20px,2.4vw,30px);padding:15px 18px;min-width:0}
+.tb{display:flex;align-items:center;gap:12px;margin-top:14px}
+.tb i{flex:1;height:12px;border-radius:9px;background:#ffffff1c;overflow:hidden}
+.tb i b{display:block;height:100%;background:var(--mint);border-radius:9px;transform-origin:left}
+.tb span{font:800 24px Rubik,sans-serif;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.tb.hot i b{background:var(--hot)}.tb.hot span{color:var(--hot)}
+#note{min-height:26px;margin-top:8px;color:#ffc3d0;font-size:17px}
+#rc{position:absolute;left:50%;top:clamp(120px,17dvh,190px);transform:translateX(-50%);width:min(900px,calc(100% - 28px));text-align:center;text-shadow:0 2px 0 #0009,0 0 18px #0008}
+#rt{font:800 clamp(34px,5.6vw,76px)/1.02 Rubik,sans-serif;animation:slam .4s cubic-bezier(.2,1.6,.4,1) both}
+#rp{font:800 clamp(60px,10vw,128px)/1 Rubik,sans-serif;animation:slam .45s .08s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes slam{from{opacity:0;transform:scale(2.4)}}
+#ra{font-size:clamp(19px,2.1vw,27px);margin:4px 0 6px}
+#rx{font-size:clamp(16px,1.7vw,21px);color:#dfe4ff;margin:0 auto 18px;max-width:34em}
+#game{isolation:isolate}#dh{position:absolute;left:50%;top:13dvh;transform:translateX(-50%);text-align:center;pointer-events:none;text-shadow:0 3px 0 #0009}
+#dn{font:800 clamp(64px,11vw,140px)/1 Rubik,sans-serif;font-variant-numeric:tabular-nums}
+#dt{font:800 clamp(22px,3vw,38px) Rubik,sans-serif}
+#zn{position:absolute;left:0;right:0;bottom:9dvh;text-align:center;font:800 clamp(28px,5vw,64px)/1.1 Rubik,sans-serif;pointer-events:none;text-shadow:0 3px 0 #000a;opacity:0}
+#zn.go{animation:zn 1.9s both}
+@keyframes zn{0%{opacity:0;transform:translateY(60px)}15%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-30px)}}
+#fl{position:absolute;inset:0;pointer-events:none;opacity:0}
+#rc::before{content:"";position:absolute;z-index:-1;inset:-46px -40px -40px;background:radial-gradient(closest-side,#0b0e20f2 45%,#0b0e20b8 72%,transparent)}
+@media(max-width:700px){.hud{top:64px;left:12px;right:12px;flex-direction:row;align-items:center;justify-content:space-between;padding:8px 14px}.who{display:none}.hearts svg{width:28px;height:28px}.sc{font-size:30px}#qc{top:128px!important}#dh{top:130px;width:100%}#rc{top:146px}#rc::before{inset:-20px -14px -24px;background:#0b0e20d9;border-radius:24px}}
+/* end */
+#end .box{width:min(860px,100%);background:#1f2542f7}
+.eg{display:grid;grid-template-columns:auto 1fr;gap:8px 28px;align-items:end;margin-bottom:18px}
+.big{font:800 clamp(64px,9vw,112px)/.95 Rubik,sans-serif;color:var(--butter)}
+.eg p{font-size:19px}.eg p b{color:var(--mint)}
+.list{max-height:36dvh;overflow:auto;margin:0 0 20px;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:10px 2px;border-top:1px solid var(--line)}
+.list li span{color:var(--muted);font-size:15px}.list li em{font-style:normal;font:800 20px Rubik,sans-serif;grid-row:span 2;align-self:center}
+@media(max-width:600px){.eg{grid-template-columns:1fr}}
+/* dialogs */
+dialog{margin:auto;width:min(520px,calc(100% - 28px));max-height:86dvh;overflow:auto;border:0;border-radius:24px;background:var(--card);color:var(--ink);padding:22px;box-shadow:0 8px 0 var(--shadow),0 0 0 1px var(--line)}
+dialog::backdrop{background:rgba(8,10,24,.7)}
+.dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.dh h2{font-size:26px}
+.g{background:#1a1f38;border-radius:18px;padding:4px 16px;margin-bottom:12px}
+.g>div{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px}
+.g>div+div{border-top:1px solid var(--line)}
+.sw{width:56px;height:32px;border-radius:99px;background:#4a5380;position:relative;flex:none}
+.sw::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.18s}
+.sw[aria-checked=true]{background:#35b988}.sw[aria-checked=true]::after{left:28px}
+.seg{display:flex;background:#2c3457;border-radius:12px;padding:3px}
+.seg button{padding:7px 13px;border-radius:10px;background:none;font-weight:800}.seg button.on{background:var(--butter);color:var(--dark)}
+kbd{font:700 14px ui-monospace,Consolas,monospace;background:#36406b;border-radius:7px;padding:3px 8px}
+details{background:#1a1f38;border-radius:18px;padding:0 16px;margin-bottom:12px}summary{min-height:52px;display:flex;align-items:center;cursor:pointer}
+details .btn{margin-bottom:14px;color:#ff9fb4;font-size:16px;padding:11px 16px}
+dialog p{color:#cfd6f5;font-size:16px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse}td{padding:11px 6px;border-top:1px solid var(--line)}tr:first-child td{border:0}
+td:first-child{width:2.2em;font:800 19px Rubik,sans-serif;color:var(--muted)}td:last-child{text-align:right;font:800 21px Rubik,sans-serif}
+tr.me td{background:#ffd16622}tr.t1 td:first-child,tr.t1 td:last-child{color:var(--butter)}
+td small{color:var(--muted);font-size:14px;display:block}
+@media(max-height:480px){.hud{flex-direction:row;padding:6px 12px;align-items:center;right:auto}#qc{top:104px!important;width:min(760px,calc(100% - 32px))}#note{min-height:0}#qc{top:56px;padding:14px}#cd{height:60px;font-size:50px}.hud{top:58px}#rc{top:50px}#rp{font-size:56px}.sc{font-size:28px}.hearts svg{width:24px;height:24px}.who{display:none}#af{margin-top:10px}}
+@media(max-width:600px){.ar{flex-direction:column}.ar .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ic-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="ic-cup" viewBox="0 0 24 24"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3.5v2A4 4 0 0 0 7.500 11M17 5h3.500v2a4 4 0 0 1-4 4M12 15v4M8 20.500h8" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 6.500h16M4 12h16M4 17.500h16" stroke="currentColor" stroke-width="2.800" stroke-linecap="round"/></symbol>
+<symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.800" stroke-linecap="round"/></symbol>
+<symbol id="ic-go" viewBox="0 0 24 24"><path d="M12 4v15M5.500 13l6.500 6.500 6.500-6.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-next" viewBox="0 0 24 24"><path d="M4 12h15M13 5.500l6.500 6.500-6.500 6.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3l2.700 5.800 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.800z" fill="currentColor"/></symbol>
+<symbol id="ic-on" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+<symbol id="ic-off" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M16 9.500l5 5M21 9.500l-5 5" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></symbol>
+<symbol id="fl-ua" viewBox="0 0 36 24"><path fill="#2f7de1" d="M0 0h36v12H0z"/><path fill="#ffd83d" d="M0 12h36v12H0z"/></symbol>
+<symbol id="fl-en" viewBox="0 0 36 24"><path fill="#24408e" d="M0 0h36v24H0z"/><path d="M0 0l36 24M36 0L0 24" stroke="#fff" stroke-width="5"/><path d="M0 0l36 24M36 0L0 24" stroke="#d8334a" stroke-width="2"/><path d="M18 0v24M0 12h36" stroke="#fff" stroke-width="8"/><path d="M18 0v24M0 12h36" stroke="#d8334a" stroke-width="4.600"/></symbol>
+<symbol id="ic-h" viewBox="0 0 24 24"><path d="M12 20.500S3.500 15.300 3.500 9.200A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 8.500 2.700c0 6.100-8.500 11.300-8.500 11.300z" fill="#ff6f91"/><path d="M7.500 7.500a2.500 2.500 0 0 0-1.500 2.300" stroke="#ffd0da" stroke-width="1.600" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+<canvas id="cv" hidden aria-hidden="true"></canvas>
+<header class="top">
+ <button class="brand" id="bHome" aria-label="Нижче нуля, на головну"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2b3461"/><path d="M32 4v14" stroke="#8f9ac9" stroke-width="4"/><rect x="14" y="16" width="36" height="28" rx="6" fill="#ffb59f"/><path d="M20 22h11v16H20zM33 22h11v16H33z" fill="#232a4a"/><path d="M22 50l10 9 10-9" fill="none" stroke="#7cf0c0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Нижче нуля</span></button>
+ <span class="sp"></span>
+ <button class="ib" id="bSnd" aria-label="Звук"><svg class="i"><use href="#ic-on"/></svg></button>
+ <button class="ib" id="bSet" aria-label="Панель керування"><svg class="i"><use href="#ic-menu"/></svg></button>
+</header>
+
+<main id="home" class="scr"><div class="hero">
+ <div><h1>Нижче нуля</h1><p>Дай правильну відповідь, про яку більше ніхто не подумає. Що вона рідкісніша, то глибше падає ліфт.</p>
+ <div class="row"><button class="btn main" id="bPlay"><svg class="i"><use href="#ic-play"/></svg>Грати</button><button class="btn" id="bTop"><svg class="i"><use href="#ic-cup"/></svg>Рейтинг</button></div></div>
+ <svg class="art" viewBox="0 0 520 560" role="img" aria-label="Дата-центр у розрізі: ліфт спускається повз офіси й сервери до ядра">
+ <defs><radialGradient id="cg"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6f91" stop-opacity="0"/></radialGradient>
+ <g id="rk"><rect width="34" height="86" rx="5" fill="#141a33"/><g fill="#33406f"><rect x="5" y="7" width="24" height="10" rx="2"/><rect x="5" y="21" width="24" height="10" rx="2"/><rect x="5" y="35" width="24" height="10" rx="2"/><rect x="5" y="49" width="24" height="10" rx="2"/><rect x="5" y="63" width="24" height="10" rx="2"/></g><g fill="#7cf0c0"><circle cx="10" cy="12" r="2"/><circle cx="10" cy="40" r="2"/><circle cx="10" cy="68" r="2"/></g><g fill="#ffd166"><circle cx="10" cy="26" r="2"/><circle cx="17" cy="54" r="2"/></g></g></defs>
+ <rect x="14" y="10" width="492" height="540" rx="26" fill="#1b2140"/>
+ <g><rect x="30" y="26" width="166" height="108" rx="10" fill="#34406f"/><rect x="324" y="26" width="166" height="108" rx="10" fill="#34406f"/>
+ <rect x="46" y="42" width="58" height="36" rx="5" fill="#9bdcff"/><rect x="118" y="42" width="58" height="36" rx="5" fill="#9bdcff"/><rect x="50" y="108" width="120" height="7" rx="3" fill="#ffb59f"/><rect x="92" y="86" width="34" height="22" rx="4" fill="#171c33"/><path d="M58 115v19M162 115v19" stroke="#ffb59f" stroke-width="5"/>
+ <rect x="340" y="42" width="58" height="36" rx="5" fill="#9bdcff"/><rect x="412" y="42" width="58" height="36" rx="5" fill="#9bdcff"/><path d="M448 134l-5-22h26l-5 22z" fill="#ffb59f"/><path d="M456 112c-16-5-16-22-11-26 8 3 11 13 11 26zM457 112c14-4 18-16 15-24-9 2-14 11-15 24z" fill="#58c99a"/><rect x="344" y="104" width="70" height="30" rx="6" fill="#c9a4ff"/></g>
+ <g><rect x="30" y="148" width="166" height="108" rx="10" fill="#283462"/><rect x="324" y="148" width="166" height="108" rx="10" fill="#283462"/><use href="#rk" x="42" y="166"/><use href="#rk" x="80" y="166"/><use href="#rk" x="118" y="166"/><use href="#rk" x="156" y="166"/><use href="#rk" x="332" y="166"/><use href="#rk" x="370" y="166"/><use href="#rk" x="408" y="166"/><use href="#rk" x="446" y="166"/></g>
+ <g><rect x="30" y="270" width="166" height="108" rx="10" fill="#204a63"/><rect x="324" y="270" width="166" height="108" rx="10" fill="#204a63"/><g fill="none" stroke="#7fe3ff" stroke-width="5"><circle cx="76" cy="324" r="34"/><circle cx="152" cy="324" r="34"/><circle cx="368" cy="324" r="34"/><circle cx="444" cy="324" r="34"/></g><g fill="#bff1ff"><path id="fb" d="M76 324c-4-14 0-26 8-28 8 6 4 20-8 28zm0 0c14-4 26 0 28 8-6 8-20 4-28-8zm0 0c4 14 0 26-8 28-8-6-4-20 8-28zm0 0c-14 4-26 0-28-8 6-8 20-4 28 8z"/><use href="#fb" x="76"/><use href="#fb" x="292"/><use href="#fb" x="368"/></g></g>
+ <g><rect x="30" y="392" width="460" height="142" rx="14" fill="#4a1f48"/><circle cx="260" cy="520" r="200" fill="url(#cg)" opacity=".75" style="clip-path:inset(72px 0 0 0)"/><g stroke="#ffd166" stroke-width="7" stroke-linecap="round" fill="none"><path d="M44 428h92l28 28M44 466h66l24 24M476 428h-92l-28 28M476 466h-66l-24 24"/></g></g>
+ <rect x="204" y="18" width="112" height="462" fill="#0e1226"/><path d="M212 18v462M308 18v462" stroke="#4f5b91" stroke-width="5"/>
+ <g id="hl"><path d="M246-120v416M274-120v416" stroke="#98a4d8" stroke-width="3"/><rect x="216" y="292" width="88" height="96" rx="12" fill="#ffb59f"/><rect x="224" y="304" width="72" height="70" rx="7" fill="#fff0c9"/><rect x="242" y="326" width="36" height="28" rx="9" fill="#5566a8"/><circle cx="253" cy="339" r="4" fill="#7cf0c0"/><circle cx="267" cy="339" r="4" fill="#7cf0c0"/><path d="M260 326v-9M248 356h24v18h-24z" stroke="#5566a8" stroke-width="4" fill="#5566a8"/><circle cx="260" cy="315" r="4" fill="#ff6f91"/><path d="M234 402l26 22 26-22M234 424l26 22 26-22" fill="none" stroke="#7cf0c0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+ </svg></div></main>
+
+<section id="join" class="scr" hidden><form class="box" id="jf" autocomplete="off">
+ <h2>Хто спускається?</h2>
+ <div class="fl"><label><span>Ім'я та прізвище</span><input class="inp" id="nm" maxlength="32" required placeholder="Ада Лавлейс" list="nl"></label><label><span>Клас</span><input class="inp" id="kl" maxlength="6" placeholder="9-А"></label></div><datalist id="nl"></datalist>
+ <div class="lab">Набір запитань</div><div class="sets" id="sets"></div>
+ <button class="btn main" style="width:100%"><svg class="i"><use href="#ic-go"/></svg>Поїхали вниз</button></form></section>
+
+<section id="game" hidden>
+ <div id="fl"></div>
+ <div class="hud"><div class="hearts" id="hearts" aria-label="Серця"></div><div class="sc" id="sc">0</div><div class="who" id="who"></div></div>
+ <div id="dh" hidden><div id="dn"></div><div id="dt"></div></div><div id="zn"></div>
+ <div id="qc" hidden><div id="qt"></div><div id="ql"></div><div id="qm"></div><div id="cd" aria-hidden="true"></div>
+ <form id="af" autocomplete="off"><div class="ar"><input class="inp" id="ai" maxlength="60" aria-label="Відповідь" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="btn main"><svg class="i"><use href="#ic-go"/></svg>Вниз</button></div>
+ <div class="tb" id="tb"><i><b id="tbar"></b></i><span id="ts"></span></div><div id="note" role="status"></div></form></div>
+ <div id="rc" hidden><div id="rt"></div><div id="rp"></div><div id="ra"></div><div id="rx"></div><button class="btn main" id="bNext"><svg class="i"><use href="#ic-next"/></svg>Далі</button></div>
+</section>
+
+<section id="end" class="scr" hidden><div class="box">
+ <div class="eg"><div class="big" id="es"></div><div><h2 id="ez" style="margin-bottom:6px"></h2><p id="ep"></p></div></div>
+ <ul class="list" id="el"></ul>
+ <div class="row"><button class="btn main" id="bAgain"><svg class="i"><use href="#ic-next"/></svg>Наступний гравець</button><button class="btn" id="bRe"><svg class="i"><use href="#ic-play"/></svg>Ще раз</button><button class="btn" id="bTop2"><svg class="i"><use href="#ic-cup"/></svg>Рейтинг</button></div></div></section>
+
+<dialog id="dSet"><div class="dh"><h2>Панель керування</h2><button class="ib" data-x aria-label="Закрити"><svg class="i"><use href="#ic-x"/></svg></button></div>
+ <div class="g"><div>Звук<button class="sw" role="switch" id="sw" aria-label="Звук"></button></div><div>Секунд на відповідь<span class="seg" id="seg"></span></div></div>
+ <div class="g"><div>Відповісти й далі<kbd>Enter</kbd></div><div>На телефоні<span>торкнись кнопки</span></div></div>
+ <p>Три серця. Перша неприйнята відповідь забирає 5 секунд, друга або кінець часу забирає серце. Чим далі, тим складніші запитання й менше часу.</p>
+ <details><summary>Для вчителя</summary><p>Рейтинг зберігається лише на цьому комп'ютері.</p><button class="btn" id="bClr">Очистити рейтинг</button></details>
+ <a class="btn" style="text-decoration:none;color:inherit;width:100%" href="https://github.com/whyuxavier/it-maysternia/tree/main/apps/below-zero" target="_blank" rel="noopener"><svg class="i" style="color:var(--butter)"><use href="#ic-star"/></svg>GitHub</a></dialog>
+<dialog id="dTop"><div class="dh"><h2>Рейтинг</h2><button class="ib" data-x aria-label="Закрити"><svg class="i"><use href="#ic-x"/></svg></button></div><div class="seg" id="cls" style="flex-wrap:wrap;margin-bottom:10px"></div><table id="tt"></table></dialog>
+
+<script type="text/plain" id="qdata">
+# Комп'ютер
+? 1 Назви пристрій, який можна під'єднати до комп'ютера
+0 ~кабел;~адаптер;~перехідник;~консол;~камер;~пристр;~станці
+1 мишка=миша=мишку=mouse;клавіатура=клава=keyboard;монітор=екран=дисплей
+2 навушники;принтер=прінтер;флешка=флешнакопичувач=usb флешка;колонки=динаміки=акустика;мікрофон;вебкамера=веб камера=вебка
+3 сканер;телефон=смартфон;геймпад=джойстик=контролер;проєктор=проектор;телевізор;роутер=маршрутизатор;зовнішній диск=жорсткий диск=зовнішній накопичувач
+4 графічний планшет=планшет;кермо=ігрове кермо;багатофункціональний пристрій=бфп;vr шолом=віар шолом=шолом віртуальної реальності=vr окуляри;смарт годинник=смартгодинник;фотоапарат;інтерактивна панель=інтерактивна дошка;модем;usb хаб=хаб=розгалужувач
+5 плотер=плоттер;3д принтер=3d принтер;трекбол;midi клавіатура=міді клавіатура=синтезатор;картридер=кардрідер;док станція;дискковод=дисковод;педалі;аудіокарта=звукова карта;вебдека=stream deck=стрімдек;arduino=ардуіно;сканер штрихкодів=сканер штрих кодів;тачпад
+6 стилофон;сейсмограф;осцилограф;мікроскоп=usb мікроскоп=цифровий мікроскоп;дигітайзер;брайлівський дисплей=дисплей брайля;перфоратор;телескоп;електронний ключ=апаратний ключ=yubikey;3д сканер=3d сканер;світлове перо;вентилятор=usb вентилятор;лампа=usb лампа;гарнітура мозок комп'ютер=нейрошолом;вишивальна машина;верстат=чпк=чпу верстат;лазерний гравер=гравер
+
+? 1 Назви щось, що є всередині системного блока
+0 ~плат;~кабел;~дрот;~провід;~роз'єм;~розєм;~чип;~слот;~шлейф
+1 процесор=проц=cpu=цп;відеокарта=відюха=gpu;оперативна пам'ять=оперативка=озп=ram=озу
+2 материнська плата=материнка;жорсткий диск=вінчестер=hdd;блок живлення=бж;кулер=вентилятор;ssd=ссд=твердотільний накопичувач;пил=пилюка=пилюга
+3 дроти=кабелі=провода;радіатор;звукова карта=аудіокарта;мережева карта=мережева плата;дисковод=оптичний привід;охолодження=водяне охолодження=система охолодження
+4 термопаста;чипсет=чіпсет;конденсатор=конденсатори;батарейка=батарейка cmos=батарейка біос;гвинтики=гвинти=болти=шурупи=болтики;підсвітка=rgb підсвітка=світлодіоди;біос=bios;wifi модуль=вайфай модуль
+5 транзистор=транзистори;резистор=резистори;сокет;північний міст;південний міст;кеш пам'ять=кеш;шина=системна шина;помпа;мікросхема=мікросхеми;павук=павуки;динамік=спікер=пищалка;m2=m 2
+6 кварцовий резонатор=кварц;дросель=дроселі;джампер=перемичка=джампери;теплова трубка=теплові трубки;тактовий генератор;золото;кремній;райзер;текстоліт;припій=олово;діод;котушка індуктивності=котушка;мертва муха=муха;термопрокладка;датчик температури=термодатчик
+
+? 1 Назви щось, на чому можна зберігати дані
+0 ~диск;~накопич;~пам;~карт;~сховищ
+1 флешка;комп'ютер=пк;телефон=смартфон;жорсткий диск=вінчестер=hdd
+2 ssd=ссд;карта пам'яті=sd карта=мікро сд=microsd;хмара=хмарне сховище=google диск=гугл диск;диск=cd=компакт диск=сд диск;dvd=двд;ноутбук;планшет
+3 дискета;сервер;папір=зошит=блокнот=листок;книга=книжка;блю рей=blu ray=блюрей;sim карта=сімка=сім карта;оперативна пам'ять
+4 касета=аудіокасета=відеокасета;вінілова платівка=платівка=вініл;дата центр=датацентр;мозок=голова=пам'ять людини;фотоплівка=плівка;картридж=ігровий картридж;dropbox=дропбокс
+5 магнітна стрічка=стрічка=бобіна;перфокарта=перфокарти;камінь=скеля;глиняна табличка=глина;папірус;пергамент;nas=мережеве сховище;qr код=кюар код;блокчейн
+6 днк=dna;перфострічка;магнітний барабан;феритова пам'ять=феритові кільця;кварцове скло=скло;береста;вузликове письмо=кіпу;лазерний диск=laserdisc;zip дискета=zip drive;воскова табличка=віск;магнітооптичний диск;золота платівка вояджера=золота платівка;татуювання
+
+? 2 Назви вид комп'ютера
+0 ~комп;~пк
+1 ноутбук=ноут=лептоп;персональний комп'ютер=пк=настільний комп'ютер=десктоп=стаціонарний;планшет
+2 смартфон=телефон;сервер;ігровий комп'ютер=ігровий пк;моноблок;ігрова приставка=консоль=playstation=xbox
+3 смарт годинник=смартгодинник=розумний годинник;суперкомп'ютер;нетбук;макбук=macbook;ультрабук;мінікомп'ютер=міні пк=mini pc
+4 робоча станція;мейнфрейм;квантовий комп'ютер=квантовий;raspberry pi=одноплатний комп'ютер=распбері;ноутбук трансформер=трансформер;steam deck=стім дек=портативна консоль;бортовий комп'ютер;хромбук=chromebook
+5 вбудований комп'ютер=вбудована система;мікроконтролер=arduino=ардуіно;тонкий клієнт;неттоп;кпк=кишеньковий комп'ютер;промисловий комп'ютер;натільний комп'ютер;електронна книга
+6 аналоговий комп'ютер;ламповий комп'ютер;механічний комп'ютер=машина беббіджа=аналітична машина;біокомп'ютер=днк комп'ютер=біологічний комп'ютер;нейроморфний комп'ютер=нейрокомп'ютер;оптичний комп'ютер=фотонний комп'ютер;кластер=обчислювальний кластер;антикітерський механізм;субноутбук;стік пк=комп'ютер флешка
+
+? 2 Назви роз'єм або порт, який буває на комп'ютері
+0 ~юсб;~usb;~роз;~порт
+1 usb=юсб=usb a;hdmi=шдмі=аш ді ем ай
+2 usb c=type c=тайп сі=юсб сі=тайпсі;роз'єм для навушників=для навушників=аудіо=3 5 мм=міні джек=аукс=aux=headphone jack=jack;розетка=живлення=для зарядки=power
+3 ethernet=rj45=rj 45=lan=мережевий=для інтернету;vga=вга;displayport=дісплей порт=дисплейпорт;мікрофонний=для мікрофона;sd=кардрідер=картридер=для карти пам'яті
+4 dvi=двай;micro usb=мікро юсб=мікро usb;thunderbolt=тандерболт;sata=сата;mini hdmi=міні hdmi;m 2=m2
+5 ps 2=ps2;pci express=pcie=pci e=pci;com порт=com=rs 232=послідовний порт;lpt=паралельний порт=lpt порт;molex=молекс;usb b=юсб б;esata;s pdif=spdif=оптичний
+6 firewire=ieee 1394;agp;scsi;ide=ata;s video=s відео;rj11=rj 11=телефонний;isa;midi=міді;game port=ігровий порт;замок кенсінгтон=kensington=замок кенсингтона;bnc;display link=oculink
+
+? 3 Назви стародавній або історичний пристрій для обчислень чи комп'ютер минулого
+0 ~рахів;~лічил;~арифм
+1 рахівниця=рахівниці;калькулятор;еніак=eniac
+2 абак=абака;мэсм=меом=месм;пальці=пальці рук;машина тюрінга;енігма=enigma
+3 логарифмічна лінійка;арифмометр;машина беббіджа=аналітична машина=машина бебіджа;паскаліна=машина паскаля;камінці=камінчики=каміння;commodore 64=commodore=комодор;zx spectrum=спектрум;перший apple=apple 1=apple i;макінтош=macintosh
+4 машина лейбніца=арифмометр лейбніца;різницева машина;ibm pc;колос=colossus;бомба тюрінга=bombe=бомба;машина голлеріта=табулятор;палички=зарубки=палички з зарубками
+5 антикітерський механізм;univac=юнівак;edvac;марк 1=mark 1=mark i=гарвардський марк;палички непера=кістки непера;z3=ц3=машина цузе;соробан;суаньпань;altair 8800=альтаїр
+6 київ=еом київ;дніпро=еом дніпро;мир=еом мир=мир 1;промінь=еом промінь;edsac=едсак;годинник шиккарда=машина шиккарда=лічильний годинник;кіпу=вузлики=вузликове письмо;юпана;кістка ішанго=ішанго;ткацький верстат жаккара=верстат жаккара;agc=комп'ютер аполлона;еом бесм=бесм=бэсм;curta=курта=куррта;саламінська дошка
+
+? 3 Назви щось, що впливає на швидкодію комп'ютера
+0 ~програм;~процес;~пам;~частот
+1 процесор;оперативна пам'ять=оперативка=озп=ram;відеокарта
+2 ssd=ссд=тип диска;віруси=вірус;пил=пилюка;вік=старість=вік комп'ютера;кількість програм=відкриті програми=програми
+3 частота=тактова частота;кількість ядер=ядра=багатоядерність;перегрів=температура=охолодження;вільне місце=місце на диску;вкладки=вкладки браузера=кількість вкладок;інтернет=швидкість інтернету;операційна система=windows=віндовс;жорсткий диск=hdd
+4 автозавантаження;кеш пам'ять=кеш;драйвери=драйвер;оновлення=оновлення windows;майнер=майнінг;антивірус;розрядність=64 біти
+5 фрагментація=дефрагментація;файл підкачки=підкачка=віртуальна пам'ять;фонові процеси=служби;термопаста;блок живлення;розгін=оверклокінг;режим енергоспоживання=енергозбереження=план живлення;кількість потоків=потоки
+6 шина=частота шини=пропускна здатність шини;тротлінг;архітектура=архітектура процесора;техпроцес=нанометри;таймінги=таймінги пам'яті;двоканальний режим=двоканальна пам'ять;конвеєр=конвеєризація;передбачення переходів;космічні промені;витік пам'яті;набір інструкцій=набір команд
+
+# Інформація
+? 1 Назви спосіб передати повідомлення іншій людині
+0 ~сигнал;~чат;~лист;~розмов;~запис
+1 телефон=подзвонити=дзвінок=зателефонувати;телеграм=telegram=тг;смс=sms=есемес;сказати=голосом=розмова=словами
+2 лист=пошта=листом;електронна пошта=емейл=email=імейл;вайбер=viber;інстаграм=instagram;записка=написати=папірець;голосове=голосове повідомлення;відеодзвінок=zoom=зум;whatsapp=вотсап=ватсап
+3 жести=жестами=руками;дискорд=discord;через друга=передати через когось;радіо=рація;малюнок=намалювати;поглядом=погляд=міміка;шепіт=пошепки;крик=крикнути
+4 голуб=поштовий голуб=голубина пошта;азбука морзе=морзянка=морзе;телеграма=телеграф;листівка;телебачення=телевізор;факс;сова;факел=вогонь;мова жестів=жестова мова;ліхтарик=світло
+5 дим=димові сигнали=сигнал димом;пляшка в морі=лист у пляшці=пляшка=повідомлення в пляшці;семафор=прапорці=сигнальні прапорці;азбука брайля=шрифт брайля=брайль;барабан=барабани=тамтам;графіті=напис на стіні;гонець;телепатія;пісня;qr код;дзвони=дзвін;пейджер
+6 оптичний телеграф;геліограф=сонячне дзеркало=дзеркало;вузликове письмо=кіпу;свист=мова свисту=сильбо;мова квітів=квіти;стеганографія=невидиме чорнило;наскельний малюнок;напис літаком у небі=напис у небі;пневмопошта;татуювання на голові=татуювання;бойовий ріг=ріг=трембіта;вишиванка=вишивка;повітряний змій;стріла=стрілою
+
+? 1 Назви формат (розширення) файлу
+0 ~файл
+1 jpg=jpeg=джпг=джейпег;png=пнг;mp3=мп3;mp4=мп4;docx=doc=ворд;pdf=пдф;txt=тхт
+2 exe=ексе;gif=гіф=гіфка;zip=зіп;rar=рар;pptx=ppt=презентація;xlsx=xls=ексель;html=хтмл=htm;py=пайтон
+3 wav=вав;avi=аві;bmp=бмп;svg=свг;css=цсс;js;webp=вебп;apk=апк;mov=мов;7z=7зіп;sb3
+4 psd=псд;ico=іко;dll=длл;csv=цсв;json=джсон;iso=ісо;mkv;ogg;flac;bat=бат;tiff=tif;rtf;odt;cpp;java;ini;log
+5 xml;msi;epub;fb2;tar=tar gz=gz;ttf=otf;sql;db;webm;midi=mid;aac;php;torrent=торент;jar;raw;stl;sys;ods;odp;md;tmp;lnk;cdr;ai
+6 djvu;blend;heic;woff=woff2;mobi;arj;cab;swf;pas;asm;wmf;pcx;tga;vbs;ps1;ipynb;avif;parquet;yaml=yml;dwg;bz2;xz;flv;3gp;wma;kt;rs;reg;dat;obj;fbx;iff;xcf;dmg
+
+? 2 Назви одиницю вимірювання, яку використовують в інформатиці
+0 ~байт;~біт
+1 байт;біт;гігабайт=гб=gb;мегабайт=мб=mb
+2 кілобайт=кб=kb;терабайт=тб=tb;піксель=пікселі
+3 герц=гц;гігагерц=ггц=ghz;петабайт;дюйм=дюйми;мегапіксель=мегапікселі;відсоток=відсотки;мегабіт=мбіт;fps=кадри за секунду=фпс=кадр;секунда=мілісекунда
+4 ексабайт;мегагерц=мгц;ват=вати;dpi=ppi=точок на дюйм;кілобіт;мегабіт за секунду=мбіт с=mbps;зетабайт=зеттабайт;градус=градуси;вольт;нанометр=нанометри;гігабіт
+5 йотабайт=йоттабайт;кібібайт=кіб;мебібайт;гібібайт;бод=боди;флопс=flops;em=rem;пункт=pt;кілогерц;децибел=децибели;міліампер година=маг;терабіт
+6 нібл=ніббл=півбайт=напівбайт;кубіт=q біт;тебібайт;терафлопс=петафлопс=ексафлопс;машинне слово=слово;трит;ронабайт=роннабайт;кветабайт=кветтабайт;mips=міпс;ніт=ніти=кандела;об хв=rpm=оберти за хвилину;транзакція=транзакції за секунду;токен=токени;nat=нат;pica=піка
+
+? 2 Назви шифр, код або систему кодування
+0 ~код;~шифр
+1 азбука морзе=морзянка=морзе=код морзе=morse code=morse;двійковий код=двійковий=двійкова система=бінарний=binary=binary code;шифр цезаря=цезар=цезаря=caesar cipher=caesar
+2 qr код=кюар;штрихкод=штрих код=barcode;пароль=пінкод=пін код=password;ascii=аскі;unicode=юнікод
+3 utf 8=utf8=утф 8;rgb;енігма=enigma;шрифт брайля=брайль=braille;смайлики=емодзі=emoji;шістнадцятковий=hex=шістнадцяткова=hexadecimal;десятковий=десяткова;ноти;дорожні знаки
+4 cmyk;абетка=алфавіт;вісімковий=вісімкова;шифр віженера=віженера=vigenere;mp3;jpeg;стеганографія=steganography;мова жестів;hsb=hsv;ієрогліфи;днк=генетичний код=dna;шифр зсуву;md5
+5 атбаш=atbash;aes;rsa;sha 256=sha256=sha;base64;windows 1251=cp1251;квадрат полібія=полібія;скитала;азбука прапорців=семафорна азбука;код хеммінга=хеммінга;шифр вернама=одноразовий блокнот;номер isbn=isbn;поштовий індекс
+6 код гаффмана=гафмана=хаффмана=huffman=huffman code;код грея=грей=gray code;шифр плейфера=плейфер=playfair;код бодо=бодо;пігпен=шифр масонів=масонський шифр=pigpen;koi8 u=кої 8=koi8;utf 16=utf 32;ebcdic;des=3des;азбука навахо=навахо;data matrix=датаматрикс;решітка кардано=кардано;шифр бекона=бекон=bacon cipher;rot13;пурпурний код;код рида соломона=рід соломон;тарабарська грамота;лінійне письмо б=лінійне письмо
+
+? 1 Назви щось, що можна робити з файлом
+0 ~редаг;~змін;~зберег;~відкр
+1 відкрити;видалити=стерти;копіювати=скопіювати;зберегти
+2 перейменувати=переіменувати=змінити назву;перемістити=перенести;закрити;редагувати=змінити=відредагувати;створити;скачати=завантажити
+3 вирізати;вставити;надіслати=відправити=скинути=переслати;роздрукувати=надрукувати=друкувати;архівувати=заархівувати=стиснути;переглянути=подивитись;поділитися=поширити
+4 розархівувати=розпакувати;конвертувати=змінити формат;заховати=приховати=зробити прихованим;запустити;відновити;знайти=шукати;сортувати;загубити=втратити;закріпити;відсканувати=сканувати=перевірити на віруси
+5 зашифрувати=шифрувати;запаролити=поставити пароль;створити ярлик;підписати=електронний підпис;порівняти;синхронізувати;пошкодити=зіпсувати;клонувати=дублювати;заразити=заразити вірусом;оптимізувати
+6 хешувати=обчислити хеш;закомітити=комітити;дефрагментувати;роздати на торенті=роздати;парсити;монтувати=змонтувати;закодувати в base64;перезаписати нулями=безповоротно знищити;змінити атрибути=змінити права доступу;розрізати на частини=розділити на частини;декомпілювати;об'єднати=склеїти
+
+? 3 Назви програму для роботи з архівами або формат архіву
+0 ~архів
+1 winrar=вінрар=він рар;zip=зіп;rar=рар
+2 7zip=7 zip=7 зіп=севен зіп=7z;winzip=вінзіп
+3 tar;gz=gzip=tar gz;провідник=провідник windows;zarchiver=zархівер=зархівер
+4 bandizip=бандізіп;peazip=піззіп=peazip;iso;cab;total commander=тотал командер;winace=ace;jar;rar android=rar для android
+5 bz2=bzip2;xz;izarc;ark;the unarchiver=unarchiver;arj;hao zip=haozip;b1=b1 archiver;keka;lzma;deb=rpm
+6 lha=lzh=lharc;zstd=zstandard;winuha=uha;freearc=arc;pkzip=пкзіп;paq=paq8;stuffit=sit;kgb archiver=kgb;brotli;lz4;zoo;ha;sitx;cpio;nanazip;hamster
+
+# Програми й інтернет
+? 1 Напиши мову програмування
+0 ~basic;~бейсік
+1 python=пайтон=пітон=питон;scratch=скретч;javascript=js=джаваскрипт=джава скрипт;c++=сі плюс плюс=с++=cpp=сі++=плюси;java=джава=ява
+2 c#=сі шарп=с#=шарп=csharp;c=сі=с;php=пхп;pascal=паскаль;lua=луа;html=хтмл
+3 typescript=тайпскрипт=ts;kotlin=котлін;swift=свіфт;go=golang=гоу=голанг;ruby=рубі;sql=ескуел;basic=бейсик=бейсік=qbasic;delphi=дельфі;visual basic=vb=візуал бейсік;rust=раст
+4 r=р;dart=дарт;perl=перл;matlab=матлаб;logo=лого;bash=баш;object pascal=free pascal=фрі паскаль;gdscript=gd script;scala=скала;css;blockly=блоклі;powershell;simulink
+5 haskell=хаскель;fortran=фортран;cobol=кобол;lisp=лісп=ліспа;prolog=пролог;julia=джулія;ada=ада;groovy=груві;erlang=ерланг;elixir=еліксир;objective c=обджектів сі;f#=ф шарп;algol=алгол;smalltalk=смолток;solidity=солідіті;clojure=кложур;zig=зіг
+6 асемблер=assembler=assembly=asm=ассемблер=мова асемблера;машинний код=машинні коди;brainfuck=брейнфак=брейнфук;malbolge=малболг=малболдж;whitespace=вайтспейс;lolcode=лолкод;piet=піт=піет;befunge;forth=форт;apl;ocaml=окамл;nim=нім;crystal;cow=мова корови;ook=ook!;shakespeare=шекспір;chef=шеф;plankalkul=планкалкюль;адресна мова=адресна мова ющенко;d;v;racket=рекет;scheme=схема;vhdl=verilog=верилог;tcl;simula=симула;pl 1=pl i=пл 1;snobol=снобол;modula 2=модула=модула 2;oberon=оберон;eiffel;wolfram=вольфрам;holy c=holyc;arnoldc=арнольд сі;intercal;мавка;idris;coq;haxe;vala;mojo=моджо;carbon;abap;awk;rexx;b;bcpl;tex=latex
+
+? 1 Назви браузер
+0 ~брауз
+1 google chrome=chrome=хром=гугл хром=гугл;opera=опера;microsoft edge=edge=едж
+2 firefox=mozilla firefox=мозіла=фаєрфокс=мозілла=mozilla;safari=сафарі;opera gx=опера гх=опера джи екс=гх;internet explorer=explorer=інтернет експлорер=експлорер=ie
+3 brave=брейв;tor=тор=tor browser;duckduckgo=дакдакго;chromium=хроміум;samsung internet=самсунг інтернет=самсунг;opera mini=опера міні;mi browser=мі браузер
+4 vivaldi=вівальді;uc browser=юсі браузер=uc;arc=арк;netscape navigator=netscape=нетскейп;avast secure browser=avast=аваст;aloha;puffin=пуффін;ecosia
+5 maxthon=макстон;comet=комет;chatgpt atlas=atlas=атлас;librewolf=лібревольф;waterfox=вотерфокс;pale moon;zen=zen browser;epic;whale=naver whale;kiwi=ківі;firefox focus;torch
+6 lynx=лінкс;mosaic=мозаїк=мосаїк;konqueror;nexus=worldwideweb;dillo;links;w3m;seamonkey;falkon;midori;epiphany=gnome web;ladybird;servo;k meleon;flock;camino;min;qutebrowser;hotjava;orion;icecat;netsurf;amaya;dooble;floorp
+
+? 1 Назви сайт, який знають майже всі
+0 ~сайт;~ua;~com
+1 youtube=ютуб=ютюб;google=гугл;tiktok=тікток=тік ток;instagram=інстаграм=інста
+2 вікіпедія=wikipedia=вікі;facebook=фейсбук;rozetka=розетка;telegram=телеграм;всеосвіта=vseosvita;на урок=наурок=naurok;olx=олх;roblox=роблокс
+3 netflix=нетфлікс;prom=пром;x=twitter=твіттер;chatgpt=чатгпт;pinterest=пінтерест;steam=стім;github=гітхаб;нові знання=nz=nz ua;twitch=твіч;gmail=джимейл;spotify=спотіфай;amazon=амазон;canva=канва;scratch=скретч;temu=тему;discord=дискорд
+4 aliexpress=аліекспрес;reddit=реддіт;linkedin=лінкедін;ebay=ебей;дія=diia;нова пошта=novaposhta;comfy=комфі;booking=букінг;kahoot=кахут;duolingo=дуолінго;speedtest=спідтест;learningapps;sinoptik=синоптик;privat24=приват24;yahoo=яху;makeup=мейкап;epicentr=епіцентр;monobank;microsoft;apple;ukr net=укрнет;wordwall=ворд вол
+5 stack overflow=стак оверфлоу=stackoverflow;imdb;soundcloud=саундклауд;w3schools;quora=квора;tumblr=тамблер;wikihow=вікіхау;prometheus=прометеус;behance;medium;дтек=dtek;geoguessr;chess com=chess;flightradar=флайтрадар;archive org=веб архів=інтернет архів;codepen;itch io;ukrzaliznytsia=укрзалізниця;deepstatemap=діпстейт=deepstate;ІТ-Майстерня=it maysternia=іт майстерня=майстерня
+6 example com=example;info cern ch=cern=церн;neal fun;thispersondoesnotexist;the million dollar homepage=million dollar homepage;cool math games=coolmath;space jam;pointerpointer;hacker news=hackernews;caniuse;mdn;kaggle;project gutenberg=гутенберг;arxiv;zombo;openstreetmap;wikidata;nasa=наса;codeforces;e olymp=eolymp=еолімп;window swap;radio garden;the useless web;patatap;wolfram alpha=вольфрам альфа
+
+? 2 Назви операційну систему
+0 ~windows;~віндовс;~linux;~лінукс;~android;~андроїд
+1 windows=віндовс=вінда=віндоус=windows 10=windows 11;android=андроїд;ios=айос
+2 linux=лінукс;macos=mac os=макос=мак ос;windows 7=вінда 7=сімка;windows xp=xp=хр;ubuntu=убунту;windows 8
+3 chrome os=chromeos=хром ос;debian=дебіан;kali linux=kali=калі;ms dos=dos=дос;linux mint=mint=мінт;harmonyos=гармоні;ipados;watchos;steamos=стім ос;windows vista=vista=віста
+4 arch linux=arch=арч;fedora=федора;windows 95;windows 98;unix=юнікс;miui=hyperos;manjaro;raspberry pi os=raspbian;tizen=тайзен;wear os;windows phone;symbian=симбіан;red hat=red hat enterprise linux;centos;windows server;tvos;windows 2000
+5 freebsd=фрі бсд;gentoo=генту;solaris;blackberry os;android tv;webos;opensuse=suse;reactos=реакт ос;os 2=os2;nixos;zorin=zorin os;windows 3 1=windows 1 0=windows 1;pop os;tails;alpine;firefox os;bada;puppy linux=puppy;elementary os;slackware
+6 templeos=темпл ос=тепл ос;amigaos=amiga;beos=haiku;plan 9;minix=мінікс;cp m=cpm;multics=мультикс;qnx;openbsd=netbsd;fuchsia;kolibrios=колібрі;palm os;hannah montana linux;red star os;vms=openvms;freertos;vxworks;sailfish;nextstep;serenityos;menuetos;contiki;xenix;risc os;qubes os=qubes
+
+? 2 Назви загрозу в інтернеті
+0 ~вірус;~шахра;~атак;~програм
+1 вірус=віруси;шахраї=шахрай=шахрайство;хакер=хакери=злом=взлом
+2 фішинг;спам;булінг=кібербулінг;троян=троянський кінь=троянська програма;крадіжка даних=витік даних=витік інформації;фейк=фейки=фейкові новини=дезінформація
+3 черв'як=хробак=мережевий черв'як=черв'яки;шпигунська програма=шпигун=шпигунське пз;реклама=рекламне пз;незнайомці=незнайомі люди;ddos=ддос=ddos атака=дос атака;залежність=інтернет залежність;крадіжка акаунта;вимагач=програма вимагач=шифрувальник=вінлокер;фейковий сайт=підроблений сайт;майнер=прихований майнер
+4 кейлогер=кейлоггер;ботнет=бот=боти;онлайн грумінг=грумінг;дипфейк=діпфейк=deepfake;тролінг=тролі=троль;слабкий пароль;соціальна інженерія;бекдор=backdoor;пропаганда;руткіт=rootkit;adware=адваре;секстинг;азартні ігри=казино;публічний вайфай=публічний wifi;небезпечні челенджі=челенджі
+5 вішинг=vishing;доксинг=доксінг;брутфорс=перебір паролів=brute force;скімінг;кібершпигунство;sql ін'єкція=sql injection=скл інʼєкція;скам=scam;хейтспіч=мова ворожнечі;кетфішинг=catfishing;сталкінг=кіберсталкінг=переслідування;логічна бомба;піраміда=фінансова піраміда;інформаційна бульбашка
+6 смішинг=смішінг=smishing;фармінг=pharming;xss=міжсайтовий скриптинг;людина посередині=man in the middle=mitm;вразливість нульового дня=zero day=нульовий день;спуфінг=spoofing;сніфер=сніфінг;квішинг=qr фішинг;petya=петя=notpetya;wannacry=ванакрай;клікджекінг;криптоджекінг;вейлінг=уейлінг;тайпосквотинг;сваттинг=сватінг;supply chain;думскролінг=думскролінг;поліморфний вірус;сім свопінг=sim swapping
+
+? 3 Назви тег HTML
+0 
+1 p=тег p;h1=заголовок;a=посилання;img;body;html
+2 head;div;title;br;b;i;ul;li;h2=h3=h4;table;button
+3 span;ol;strong;em;input;form;style;script;hr;tr;td;u;link;meta;center
+4 header;footer;nav;section;video;audio;th;label;iframe;main;textarea;select;option;font;marquee;h6;h5;s
+5 article;aside;canvas;svg;sub;sup;code;pre;thead;tbody;tfoot;mark;blockquote;small;source;figure;figcaption;del;ins;details;summary;dialog;caption;fieldset;legend
+6 abbr;address;kbd;progress;meter;datalist;output;picture;template;ruby;rt;wbr;bdo;bdi;samp;var;dfn;cite;q;time;data;map;area;noscript;object;embed;colgroup;col;optgroup;dl;dt;dd;slot;track;param;base;hgroup;search;blink;menu
+
+? 3 Назви сполучення клавіш і напиши його, наприклад, через плюс
+0 ~ctrl;~alt;~shift;~win;~контрол;~альт
+1 ctrl c;ctrl v;ctrl z
+2 ctrl x;ctrl a;ctrl s;alt f4;alt tab;ctrl alt delete=ctrl alt del;alt shift=shift alt
+3 ctrl f;ctrl p;win d;win l;ctrl y;ctrl w;ctrl b;ctrl t;win e;win shift s;ctrl shift;ctrl n;win r;ctrl o;ctrl r;ctrl i;ctrl u
+4 ctrl shift esc;ctrl shift t;ctrl shift n;ctrl h;win v;win tab;win i;ctrl d;ctrl f5;shift delete=shift del;ctrl tab;win space;ctrl home;ctrl end;shift f10;ctrl l;ctrl e;ctrl k;win g;win крапка=win
+5 win p;win x;win стрілка вліво=win left=win стрілка;ctrl shift i;ctrl shift v;ctrl backspace;alt enter;shift enter;ctrl enter;shift f3;win a;win h;win m;win shift стрілка=win shift left;alt print screen=alt prtsc;ctrl f4;ctrl 0;alt стрілка вліво=alt left
+6 win ctrl d;win ctrl f4;win ctrl shift b=ctrl win shift b;win pause;ctrl shift l;ctrl shift enter;ctrl alt t;win k;win u;alt f8;alt f11;ctrl f2;ctrl пробіл=ctrl space;win home;shift f5;win alt r;ctrl f9;win ctrl left=win ctrl стрілка;shift tab;win plus;ctrl shift 8;win shift c;alt esc;ctrl alt shift win l
+
+# Штучний інтелект
+? 1 Назви ШІ, з яким можна поспілкуватися або щось створити
+0 ~gpt;~гпт;~нейро;~chat;~бот
+1 chatgpt=чатгпт=чат гпт=чат джипіті=chat gpt=гпт=gpt=чат gpt=джипіті;gemini=джеміні=геміні=гемені=джемені
+2 copilot=копілот=microsoft copilot;siri=сірі;google assistant=гугл асистент;deepseek=діпсік=дипсік=діп сік;grok=грок;алекса=alexa
+3 midjourney=міджорні=мідджорні;canva ai=канва=canva;character ai=карактер аі=персонаж аі=character;dall e=далі=dalle;sora=сора;gamma=гамма;bixby=біксбі;meta ai=мета аі
+4 claude=клод=claude ai=клауд=клода;suno=суно=suno ai;perplexity=перплексіті=перплексіті аі;snapchat my ai=my ai;notebooklm=notebook lm=ноутбук лм;bing=bing chat=бінг;leonardo ai=leonardo=леонардо;bard=бард;stable diffusion=стейбл діфужн;nano banana=нано банана;deepl=діпл;poe=по
+5 mistral=le chat=містраль=ле чат;llama=лама;qwen=квен;elevenlabs=елевен лабс=11 labs;runway=ранвей;kling=клінг;cursor=курсор;github copilot=гітхаб копілот;kimi=кімі;udio=юдіо;adobe firefly=firefly=файрфлай;veo=віо;replika=репліка;cortana=кортана;ideogram=ідеограм;pika=піка;lovable;flux=флюкс;heygen=хейген;claude code=клод код;codex=кодекс
+6 eliza=еліза;deep blue=діп блу;watson=ватсон=ibm watson;alphago=альфаго;pi=пі;manus=манус;phi;ernie=ernie bot=ерні;huggingchat=hugging face=хагінг фейс;alphafold=альфафолд;luma=dream machine;hailuo=хайло=minimax;cohere=command r;you com;phind;cleverbot=клевербот;a l i c e=alice bot;tay=тей;krea;craiyon=крайон=dalle mini;glm=chatglm=z ai;doubao=доубао;windsurf;jasper=джаспер;falcon;gemma=джемма;tabnine;parry;recraft;magic school=magicschool;khanmigo=ханміго;lamda=ламда;lumo;nemotron
+
+? 1 Назви щось, що ШІ вміє робити
+0 ~текст;~зобра;~карт;~відпов;~створ;~допом;~пис
+1 писати текст=писати тексти=текст=писати;робити домашку=домашнє завдання=робити дз=робити домашнє завдання;відповідати на запитання=відповідати;малювати=генерувати картинки=генерувати зображення=створювати картинки=створювати фото
+2 перекладати=переклад;генерувати відео=створювати відео=робити відео;писати код=програмувати=код;розв'язувати задачі=рахувати;шукати інформацію=пошук;спілкуватися=говорити=розмовляти=чат;думати
+3 писати музику=створювати музику=музика=генерувати музику;робити презентації=презентації=створювати презентації;писати вірші=вірші;розпізнавати обличчя=розпізнавання обличчя;озвучувати=озвучувати текст=говорити голосом;грати в шахи=шахи;керувати авто=керувати машиною=водити машину;писати твори=твори;давати поради=радити;виправляти помилки=знаходити помилки
+4 брехати=помилятися=галюцинувати=вигадувати;аналізувати дані=аналіз даних;створювати сайти=робити сайти;розпізнавати голос=розпізнавати мову;рекомендувати відео=рекомендації=рекомендувати музику;грати в ігри;складати плани=планувати;придумувати ідеї=ідеї;підробляти голос=дипфейки;створювати ігри;розпізнавати фото=розпізнавати предмети;скорочувати текст=робити конспект=конспект;жартувати
+5 ставити діагноз=діагностувати хвороби=лікувати;прогнозувати погоду=прогноз погоди;фільтрувати спам=спам фільтр;керувати дроном=керувати дронами;керувати роботом;виявляти шахрайство;субтитри=створювати субтитри;писати рецепти=рецепти;розпізнавати рослини;проводити співбесіди;перевіряти тести=перевіряти роботи;прокладати маршрут=маршрути;знаходити ліки=створювати ліки
+6 передбачати структуру білків=структура білків=білки;шукати екзопланети=екзопланети=шукати планети;читати стародавні сувої=розшифровувати сувої=давні тексти;розпізнавати спів птахів=розуміти тварин=перекладати мову тварин=мова китів;доводити теореми=теореми;проєктувати чипи=чипи;відновлювати старі фото=розфарбовувати старі фото;передбачати землетруси=землетруси;сортувати сміття;писати заповіти;знаходити міни=розмінування;керувати термоядерною плазмою=плазма;рахувати бджіл=рахувати тварин;визначати емоції=розпізнавати емоції;створювати запахи=парфуми;грати в го
+
+? 2 Назви робота або ШІ з фільму, гри чи книги
+0 ~робот;~андроїд
+1 термінатор=terminator=t 800;валлі=волі=wall e=валл і;трансформер=трансформери=оптимус прайм=бамблбі=бамблбі=transformers=optimus prime=bumblebee
+2 r2 d2=р2д2=ар ту ді ту;джарвіс=jarvis;c 3po=с3ро=сі трипіо;робокоп=robocop;альтрон=ultron;беймакс=baymax;залізна людина
+3 єва=eva;скайнет=skynet;бендер=bender;bb 8=бб 8;чаппі=chappie;глєдос=glados=гладос;віжн=vision;мегатрон=megatron;електронік;пятниця=friday;фредді=фредді фазбер=аніматронік
+4 м3ган=megan=меган;мандрівник=к 2so=k 2so;hal 9000=хел 9000=хал 9000;агент сміт=сміт;архітектор=the architect;саманта=samantha;ава=ava;рой;роз=дикий робот;клаптик=клапті=clap trap=claptrap;залізний велетень=сталевий гігант=iron giant;залізний дроворуб;коннор=connor
+5 марвін=марвін параноїдальний андроїд=marvin;тарс=tars;т 1000=t 1000;wheatley=вітлі;кортана=cortana;сонні=sonny;дейта=data;джонні 5=johnny 5=коротке замикання;долорес;рой батті=батті;зло мехагодзілла=мехагодзілла;астробой=astro boy=astroboy;калькулон;альфа 5;бішоп=bishop;робот вертер=вертер
+6 марія=робот марія=maria;гор=горт=gort;роббі=robby=робот роббі;деніел оліво=р деніел оліво=деніел;голем;талос;multivac=мультивак;дживс;ash=еш;shodan=шодан;am;тік ток=тік так з країни оз;думник=deep thought=глибока думка;мати=mother=muthur;joshua=wopr=джошуа;кітт=kitt;rosie=розі;кейс=case;герті=gerty;2b;олімпія;галатея
+
+? 3 Назви термін, пов'язаний зі штучним інтелектом
+0 ~навч;~модел;~мереж;~нейро;~даних
+1 нейромережа=нейронна мережа=нейронка;чатбот=чат бот=бот;робот;промпт=запит=промт
+2 машинне навчання;генерація;алгоритм;дані=великі дані=big data;навчання;chatgpt=чатgpt
+3 глибоке навчання=deep learning;галюцинація=галюцинації;дипфейк=діпфейк;нейрон=нейрони;мовна модель=llm=велика мовна модель;голосовий помічник;розпізнавання образів;генеративний ші=генеративний;модель
+4 токен=токени;тест тюрінга;комп'ютерний зір;датасет=набір даних;промпт інженер=промпт інжиніринг=промпт інженерія;навчальна вибірка;агент=ші агент;gpu=відеокарта;класифікація;обробка природної мови=nlp;упередженість
+5 трансформер=transformer;перцептрон=персептрон;навчання з підкріпленням;донавчання=fine tuning=файнтюнінг;параметри=параметр;ваги=вага;кластеризація;регресія;контекстне вікно=вікно контексту=контекст;agi=загальний ші;навчання з учителем;навчання без учителя;дерево рішень;дифузія=дифузійна модель;експертна система;чорна скринька
+6 зворотне поширення помилки=backpropagation=бекпропагейшн;градієнтний спуск=градієнт;функція активації=relu=сигмоїда;перенавчання=оверфітинг=overfitting;ембединг=embedding=ембедінг;rag;епоха;механізм уваги=увага=attention;температура;згорткова мережа=cnn;gan=генеративно змагальна мережа;китайська кімната;сингулярність;зима штучного інтелекту=зима ші;mcp;дистиляція;rlhf;квантизація;ефект елізи;токсичність;прихований шар;вирівнювання=alignment;парадокс моравека;мурашиний алгоритм;генетичний алгоритм;випадковий ліс
+
+# Відеоігри
+? 1 Назви відеогру
+0 ~симулятор;~гонк;~simulator
+1 minecraft=майнкрафт=майн;roblox=роблокс;brawl stars=бравл старс=бравл=бравлстарс;cs=cs 2=counter strike=контр страйк=кс=cs go=кс 2=кс го
+2 gta=гта=gta 5=гта 5=gta 6=гта 6;fortnite=фортнайт;dota=дота=дота 2=dota 2;pubg=пабг=пубг;clash royale=клеш рояль=клеш роял;fifa=фіфа=ea fc=fc;among us=амонг ас;valorant=валорант;standoff 2=стандофф 2=стандофф
+3 terraria=терарія;stalker=сталкер=s t a l k e r;the witcher=відьмак=відьмак 3;geometry dash=геометрі деш;mario=маріо=super mario;clash of clans=клеш оф кленс;league of legends=ліга легенд=лол;genshin impact=геншин=геншин імпакт;fnaf=фнаф=five nights at freddys;subway surfers=сабвей серферс=сабвей;the sims=сімс=сімси;cyberpunk 2077=кіберпанк=cyberpunk;forza=форза=forza horizon;need for speed=нфс=nfs;world of tanks=танки=wot;mortal kombat=мортал комбат;call of duty=колда=кол оф дьюті;rust=раст
+4 stardew valley=стардью;hollow knight=холлоу найт=silksong;undertale=андертейл;rocket league=рокет ліга;apex legends=апекс;overwatch=овервотч;tetris=тетріс;pac man=пакман=пекмен;skyrim=скайрім;the last of us=ласт оф ас;red dead redemption=рдр=рдр 2;god of war=год оф вор;portal=портал;half life=халф лайф;cuphead=капхед;poppy playtime=попі плейтайм;dead by daylight=дбд;angry birds=енгрі бердс;sonic=сонік;metro=метро=метро 2033;assassins creed=асасін=ассасін крід;elden ring=елден рінг;plants vs zombies=рослини проти зомбі;beamng=бімка=beamng drive;doom=дум;euro truck simulator=євротрак;змійка=snake;little nightmares;cut the rope=ам ням;hogwarts legacy=гогвортс;repo=r e p o;phasmophobia=фазмофобія
+5 celeste=селеста;factorio=факторіо;subnautica=сабнавтика;hades=хейдес;baldurs gate 3=baldurs gate=балдурс гейт;zelda=зельда=the legend of zelda;dark souls=дарк соулс;civilization=цивілізація;heroes of might and magic=герої=герої 3;warcraft=варкрафт=wow=world of warcraft;starcraft=старкрафт;resident evil=резидент івел;silent hill=сайлент хіл;it takes two;limbo=лімбо;inside=інсайд;dont starve=донт старв;team fortress 2=тім фортрес;payday;space invaders=спейс інвейдерс;bioshock=біошок;pong=понг;сапер=minesweeper;lethal company;satisfactory;detroit=детройт;pokemon=покемон=pokemon go;balatro=балатро;kingdom come deliverance=кінгдом кам;dishonored;left 4 dead;outlast;cossacks=козаки;пасьянс=солітер=косинка
+6 outer wilds;disco elysium=диско елізіум;dwarf fortress=дворф фортрес;baba is you;return of the obra dinn=обра дінн;spacewar;tennis for two;zork=зорк;nethack;rogue;myst;katamari=katamari damacy;human resource machine;turing complete;shenzhen io;opus magnum;world of goo;journey;gris;tunic;oregon trail;adventure;asteroids;rimworld=рімворлд;ori=ori and the blind forest;braid;fez;firewatch;papers please;the stanley parable=стенлі;superhot=суперхот;untitled goose game=гра про гуся=гуска;frostpunk;sherlock holmes=шерлок холмс;the sinking city;lemmings=лемінги;prince of persia=принц персії;another world;elite;ultima;chrono trigger;earthbound;expedition 33=clair obscur;blue prince;animal well;mouse racer;grim fandango;monument valley
+
+? 1 Назви щось із Minecraft: моб, блок або предмет
+0 ~блок;~руда;~меч;~дерев;~дошк;~камін;~броня
+1 кріпер=creeper=кріпак;алмаз=діамант=алмази;зомбі=zombie;стів=steve;земля=блок землі=дірт
+2 свиня=свинка;скелет;ендермен=ендер мен;кірка=кайло;меч;камінь;дерево=дошки;корова;вівця;павук;залізо;вугілля;золото;житель=селянин=віладжер;верстак=стіл крафту;tnt=тнт=динаміт;пісок
+3 алекс;ендер дракон=дракон=дракон краю;редстоун=редстон=червоний камінь;обсидіан;смарагд=ізумруд;піч=пічка;факел;вовк=собака;кіт=кішка;голем=залізний голем;незерит=нетерит;сундук=скриня;лава;вода;варден=warden=вартовий;курка=курча;кінь;візер=візер скелет;ліжко;сокира;лук;елітри=крила;трава
+4 слайм=слиз;гаст;блейз=іфрит;відьма;бджола;лис=лисиця;панда;аксолотль;бедрок=бідрок=корінна порода;лазурит;перлина ендера=перл ендера=ендер перл;пігмен=піглін=зомбі пігмен;ковадло;маяк=бікон;тотем=тотем безсмертя;щит;фантом;шалкер;мідь;кварц;капуста;гарбуз;губка;зачарований стіл=стіл зачарувань=зачарування;золоте яблуко;восьминіг=спрут;делфін=дельфін;вагонетка
+5 страж=древній страж;чешуйниця=сільверфіш=лусківниця;алай=allay=еллей;коза;жаба;верблюд;нюхач=снифер=sniffer;тризуб;аметист;страйдер=лавомірка;хоглін=зоглін;серце моря;булава=mace;сніжний голем=сніговик;мушрум=грибна корова;поршень;воронка=хопер;спостерігач=обсервер;компаратор;повторювач;кальцит;базальт;кажан;черепаха;хаск=кадавр;потопельник=утопленик=драунд;лама;папуга;арбалет;броненосець;бриз=breeze;спавнер
+6 ендерміт;разбійник=пілейджер=розбійник;руйнівник=равагер;векс;чародій=закликач=евокер;скрипун=creaking;болотник=bogged;мандрівний торговець;пуголовок;калібрований скалковий сенсор=скалк=sculk=скалк сенсор;туф;глибинний сланець=діпслейт;оброслий уламок=давні уламки=ancient debris;плач обсидіану=плачучий обсидіан;магніт камінь=магнетит;громовідвід;кафедра=аналой;хорус=плід хоруса;світильник з жаби=жаб'яче світло;щасливий гаст=happy ghast;павутиння;драконяче яйце=яйце дракона;цеглина;кролик убивця=killer bunny;кінь скелет;мідний голем;структурна порожнеча;бар'єр=barrier;командний блок;зеглин
+
+? 2 Назви персонажа відеогри
+0 
+1 маріо=mario;стів=steve;сонік=sonic
+2 геральт=відьмак=geralt;леон=leon;шеллі=shelly;фредді=freddy;кратос=kratos;спайк=spike;пікачу=покемон=pikachu;луїджі=luigi;лара крофт=лара=lara croft;ворон=crow=raven;нуб=нубик=noob;агент 47=47=хітмен;хагі вагі=хаггі ваггі=huggy wuggy
+3 алекс;саб зеро=sub zero;скорпіон=scorpion;пакман=pac man;кріпер=creeper;санс=sans;цирі=цірі=ciri;лінк=link=link zelda;принцеса піч=піч=peach;франклін=franklin;тревор=trevor;майкл=michael;боузер=браузер=bowser;ам ням;едгар=edgar;кольт=colt;еллі=ellie;джоел=joel;джонсі=jonesy;сі джей=cj=карл джонсон;падж=pudge;тейлз=tails;скіф;мічений=мічений стрілець=стрілець
+4 ґордон фрімен=гордон фрімен=фрімен=gordon freeman;челл=chell;глєдос=glados=гладос;артем=артьом=артем метро;майстер чіф=master chief;йоші=yoshi;донкі конг=donkey kong;наклз=knuckles;крістал мейден=кришталева діва;тінь=shadow;артур морган=артур=arthur morgan;джон марстон;еціо=еціо аудиторе=ezio;ві=v;джонні сільверхенд=джонні;зельда=zelda;кірбі=kirby;папірус=papyrus;фріск=frisk;елой=aloy;леон кеннеді;мадлен=madeline;сидорович=sidorovich;джет=jett;трейсер=tracer;капхед=cuphead;рейден;валуїджі;натан дрейк=дрейк=nathan drake;креш=crash bandicoot=креш бандикут
+5 торієль=toriel;флауі=flowey;соліднейк=solid snake=снейк;айзек=isaac=the binding of isaac;рицар=лицар=hollow knight;хорнет=hornet;загрей=zagreus;тріс=triss;єннефер=йеннефер=yennefer;лютик;алікс=аликс венс=alyx;джилл валентайн;альбедо;пімон=паймон=paimon;клауд=cloud strife;сефірот=sephiroth;спайро=spyro;мега мен=megaman;рю=ryu;чунь лі=chun li;зевран;астаріон=astarion;рейман=rayman;самус=samus;думгай=doom slayer=думслеєр=doomguy
+6 pyramid head=пірамідоголовий=піраміда;катамарі принц=принц катамарі;гаррі дюбуа=harry du bois;кім кіцураґі=kim kitsuragi;гайбраш тріпвуд=guybrush threepwood;мані калавера=manny calavera;альтаїр=altair;бі джей бласковіц=blazkowicz;ерл джим=earthworm jim;к бйорт=кьюберт=q bert;ness=несс;сенуа=senua;дейзі;аманіта;гуска=гусак;дюк нюкем=duke nukem;ріана;аш кетчум;полі=поліна;стенлі=stanley;тінгл=tingle;дігдаг=dig dug;чел;джо денджер;максим пейн=max payne=макс пейн;міс пакмен=ms pac man
+
+? 2 Назви жанр комп'ютерних ігор
+0 ~симул;~стратег;~ігр;~шутер
+1 шутер=стрілялка=стрілялки=shooter;гонки=перегони=racing=race;хорор=хоррор=жахи=страшилки=horror;симулятор=simulator=simulation
+2 стратегія=strategy;rpg=рпг=рольова=рольова гра;головоломка=пазл=головоломки=puzzle;файтинг=бійка=fighting;аркада=arcade;спортивна=спорт=спортивний симулятор=sport=sports;пригоди=пригодницька=adventure;виживання=survival=сурвайвал;пісочниця=sandbox;екшн=екшен=бойовик=action
+3 платформер=platformer;moba=моба;королівська битва=battle royale=батл рояль;квест;mmorpg=ммо рпг=мморпг=mmo;логічна=логічні=logic;карткова=карткові=карти=card game;паркур;відкритий світ=open world;клікер=клікери=clicker;ритм гра=ритм=музична=rhythm;стелс=stealth
+4 tower defense=захист вежі=тавер дефенс=башти;рогалик=roguelike=рогалік=roguelite;візуальна новела=новела=visual novel;настільна;детектив=detective;симулятор ферми=ферма=farming simulator;шутер від першої особи=fps;вікторина=quiz=trivia;навчальна=освітня;ммо;симулятор життя;3 в ряд=три в ряд
+5 метроідванія=метроїдванія=metroidvania=metroid;souls like=соулслайк=соулс;jrpg=джрпг;rts=стратегія в реальному часі;beat em up=бітемап;авто батлер=auto battler=автобатлер;екстракшн шутер=extraction shooter;симулятор побачень;градобудівна=містобудівна=містобудівний симулятор;idle=айдл;покрокова стратегія=покрокова=turn based strategy=turn based;тайкун=tycoon;ранер=раннер=runner;ар гра=ar
+6 bullet hell=данмаку=shoot em up=шмап;immersive sim=імерсів сим;4x;walking simulator=симулятор ходьби;text adventure=текстова пригода=текстовий квест;grand strategy=глобальна стратегія;deckbuilder=декбілдер;point and click;programming game=гра про програмування;boomer shooter=бумер шутер;god game=симулятор бога;cozy game=затишна гра=козі;dungeon crawler=данжн кроулер;factory=автоматизація;twin stick shooter;hidden object=пошук предметів;wargame=варгейм;pinball=пінбол;space sim=космосим
+
+? 3 Назви компанію або студію, що робить відеоігри
+0 ~games;~студі;~геймс
+1 rockstar=рокстар=rockstar games;mojang=моджанг;roblox=роблокс;supercell=суперсел
+2 valve=вальв=вальве;epic games=епік геймс=епік;ubisoft=юбісофт;electronic arts=ea=електронік артс;nintendo=нінтендо;sony=соні;microsoft=майкрософт
+3 riot games=riot=райот;blizzard=близзард=бліззард;activision=активіжн;gsc game world=gsc=гск;cd projekt red=cd projekt=проджект ред;bethesda=бетесда;4a games=4а геймс;wargaming=варгеймінг;steam=стім;capcom=капком;sega=сега;mihoyo=hoyoverse=міхойо
+4 naughty dog=ноті дог;konami=конамі;bandai namco=намко=namco;square enix=сквер енікс;fromsoftware=from software;rovio=ровіо;atari=атарі;king=кінг;gameloft=геймлофт;frogwares=фрогварс;tencent=тенсент;2k=2k games;innersloth;insomniac;scott games;larian=larian studios;facepunch;krafton;bungie;respawn
+5 vostok games;remedy=ремеді;id software;obsidian;bioware=біовар;kojima productions=коджіма;santa monica=santa monica studio;team cherry;supergiant games=supergiant;paradox=парадокс;firaxis;playrix=плейрікс;quantic dream;crytek=крайтек;bohemia=bohemia interactive;thq;warner bros games;zeptolab=зептолаб;robtop=robtop games;re logic;hello games;klei;team17;insomniac games;persha studia=перша студія;warhorse
+6 best way=бестуей;action forms;deep shadows;boolat;meridian4;sierra=sierra online;lucasarts;infocom;westwood;looking glass;zachtronics;mobius digital;za um;playdead;thatgamecompany;concernedape;bullfrog;interplay;psygnosis;ironward;tatem games;nravo;crysis;starni games=starni;n game studios;room 8=room 8 studio;plarium;beatshapers;sandfall interactive=sandfall;annapurna;devolver=devolver digital;mundfish;tarsier=tarsier studios
+
+# Соцмережі
+? 1 Назви соціальну мережу або месенджер
+0 ~чат
+1 instagram=інстаграм=інста;tiktok=тікток=тік ток;telegram=телеграм=телега=тг;youtube=ютуб
+2 facebook=фейсбук;viber=вайбер;whatsapp=вотсап=ватсап;discord=дискорд=діскорд;twitter=твіттер=x=ікс;snapchat=снепчат=снапчат=снеп
+3 pinterest=пінтерест;threads=тредс=трендс;messenger=месенджер=фейсбук месенджер;reddit=реддіт;signal=сигнал;linkedin=лінкедін;twitch=твіч;skype=скайп;likee=лайк=лайкі;zoom=зум
+4 bereal=бі ріл=біріал;tumblr=тамблер;google chat=гугл чат;imessage=аймесседж;wechat=вічат;bluesky=блускай;teams=microsoft teams=тімс;slack=слак;steam=стім;quora=квора;facetime=фейстайм;zenly=зенлі;hangouts;locket=locket widget
+5 mastodon=мастодон;clubhouse=клабхаус;line=лайн;vimeo=вімео;flickr=флікр;icq=аська=айсікʼю;myspace=майспейс;kakaotalk=какаоток;vine=вайн;medium;behance;deviantart;strava=страва;google plus=google+=гугл плюс;lemon8;rave;goodreads;wattpad=ватпад;letterboxd;weibo=вейбо;matrix=element;session
+6 friendster;lemmy;diaspora=діаспора;hive social=hive;nostr;gab;orkut=оркут;sixdegrees=six degrees;msn messenger=msn;aim;irc=мірк;wire;threema=тріма;mewe;ello;periscope=періскоп;bebo;pixelfed;peertube;xiaohongshu=red note=rednote;ravelry;habbo=habbo hotel;yik yak;zello=зелло;briar;qq;untappd;ukrainians;connect ua;kik;nextdoor;path;douyin;livejournal=жж;jabber=xmpp=джабер;foursquare=swarm
+
+? 1 Назви популярний емодзі або що на ньому зображено
+0 ~смай;~сер;~облич;~усм
+1 серце=сердечко=❤️=❤;сміх=сміється=плаче від сміху=😂=🤣;палець вгору=лайк=👍;усмішка=посмішка=смайлик=😊=🙂=😀
+2 вогонь=вогник=🔥;череп=💀;плаче=сльози=плач=😭=😢;поцілунок=цілує=😘;закохані очі=очі сердечка=😍;какашка=какашечка=💩;злий=злість=😡=😠;окуляри=у темних окулярах=😎
+3 молитва=руки разом=🙏;клоун=🤡;очі=👀;сонечко=сонце=☀️;хлопавка=свято=🎉;кіт=котик=кішка=🐱;троянда=квітка=квіти=🌹;думає=задумливий=🤔;сором=фейспалм=🤦;привид=👻;корона=👑;оплески=👏;розбите серце=💔
+4 моаї=кам'яне обличчя=статуя=голова з острова пасхи=🗿;мавпа=мавпочка=🙈;диявол=чортик=😈;ангел=😇;блискітки=зірочки=✨;прапор україни=прапор=🇺🇦;торт=🎂;піца=🍕;інопланетянин=прибулець=👽;зірка=⭐;мʼяч=м'яч=⚽;100=сто=💯;ракета=🚀;біцепс=м'яз=💪;єдиноріг=🦄;робот=🤖;спить=сон=😴;бомба=💣;рукостискання=🤝;нудить=блює=🤮
+5 баклажан;персик=🍑;розтоплений=тане=смайлик що тане=🫠;танцівниця=танцює=💃;кактус=🌵;авокадо=🥑;веселка=🌈;восьминіг=🐙;креветка=🦐;ковбой=🤠;фламінго=🦩;соняшник=🌻;вишня=🍒;дискета=💾;саксофон;кришталева куля=🔮;магніт=🧲;динозавр=🦖;нявка=русалка;рука що пише=✍️;салют=віддає честь=🫡
+6 абак=рахівниця=🧮;крісельний підйомник=канатна дорога=🚡;бобер=бобр=🦫;волинка;чоловік у костюмі що левітує=людина що левітує=🕴️;додо=🦤;факс=📠;пейджер=📟;вогнегасник=🧯;сокира=🪓;цибуля=🧅;нитка=шпулька=🧵;чашка петрі=🧫;рибний рулет=наруто=🍥;мамонт=🦣;пошта рога=поштовий ріг=📯;вʼєтнамки=🩴;омар=🦞;дріт=розетка=🔌;скорпіон=🦂;кліщ=мікроб=🦠;сковорідка=🍳;яйце в гнізді=гніздо=🪺;дзеркальна куля=диско куля=🪩;амфора=🏺
+
+? 2 Назви щось, що можна зробити в соцмережі
+0 ~пост;~відео;~фото;~допис;~підпис
+1 поставити лайк=лайк=лайкнути=вподобати;написати повідомлення=написати=переписуватися=спілкуватися=чат;викласти фото=запостити=зробити пост=викласти пост;дивитися відео=дивитись відео
+2 коментувати=написати коментар=коментар;підписатися=підписка;викласти сторіс=сторіс=викласти історію;поширити=репост=поділитися=репостнути;гортати стрічку=гортати=скролити;зняти відео=викласти відео=зняти тікток;заблокувати=кинути в чс=забанити
+3 відписатися;змінити аватарку=поставити аватарку=змінити фото профілю;вийти в ефір=прямий ефір=стрім=запустити стрім;видалити акаунт;створити групу=створити канал=створити чат;поскаржитися=кинути скаргу=скарга;зберегти допис=зберегти;подзвонити=зателефонувати;зареєструватися=створити акаунт;читати новини=новини;познайомитися=знайти друзів=додати в друзі
+4 провести опитування=опитування;заробляти=заробити гроші=монетизація;закрити профіль=зробити акаунт приватним;поставити хештег=хештег;архівувати допис=архівувати;купити рекламу=запустити рекламу=реклама;продавати=продати щось=продати;позначити друга=відмітити друга=тегнути=тег;закріпити допис=закріпити;накрутити підписників=накрутка;зібрати донати=донат=збір=донатити;надіслати стікер=стікер;поставити реакцію=реакція;шукати роботу=знайти роботу
+5 увімкнути двофакторну автентифікацію=двофакторка;провести розіграш=розіграш;запланувати допис=відкладений допис;додати в близькі друзі=близькі друзі;переглянути статистику=статистика;поставити нагадування=обмежити час=ліміт часу;очистити історію;створити бота=бот;отримати галочку=верифікація=синя галочка;написати біо=змінити біо=опис профілю;зʼєднати акаунти;дует=зняти дует;підтримати петицію=петиція
+6 тіньовий бан=отримати тіньовий бан;завантажити копію своїх даних=завантажити свої дані=експортувати дані;призначити спадкоємця=призначити спадкоємця акаунта;написати в підтримку;оскаржити бан=оскаржити блокування;запустити a b тест=а б тест;зробити цифровий детокс=цифровий детокс;вимкнути персоналізовану рекламу;скинути алгоритм=скинути рекомендації;додати альтернативний текст=альт текст;приховати кількість лайків=приховати лайки;заглушити=замʼютити=зам'ютити;знайти зниклу тварину=знайти власника;підключити rss
+
+# IT-компанії
+? 1 Назви компанію, яка робить техніку або програми
+0 ~компан;~soft
+1 apple=епл=епол=ейпл;samsung=самсунг;google=гугл;microsoft=майкрософт
+2 xiaomi=сяомі=ксіомі;lenovo=леново;asus=асус;hp=эйчпі=ейч пі;sony=соні;nvidia=нвідіа=енвідіа;intel=інтел;huawei=хуавей;acer=асер=ейсер;lg=елджі;tesla=тесла
+3 amd=амд;dell=делл;logitech=логітек;msi=мсі;motorola=моторола;nokia=нокіа;openai=опен аі=open ai;meta=мета;amazon=амазон;hyperx=хайперікс;adobe=адоб=едоб;canon=кенон;razer=рейзер;philips=філіпс;panasonic=панасонік;realme=реалмі;oppo=опо;jbl;bosch=бош
+4 ibm=айбіем;anthropic=антропік;epson=епсон;gigabyte=гігабайт;kingston=кінгстон;oneplus=ван плас;tp link=тп лінк;oracle=оракл;cisco=циско;grammarly=граммарлі;ajax=ajax systems=аякс;honor=хонор;toshiba=тошиба;valve=вальве;vivo=віво;dji=діджиай;spacex=спейс екс;netflix;spotify;seagate;western digital=wd;macpaw=макпав;nintendo=нінтендо;monobank=монобанк;a4tech=а4теч;bloody=бладі;hator=хатор;nothing;brother;xerox=ксерокс
+5 softserve=софтсерв;epam=епам;globallogic=глобал лоджик;genesis;qualcomm=квалком;arm;corsair=корсар;steelseries=стілсіріз;tsmc;reface;petcube;sap;fujitsu=фуджіцу;mediatek=медіатек;jetbrains=джетбрейнс;salesforce;tecno=текно;alienware;blackberry=блекбері;htc;zotac=зотак;palit=паліт;noctua=ноктуа;preply=препл;asrock;cloudflare;red hat;deepmind;framework;gitlab=гітлаб;people ai
+6 asml;commodore=комодор;compaq;sun microsystems=sun;cray=крей;tandy;raspberry pi;micron;sk hynix=hynix;broadcom;texas instruments;wacom=ваком;gateway;dec=digital equipment;netscape;palantir;supermicro;ampere;cerebras;xerox parc;luxoft;infineon;stmicroelectronics;marvell;wolfram;canonical;depositphotos;readdle;templatemonster;looksery;respeecher=респічер;fairphone;sinclair;psion;everest;електронмаш;matrox;3dfx;silicon graphics=sgi;kioxia
+
+? 1 Назви застосунок, який є майже на кожному телефоні
+0 ~гра;~камер;~магазин;~додат
+1 youtube=ютуб;telegram=телеграм;tiktok=тікток;камера=camera;instagram=інстаграм
+2 калькулятор=calculator;галерея=фото=gallery=photos;viber=вайбер;google=гугл=chrome=хром=браузер;телефон=дзвінки=phone;повідомлення=sms=смс=messages;play market=плей маркет=плей маркет google play=google play;налаштування=настройки=settings;дія=diia;будильник=годинник=alarm=clock;app store
+3 календар=calendar;музика=spotify=спотіфай=music;карти=google maps=гугл карти=maps;погода=weather;контакти=contacts;нотатки=замітки=notes;приват24=приват 24;monobank=моно=монобанк;facebook=фейсбук;gmail=пошта=джимейл;повітряна тривога=тривога;whatsapp=вотсап;нова пошта
+4 файли=файловий менеджер=провідник=files;перекладач=google translate=гугл перекладач=translate=translator;ліхтарик=flashlight;диктофон=recorder=voice recorder;компас=compass;discord=дискорд;chatgpt=чатгпт;google диск=гугл диск;uklon=уклон;wallet=google pay=apple pay=гаманець;здоров'я=крокомір=health;розетка=rozetka;сканер=qr сканер;шукати пристрій=локатор=знайти пристрій;радіо=radio;siri
+5 bolt=болт;київ цифровий;glovo=глово;рівень;цифрове благополуччя=екранний час;вимірювання=рулетка;сервіси google play;дзеркало=mirror;shazam=шазам;подкасти=podcasts;аксесуари;завантаження;резерв+=резерв плюс=резерв;сільпо;атб;батарея=очищення;мʼята;книги=books;youtube music;avrora=аврора
+6 tips=поради=підказки;акції=stocks;google lens=гугл лінза=гугл обʼєктив;sim меню=sim toolkit=сім меню;друк=служба друку;android auto;екстрені ситуації=sos;talkback=токбек;програвач відео;webview=android system webview;freeform;лупа=magnifier;команди=shortcuts;системний інтерфейс;bixby;єппо;gboard=клавіатура;fm радіо;швидкі команди;пульт=ік пульт
+
+? 2 Назви відому людину зі світу технологій
+0 
+1 ілон маск=маск=elon musk;білл гейтс=біл гейтс=гейтс=bill gates;стів джобс=джобс=steve jobs;марк цукерберг=цукерберг
+2 павло дуров=дуров=pavel durov=durov;джефф безос=безос=джеф безос=jeff bezos=bezos;тім кук=tim cook;алан тюрінг=тюрінг=alan turing=turing;стів возняк=возняк=steve wozniak=wozniak;сем альтман=альтман=sam altman=altman
+3 ада лавлейс=лавлейс=ада=ada lovelace=lovelace;чарльз беббідж=беббідж=бебідж=charles babbage=babbage;ларрі пейдж=пейдж=larry page;сергій брін=брін=sergey brin;нікола тесла=тесла=nikola tesla;лінус торвальдс=торвальдс=linus torvalds=torvalds;гейб ньюелл=гейб=ньюелл=gabe newell;дженсен хуанг=хуанг=jensen huang;блез паскаль=паскаль=blaise pascal;михайло федоров=федоров;нотч=маркус перссон=markus persson
+4 гвідо ван россум=ван россум=гвідо=guido van rossum;тім бернерс лі=бернерс лі=tim berners lee;сатья наделла=наделла=satya nadella=nadella;сундар пічаї=пічаї=sundar pichai;джон фон нейман=фон нейман=нейман=john von neumann=von neumann;сергій лебедєв=лебедєв;віктор глушков=глушков;ян кум=кум=jan koum;макс левчин=левчин=max levchin;девід базуцкі=базуцкі=david baszucki=baszucki;готфрід лейбніц=лейбніц=gottfried leibniz=leibniz;едвард сноуден=сноуден=edward snowden=snowden;даріо амодей=амодеї=dario amodei=amodei;хідео коджіма=коджіма=кодзіма=hideo kojima=kojima
+5 грейс гоппер=гоппер=грейс хоппер=хоппер=grace hopper=hopper;маргарет гамільтон=гамільтон=margaret hamilton;денніс рітчі=рітчі=dennis ritchie;кен томпсон=томпсон=ken thompson;катерина ющенко=ющенко;дуглас енгельбарт=енгельбарт=douglas engelbart=engelbart;конрад цузе=цузе=konrad zuse=zuse;бʼярн страуструп=страуструп=bjarne stroustrup=stroustrup;річард столлман=столлман=richard stallman=stallman;гордон мур=мур=gordon moore;деміс хассабіс=хассабіс=demis hassabis=hassabis;джеффрі гінтон=гінтон=geoffrey hinton=hinton;клод шеннон=шеннон=claude shannon=shannon;ліза су=lisa su;джон кармак=кармак=john carmack=carmack;аарон шварц=aaron swartz;вінтон серф=серф=вінт серф=vint cerf=vinton cerf;бред пітерс;реймонд курцвейл=курцвейл=ray kurzweil=kurzweil;сатоші накамото=накамото=satoshi nakamoto;джек дорсі=дорсі=jack dorsey;герман голлеріт=голлеріт=herman hollerith=hollerith
+6 геді ламарр=ламарр=хеді ламарр=hedy lamarr;дональд кнут=кнут=knuth=donald knuth;едсгер дейкстра=дейкстра=edsger dijkstra=dijkstra;ніклаус вірт=вірт=niklaus wirth;рей томлінсон=томлінсон=ray tomlinson;брендан айк=айк=brendan eich;джон маккарті=маккарті=john mccarthy;марвін мінський=мінський=marvin minsky;олексій пажитнов=пажитнов=alexey pajitnov;радья перлман=перлман;кетрін джонсон=katherine johnson;джордж буль=буль=george boole;аль хорезмі=хорезмі;любомир романків=романків=lubomyr romankiw;кетлін бут;аджай бхатт=бхатт;джоан кларк=joan clarke;роберт нойс=нойс=robert noyce;джек кілбі=кілбі=jack kilby;стівен кук;фей фей лі=fei fei li;алан кей;ян лекун=лекун=yann lecun;барбара лісков=лісков=barbara liskov;джеймс гослінг=гослінг=james gosling;ларрі елісон=larry ellison;мартін купер=купер=martin cooper;борис малиновський=малиновський
+
+? 3 Назви український ІТ-продукт або компанію з українським корінням
+0 ~україн
+1 дія=diia;monobank=моно=монобанк;розетка=rozetka;приват24=приватбанк=приват 24
+2 grammarly=граммарлі;нова пошта;s t a l k e r=сталкер=stalker=gsc;ajax=ajax systems=аякс;reface=рефейс;всеосвіта;на урок=наурок
+3 macpaw=cleanmymac=макпав;uklon=уклон;preply=препл;prometheus=прометеус;повітряна тривога=air alert;метро=4a games=metro 2033;helsi=хелсі;prom=пром=prom ua;olx;kyivstar=київстар;softserve=софтсерв;нові знання=єдина школа=мій клас;мрія=mriia=мрія застосунок
+4 petcube=петкуб;depositphotos;readdle=рідл;gitlab=гітлаб;people ai;genesis;headway;betterme;київ цифровий;jooble=джубл;deepstate=deepstatemap=діпстейт;резерв+=резерв плюс=резерв;армія+=армія плюс=армія;avrora;frogwares;makeup;ciklum=циклум;єппо;liki24=лікі24;tabletki ua;sigma software=сигма;it maysternia=іт майстерня
+5 respeecher=респічер;looksery;templatemonster;creatio;solid;solidgate;intellias=інтеліас;eleks=елекс;infopulse;n ix;ring ukraine=ring;skylum=luminar=скайлум;kuna;restream=рестрім;esper bionics=еспер;plarium;serpstat;spendbase;eolymp=еолімп=e olymp;brave1=брейв1;dou;djinni=джинн=джин;delta=дельта;3dlook;boosta;mate academy=mate;holy water
+6 mosqitter;augmented pixels;attendify;jiji;hideez;invisible crm;competera;awesomic;cargofy;allset;zakaz ua;viewdle;paymentwall;petiole;ecoisme;kwambio;luciding;clickky;senstone;effa;knopka;releaf=рілав=releaf paper;mawari;fuelfinance;finmap;poster=постер;haiqu;fintech band;airslate;svitla;softheon;nravo;m e doc=медок;fb2kindle;himera=химера;swarmer=свормер;zibra ai=zibra
+
+# Життя айтішника
+? 1 Назви щось, що програмісти п'ють, поки працюють
+0 чай;чаю;чайок;сік;сок;соку;соки;кава;каву;кави;~кавов;~лате;~латте;вода;воду;~водич;~какао;~молок;~смуз;~коктейл;~лимонад;tea;coffee;juice;~напій;~напої;~компот;~морс;кола;колу;~газов;~газир;~шейк;~квас;~тонік;milk
+1 кава=каву=кофе=coffee=кофеїн;вода=воду=water;чай=tea;енергетик=енергетики=енергетичний напій
+2 кола=coca cola=кока кола=кока;зелений чай;чорний чай;red bull=ред бул;monster=монстер=монстр;сік=сок=juice;пепсі=pepsi;чорна кава;лате=латте;капучино;чай з лимоном;кава з молоком
+3 еспресо=експресо;американо;какао;лимонад;мінералка=мінеральна вода=газована вода;молоко;спрайт=sprite;фанта=fanta;розчинна кава=3 в 1=кава 3 в 1;холодний чай=айс ті;апельсиновий сік=помаранчевий сік;яблучний сік;флет вайт=флет уайт;живчик;burn=берн;non stop=нон стоп;холодна кава=айс лате=айс кава;гарячий шоколад
+4 матча=матча лате=маття;раф=раф кава;бабл ті=bubble tea;квас;компот=узвар;смузі;трав'яний чай;mountain dew=маунтін дью;колд брю=cold brew;мілкшейк=молочний коктейль;доктор пеппер=dr pepper;вода з лимоном;морс;томатний сік;імбирний чай;мокачино=мокко;ромашковий чай;протеїновий коктейль=протеїн;мохіто=безалкогольний мохіто
+5 мате=йерба мате=yerba mate;комбуча=чайний гриб;club mate=клуб мате;еспресо тонік;улун;пуер;каркаде;кокосова вода;кефір;вівсяне молоко=лате на вівсяному;ристрето;айран;березовий сік;іван чай;цикорій=кава з цикорію;гранатовий сік;бамбл=бамбл кава;чай масала=масала;сльози=власні сльози;jolt=jolt cola;кисіль;електроліти=регідрон=ізотонік;афогато
+6 полуничне соєве молоко=соєве молоко з полуницею=strawberry soy milk=соєве полуничне молоко;соєве молоко;мигдалеве молоко;ройбуш=ройбос;сік алое=алое;огірковий смузі;даршан;кумис;ласі=манго ласі=лассі;buttered coffee=кава з маслом;бульйон=курячий бульйон=суп;юдзу=чай юдзу;буряковий сік=сік буряка;розсіл;банановий сік;гречаний чай;дальгона=далгона кава=дальгона;рисове молоко=орчата=horchata;чага=чай з чаги;soylent=сойлент;рамуне=ramune;тархун;молочний улун;бульба ті з таро=таро лате=таро;вʼєтнамська кава;кава копі лувак=копі лувак;банановий мілк=бананове молоко;кактусовий сік;чай з котячою мʼятою
+
+? 1 Назви щось, що лежить на столі в айтішника
+0 ~папір;~папер;~ручк;~чаш;~диск;~іграш;~їж;~каб;~дрот
+1 комп'ютер=пк=ноутбук=ноут;мишка=миша;клавіатура=клава;монітор=екран;телефон=смартфон
+2 навушники;кава=чашка кави=чашка=кухоль=горнятко;килимок=килимок для мишки;зарядка=зарядний пристрій=кабель=дроти;вода=пляшка води=пляшка;ручка=олівець;блокнот=зошит;лампа=настільна лампа;папери=документи=папір;їжа=бутерброд=печиво=снеки
+3 флешка;стікери=наліпки;колонки=колонка;мікрофон;крихти=сміття;чипси=піца;окуляри;планшет;вебкамера;рослина=вазон=квітка=кактус;фігурка=фігурки;енергетик=бляшанка від енергетика;другий монітор;пил=пилюка;серветки;шоколадка=цукерки=шоколад
+4 гумова качечка=качечка=гумова качка=качка;кіт=кішка=котик;повербанк=павербанк;кубик рубика=кубик;фото родини=фото=фотографія;док станція=хаб=usb хаб;спінер=антистрес;геймпад=джойстик;годинник;книга=книжка;підставка для ноутбука=підставка;викрутка;календар;маркери;жорсткий диск;калькулятор;лего=lego;ключі
+5 паяльник;raspberry pi=распбері;arduino=ардуіно;механічна клавіатура;краплі для очей=краплі;крем для рук;таймер помодоро=помідор=таймер помодоро помідор;термопаста;пісочний годинник;еспандер;мультиметр;графічний планшет;роутер;вітаміни=таблетки;пульт від підсвітки;настільний вентилятор;d20=кубик d20=гральний кубик;чек лист
+6 підігрівач для чашки=підігрівач чашки;осцилограф;стара материнська плата=материнська плата;дискета;зуб мудрості;маятник ньютона=колиска ньютона;рогатка;тарілка з під вчорашньої вечері=брудна тарілка;меч=лайтсейбер=світловий меч;укулеле;мініатюрний сад дзен=сад дзен;купюра на удачу;трекбол;бонсай;шкарпетка=шкарпетки;насадка для шиї=масажер;морська свинка=хомʼяк;тамагочі;футляр для кейкапів=кейкапи=кейкап;талісман;їжачок;свічка=ароматична свічка;лава лампа=лавова лампа;фліпер зеро=flipper zero
+
+? 1 Назви, що ти робиш, коли комп'ютер завис
+0 ~чек;~перез;~вимк;~наж;~тис;~кри;~дзвон;~клік
+1 перезавантажую=перезавантажити=перезапускаю;чекаю=чекати=просто чекаю;вимикаю=вимкнути=вирубаю;клікаю мишкою=клацаю=тисну на все=клікаю=клацаю мишкою
+2 кричу=сварюсь=злюся=нервую=психую;кличу вчителя=кличу тата=кличу на допомогу=прошу допомоги=кличу маму;натискаю alt f4=alt f4;диспетчер завдань=відкриваю диспетчер завдань=ctrl alt delete=ctrl alt del=ctrl shift esc;бʼю його=б'ю=стукаю по ньому=бʼю=стукаю;висмикую з розетки=витягую з розетки=розетка;плачу=реву
+3 йду пити чай=йду по чай=роблю каву=йду їсти=їм;беру телефон=сиджу в телефоні=телефон;молюся;тримаю кнопку живлення=затискаю кнопку живлення=кнопка живлення;дивлюся у вікно;сміюся;йду гуляти=йду геть=йду;сплю=лягаю спати;закриваю програму=закриваю програми;гуглю=гуглити
+4 дзвоню другу=дзвоню брату;дую на нього=дую;прошу комп'ютер=вмовляю=розмовляю з ним=вмовляю його;роблю вигляд що це не я=це не я;фізкультура=присідаю=роблю розминку;купую новий=купую новий комп'ютер;рахую до десяти=рахую;чищу від пилу=чищу;перевіряю caps lock=тисну caps lock=num lock=перевіряю num lock;питаю chatgpt=питаю ші;дихаю=глибоко дихаю;перевстановлюю windows=перевстановлюю систему;медитую;панікую
+5 win ctrl shift b=перезапускаю відеодрайвер;гладжу=гладжу по корпусу=обіймаю=обіймаю його;танцюю;дивлюся в порожнечу=дивлюся в одну точку;співаю;даю йому спокій;вбиваю процес=kill 9;охолоджую вентилятором=ставлю в холодильник;запускаю в безпечному режимі=безпечний режим;збираю речі;кидаю у вікно=викидаю у вікно
+6 alt sysrq reisub=reisub;пишу вірш;викликаю екзорциста=викликаю священника=святю водою=кроплю святою водою;переходжу на рахівницю=беру рахівницю;міняю професію=йду у фермери=купую ферму=розводжу кіз;дивлюся журнал подій=журнал подій;дістаю папір і ручку=пишу на папері;пояснюю проблему качечці=питаю качечку=гумова качечка;підключаюся по ssh=ssh;міряю температуру;аналізую дамп пам'яті=дамп пам'яті;влаштовую похорон
+
+? 1 Назви професію, пов'язану з ІТ
+0 ~програм;~інженер;~дизайн;~розроб;~developer;~engineer;~менедж;~аналіт;~адмін
+1 програміст=кодер;вчитель інформатики=учитель інформатики;дизайнер;хакер
+2 тестувальник=тестер=qa;системний адміністратор=сисадмін=адмін;розробник ігор=геймдев=геймдизайнер;веб розробник=веброзробник=вебпрограміст;вебдизайнер=веб дизайнер;блогер=ютубер;стрімер;кіберспортсмен
+3 аналітик=аналітик даних=data analyst;фронтенд розробник=фронтендер=frontend;бекенд розробник=бекендер=backend;менеджер проєктів=проджект менеджер=project manager;спеціаліст з кібербезпеки=кібербезпека=фахівець з кібербезпеки;smm=smm менеджер=сммник;3d художник=3д моделер=3d моделер=3д художник;ux ui дизайнер=ui ux дизайнер=ux дизайнер=ui дизайнер;аніматор;інженер;робототехнік;фулстек=fullstack=фулстек розробник;монтажер=відеомонтажер
+4 devops=девопс;data scientist=дата саєнтист=дата сайентист;бізнес аналітик;технічна підтримка=саппорт=техпідтримка;адміністратор баз даних;seo=seo спеціаліст=сеошник;рекрутер=hr=айчар;продакт менеджер=product manager;копірайтер=контент менеджер;промпт інженер;мобільний розробник=android розробник=ios розробник;оператор дрона;архітектор=системний архітектор;таргетолог;тімлід=team lead;інженер машинного навчання=ml інженер
+5 етичний хакер=пентестер=білий хакер;scrum майстер=скрам майстер=scrum master;технічний письменник=технічний райтер=technical writer;левел дизайнер=дизайнер рівнів;саунд дизайнер;розробник чипів;вбудований розробник=embedded=ембедед розробник;хмарний інженер=cloud engineer;криптограф;блокчейн розробник;мережевий інженер;локалізатор=локалізатор ігор;cto=технічний директор;automation qa=автоматизатор;технічний художник=technical artist;data engineer=дата інженер
+6 цифровий криміналіст=компʼютерний криміналіст=форензік;site reliability engineer=sre;кобол програміст=cobol програміст;квантовий програміст=розробник квантових алгоритмів;біоінформатик;цифровий археолог=цифровий архіваріус;етик ші=спеціаліст з етики ші;багхантер=bug bounty hunter=баг баунті;водолаз що лагодить кабелі=прокладач підводних кабелів;reverse engineer=реверс інженер;композитор шрифтів=дизайнер шрифтів=шрифтар;специфікатор доступності=спеціаліст з доступності;розмітник даних=анотатор даних;компіляторописець=розробник компіляторів;ui райтер=ux райтер=ux writer;оператор еом;геоінформатик;evangelist=технічний євангеліст=девелопер адвокат=developer advocate;вірусний аналітик
+
+? 2 Назви відмовку, чому не зробив домашнє завдання з інформатики
+0 ~не було;~завис;~злам;~забу;~не зна;~хвор;~не змі;~не вста;~світл;~інтернет
+1 забув=я забув=забула;не було світла=відключення світла=світло вимкнули=світла не було;не було інтернету=немає інтернету=інтернет не працював;не знав=не знав що задавали=не знала
+2 зламався комп'ютер=комп'ютер зламався=комп зламався;хворів=захворів=хворіла;не зрозумів=не зрозуміла=не зрозумів тему;не встиг=не встигла=не було часу;була тривога=повітряна тривога=тривога;комп'ютер завис=завис комп'ютер;немає комп'ютера=нема комп'ютера
+3 забув флешку=флешка вдома;файл не зберігся=не зберіг=забув зберегти;собака з'їв=собака з'їла=собака зʼїв;проспав=заснув;грав у гру=грав=грала;файл видалився=видалив випадково=випадково видалив;вірус=вірус усе видалив;забув пароль=забула пароль;оновлювався windows=windows оновлювався=оновлення windows;були гості=приїхали родичі;були тренування=був на тренуванні;брат видалив=сестра видалила=молодший брат видалив;було ліньки=лінь=ліньки
+4 файл не відкривається=не відкривається;кіт наступив на клавіатуру=кіт пройшовся по клавіатурі=кіт;розрядився ноутбук=сів ноутбук=сіла батарея;залив клавіатуру=пролив чай=пролив каву на ноутбук;chatgpt не працював=чат гпт не відповідав=ші не працював;надіслав не на ту пошту=скинув не туди;не прийшло завдання=не побачив завдання;я зробив але не скинулось=не завантажилося=не надіслалося;мене зламали=хакери=хакнули;був день народження;флешка згоріла=флешка зламалась
+5 клавіатура без літер=зламалася клавіша;закінчилось місце на диску=немає місця на диску;закінчився пробний період;синій екран=синій екран смерті;я думав це на наступний тиждень;зʼїв флешку=собака зʼїв флешку;роблю цифровий детокс=цифровий детокс;мама вимкнула роутер=мама забрала комп'ютер;на моєму комп'ютері працювало=у мене працює=в мене все працювало;чекаю натхнення=не було натхнення;сервер упав=впав сервер;рятував світ
+6 меркурій ретроградний=ретроградний меркурій;сонячна буря=магнітна буря;акула перегризла кабель=акула перегризла інтернет кабель;файл у квантовій суперпозиції=квантова суперпозиція;ші сказав що це неетично=ші відмовився;мене викрали інопланетяни=інопланетяни=прибульці;закодував і забув ключ=зашифрував і забув ключ;це не баг а фіча=не баг а фіча;чекаю код рев'ю=чекаю на код ревʼю;конфлікт у git=мердж конфлікт=конфлікт злиття;компілюється=ще компілюється;програма пішла в нескінченний цикл=нескінченний цикл;застряг у vim=не зміг вийти з vim;переїжджаю на linux=ставив linux
+
+? 3 Назви слово, яке айтішники кажуть, а бабуся не зрозуміє
+0 ~баг;~код;~дебаж;~деплой;~тест
+1 баг=баги;код;фіча=фічі;лаг=лагає=лаги
+2 дедлайн;апдейт=оновлення;хакер;сервер;браузер;скрипт;софт;лінк;логін;айтішник;юзер;адмін;глюк=глючить;джава;пайтон
+3 реліз;дебажити=дебаг=дебагінг;фіксити=фікс=пофіксити;фронтенд=фронт;бекенд=бек;апка=аплікейшн;мітинг=кол;гуглити;сеньйор=сеньор;джун=джуніор;мідл;бекап;патч;таск=таска;фреймворк;гіт=git;чекнути;галера;промпт;стартап;стендап
+4 деплой=задеплоїти=деплоїти;коміт=закомітити=комітити;апі=api;рефакторинг=рефакторити;спринт;костиль=милиця;тікет;продакшн=прод;хотфікс;фулстек;тімлід;пушити=запушити=пуш;мерджити=змерджити=мердж;білд=збілдити;легасі=legacy;докер=docker;девопс;скрам=scrum;репозиторій=репа;пінгувати=пінганути=пінг;хардкод=захардкодити;компілятор=компілювати;джира=jira;бенч=на бенчі
+5 пул реквест=pull request;код ревʼю=код рев'ю=ревʼю;кубернетес=kubernetes=кубер;ребейз=rebase;спагеті код=спагетікод;овертайм;стек=стек технологій;кешувати=закешувати;ретро=ретроспектива;беклог=backlog;естімейт=заестімейтити=естімейтити;парсити=парсер;рекурсія;мікросервіси=мікросервіс;техдовг=технічний борг;асап=asap;сніпет;лінтер;пайплайн=ci cd;mvp=мвп;онбординг;тайпскрипт;сегфолт;вайбкодинг=вайб кодинг=вайбкодити
+6 гейзенбаг=heisenbug;ідемпотентність=ідемпотентний;вітряк;бас фактор=bus factor;мютекс=mutex;дедлок=deadlock;черрі пік=cherry pick=черипікнути;yak shaving=стригти яка;bikeshedding=байкшедінг;поліморфізм;інкапсуляція;монада;race condition=стан гонитви;синтаксичний цукор;канарковий реліз=канарейка;ролбек=відкотити=ролбекнути;гарбедж колектор=збирач сміття;рабер дакінг=rubber duck=гумова качечка;ґрумінг беклогу=грумінг;регресія=регрес;ендпоінт=ендпойнт;ормка=orm;докерізувати;кодфриз=code freeze=код фриз;стріляти собі в ногу;yagni;kiss;dry;постмортем;мокати=замокати=мок;шардінг;флакі тест=flaky
+</script>
+<script>
+'use strict';
+/* ===== CONFIG ===== */
+const $=s=>document.getElementById(s);
+const PTS=[5,5,25,70,150,300,500];
+const TN=['Зараховано','Так кажуть усі','Непогано','Цікаво','Рідкісна!','Дуже рідкісна!','Одна на мільйон!'];
+const TC=['#aab3d8','#aab3d8','#7fd0ff','#7cf0c0','#c9a4ff','#ffc14d','#ff6f91'];
+const ZONES=[[0,'Вестибюль'],[90,'Офіси'],[300,'Серверна зала'],[700,'Мережевий вузол'],[1200,'Холодильний цех'],[1900,'Архів даних'],[2700,'Лабораторія ШІ'],[3600,'Ядро'],[5000,'Нижче ядра']];
+/* Нові набори: додай ready:true і блок запитань із рядком «@ id» перед темами */
+const SETS=[{id:'base',n:"Комп'ютер, інформація, ШІ",ready:true},{id:'scratch',n:'Scratch'},{id:'word',n:'Word'},{id:'excel',n:'Excel'},{id:'python',n:'Python'},{id:'web',n:'Веб'},{id:'db',n:'Бази даних'}];
+const PX=36,ST=216,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ===== STORAGE ===== */
+const KEY='nyzhche-nulia';
+let S={snd:true,time:30,top:[],used:[],nm:'',kl:'',set:'base'};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in S)if(o&&typeof o[k]===typeof S[k]&&Array.isArray(o[k])===Array.isArray(S[k]))S[k]=o[k]}catch(e){}
+if(![20,30,45].includes(S.time))S.time=30;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* ===== QUESTIONS ===== */
+const norm=s=>s.toLowerCase().replace(/[\u2018\u2019\u02bc'`´"«»“”]/g,'').replace(/\ufe0f/g,'').replace(/\+\+/g,'pp').replace(/#/g,'sharp').replace(/ґ/g,'г').replace(/ё/g,'е').replace(/[+\-_.,:;!?()<>\/\\|*=–—&\[\]{}]/g,' ').replace(/\s+/g,' ').trim();
+const QS=[];
+{let set='base',th='',q=null;
+for(const l of $('qdata').textContent.split('\n')){const c=l[0],r=l.slice(2).trim();
+ if(c==='@')set=r;else if(c==='#')th=r;
+ else if(c==='?'){q={id:QS.length,set,th,lv:+r[0],q:r.slice(2),roots:[],a:[]};QS.push(q)}
+ else if(c==='0')q.roots=r.split(';').filter(Boolean).map(x=>x[0]==='~'?{p:norm(x.slice(1))}:{w:norm(x)});
+ else if(c>='1'&&c<='6')for(const it of r.split(';')){const al=it.split('=').map(x=>x.trim()).filter(Boolean);if(al.length)q.a.push({t:+c,d:al[0],al:al.map(norm).filter(Boolean)})}}}
+/* якою мовою відповідати: en — лише англійською, both — назви будь-якою, решта — українською */
+const LEN=/^Назви (формат|тег|сполучення)/,LB=/^Напиши мову|^Назви (роз'єм|шифр|програму|браузер|сайт|операційну|ШІ,|робота|відеогру|персонажа|жанр|компанію|соціальну|застосунок|відому людину|український)/;
+for(const q of QS)q.lang=LEN.test(q.q)?'en':LB.test(q.q)?'both':'ua';
+const LT={ua:'Українською',en:'Англійською',both:'Українською або англійською'};
+/* звучання назви незалежно від абетки: «лінус» = linus */
+const TR={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',є:'e',ж:'j',з:'z',и:'i',і:'i',ї:'i',й:'i',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sh',ь:'',ю:'u',я:'a',э:'e',ы:'i',ъ:''};
+const snd_=s=>[...s].map(c=>c in TR?TR[c]:c).join('').replace(/ph/g,'f').replace(/th/g,'t').replace(/ck/g,'k').replace(/ee|ea/g,'i').replace(/oo|ou/g,'u').replace(/c(?=[eiy])/g,'s').replace(/c(?!h)/g,'k').replace(/q/g,'k').replace(/x/g,'ks').replace(/w/g,'v').replace(/y/g,'i').replace(/dj|j/g,'j').replace(/ /g,'').replace(/(.)\1+/g,'$1');
+const isC=s=>/[а-яіїєґ]/.test(s);
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const CASE={};('ChatGPT JavaScript TypeScript YouTube TikTok GitHub GitLab WhatsApp LinkedIn PlayStation OpenAI DeepSeek DeepMind DeepL MacPaw SpaceX JetBrains SteelSeries SteamOS NotebookLM ElevenLabs HeyGen CapCut PayPal iOS iPadOS watchOS tvOS macOS iMessage FreeBSD OpenBSD ReactOS TempleOS AmigaOS NixOS KolibriOS SerenityOS FreeRTOS VxWorks BeReal DeviantArt WeChat KakaoTalk WinRAR WinZip 7Zip PeaZip SoftServe GlobalLogic MediaTek HyperX BlackBerry FireWire DisplayPort WordShaker DuckDuckGo LibreWolf OpenSUSE AliExpress SoundCloud FaceTime AlphaGo AlphaFold HuggingChat GDScript PowerShell CoffeeScript LOLCODE ArnoldC HTML CSS SQL PHP IBM HP LG AMD MSI ASUS JBL SAP TSMC ASML HTC NVIDIA USB HDMI VGA DVI LPT SSD HDD DVD CD SATA IDE AGP SCSI ISA PCI PS COM ASCII RGB CMYK HSB AES RSA DES SHA256 MD5 UTF KOI8 EBCDIC ISBN GTA PUBG CS FNAF FIFA TNT NASA IMDb OLX RPG MOBA MMORPG RTS JRPG QR API MVP LLM AGI RAG GAN MCP RLHF GPU DPI FPS FLOPS MIPS DDoS XSS ENIAC EDVAC UNIVAC EDSAC IRC ICQ QNX VMS MIDI MIUI NAS SIM VR RJ11 BIOS DevOps SEO CTO SMM UI UX QA GLM PL NDA ORM YAGNI KISS DRY APL VHDL ABAP BCPL APK').split(' ').forEach(w=>CASE[w.toLowerCase()]=w);
+const DS={'c++':'C++','c#':'C#','f#':'F#','wall e':'WALL-E'};
+function show(d,q){if(q){if(/^Назви тег/.test(q.q))return'<'+d+'>';if(/^Назви сполучення/.test(q.q))return d.split(' ').map(cap).join('+');if(/^Назви формат/.test(q.q)&&/^[a-z0-9]+$/.test(d))return'.'+d}
+ if(q&&/відому людину/.test(q.q))return d.split(' ').map(w=>/^(ван|фон)$/.test(w)?w:cap(w)).join(' ');if(DS[d])return DS[d];const lat=/^[a-z0-9 +]+$/.test(d);
+ return cap(d.split(' ').map(w=>CASE[w]||(lat?cap(w):w)).join(' ')).replace(/^I(OS|PadOS|Message)/,'i$1').replace(/^(MacOS|WatchOS|TvOS)/,m=>m[0].toLowerCase()+m.slice(1))}
+const head=s=>(s.match(/[\p{L}\d]/u)||['?'])[0].toUpperCase();
+function lev(a,b,m){if(Math.abs(a.length-b.length)>m)return 9;let p=[...Array(b.length+1).keys()];
+ for(let i=1;i<=a.length;i++){let c=[i],mn=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));if(c[j]<mn)mn=c[j]}if(mn>m)return 9;p=c}return p[b.length]}
+const dig=s=>(s.match(/\d+/g)||[]).join(),srt=s=>s.split(' ').sort().join(' '),cmpct=s=>s.replace(/ /g,'');
+function find(q,raw){const x=norm(raw);if(!x)return null;const sx=srt(x),cx=cmpct(x);
+ for(const a of q.a)if(a.al.includes(x))return a;
+ for(const a of q.a)for(const y of a.al)if(srt(y)===sx||(cx.length>2&&cmpct(y)===cx))return a;
+ let best=null,bd=9;
+ if(x.length>=5)for(const a of q.a)for(const y of a.al){if(y.length<5||dig(x)!==dig(y))continue;const m=Math.min(x.length,y.length)>=9?2:1,d=lev(x,y,m);if(d<=m&&d<bd){bd=d;best=a}}
+ if(best)return best;
+ if(q.lang==='both'&&x.length>=4&&!QS.some(o=>o!==q&&o.th!==q.th&&o.a.some(a=>a.al.includes(x)))){const k=snd_(x),c=isC(x);if(k.length>=4)for(const a of q.a)for(const y of a.al){if(isC(y)===c||dig(x)!==dig(y))continue;const z=snd_(y);if(z.length<4||z[0]!==k[0])continue;const n=Math.min(z.length,k.length),m=n>=10?2:n>=7?1:0,d=lev(k,z,m);if(d<=m&&d<bd){bd=d;best=a}}if(best)return best}
+ let bl=0;const px=' '+x+' ';
+ if(x.split(' ').length<=6)for(const a of q.a)for(const y of a.al)if(y.length>2&&y.length>bl&&px.includes(' '+y+' ')){bl=y.length;best=a}
+ return best}
+function judge(q,raw){const a=find(q,raw);if(a)return{a,t:a.t,d:show(a.d,q),k:q.id+':'+q.a.indexOf(a)};
+ const x=norm(raw),ws=x.split(' ');
+ if(x.length>1&&q.roots.some(r=>r.p?ws.some(w=>w.startsWith(r.p)):ws.includes(r.w)))return{t:0,d:cap(raw.trim()),k:q.id+':~'+x};
+ return null}
+/* ===== SOUND ===== */
+const A={c:null,m:null,eng:null,
+ init(){if(this.c){this.c.resume();return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=this.c=new C();this.m=c.createGain();this.m.gain.value=S.snd?.55:0;
+  const cp=c.createDynamicsCompressor();this.m.connect(cp);cp.connect(c.destination);
+  const b=this.nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const o=c.createOscillator(),o2=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o2.type='square';o.frequency.value=40;o2.frequency.value=41;f.type='lowpass';f.frequency.value=200;g.gain.value=0;o.connect(f);o2.connect(f);f.connect(g);g.connect(this.m);o.start();o2.start();
+  const n=c.createBufferSource(),nf=c.createBiquadFilter(),ng=c.createGain();n.buffer=b;n.loop=true;nf.type='bandpass';nf.Q.value=.7;ng.gain.value=0;n.connect(nf);nf.connect(ng);ng.connect(this.m);n.start();this.eng={o,o2,f,g,nf,ng}},
+ mute(){if(this.m)this.m.gain.setTargetAtTime(S.snd?.55:0,this.c.currentTime,.02)},
+ tone(f,d,ty='sine',v=.2,f2=0,dl=0){if(!this.c||!S.snd)return;const c=this.c,t=c.currentTime+dl,o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(this.m);o.start(t);o.stop(t+d+.03)},
+ noise(d,v,f1,f2,dl=0,ty='lowpass'){if(!this.c||!S.snd)return;const c=this.c,t=c.currentTime+dl,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=this.nb;n.loop=true;f.type=ty;f.frequency.setValueAtTime(f1,t);f.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);n.connect(f);f.connect(g);g.connect(this.m);n.start(t,Math.random());n.stop(t+d+.03)},
+ speed(k){if(!this.eng)return;const e=this.eng,t=this.c.currentTime;e.o.frequency.setTargetAtTime(38+k*150,t,.05);e.o2.frequency.setTargetAtTime(39+k*226,t,.05);e.f.frequency.setTargetAtTime(180+k*1500,t,.05);e.g.gain.setTargetAtTime(k>0?.05+k*.1:0,t,.06);e.nf.frequency.setTargetAtTime(300+k*2600,t,.06);e.ng.gain.setTargetAtTime(k*.34,t,.06)},
+ click(){this.tone(620,.07,'square',.07,880)},
+ tier(i){const f=[330,330,392,494,587,740,932][i];this.tone(f,.28,'triangle',.28);this.tone(f*1.5,.3,'sine',.16,0,.05);this.tone(f*2,.22,'square',.04,0,.02)},
+ land(t){this.noise(.35+t*.12,.5+t*.07,900+t*200,60);this.tone(130-t*8,.5+t*.1,'sine',.5+t*.06,34);
+  const n=[[392],[392,494],[392,494,587],[392,494,587,784],[440,554,659,880,1109],[392,523,659,784,1047,1319],[392,523,659,784,1047,1319,1568,2093]][t];n.forEach((f,i)=>{this.tone(f,.42,'triangle',.2,0,.14+i*.075);if(t>3)this.tone(f*2,.3,'square',.035,0,.14+i*.075)});if(t===6)for(let i=0;i<14;i++)this.tone(1500+Math.random()*2400,.14,'sine',.07,0,.8+i*.06)},
+ brake(){this.noise(.5,.2,3800,1300,0,'bandpass');this.tone(1700,.45,'sawtooth',.025,700)},
+ bad(){this.tone(210,.16,'square',.13,150);this.tone(150,.24,'square',.13,95,.13)},
+ heart(){this.tone(520,.5,'sawtooth',.14,90);this.noise(.6,.5,1600,80);this.tone(70,.7,'sine',.5,30)},
+ over(){[392,330,262,196].forEach((f,i)=>this.tone(f,.5,'triangle',.22,f*.97,i*.22));this.noise(1.6,.25,700,50,.5)},
+ zone(){this.noise(.7,.22,400,4200,0,'bandpass');this.tone(220,.6,'triangle',.18,440);this.tone(330,.6,'triangle',.14,660,.06)}};
+/* ===== CANVAS SCENE ===== */
+const cv=$('cv'),g=cv.getContext('2d',{alpha:false});let W=0,H=0,D=1,Q=1,slow=0;/* Q — автозниження чіткості на слабких ПК */
+function size(){D=Math.min(devicePixelRatio||1,1.5)*Q;W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D}
+addEventListener('resize',size);size();
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const zi=f=>{let i=ZONES.length-1;while(i&&f<ZONES[i][0])i--;return i};
+const ZB=['#37457d','#33406f','#222d58','#1c3c5c','#1b4c62','#46345e','#3a2a6e','#5a2146','#0c0e1f'];
+const ZL=['#ffe0a3','#9bdcff','#7cf0c0','#7fd0ff','#b8f1ff','#ffc99b','#d9b8ff','#ffcf5c','#7cf0c0'];
+const TILE=[];const TW=320,rr=(c,x,y,w,h,r,f)=>{c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()};
+function mkTile(z,v){const c=document.createElement('canvas');c.width=TW;c.height=ST;const x=c.getContext('2d'),R=k=>rnd(z*97+v*31+k);
+ x.fillStyle=ZB[z];x.fillRect(0,0,TW,ST);x.fillStyle='#0003';x.fillRect(0,150,TW,50);
+ if(z<8){x.fillStyle=ZL[z];x.globalAlpha=.85;x.fillRect(60,16,80,5);x.fillRect(200,16,60,5);x.globalAlpha=.07;x.beginPath();x.moveTo(60,21);x.lineTo(140,21);x.lineTo(180,200);x.lineTo(20,200);x.fill();x.beginPath();x.moveTo(200,21);x.lineTo(260,21);x.lineTo(300,200);x.lineTo(160,200);x.fill();x.globalAlpha=1}
+ if(z===0){for(let i=0;i<3;i++){rr(x,18+i*102,42,84,78,8,'#86c9f2');x.fillStyle='#ffffff40';x.beginPath();x.moveTo(30+i*102,120);x.lineTo(70+i*102,42);x.lineTo(86+i*102,42);x.lineTo(46+i*102,120);x.fill()}
+  rr(x,40,148,130,50,9,'#ffb59f');rr(x,30,140,150,12,6,'#ffd9c9');rr(x,236,168,36,30,6,'#c9a4ff');x.fillStyle='#4fc794';[[-18,-34],[0,-48],[18,-34]].forEach(p=>{x.beginPath();x.ellipse(254+p[0]/1.4,168+p[1]/2,9,26,p[0]/40,0,7);x.fill()})}
+ if(z===1)for(let i=0;i<2;i++){const X=18+i*152;rr(x,X,138,130,9,4,['#ffb59f','#ffd166','#c9a4ff'][(v+i)%3]);x.fillRect(X+10,146,7,52);x.fillRect(X+112,146,7,52);rr(x,X+30,84,62,44,6,'#131831');rr(x,X+35,89,52,34,3,['#2d8bd6','#2fa37c','#7d57c7'][(v+i*2)%3]);x.fillStyle='#fffc';for(let k=0;k<4;k++)x.fillRect(X+40,95+k*7,14+R(i*9+k)*28,3);x.fillStyle='#131831';x.fillRect(X+57,128,8,10);rr(x,X+102,122,14,16,3,'#fff');rr(x,X+42,160,40,38,9,'#54629c')}
+ if(z===2)for(let i=0;i<5;i++){const X=10+i*62;rr(x,X,36,54,162,6,'#10152c');for(let k=0;k<9;k++){rr(x,X+5,43+k*17,44,13,3,'#313d6c');x.fillStyle=['#7cf0c0','#7cf0c0','#ffd166','#7fd0ff','#ff6f91'][Math.floor(R(i*11+k)*5)];x.fillRect(X+9,48+k*17,4,4);x.fillRect(X+16,48+k*17,4,4);x.fillStyle='#1a2143';x.fillRect(X+26,47+k*17,18,5)}}
+ if(z===3){const cs=['#ff8fa8','#ffd166','#7cf0c0','#7fd0ff','#c9a4ff'];x.lineWidth=5;for(let i=0;i<9;i++){x.strokeStyle=cs[(i+v)%5];x.beginPath();x.moveTo(0,40+i*9);x.bezierCurveTo(110,40+R(i)*130,190,30+R(i+20)*140,320,40+i*9);x.stroke()}for(let i=0;i<2;i++){rr(x,30+i*150,150,112,40,7,'#0f1b33');for(let k=0;k<7;k++){rr(x,38+i*150+k*14,166,10,12,2,'#48608f');x.fillStyle=cs[(k+i+v)%5];x.fillRect(40+i*150+k*14,158,5,4)}}}
+ if(z===4)for(let i=0;i<2;i++){const X=80+i*160;x.fillStyle='#0c2837';x.beginPath();x.arc(X,112,64,0,7);x.fill();x.strokeStyle='#8fe6ff';x.lineWidth=7;x.stroke();x.fillStyle='#b8f1ff';for(let k=0;k<5;k++){x.save();x.translate(X,112);x.rotate(k*1.2566+v*.4);x.beginPath();x.ellipse(15,-28,13,30,.45,0,7);x.fill();x.restore()}x.fillStyle='#ffb59f';x.beginPath();x.arc(X,112,12,0,7);x.fill()}
+ if(z===5)for(let k=0;k<4;k++){x.fillStyle='#2a1f3d';x.fillRect(8,74+k*40,304,6);let X=12;let n=0;while(X<296){const w=10+R(k*40+n)*16;rr(x,X,74+k*40-30+R(k*40+n+9)*6,w,30-R(k*40+n+9)*6,2,['#ffb59f','#ffd166','#7fd0ff','#c9a4ff','#7cf0c0','#ff8fa8'][Math.floor(R(k*50+n+3)*6)]);x.fillStyle='#fff9';x.fillRect(X+2,74+k*40-18,w-4,4);X+=w+3;n++}}
+ if(z===6){const P=[[40,60],[40,110],[40,160],[120,48],[120,92],[120,136],[120,180],[200,60],[200,110],[200,160],[282,85],[282,135]],L=[[0,3],[3,7],[7,10],[10,12]];x.lineWidth=2.5;for(let l=0;l<3;l++)for(let i=L[l][0];i<L[l][1];i++)for(let j=L[l+1][0];j<L[l+1][1];j++){x.strokeStyle=R(i*13+j)>.6?'#ff9fd0':'#8f7be0';x.beginPath();x.moveTo(...P[i]);x.lineTo(...P[j]);x.stroke()}P.forEach((p,i)=>{x.fillStyle=['#7cf0c0','#ffd166','#ff8fc8','#7fd0ff'][(i+v)%4];x.beginPath();x.arc(p[0],p[1],12,0,7);x.fill();x.fillStyle='#fff8';x.beginPath();x.arc(p[0]-3,p[1]-4,4,0,7);x.fill()})}
+ if(z===7){const G=x.createRadialGradient(160,108,8,160,108,170);G.addColorStop(0,'#fff3c4');G.addColorStop(.25,'#ffb347');G.addColorStop(.6,'#ff6f91aa');G.addColorStop(1,'#ff6f9100');x.fillStyle=G;x.fillRect(0,0,TW,ST);x.strokeStyle='#ffe29a';x.lineWidth=8;for(let i=0;i<3;i++){x.globalAlpha=.9-i*.25;x.beginPath();x.ellipse(160,108,46+i*38,80,0,0,7);x.stroke()}x.globalAlpha=1}
+ if(z===8){x.font='700 24px Consolas,monospace';for(let i=0;i<22;i++){x.globalAlpha=.15+R(i)*.6;x.fillStyle=['#7cf0c0','#c9a4ff','#7fd0ff'][i%3];x.fillText(R(i+50)>.5?'1':'0',R(i+100)*300,20+R(i+150)*190)}x.globalAlpha=1}
+ else{x.fillStyle='#0e1226';x.fillRect(0,ST-14,TW,14);x.fillStyle=ZL[z]+'99';x.fillRect(0,ST-14,TW,3)}
+ return c}
+const tile=(z,v)=>TILE[z*3+v]||(TILE[z*3+v]=mkTile(z,v));
+const GL={};function glow(c){if(c==='#fff')c='#ffffff';if(GL[c])return GL[c];const k=document.createElement('canvas');k.width=k.height=64;const x=k.getContext('2d'),G=x.createRadialGradient(32,32,0,32,32,32);G.addColorStop(0,'#fff');G.addColorStop(.25,c);G.addColorStop(1,c+'00');x.fillStyle=G;x.fillRect(0,0,64,64);return GL[c]=k}
+/* частинки — в екранних координатах, зсуваються разом із камерою */
+let P=[],rings=[];const MAXP=RM?60:620;
+function part(x,y,vx,vy,l,c,s,k='s',gr=900){if(P.length<MAXP)P.push({x,y,vx,vy,l,m:l,c,s,k,gr,r:Math.random()*6,vr:(Math.random()-.5)*14,ch:Math.random()>.5?'1':'0'})}
+function burst(x,y,n,c,sp=500){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(.25+Math.random());part(x,y,Math.cos(a)*v,Math.sin(a)*v-sp*.3,.5+Math.random()*.9,Array.isArray(c)?c[i%c.length]:c,4+Math.random()*9,['s','q','q','b'][i%4])}}
+const ring=(x,y,c,v)=>rings.push({x,y,c,v,r:10,l:.7});
+const G={on:false,ph:'',depth:0,v:0,shake:0,ly:.72,red:0,face:0,off:0};
+let liftY=0,tm=0;
+function frame(dt){tm+=dt;const tly=G.ph==='drop'?.6:(W<600?.83:.8);G.ly+=(tly-G.ly)*Math.min(1,dt*4);
+ liftY=H*G.ly;const cx=W/2,sw=Math.min(W*.5,250),cam=G.depth*PX-liftY+70,vp=G.v*PX;
+ if(G.on){slow+=dt>.03?1:-1;slow=Math.max(0,slow);if(slow>50&&Q>.6){Q-=.25;slow=0;size()}}g.setTransform(D,0,0,D,0,0);const sh=RM?0:G.shake;if(sh>.2)g.translate((Math.random()-.5)*sh,(Math.random()-.5)*sh);G.shake*=Math.exp(-dt*5);
+ const i0=Math.floor(cam/ST)-1,i1=Math.floor((cam+H)/ST)+1;g.fillStyle='#14182b';g.fillRect(-20,-20,W+40,H+40);
+ for(let i=i0;i<=i1;i++){const y=Math.round(i*ST-cam);if(i<0){g.fillStyle=i<-1?'#0f1330':'#1b2352';g.fillRect(-20,y,W+40,ST+1);for(let k=0;k<26;k++){g.fillStyle='#fff';g.globalAlpha=.2+rnd(k+i*40)*.7;g.fillRect(rnd(k*3+i*17)*W,y+rnd(k*7+i)*ST,2.5,2.5)}g.globalAlpha=1;continue}
+  const z=zi(i*6);for(let s=0;s<2;s++)for(let X=0,n=0;X<(W-sw)/2+20;X+=TW,n++){const t=tile(z,Math.floor(rnd(i*7+n*3+s*5)*3)),x=s?cx+sw/2+X:cx-sw/2-X-TW;g.drawImage(t,x,y)}
+  if(z===2||z===3)for(let k=0;k<5;k++){if(Math.sin(tm*(3+rnd(k+i)*6)+k*9)>.2){g.fillStyle=ZL[z];g.fillRect(rnd(k*5+i*3)>.5?cx+sw/2+20+rnd(k+i*9)*((W-sw)/2-40):20+rnd(k+i*9)*((W-sw)/2-40),y+50+rnd(k*8+i)*130,5,5)}}}
+ // затемнення країв і шахта
+ g.fillStyle='rgba(16,19,40,.34)';g.fillRect(-20,-20,W+40,H+40);
+ g.fillStyle='#0b0e20';g.fillRect(cx-sw/2,-20,sw,H+40);
+ for(let i=Math.floor(cam/54);i<(cam+H)/54+1;i++){const y=i*54-cam;g.fillStyle='#1b2142';g.fillRect(cx-sw/2+12,y,sw-24,5)}
+ for(let i=Math.floor(cam/(PX*10));i<(cam+H)/(PX*10)+1;i++){if(i<1)continue;const y=i*PX*10-cam;g.fillStyle='#66719f';g.font='800 17px Rubik,sans-serif';g.textAlign='left';g.fillText('−'+i*10,cx-sw/2+17,y+4)}
+ const zc=ZL[zi(G.depth)];g.fillStyle='#4d5990';g.fillRect(cx-sw/2,-20,9,H+40);g.fillRect(cx+sw/2-9,-20,9,H+40);g.fillStyle=zc;g.globalAlpha=.55;g.fillRect(cx-sw/2+3,-20,3,H+40);g.fillRect(cx+sw/2-6,-20,3,H+40);g.globalAlpha=1;
+ // межі зон
+ ZONES.forEach((Z,i)=>{const y=Z[0]*PX-cam;if(i&&y>-40&&y<H+40){g.fillStyle=ZL[i];g.fillRect(-20,y-3,W+40,7)}});
+ // смуги швидкості
+ const k=Math.min(1,vp/6500);if(k>.05&&!RM){g.globalCompositeOperation='lighter';for(let i=0;i<46;i++){const X=rnd(i)*W,L=60+k*420*rnd(i+9),y=H-((tm*(1400+rnd(i+3)*3600)*(.4+k)+rnd(i+5)*H*2)%(H+L*2))+L;g.globalAlpha=k*.5*rnd(i+7);g.fillStyle=i%3?zc:'#fff';g.fillRect(X,y-L,2+k*3,L)}g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+ lift(cx,liftY,sw*.74,k);
+ // частинки
+ const dy=vp*dt;g.globalCompositeOperation='lighter';
+ for(const r of rings){r.l-=dt;r.r+=r.v*dt;r.y-=dy;g.globalAlpha=Math.max(0,r.l/.7);g.strokeStyle=r.c;g.lineWidth=14*Math.max(0,r.l/.7)+1;g.beginPath();g.arc(r.x,r.y,r.r,0,7);g.stroke()}rings=rings.filter(r=>r.l>0);
+ for(const p of P){p.l-=dt;p.vy+=p.gr*dt;p.x+=p.vx*dt;p.y+=p.vy*dt-dy*.25;p.r+=p.vr*dt;const a=Math.max(0,p.l/p.m);g.globalAlpha=Math.min(1,a*1.6);
+  if(p.k==='s'){const s=p.s*2.6*a+3;g.drawImage(glow(p.c),p.x-s,p.y-s,s*2,s*2)}
+  else if(p.k==='l'){g.strokeStyle=p.c;g.lineWidth=2.5;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*.03,p.y-p.vy*.03);g.stroke()}
+  else if(p.k==='b'){g.fillStyle=p.c;g.font='800 '+(p.s*2.4|0)+'px Consolas,monospace';g.fillText(p.ch,p.x,p.y)}
+  else{g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/2,p.s,p.s*.7);g.restore()}}
+ P=P.filter(p=>p.l>0&&p.y<H+80&&p.y>-400);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ if(G.red>0){G.red-=dt;g.fillStyle='rgba(255,50,90,'+Math.max(0,G.red)*.35+')';g.fillRect(-20,-20,W+40,H+40)}
+ if(G.off){g.fillStyle='rgba(8,9,20,.55)';g.fillRect(-20,-20,W+40,H+40)}
+ gauge();
+ if(G.ph!=='drop'&&!RM&&Math.random()<dt*9)part(Math.random()*W,H+5,(Math.random()-.5)*20,-40-Math.random()*60,3+Math.random()*2,zc,2+Math.random()*2,'s',0)}
+function lift(x,y,w,k){const h=w*.92,b=G.ph==='drop'?0:Math.sin(tm*1.7)*3;y+=b;const L=x-w/2,T=y-h/2;
+ g.strokeStyle='#8f9ac9';g.lineWidth=4;g.beginPath();g.moveTo(x-18,-20);g.lineTo(x-18,T);g.moveTo(x+18,-20);g.lineTo(x+18,T);g.stroke();
+ const hot=G.tc||'#7cf0c0';g.globalCompositeOperation='lighter';g.globalAlpha=G.off?.1:.4+k*.5;const s=w*(1.1+k*.5);g.drawImage(glow(hot),x-s,y-s,s*2,s*2);
+ if(k>.1&&!RM){g.globalAlpha=k*.8;const q=g.createLinearGradient(0,T-h*1.8*k,0,T+h*.6);q.addColorStop(0,hot+'00');q.addColorStop(1,hot);g.fillStyle=q;g.fillRect(L,T-h*1.8*k,w,h*1.8*k+h*.6)}
+ g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ rr(g,x-34,T-14,68,20,6,'#6d79b3');rr(g,L,T,w,h,16,'#ffb59f');rr(g,L,T+h-16,w,16,[0,0,16,16],'#e88f78');
+ rr(g,L+11,T+11,w-22,h-32,9,G.off?'#2a3056':'#fff0c9');
+ // робот-пасажир
+ const ry=y+h*.07+(G.ph==='drop'?-k*9+Math.sin(tm*40)*k*2:0),u=w/185,e=G.face;
+ rr(g,x-26*u,ry+12*u,52*u,34*u,9,'#5566a8');rr(g,x-7*u,ry+22*u,14*u,10*u,3,hot);
+ g.strokeStyle='#5566a8';g.lineWidth=8*u;g.lineCap='round';const up=G.ph==='drop'?k:(e===1?1:0);g.beginPath();g.moveTo(x-28*u,ry+20*u);g.lineTo(x-46*u,ry+(34-58*up)*u);g.moveTo(x+28*u,ry+20*u);g.lineTo(x+46*u,ry+(34-58*up)*u);g.stroke();
+ g.lineWidth=4*u;g.beginPath();g.moveTo(x,ry-34*u);g.lineTo(x,ry-44*u);g.stroke();g.fillStyle='#ff6f91';g.beginPath();g.arc(x,ry-46*u,5*u,0,7);g.fill();
+ rr(g,x-34*u,ry-36*u,68*u,46*u,14,'#6b7cc4');rr(g,x-27*u,ry-29*u,54*u,32*u,9,'#171c33');
+ g.fillStyle=e===2?'#ff8fa8':'#7cf0c0';const bl=Math.sin(tm*.9)>.985?.15:1,er=(k>.15?8:5.5)*u;
+ if(e===2){g.strokeStyle='#ff8fa8';g.lineWidth=3.5*u;g.beginPath();for(const q of[-12,12]){g.moveTo(x+(q-5)*u,ry-22*u);g.lineTo(x+(q+5)*u,ry-12*u);g.moveTo(x+(q+5)*u,ry-22*u);g.lineTo(x+(q-5)*u,ry-12*u)}g.stroke()}
+ else{for(const q of[-12,12]){g.beginPath();g.ellipse(x+q*u,ry-16*u,er,er*bl,0,0,7);g.fill()}}
+ if(k>.15){g.beginPath();g.ellipse(x,ry-3*u,5*u,4*u,0,0,7);g.fill()}else if(e!==2){g.strokeStyle='#7cf0c0';g.lineWidth=3*u;g.beginPath();g.arc(x,ry-8*u,6*u,.3,2.84);g.stroke()}
+ g.lineCap='butt';g.fillStyle='#fff';g.globalAlpha=.22;g.beginPath();g.moveTo(L+20,T+h-30);g.lineTo(L+w*.36,T+12);g.lineTo(L+w*.5,T+12);g.lineTo(L+w*.22,T+h-30);g.fill();g.globalAlpha=1}
+function gauge(){if(W<600&&H>W&&G.ph!=='drop')return;const x=W-34,y0=80,h=H-150,max=ZONES[8][0]*1.12,Y=d=>y0+Math.pow(Math.min(d,max)/max,.55)*h;
+ if(W>1100)rr(g,x-158,y0-14,182,h+28,18,'rgba(14,18,38,.78)');rr(g,x-5,y0,10,h,5,'#0b0e20cc');ZONES.forEach((Z,i)=>{g.fillStyle=ZL[i];const a=Y(Z[0]),b=i<8?Y(ZONES[i+1][0]):y0+h;g.globalAlpha=G.depth>=Z[0]?1:.3;g.fillRect(x-5,a,10,b-a-3);if(W>1100){g.textAlign='right';g.font='800 14px Nunito,sans-serif';g.fillStyle=G.depth>=Z[0]?'#fff':'#c6cdf0';g.lineWidth=4;g.strokeStyle='#0b0e20';g.globalAlpha=G.depth>=Z[0]?1:.75;g.strokeText(Z[1],x-18,a+12);g.fillText(Z[1],x-18,a+12)}});g.globalAlpha=1;
+ const y=Y(G.depth);g.fillStyle='#fff';g.beginPath();g.arc(x,y,11,0,7);g.fill();g.fillStyle='#ff6f91';g.beginPath();g.arc(x,y,7,0,7);g.fill()}
+/* ===== GAME ===== */
+let R=null,last=0,raf=0;
+const T0=()=>performance.now();
+function pick(){const n=R.n,pool=QS.filter(q=>q.set===S.set);
+ const lv=n<5?[1]:n<9?[1,2]:n<13?[2,3]:[2,3,1];
+ const want=lv[Math.floor(Math.random()*Math.min(lv.length,2))]||1;
+ const fresh=pool.filter(q=>!R.seen.includes(q.id));let c=fresh.filter(q=>q.lv===want);if(!c.length)c=fresh.filter(q=>lv.includes(q.lv));if(!c.length)c=fresh;
+ if(!c.length){R.seen=R.seen.slice(-6);c=pool.filter(q=>!R.seen.includes(q.id))}
+ // інший учень отримує інші запитання, сусідні теми не повторюються
+ const age=q=>S.used.lastIndexOf(q.id);let f=c.filter(q=>age(q)<0);if(!f.length)f=[...c].sort((a,b)=>age(a)-age(b)).slice(0,Math.ceil(c.length/2));
+ const o=f.filter(q=>q.th!==R.th);if(o.length)f=o;
+ const q=f[Math.floor(Math.random()*f.length)];R.seen.push(q.id);R.th=q.th;S.used=S.used.filter(i=>i!==q.id);S.used.push(q.id);save();
+ // ускладнення
+ let mod=null;const free=q.a.filter((a,i)=>!R.ans.has(q.id+':'+i));
+ if(n>=12){const L={};free.forEach(a=>{const ch=head(a.d);if(/[А-ЯІЇЄҐA-Z]/.test(ch))(L[ch]=L[ch]||[]).push(a)});const ls=Object.keys(L).filter(x=>L[x].length>=4);
+  if(n>=18&&ls.length&&Math.random()<.45&&!/тег|сполучення|емодзі/.test(q.q)){mod={l:ls[Math.floor(Math.random()*ls.length)]}}
+  else mod={min:n>=17?3:2}}
+ return{q,mod}}
+function timeFor(n){return Math.max(10,S.time-Math.floor(n/4)*2-(n>=16?Math.floor((n-12)/4)*2:0))}
+function start(){A.init();A.click();R={n:0,score:0,hearts:3,seen:[],th:'',ans:new Set(),log:[],best:null,zone:0};
+ Object.assign(G,{on:true,ph:'',depth:0,v:0,off:0,face:0,tc:'#7cf0c0',red:0,ly:.8});P=[];rings=[];
+ view('game');$('who').textContent=S.nm+(S.kl?', '+S.kl:'');hearts();$('sc').textContent='0';cv.hidden=false;loopOn();ask()}
+function hearts(hit=-1){$('hearts').innerHTML=[0,1,2].map(i=>`<svg class="${i<R.hearts?'':'off'}${i===hit?' hit':''}"><use href="#ic-h"/></svg>`).join('');$('hearts').setAttribute('aria-label','Серця: '+R.hearts)}
+function ask(){const{q,mod}=pick();R.q=q;R.mod=mod;R.try=0;G.ph='read';G.face=0;G.v=0;G.tc='#7cf0c0';R.rd=4;R.cd=0;R.T=timeFor(R.n);R.left=R.T;
+ $('rc').hidden=true;$('dh').hidden=true;const c=$('qc');c.className='';c.hidden=false;c.style.animation='none';c.offsetWidth;c.style.animation='';
+ $('qt').textContent=q.q;{const l=mod&&mod.l?(/[A-Z]/.test(mod.l)?'en':'ua'):q.lang;$('ql').innerHTML=(l==='both'?['ua','en']:[l]).map(f=>`<svg aria-hidden="true"><use href="#fl-${f}"/></svg>`).join('')+'<span>'+LT[l]+'</span>'}
+ $('qm').textContent=mod?(mod.l?`Тільки на літеру «${mod.l}»`:mod.min===3?'Найпопулярніші відповіді не приймаються':'Найочевидніше не приймається'):'';$('qm').hidden=!mod;
+ $('cd').hidden=false;$('cd').innerHTML='';$('af').hidden=true;$('ai').value='';$('note').textContent='';A.tone(300,.12,'triangle',.12,480)}
+function open_(){G.ph='ask';$('cd').hidden=true;$('af').hidden=false;$('ai').focus({preventScroll:true});A.tone(880,.22,'triangle',.22,1200)}
+function reject(msg){R.try++;A.bad();G.shake=14;G.red=.5;burst(W/2,H*.4,26,['#ff6f91','#ffb59f'],420);const c=$('qc');c.classList.remove('bad');c.offsetWidth;c.classList.add('bad');
+ if(R.try>=2){lose(msg+' Друга спроба, мінус серце.');return}
+ R.left=Math.max(.01,R.left-5);$('note').textContent=msg+' Мінус 5 секунд, спробуй ще.';$('ai').select()}
+$('af').onsubmit=e=>{e.preventDefault();if(G.ph!=='ask')return;const v=$('ai').value;if(!norm(v)){$('ai').focus();return}
+ const j=judge(R.q,v),m=R.mod;
+ if(!j){const other=QS.some(q=>q!==R.q&&q.a.some(a=>a.al.includes(norm(v))));return reject(other?'Це зовсім з іншої теми.':'Така відповідь не підходить.')}
+ if(R.ans.has(j.k))return reject('Це вже було.');
+ if(m&&m.l&&!(j.a?j.a.al.some(y=>head(y)===m.l):0)&&head(v)!==m.l)return reject(`Потрібна відповідь на літеру «${m.l}».`);
+ if(m&&m.min&&j.t<m.min)return reject('Надто очевидно.');
+ R.ans.add(j.k);drop(j)};
+function drop(j){$('ai').blur();const c=$('qc');c.className='out';setTimeout(()=>{if(G.ph!=='read'&&G.ph!=='ask')c.hidden=true},RM?0:260);
+ const p=PTS[j.t];R.j=j;Object.assign(G,{ph:'drop',from:G.depth,pts:p,t:0,dur:RM?.5:[.95,.95,1.6,2.3,3.1,4,5][j.t],lt:0});G.face=0;
+ $('dh').hidden=false;$('dn').textContent='0';$('dt').textContent='';A.noise(.25,.3,500,1800);A.tone(90,.3,'sine',.4,180)}
+/* профіль швидкості: розгін до 60%, політ, різке гальмо */
+const ar=.64,ez=u=>(u<.6?u*u/1.2:u<.88?.3+(u-.6):.58+(u-.88)-(u-.88)**2/.24)/ar,vz=u=>(u<.6?u/.6:u<.88?1:Math.max(0,1-(u-.88)/.12))/ar;
+function stepDrop(dt){G.t+=dt;const u=Math.min(1,G.t/G.dur),d=G.pts*ez(u),cx=W/2,w=Math.min(W*.5,250)*.37;G.depth=G.from+d;G.v=G.pts/G.dur*vz(u);const k=Math.min(1,G.v*PX/6500);A.speed(Math.max(.12,k));
+ $('dn').textContent='−'+Math.round(d);
+ let t=0;for(let i=1;i<=6;i++)if(d>=PTS[i]*.995)t=i;if(u>=1)t=Math.max(t,R.j.t);
+ if(t>G.lt){G.lt=t;G.tc=TC[t];$('dt').textContent=TN[t];$('dt').style.color=$('dn').style.color=TC[t];A.tier(t);ring(cx,liftY,TC[t],900+t*160);burst(cx,liftY,14+t*12,[TC[t],'#fff',ZL[zi(G.depth)]],380+t*90);G.shake=Math.max(G.shake,4+t*3);if(!RM){const e=$('dn');e.style.animation='none';e.offsetWidth;e.style.animation='slam .25s both'}}
+ const n=Math.min(9,k*9+Math.random());for(let i=0;i<n;i++){const s=i%2?1:-1;part(cx+s*(w+18),liftY+(Math.random()-.5)*80,s*(40+Math.random()*260)*(Math.random()<.5?-1:1),-300-Math.random()*1100*k,.25+Math.random()*.4,['#ffd166','#fff','#ffb347',G.tc][i%4],3,'l',600)}
+ if(k>.4&&Math.random()<k*.6)part(cx+(Math.random()-.5)*w*2,liftY-60,(Math.random()-.5)*120,-700,.5+Math.random()*.5,G.tc,7+Math.random()*6,Math.random()<.5?'b':'s',0);
+ G.shake=Math.max(G.shake,k*9);
+ if(u>.87&&!G.bk){G.bk=1;if(R.j.t>1)A.brake()}
+ const z=zi(G.depth);if(z>R.zone){R.zone=z;const e=$('zn');e.textContent=ZONES[z][1];e.style.color=ZL[z];e.className='';e.offsetWidth;e.className='go';A.zone();flash(ZL[z],.35);if(z>=7){burst(cx,liftY,120,['#ffd166','#ff6f91','#fff'],1000);G.shake=34;A.land(6)}}
+ if(u>=1){G.bk=0;G.depth=G.from+G.pts;G.v=0;land()}}
+function flash(c,a){if(RM)return;$('fl').style.background=c;$('fl').animate([{opacity:a},{opacity:0}],{duration:420})}
+const hint=q=>{const m=R.mod,c=q.a.filter((a,i)=>a.t>=5&&!R.ans.has(q.id+':'+i)&&a!==(R.j&&R.j.a)&&(!m||!m.l||head(a.d)===m.l)),b=c.filter(a=>a.t===6),s=[];for(const p of[b.length?b:c,c]){const a=p[Math.floor(Math.random()*p.length)];if(a&&!s.includes(a))s.push(a)}return s.map(a=>show(a.d,q)).join(', ')};
+function card(t,c,p,a,x){$('dh').hidden=true;$('rt').textContent=t;$('rt').style.color=$('rp').style.color=c;$('rp').textContent=p;$('ra').textContent=a;$('rx').textContent=x;const r=$('rc');r.hidden=false;for(const i of['rt','rp']){$(i).style.animation='none';$(i).offsetWidth;$(i).style.animation=''}R.at=T0();setTimeout(()=>{if(!r.hidden)$('bNext').focus({preventScroll:true})},450)}
+function land(){G.ph='land';A.speed(0);const j=R.j,p=G.pts,t=j.t;R.score+=p;R.n++;$('sc').textContent=R.score;A.land(t);G.face=t>2?1:0;G.shake=8+t*6;const cx=W/2,y=liftY+60;ring(cx,y,TC[t],700+t*200);if(t>3)ring(cx,y,'#fff',500+t*150);
+ burst(cx,y,[14,14,34,70,120,190,320][t],t>3?[TC[t],'#ffd166','#7cf0c0','#7fd0ff','#ff6f91','#c9a4ff','#fff']:[TC[t],'#fff'],360+t*130);if(t>3)flash(TC[t],.5);
+ if(t>4&&!RM)for(let i=1;i<t-1;i++)setTimeout(()=>{if(G.ph==='land'){const X=W*(.15+Math.random()*.7),Y=H*(.2+Math.random()*.4);burst(X,Y,60,[TC[t],'#fff','#ffd166','#7cf0c0'],520);ring(X,Y,TC[t],600);A.noise(.3,.25,1500,120)}},i*330);
+ const h=hint(R.q);R.log.push({q:R.q.q,a:j.d,p,c:TC[t],h});if(!R.best||p>R.best.p)R.best={p,a:j.d};
+ card(TN[t],TC[t],'+'+p,j.d,h?(t<5?'Глибше завели б: ':'А ще було: ')+h:'')}
+function lose(msg){G.ph='land';R.j=null;R.hearts--;hearts(R.hearts);R.n++;A.heart();G.face=2;G.shake=30;G.red=1;G.tc='#ff6f91';burst(W/2,liftY,90,['#ff6f91','#ffb59f','#fff'],620);burst(80,100,30,['#ff6f91','#fff'],320);
+ $('ai').blur();$('qc').hidden=true;const h=hint(R.q);R.log.push({q:R.q.q,a:'Без відповіді',p:0,c:'#ff8fa8',h});
+ if(!R.hearts){G.off=1;A.over()}card(R.hearts?'Мінус серце':'Ліфт знеструмлено','#ff8fa8','',msg,h?'Підійшло б: '+h:'')}
+function next(){if(G.ph!=='land'||T0()-R.at<420)return;A.click();if(R.hearts>0)ask();else finish()}
+$('bNext').onclick=next;
+addEventListener('keydown',e=>{if(e.key==='Enter'&&G.ph==='land'&&G.on&&!$('game').hidden&&!document.querySelector('dialog[open]')&&document.activeElement!==$('bNext')){e.preventDefault();if(!e.repeat)next()}});
+function finish(){G.ph='end';const e={n:S.nm,k:S.kl,s:R.score,q:R.log.filter(x=>x.p).length,b:R.best?R.best.a:'',d:Date.now(),set:S.set};
+ const i=S.top.findIndex(x=>x&&norm(x.n)===norm(e.n)&&norm(x.k||'')===norm(e.k)&&x.set===e.set),old=i>=0?S.top[i].s:-1;if(i<0)S.top.push(e);else if(e.s>old)S.top[i]=e;
+ S.top=S.top.filter(x=>x&&typeof x.s==='number'&&typeof x.n==='string').sort((a,b)=>b.s-a.s).slice(0,300);save();
+ const pl=S.top.findIndex(x=>norm(x.n)===norm(e.n)&&norm(x.k||'')===norm(e.k)&&x.set===e.set)+1;
+ $('es').textContent=R.score;$('ez').textContent=ZONES[zi(R.score)][1];
+ $('ep').innerHTML='';const p=$('ep');p.append(`${S.nm}, місце в рейтингу: ${pl}. `);if(old>=R.score)p.append(`Рекорд: ${old}. `);if(R.best){const b=document.createElement('b');b.textContent=R.best.a;p.append('Найкраща відповідь: ',b)}
+ $('el').innerHTML='';for(const l of R.log){const li=document.createElement('li'),b=document.createElement('div'),s=document.createElement('span'),m=document.createElement('em');b.textContent=l.a;s.textContent=l.q;m.textContent=l.p?'+'+l.p:'0';m.style.color=l.c;li.append(b,m,s);$('el').append(li)}
+ view('end');if(pl===1&&R.score){A.init();A.land(5);G.off=0;burst(W/2,H*.3,260,['#ffd166','#7cf0c0','#ff6f91','#7fd0ff','#fff'],900)}}
+/* ===== LOOP ===== */
+function loopOn(){if(!raf){last=T0();raf=requestAnimationFrame(loop)}}
+function loop(){raf=0;if(!G.on)return;const now=T0(),real=Math.min(60,(now-last)/1000),dt=Math.min(.05,real);last=now;
+ if(!document.querySelector('dialog[open]')){
+  if(G.ph==='read'){R.rd-=dt;const n=Math.ceil(R.rd);if(n<=3&&n>0&&n!==R.cd){R.cd=n;$('cd').innerHTML='<b>'+n+'</b>';A.tone(440,.14,'square',.09)}if(R.rd<=0)open_()}
+  else if(G.ph==='ask'){const b=Math.ceil(R.left);R.left-=real;const c=Math.max(0,Math.ceil(R.left));if(c!==b&&c<=5&&c>0)A.tone(c<3?1000:800,.08,'square',.1);$('ts').textContent=c;$('tbar').style.transform='scaleX('+Math.max(0,R.left/R.T)+')';$('tb').classList.toggle('hot',R.left<=6);if(R.left<=0)lose('Час вийшов.')}
+  else if(G.ph==='drop')stepDrop(dt)}
+ frame(dt);raf=requestAnimationFrame(loop)}
+/* ===== UI ===== */
+function view(v){for(const i of['home','join','game','end'])$(i).hidden=i!==v;scrollTo(0,0);if(v==='home'||v==='join'){G.on=false;G.ph='';cv.hidden=true;A.speed(0)}}
+function join(){view('join');$('nm').value='';$('kl').value=S.kl;$('nl').innerHTML='';[...new Set(S.top.map(x=>x.n))].forEach(n=>{const o=document.createElement('option');o.value=n;$('nl').append(o)});sets();$('nm').focus({preventScroll:true})}
+function sets(){$('sets').innerHTML='';SETS.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s.n;b.className=(s.id===S.set?'on ':'')+(i?'':'w');if(!s.ready){b.disabled=true;const m=document.createElement('small');m.textContent='скоро';b.append(m)}b.onclick=()=>{S.set=s.id;save();sets()};$('sets').append(b)})}
+$('jf').onsubmit=e=>{e.preventDefault();const n=$('nm').value.trim().replace(/\s+/g,' ');if(!n)return;S.nm=n;S.kl=$('kl').value.trim().toUpperCase();save();start()};
+$('bPlay').onclick=$('bAgain').onclick=()=>{A.init();A.click();join()};$('bRe').onclick=start;
+let hc=0;$('bHome').onclick=()=>{if(!$('game').hidden&&!hc){hc=1;const s=$('bHome').lastElementChild;s.textContent='Вийти з гри?';setTimeout(()=>{hc=0;s.textContent='Нижче нуля'},2600);return}hc=0;$('bHome').lastElementChild.textContent='Нижче нуля';view('home')};
+function snd(){$('sw').setAttribute('aria-checked',S.snd);$('bSnd').querySelector('use').setAttribute('href',S.snd?'#ic-on':'#ic-off');$('bSnd').setAttribute('aria-pressed',S.snd)}
+$('sw').onclick=$('bSnd').onclick=()=>{S.snd=!S.snd;save();A.init();A.mute();snd();A.click()};
+function seg(){$('seg').innerHTML='';[20,30,45].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.className=t===S.time?'on':'';b.onclick=()=>{S.time=t;save();seg()};$('seg').append(b)})}
+$('bSet').onclick=()=>{A.speed(0);seg();$('dSet').showModal()};
+let fc='';function top_(){const ks=[...new Set(S.top.map(x=>x.k).filter(Boolean))].sort();if(!ks.includes(fc))fc='';$('cls').hidden=ks.length<2;$('cls').innerHTML='';['',...ks].forEach(k=>{const b=document.createElement('button');b.textContent=k||'Усі';b.className=k===fc?'on':'';b.onclick=()=>{fc=k;top_()};$('cls').append(b)});
+ const t=$('tt');t.innerHTML='';const L=S.top.filter(x=>!fc||x.k===fc);if(!L.length){t.innerHTML='<tr><td colspan="3" style="width:auto;font:700 17px Nunito">Тут ще порожньо. Спускайся першим.</td></tr>'}
+ L.slice(0,50).forEach((x,i)=>{const r=t.insertRow();r.className=(i?'':'t1 ')+(norm(x.n)===norm(S.nm)&&x.k===S.kl?'me':'');r.insertCell().textContent=i+1;const c=r.insertCell();c.textContent=x.n;const m=document.createElement('small');m.textContent=[x.k,ZONES[zi(x.s)][1]].filter(Boolean).join(', ');c.append(m);r.insertCell().textContent=x.s})}
+$('bTop').onclick=$('bTop2').onclick=()=>{top_();$('dTop').showModal()};
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>{d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>{last=T0()}});
+let cc=0;$('bClr').onclick=()=>{const b=$('bClr');if(!cc){cc=1;b.textContent='Точно очистити?';setTimeout(()=>{cc=0;if(b.textContent!=='Очищено')b.textContent='Очистити рейтинг'},3000);return}cc=0;S.top=[];save();b.textContent='Очищено';setTimeout(()=>b.textContent='Очистити рейтинг',1500)};
+snd();
+</script>
+</body></html>
