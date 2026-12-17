@@ -592,12 +592,12 @@ if(![20,30,45].includes(S.time))S.time=30;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 if(!/^[0-9a-f-]{36}$/.test(S.dev)){S.dev=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));save()}
 /* ===== DB: спільний рейтинг і статистика відповідей (Supabase, публічний ключ) ===== */
-const DB={u:'https://tgeafyyjiguzvyfcaqdl.supabase.co/rest/v1/',k:'sb_publishable_42ttXYzTtHoj624QWL8iKQ_KrQ9XaM9',
+const DB={u:'https://ugfsuofcaxkrnlbewhyv.supabase.co/rest/v1/',k:'sb_publishable_EwAJpEaACCvpbA5ITIaQoA_0-xcUuSw',
  async req(p,body,keep){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(this.u+p,{method:body?'POST':'GET',headers:{apikey:this.k,'content-type':'application/json'},body:body&&JSON.stringify(body),signal:c.signal,keepalive:!!keep});if(!r.ok)throw Error(r.status);const s=await r.text();return s?JSON.parse(s):null}finally{clearTimeout(t)}},
- save(e){return this.req('rpc/nn_save_score',{p_name:e.n,p_cls:e.k,p_score:e.s,p_answers:e.q,p_device:S.dev,p_set:e.set})},
- log(l){if(l.length)this.req('rpc/nn_log_answers',{p_rows:l.slice(-120)},true).catch(()=>{})},
- top(day){const d=new Date();d.setHours(0,0,0,0);return this.req('nn_scores?select=id,name,cls,score&hidden=is.false&qset=eq.'+S.set+(day?'&created_at=gte.'+d.toISOString():'')+'&order=score.desc,created_at.asc&limit=100')},
- hide(id,key){return this.req('rpc/nn_hide_score',{p_id:id,p_key:key})}};
+ save(e){return this.req('rpc/save_score',{p_name:e.n,p_cls:e.k,p_score:e.s,p_answers:e.q,p_device:S.dev,p_set:e.set})},
+ log(l){if(l.length)this.req('rpc/log_answers',{p_rows:l.slice(-120)},true).catch(()=>{})},
+ top(day){const d=new Date();d.setHours(0,0,0,0);return this.req('leaderboard?select=id,name,cls,score&hidden=is.false&qset=eq.'+S.set+(day?'&created_at=gte.'+d.toISOString():'')+'&order=score.desc,created_at.asc&limit=100')},
+ hide(id,key){return this.req('rpc/hide_score',{p_id:id,p_key:key})}};
 /* результати, збережені без інтернету, дошлемо пізніше */
 async function flush(){for(const e of [...S.q]){try{await DB.save(e);S.q=S.q.filter(x=>x!==e);save()}catch(x){return}}}
 setTimeout(flush,1500);addEventListener('online',flush);
