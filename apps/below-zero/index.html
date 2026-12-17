@@ -120,7 +120,9 @@ label span{display:block;font-size:15px;color:var(--muted);margin-bottom:6px}
 .eg{display:grid;grid-template-columns:auto 1fr;gap:8px 28px;align-items:end;margin-bottom:18px}
 .big{font:800 clamp(64px,9vw,112px)/.95 Rubik,sans-serif;color:var(--butter)}
 .eg p{font-size:19px}.eg p b{color:var(--mint)}
-.list{max-height:36dvh;overflow:auto;margin:0 0 20px;padding:0;list-style:none}
+#sf{background:#171c33;border-radius:18px;padding:16px;margin-bottom:16px}#sf .fl{grid-template-columns:1fr 170px}#sf .inp{background:#222945}#sn{font-size:15px;color:var(--muted);margin:9px 2px 12px;min-height:22px}#sn.bad{color:#ffb3c2}#sn.ok{color:var(--mint);font-size:18px;margin-bottom:0}.del{width:36px;height:36px;border-radius:10px;background:#4a2440;color:#ffb3c2;margin-left:10px;vertical-align:middle}.del svg{width:16px;height:16px}
+@media(max-width:520px){#sf .fl{grid-template-columns:1fr}#sf .btn{width:100%}}
+.list{max-height:30dvh;overflow:auto;margin:0 0 20px;padding:0;list-style:none}
 .list li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:10px 2px;border-top:1px solid var(--line)}
 .list li span{color:var(--muted);font-size:15px}.list li em{font-style:normal;font:800 20px Rubik,sans-serif;grid-row:span 2;align-self:center}
 @media(max-width:600px){.eg{grid-template-columns:1fr}}
@@ -143,7 +145,7 @@ dialog p{color:#cfd6f5;font-size:16px;margin-bottom:12px}
 table{width:100%;border-collapse:collapse}td{padding:11px 6px;border-top:1px solid var(--line)}tr:first-child td{border:0}
 td:first-child{width:2.2em;font:800 19px Rubik,sans-serif;color:var(--muted)}td:last-child{text-align:right;font:800 21px Rubik,sans-serif}
 tr.me td{background:#ffd16622}tr.t1 td:first-child,tr.t1 td:last-child{color:var(--butter)}
-td small{color:var(--muted);font-size:14px;display:block}
+td:last-child{white-space:nowrap}td small{color:var(--muted);font-size:14px;display:block}
 @media(max-height:480px){.hud{flex-direction:row;padding:6px 12px;align-items:center;right:auto}#qc{top:104px!important;width:min(760px,calc(100% - 32px))}#note{min-height:0}#qc{top:56px;padding:14px}#cd{height:60px;font-size:50px}.hud{top:58px}#rc{top:50px}#rp{font-size:56px}.sc{font-size:28px}.hearts svg{width:24px;height:24px}.who{display:none}#af{margin-top:10px}}
 @media(max-width:600px){.ar{flex-direction:column}.ar .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
@@ -190,14 +192,13 @@ td small{color:var(--muted);font-size:14px;display:block}
  </svg></div></main>
 
 <section id="join" class="scr" hidden><form class="box" id="jf" autocomplete="off">
- <h2>Хто спускається?</h2>
- <div class="fl"><label><span>Ім'я та прізвище</span><input class="inp" id="nm" maxlength="32" required placeholder="Ада Лавлейс" list="nl"></label><label><span>Клас</span><input class="inp" id="kl" maxlength="6" placeholder="9-А"></label></div><datalist id="nl"></datalist>
- <div class="lab">Набір запитань</div><div class="sets" id="sets"></div>
+ <h2>Обери набір</h2>
+ <div class="sets" id="sets"></div>
  <button class="btn main" style="width:100%"><svg class="i"><use href="#ic-go"/></svg>Поїхали вниз</button></form></section>
 
 <section id="game" hidden>
  <div id="fl"></div>
- <div class="hud"><div class="hearts" id="hearts" aria-label="Серця"></div><div class="sc" id="sc">0</div><div class="who" id="who"></div></div>
+ <div class="hud"><div class="hearts" id="hearts" aria-label="Серця"></div><div class="sc" id="sc">0</div></div>
  <div id="dh" hidden><div id="dn"></div><div id="dt"></div></div><div id="zn"></div>
  <div id="qc" hidden><div id="qt"></div><div id="ql"></div><div id="qm"></div><div id="cd" aria-hidden="true"></div>
  <form id="af" autocomplete="off"><div class="ar"><input class="inp" id="ai" maxlength="60" aria-label="Відповідь" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="btn main"><svg class="i"><use href="#ic-go"/></svg>Вниз</button></div>
@@ -207,16 +208,18 @@ td small{color:var(--muted);font-size:14px;display:block}
 
 <section id="end" class="scr" hidden><div class="box">
  <div class="eg"><div class="big" id="es"></div><div><h2 id="ez" style="margin-bottom:6px"></h2><p id="ep"></p></div></div>
+ <form id="sf" autocomplete="off"><div class="fl"><label><span>Ім'я або нік</span><input class="inp" id="nm" maxlength="20" placeholder="Марко" autocapitalize="words" spellcheck="false"></label><label><span>Клас, якщо хочеш</span><input class="inp" id="kl" maxlength="5" placeholder="9-А"></label></div>
+ <div id="sn" role="status">Прізвище не пиши: рейтинг бачать усі.</div><button class="btn main" id="bSave"><svg class="i"><use href="#ic-cup"/></svg>Зберегти в рейтинг</button></form>
  <ul class="list" id="el"></ul>
- <div class="row"><button class="btn main" id="bAgain"><svg class="i"><use href="#ic-next"/></svg>Наступний гравець</button><button class="btn" id="bRe"><svg class="i"><use href="#ic-play"/></svg>Ще раз</button><button class="btn" id="bTop2"><svg class="i"><use href="#ic-cup"/></svg>Рейтинг</button></div></div></section>
+ <div class="row"><button class="btn" id="bAgain"><svg class="i"><use href="#ic-play"/></svg>Грати ще</button><button class="btn" id="bTop2"><svg class="i"><use href="#ic-cup"/></svg>Рейтинг</button></div></div></section>
 
 <dialog id="dSet"><div class="dh"><h2>Панель керування</h2><button class="ib" data-x aria-label="Закрити"><svg class="i"><use href="#ic-x"/></svg></button></div>
  <div class="g"><div>Звук<button class="sw" role="switch" id="sw" aria-label="Звук"></button></div><div>Секунд на відповідь<span class="seg" id="seg"></span></div></div>
  <div class="g"><div>Відповісти й далі<kbd>Enter</kbd></div><div>На телефоні<span>торкнись кнопки</span></div></div>
  <p>Три серця. Перша неприйнята відповідь забирає 5 секунд, друга або кінець часу забирає серце. Чим далі, тим складніші запитання й менше часу.</p>
- <details><summary>Для вчителя</summary><p>Рейтинг зберігається лише на цьому комп'ютері.</p><button class="btn" id="bMiss" style="color:inherit"></button> <button class="btn" id="bClr">Очистити рейтинг</button></details>
+ <details><summary>Для вчителя</summary><form id="tf" style="display:flex;gap:8px;margin-bottom:12px"><input class="inp" id="tk" type="password" placeholder="Код учителя" aria-label="Код учителя" autocomplete="off" style="font-size:16px;padding:11px 14px"><button class="btn" style="color:inherit;margin:0">Увійти</button></form><p id="tm">Код дає змогу прибирати записи з рейтингу.</p><button class="btn" id="bMiss" style="color:inherit"></button></details>
  <a class="btn" style="text-decoration:none;color:inherit;width:100%" href="https://github.com/whyuxavier/it-maysternia/tree/main/apps/below-zero" target="_blank" rel="noopener"><svg class="i" style="color:var(--butter)"><use href="#ic-star"/></svg>GitHub</a></dialog>
-<dialog id="dTop"><div class="dh"><h2>Рейтинг</h2><button class="ib" data-x aria-label="Закрити"><svg class="i"><use href="#ic-x"/></svg></button></div><div class="seg" id="cls" style="flex-wrap:wrap;margin-bottom:10px"></div><table id="tt"></table></dialog>
+<dialog id="dTop"><div class="dh"><h2>Рейтинг</h2><button class="ib" data-x aria-label="Закрити"><svg class="i"><use href="#ic-x"/></svg></button></div><div class="seg" id="cls" style="margin-bottom:10px;width:max-content"></div><p id="tn" hidden></p><table id="tt"></table></dialog>
 
 <script type="text/plain" id="qdata">
 # Комп'ютер
@@ -583,10 +586,21 @@ const SETS=[{id:'base',n:"Комп'ютер, інформація, ШІ",ready:t
 const PX=36,ST=216,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ===== STORAGE ===== */
 const KEY='nyzhche-nulia';
-let S={miss:[],snd:true,time:30,top:[],used:[],nm:'',kl:'',set:'base'};
+let S={miss:[],snd:true,time:30,top:[],used:[],kl:'',set:'base',dev:'',q:[]};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in S)if(o&&typeof o[k]===typeof S[k]&&Array.isArray(o[k])===Array.isArray(S[k]))S[k]=o[k]}catch(e){}
 if(![20,30,45].includes(S.time))S.time=30;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(!/^[0-9a-f-]{36}$/.test(S.dev)){S.dev=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));save()}
+/* ===== DB: спільний рейтинг і статистика відповідей (Supabase, публічний ключ) ===== */
+const DB={u:'https://tgeafyyjiguzvyfcaqdl.supabase.co/rest/v1/',k:'sb_publishable_42ttXYzTtHoj624QWL8iKQ_KrQ9XaM9',
+ async req(p,body,keep){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(this.u+p,{method:body?'POST':'GET',headers:{apikey:this.k,'content-type':'application/json'},body:body&&JSON.stringify(body),signal:c.signal,keepalive:!!keep});if(!r.ok)throw Error(r.status);const s=await r.text();return s?JSON.parse(s):null}finally{clearTimeout(t)}},
+ save(e){return this.req('rpc/nn_save_score',{p_name:e.n,p_cls:e.k,p_score:e.s,p_answers:e.q,p_device:S.dev,p_set:e.set})},
+ log(l){if(l.length)this.req('rpc/nn_log_answers',{p_rows:l.slice(-120)},true).catch(()=>{})},
+ top(day){const d=new Date();d.setHours(0,0,0,0);return this.req('nn_scores?select=id,name,cls,score&hidden=is.false&qset=eq.'+S.set+(day?'&created_at=gte.'+d.toISOString():'')+'&order=score.desc,created_at.asc&limit=100')},
+ hide(id,key){return this.req('rpc/nn_hide_score',{p_id:id,p_key:key})}};
+/* результати, збережені без інтернету, дошлемо пізніше */
+async function flush(){for(const e of [...S.q]){try{await DB.save(e);S.q=S.q.filter(x=>x!==e);save()}catch(x){return}}}
+setTimeout(flush,1500);addEventListener('online',flush);
 /* ===== QUESTIONS ===== */
 const norm=s=>s.toLowerCase().replace(/[\u2018\u2019\u02bc'`´"«»“”]/g,'').replace(/\ufe0f/g,'').replace(/\+\+/g,'pp').replace(/#/g,'sharp').replace(/ґ/g,'г').replace(/ё/g,'е').replace(/[+\-_.,:;!?()<>\/\\|*=–—&\[\]{}]/g,' ').replace(/\s+/g,' ').trim();
 const QS=[];
@@ -766,9 +780,9 @@ function pick(){const n=R.n,pool=QS.filter(q=>q.set===S.set);
   else mod={min:n>=17?3:2}}
  return{q,mod}}
 function timeFor(n){return Math.max(10,S.time-Math.floor(n/4)*2-(n>=16?Math.floor((n-12)/4)*2:0))}
-function start(){A.init();A.click();R={n:0,score:0,hearts:3,seen:[],th:'',ans:new Set(),log:[],best:null,zone:0};
+function start(){A.init();A.click();R={raw:[],saved:false,n:0,score:0,hearts:3,seen:[],th:'',ans:new Set(),log:[],best:null,zone:0};
  Object.assign(G,{on:true,ph:'',depth:0,v:0,off:0,face:0,tc:'#7cf0c0',red:0,ly:.8});P=[];rings=[];
- view('game');$('who').textContent=S.nm+(S.kl?', '+S.kl:'');hearts();$('sc').textContent='0';cv.hidden=false;loopOn();ask()}
+ view('game');hearts();$('sc').textContent='0';cv.hidden=false;loopOn();ask()}
 function hearts(hit=-1){$('hearts').innerHTML=[0,1,2].map(i=>`<svg class="${i<R.hearts?'':'off'}${i===hit?' hit':''}"><use href="#ic-h"/></svg>`).join('');$('hearts').setAttribute('aria-label','Серця: '+R.hearts)}
 function ask(){const{q,mod}=pick();R.q=q;R.mod=mod;R.try=0;G.ph='read';G.face=0;G.v=0;G.tc='#7cf0c0';R.rd=4;R.cd=0;R.T=timeFor(R.n);R.left=R.T;
  $('rc').hidden=true;$('dh').hidden=true;const c=$('qc');c.className='';c.hidden=false;c.style.animation='none';c.offsetWidth;c.style.animation='';
@@ -781,11 +795,11 @@ function reject(msg){R.try++;A.bad();G.shake=14;G.red=.5;burst(W/2,H*.4,26,['#ff
  R.left=Math.max(.01,R.left-5);$('note').textContent=msg+' Мінус 5 секунд, спробуй ще.';$('ai').select()}
 $('af').onsubmit=e=>{e.preventDefault();if(G.ph!=='ask')return;const v=$('ai').value;if(!norm(v)){$('ai').focus();return}
  const j=judge(R.q,v),m=R.mod;
- if(!j){if(!BAD.test(norm(v))){S.miss.push(R.q.q+' — '+v.trim());S.miss=[...new Set(S.miss)].slice(-300);save()}const other=QS.some(q=>q!==R.q&&q.a.some(a=>a.al.includes(norm(v))));return reject(other?'Це зовсім з іншої теми.':'Така відповідь не підходить.')}
+ if(!j){if(!BAD.test(norm(v))){R.raw.push({q:R.q.q,a:v.trim()});S.miss.push(R.q.q+' — '+v.trim());S.miss=[...new Set(S.miss)].slice(-300);save()}const other=QS.some(q=>q!==R.q&&q.a.some(a=>a.al.includes(norm(v))));return reject(other?'Це зовсім з іншої теми.':'Така відповідь не підходить.')}
  if(R.ans.has(j.k))return reject('Це вже було.');
  if(m&&m.l&&!(j.a?j.a.al.some(y=>head(y)===m.l):0)&&head(v)!==m.l)return reject(`Потрібна відповідь на літеру «${m.l}».`);
  if(m&&m.min&&j.t<m.min)return reject('Треба щось рідкісніше.');
- R.ans.add(j.k);drop(j)};
+ R.ans.add(j.k);R.raw.push({q:R.q.q,a:v.trim(),p:String(PTS[j.t])});drop(j)};
 function drop(j){$('ai').blur();const c=$('qc');c.className='out';setTimeout(()=>{if(G.ph!=='read'&&G.ph!=='ask')c.hidden=true},RM?0:260);
  const p=PTS[j.t];R.j=j;Object.assign(G,{ph:'drop',from:G.depth,pts:p,t:0,dur:RM?.5:[.95,.95,1.6,2.3,3.1,4,5][j.t],lt:0});G.face=0;
  $('dh').hidden=false;$('dn').textContent='0';$('dt').textContent='';A.noise(.25,.3,500,1800);A.tone(90,.3,'sine',.4,180)}
@@ -815,14 +829,22 @@ function lose(msg){G.ph='land';R.j=null;R.hearts--;hearts(R.hearts);R.n++;A.hear
 function next(){if(G.ph!=='land'||T0()-R.at<420)return;A.click();if(R.hearts>0)ask();else finish()}
 $('bNext').onclick=next;
 addEventListener('keydown',e=>{if(e.key==='Enter'&&G.ph==='land'&&G.on&&!$('game').hidden&&!document.querySelector('dialog[open]')&&document.activeElement!==$('bNext')){e.preventDefault();if(!e.repeat)next()}});
-function finish(){G.ph='end';const e={n:S.nm,k:S.kl,s:R.score,q:R.log.filter(x=>x.p).length,b:R.best?R.best.a:'',d:Date.now(),set:S.set};
- const i=S.top.findIndex(x=>x&&norm(x.n)===norm(e.n)&&norm(x.k||'')===norm(e.k)&&x.set===e.set),old=i>=0?S.top[i].s:-1;if(i<0)S.top.push(e);else if(e.s>old)S.top[i]=e;
- S.top=S.top.filter(x=>x&&typeof x.s==='number'&&typeof x.n==='string').sort((a,b)=>b.s-a.s).slice(0,300);save();
- const pl=S.top.findIndex(x=>norm(x.n)===norm(e.n)&&norm(x.k||'')===norm(e.k)&&x.set===e.set)+1;
- $('es').textContent=R.score;$('ez').textContent=ZONES[zi(R.score)][1];
- $('ep').innerHTML='';const p=$('ep');p.append(`${S.nm}, місце в рейтингу: ${pl}. `);if(old>=R.score)p.append(`Рекорд: ${old}. `);if(R.best){const b=document.createElement('b');b.textContent=R.best.a;p.append('Найкраща відповідь: ',b)}
+function finish(){G.ph='end';DB.log(R.raw);$('es').textContent=R.score;$('ez').textContent=ZONES[zi(R.score)][1];
+ const p=$('ep');p.innerHTML='';if(R.best){const b=document.createElement('b');b.textContent=R.best.a;p.append('Найкраща відповідь: ',b)}else p.textContent='Цього разу ліфт не зрушив. Спробуй ще!';
  $('el').innerHTML='';for(const l of R.log){const li=document.createElement('li'),b=document.createElement('div'),s=document.createElement('span'),m=document.createElement('em');b.textContent=l.a;s.textContent=l.q;m.textContent=l.p?'+'+l.p:'0';m.style.color=l.c;li.append(b,m,s);$('el').append(li)}
- view('end');if(pl===1&&R.score){A.init();A.land(5);G.off=0;burst(W/2,H*.3,260,['#ffd166','#7cf0c0','#ff6f91','#7fd0ff','#fff'],900)}}
+ $('sf').hidden=!R.score;$('sf').querySelector('.fl').hidden=$('bSave').hidden=false;$('bSave').disabled=false;$('nm').value='';$('kl').value=S.kl;say("Прізвище не пиши: рейтинг бачать усі.");view('end');if(R.score&&innerWidth>700)$('nm').focus({preventScroll:true})}
+function say(t,c=''){$('sn').textContent=t;$('sn').className=c}
+const ERR={name:'Ім\'я: від 2 до 20 літер однієї абетки, без номерів телефону.',bad:'Таке ім\'я не підійде. Обери інше.',class:'Клас напиши так: 9-А.',busy:'Забагато збережень одразу. Спробуй за хвилину.',score:'Цей результат зберегти не вдалося.'};
+$('sf').onsubmit=async e=>{e.preventDefault();if(R.saved||$('bSave').disabled)return;const n=$('nm').value.trim().replace(/\s+/g,' '),k=$('kl').value.trim().toUpperCase();
+ if(n.length<2){say('Напиши ім\'я або нік.','bad');$('nm').focus();return}if(BAD.test(norm(n))){say(ERR.bad,'bad');$('nm').select();return}
+ const en={n,k,s:R.score,q:R.log.filter(x=>x.p).length,set:S.set},run=R;$('bSave').disabled=true;say('Зберігаю…');
+ let j;try{j=await DB.save(en)}catch(x){j=null}
+ if(run!==R)return;
+ if(j&&!j.ok){$('bSave').disabled=false;say(ERR[j.error]||ERR.score,'bad');(j.error==='class'?$('kl'):$('nm')).select();return}
+ R.saved=true;S.kl=k;if(!j){S.q.push(en);S.q=S.q.slice(-50)}
+ else{S.me=j.id}save();$('sf').querySelector('.fl').hidden=$('bSave').hidden=true;
+ say(j?`${n}, місце сьогодні: ${j.today}, за весь час: ${j.place}.`+(j.best>en.s?` Твій рекорд лишається ${j.best}.`:''):'Немає зв\'язку. Результат збережеться, щойно з\'явиться інтернет.','ok');$('bAgain').classList.add('main');
+ if(j&&j.today===1){A.init();A.land(5);G.off=0;burst(W/2,H*.3,260,['#ffd166','#7cf0c0','#ff6f91','#7fd0ff','#fff'],900)}};
 /* ===== LOOP ===== */
 function loopOn(){if(!raf){last=T0();raf=requestAnimationFrame(loop)}}
 function loop(){raf=0;if(!G.on)return;const now=T0(),real=Math.min(60,(now-last)/1000),dt=Math.min(.05,real);last=now;
@@ -833,10 +855,10 @@ function loop(){raf=0;if(!G.on)return;const now=T0(),real=Math.min(60,(now-last)
  frame(dt);raf=requestAnimationFrame(loop)}
 /* ===== UI ===== */
 function view(v){for(const i of['home','join','game','end'])$(i).hidden=i!==v;scrollTo(0,0);if(v==='home'||v==='join'){G.on=false;G.ph='';cv.hidden=true;A.speed(0)}}
-function join(){view('join');$('nm').value='';$('kl').value=S.kl;$('nl').innerHTML='';[...new Set(S.top.map(x=>x.n))].forEach(n=>{const o=document.createElement('option');o.value=n;$('nl').append(o)});sets();$('nm').focus({preventScroll:true})}
+function join(){if(SETS.filter(s=>s.ready).length<2)return start();view('join');sets()}
 function sets(){$('sets').innerHTML='';SETS.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s.n;b.className=(s.id===S.set?'on ':'')+(i?'':'w');if(!s.ready){b.disabled=true;const m=document.createElement('small');m.textContent='скоро';b.append(m)}b.onclick=()=>{S.set=s.id;save();sets()};$('sets').append(b)})}
-$('jf').onsubmit=e=>{e.preventDefault();const n=$('nm').value.trim().replace(/\s+/g,' ');if(!n)return;S.nm=n;S.kl=$('kl').value.trim().toUpperCase();save();start()};
-$('bPlay').onclick=$('bAgain').onclick=()=>{A.init();A.click();join()};$('bRe').onclick=start;
+$('jf').onsubmit=e=>{e.preventDefault();start()};
+$('bPlay').onclick=$('bAgain').onclick=()=>{$('bAgain').classList.remove('main');A.init();A.click();join()};
 let hc=0;$('bHome').onclick=()=>{if(!$('game').hidden&&!hc){hc=1;const s=$('bHome').lastElementChild;s.textContent='Вийти з гри?';setTimeout(()=>{hc=0;s.textContent='Нижче нуля'},2600);return}hc=0;$('bHome').lastElementChild.textContent='Нижче нуля';view('home')};
 function snd(){$('sw').setAttribute('aria-checked',S.snd);$('bSnd').querySelector('use').setAttribute('href',S.snd?'#ic-on':'#ic-off');$('bSnd').setAttribute('aria-pressed',S.snd)}
 $('sw').onclick=$('bSnd').onclick=()=>{S.snd=!S.snd;save();A.init();A.mute();snd();A.click()};
@@ -844,13 +866,16 @@ function seg(){$('seg').innerHTML='';[20,30,45].forEach(t=>{const b=document.cre
 const missT=()=>{$('bMiss').textContent='Скопіювати неприйняті відповіді ('+S.miss.length+')';$('bMiss').disabled=!S.miss.length};
 $('bMiss').onclick=async()=>{const s=S.miss.join('\n');try{await navigator.clipboard.writeText(s)}catch(e){const a=document.createElement('textarea');a.value=s;$('dSet').append(a);a.select();document.execCommand('copy');a.remove()}$('bMiss').textContent='Скопійовано';setTimeout(missT,1500)};
 $('bSet').onclick=()=>{missT();A.speed(0);seg();$('dSet').showModal()};
-let fc='';function top_(){const ks=[...new Set(S.top.map(x=>x.k).filter(Boolean))].sort();if(!ks.includes(fc))fc='';$('cls').hidden=ks.length<2;$('cls').innerHTML='';['',...ks].forEach(k=>{const b=document.createElement('button');b.textContent=k||'Усі';b.className=k===fc?'on':'';b.onclick=()=>{fc=k;top_()};$('cls').append(b)});
- const t=$('tt');t.innerHTML='';const L=S.top.filter(x=>!fc||x.k===fc);if(!L.length){t.innerHTML='<tr><td colspan="3" style="width:auto;font:700 17px Nunito">Тут ще порожньо. Спускайся першим.</td></tr>'}
- L.slice(0,50).forEach((x,i)=>{const r=t.insertRow();r.className=(i?'':'t1 ')+(norm(x.n)===norm(S.nm)&&x.k===S.kl?'me':'');r.insertCell().textContent=i+1;const c=r.insertCell();c.textContent=x.n;const m=document.createElement('small');m.textContent=[x.k,ZONES[zi(x.s)][1]].filter(Boolean).join(', ');c.append(m);r.insertCell().textContent=x.s})}
+let day=true,TK='';
+async function top_(){$('cls').innerHTML='';[['Сьогодні',true],['Увесь час',false]].forEach(([n,v])=>{const b=document.createElement('button');b.textContent=n;b.className=v===day?'on':'';b.onclick=()=>{day=v;top_()};$('cls').append(b)});
+ const t=$('tt'),m=$('tn'),w=day;t.innerHTML='';m.hidden=false;m.textContent='Завантажую…';let L;try{L=await DB.top(day)}catch(e){if(w===day)m.textContent='Рейтинг не відкрився. Перевір інтернет.';return}
+ if(w!==day)return;t.innerHTML='';m.hidden=!!L.length;m.textContent=day?'Сьогодні ще ніхто не спускався. Будь першим!':'Тут ще порожньо. Будь першим!';
+ L.forEach((x,i)=>{const r=t.insertRow();r.className=(i?'':'t1 ')+(x.id===S.me?'me':'');r.insertCell().textContent=i+1;const c=r.insertCell();c.textContent=x.name;const s=document.createElement('small');s.textContent=[x.cls,ZONES[zi(x.score)][1]].filter(Boolean).join(', ');c.append(s);const z=r.insertCell();z.textContent=x.score;
+  if(TK){const b=document.createElement('button');b.className='del';b.setAttribute('aria-label','Прибрати '+x.name);b.innerHTML='<svg viewBox="0 0 24 24"><use href="#ic-x"/></svg>';let a=0;b.onclick=async()=>{if(!a){a=1;b.style.background='#d8375c';b.style.color='#fff';setTimeout(()=>{a=0;b.style=''},2500);return}b.disabled=true;try{if(await DB.hide(x.id,TK))r.remove()}catch(e){b.disabled=false}};z.append(b)}})}
+$('tf').onsubmit=async e=>{e.preventDefault();const k=$('tk').value.trim();if(!k)return;$('tm').textContent='Перевіряю…';let ok=false;try{ok=await DB.hide(null,k)}catch(x){$('tm').textContent='Немає зв\'язку.';return}$('tk').value='';TK=ok?k:'';$('tm').textContent=ok?'Готово: у рейтингу є хрестики. Натисни двічі, щоб прибрати запис. Діє, доки сторінка відкрита.':'Код не підійшов.'};
 $('bTop').onclick=$('bTop2').onclick=()=>{top_();$('dTop').showModal()};
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>{d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>{last=T0()}});
-let cc=0;$('bClr').onclick=()=>{const b=$('bClr');if(!cc){cc=1;b.textContent='Точно очистити?';setTimeout(()=>{cc=0;if(b.textContent!=='Очищено')b.textContent='Очистити рейтинг'},3000);return}cc=0;S.top=[];save();b.textContent='Очищено';setTimeout(()=>b.textContent='Очистити рейтинг',1500)};
 snd();
 </script>
 </body></html>
