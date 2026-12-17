@@ -2,6 +2,26 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<script>
+/* Старі назви застосунків → нові. Перейменували папку в apps — додайте сюди рядок. */
+(function(){
+  var MOVED={
+    'pc-trainer':'fificlick',
+    'my-first-pc':'fifipc',
+    'sand-os':'virtual-pc',
+    'pryvyd':'ghost-words',
+    'keyboard-academy':'keyboard-race',
+    'python-quest-8':'python-test-8',
+    'python-quest-9':'python-test-9',
+    'iot-quest':'iot-test',
+    'data-analysis-quest':'data-analysis-test',
+    'text-document-quest':'text-document-test'
+  };
+  var p=/^\/it-maysternia\/apps\/([^\/]+)(?:\/(?:index\.html)?)?$/i.exec(location.pathname);
+  var to=p&&Object.prototype.hasOwnProperty.call(MOVED,p[1].toLowerCase())&&MOVED[p[1].toLowerCase()];
+  if(to)location.replace('/it-maysternia/apps/'+to+'/'+location.search+location.hash);
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
