@@ -565,6 +565,10 @@ dialog{border-radius:16px}
 .side{transform:none}
 /* тести списком: картинка лише в категорії */
 .tgrp{grid-column:1/-1;display:grid;grid-template-columns:230px 1fr;gap:18px;background:var(--card);border-radius:20px;padding:14px;box-shadow:0 4px 0 var(--shadow),0 0 0 1px var(--line),0 14px 30px -18px var(--shadow);animation:pop .35s ease both}
+.tgrp h3 .tcol{margin-left:auto;display:inline-flex;align-items:center;gap:5px;border:0;cursor:pointer;padding:6px 12px;border-radius:11px;font:800 14px Nunito,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--lilac) 45%,var(--card))}
+.tgrp h3 .tcol:hover{background:color-mix(in srgb,var(--lilac) 70%,var(--card))}
+.tgrp h3 .tcol svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.card.stack[hidden]{display:none!important}
 .tgrp.nopic{grid-template-columns:1fr}
 .tgrp .tpic{border-radius:14px;background:color-mix(in srgb,var(--lilac) 60%,var(--card));overflow:hidden;align-self:start;aspect-ratio:16/10}
 .tgrp .tpic svg{display:block;width:100%;height:100%}
@@ -1788,9 +1792,9 @@ const tShort=x=>/^Тест:/.test(x.title)?x.title.replace(/^Тест:\s*/,''):x
 const appSlug=a=>{const m=(a.url||'').match(/apps\/([^/]+)\//);return m?m[1]:''};
 /* тести одного класу й теми — одна категорія з картинкою, всередині список без картинок */
 function examGroups(list){const groups=[];list.forEach(a=>{const k=a.t+'|'+(a.g?a.g.join('-'):'');const last=groups[groups.length-1];if(last&&last.k===k)last.items.push(a);else groups.push({k,items:[a]})});return groups}
-function tgroup(items,noPic){const a=items[0];
+function tgroup(items,noPic,cid){const a=items[0];
   return `<div class="tgrp${noPic?' nopic':''}">${noPic?'':`<div class="tpic"><svg viewBox="0 0 320 200" aria-hidden="true">${artSVG(a.art)}</svg></div>`}<div>
-  <h3>${STACK_NAME[a.t]||(TOPICS.find(t=>t.id===a.t)||{}).label||'Тести'}<span class="tag">${grades(a)}</span></h3>
+  <h3>${STACK_NAME[a.t]||(TOPICS.find(t=>t.id===a.t)||{}).label||'Тести'}<span class="tag">${grades(a)}</span>${cid?`<button type="button" class="tcol" data-col="${cid}">Згорнути<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>`:''}</h3>
   <ul class="tlist">${items.map((x,i)=>{const u=x.url||GH+x.repo+'/',sl=appSlug(x);return `<li class="trow"><a class="tgo" href="${u}" target="_blank"${relOf(u)}><span class="tn">${i+1}</span><span class="tt"><b>${tShort(x)}</b><small>${x.desc}</small></span></a>
     <span class="tb cpy" role="button" tabindex="0" title="Скопіювати посилання" aria-label="Скопіювати посилання: ${x.title.replace(/"/g,'&quot;')}" data-url="${u}">${IC_LINK}</span>${sl?`<a class="tb" href="${ROOMS_URL}?new=${sl}" target="_blank" rel="noopener" title="Кімната для класу: учні проходять за посиланням, ви бачите прогрес" aria-label="Створити кімнату: ${x.title.replace(/"/g,'&quot;')}">${IC_ROOM}</a>`:''}</li>`}).join('')}</ul></div></div>`}
 const examHead=n=>`<h2 class="sech" style="--dot:var(--lilac)"><span class="ic"><svg viewBox="0 0 24 24">${ICX.LCheck||''}</svg></span>Тести<span class="n">${n}</span><a class="rlink" href="${ROOMS_URL}" target="_blank" rel="noopener" title="Учні проходять тест за посиланням, а ви бачите прогрес">${IC_ROOM}<span>Кімнати для класу</span></a></h2>`;
@@ -1801,7 +1805,7 @@ function stackCard(list,gid){const a=list[0],n=list.length,w=n%10===1&&n%100!==1
     <div class="txt"><h3>${STACK_NAME[a.t]||(TOPICS.find(t=>t.id===a.t)||{}).label||'Тести'}, ${grades(a)}</h3><p>${n} ${w}: ${list.map(x=>/^Тест:/.test(x.title)?x.title.replace(/^Тест:\s*/,''):x.title.replace(/:.*$/,'')).join(', ')}</p><span class="tags"><span class="tag chev">Розгорнути<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></span></div></button>`}
 /* головна: кожна категорія — картка-стос (видно всі класи одразу); «Розгорнути» відкриває список тестів на місці */
 function EXAMS_MAIN(){const list=examList();if(!list.length)return'';
-  const body=examGroups(list).map((g,i)=>stackCard(g.items,'gm'+i)+`<div class="gmem" id="gm${i}" hidden>${tgroup(g.items,1)}</div>`).join('');
+  const body=examGroups(list).map((g,i)=>stackCard(g.items,'gm'+i)+`<div class="gmem" id="gm${i}" hidden>${tgroup(g.items,0,'gm'+i)}</div>`).join('');
   return `<div class="sec">${examHead(list.length)}<div class="grid">${body}</div></div>`}
 /* вкладка «Тести»: усе видно, з підзаголовками тем */
 function EXAMS(){const list=examList();if(!list.length)return'';
@@ -1830,10 +1834,13 @@ function fold(){gridEl.querySelectorAll('.sec.fold').forEach(sec=>{const g=sec.q
   if(!b){b=document.createElement('button');b.type='button';b.className='more';b.onclick=()=>{sec.classList.remove('fold');foldItems(g).forEach(e=>e.classList.remove('fh'));b.remove()};sec.appendChild(b)}
   b.innerHTML=`Показати всі <span>${it.length}</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>`})}
 /* клік по стосу: розгорнути/згорнути тести на цій же сторінці */
-gridEl.addEventListener('click',e=>{const st=e.target.closest('.card.stack');if(!st)return;e.preventDefault();
-  const m=document.getElementById(st.getAttribute('aria-controls'));if(!m)return;const open=st.getAttribute('aria-expanded')!=='true';
-  st.setAttribute('aria-expanded',open);m.hidden=!open;const c=st.querySelector('.chev');if(c)c.firstChild.textContent=open?'Згорнути':'Розгорнути';
-  const sec=st.closest('.sec');if(open&&sec&&sec.classList.contains('fold')){sec.classList.remove('fold');sec.querySelectorAll('.fh').forEach(x=>x.classList.remove('fh'));const b=sec.querySelector('.more');if(b)b.remove()}else fold()});
+gridEl.addEventListener('click',e=>{const cb=e.target.closest('.tcol');
+  if(cb){const st=gridEl.querySelector(`.card.stack[aria-controls="${cb.dataset.col}"]`),m=document.getElementById(cb.dataset.col);if(!st||!m)return;
+    m.hidden=true;st.hidden=false;st.setAttribute('aria-expanded','false');st.focus({preventScroll:true});
+    if(st.getBoundingClientRect().top<70)st.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+  const st=e.target.closest('.card.stack');if(!st)return;e.preventDefault();
+  const m=document.getElementById(st.getAttribute('aria-controls'));if(!m)return;
+  st.setAttribute('aria-expanded','true');st.hidden=true;m.hidden=false;const b=m.querySelector('.tcol');if(b)b.focus({preventScroll:true})});
 let foldT;addEventListener('resize',()=>{clearTimeout(foldT);foldT=setTimeout(fold,150)});
 function navCount(n){if(n.id==='exams')return APPS.filter(a=>a.exam&&fitA(a)).length;if(n.id==='games')return APPS.filter(a=>a.fun&&fitA(a)).length;if(n.id==='teacher')return APPS.filter(a=>a.teacher).length;if(n.id==='all')return APPS.filter(a=>a.teacher||fitA(a)).length;return APPS.filter(a=>a.t===n.id&&!a.exam&&fitA(a)).length}
 function renderSide(){const mc=document.getElementById('mcur');if(mc){const t=NAV.find(x=>x.id===current);mc.textContent=t?t.label:'';mc.hidden=current!=='all'}document.getElementById('mside').innerHTML=sideEl.innerHTML=NAV.map(t=>`<a href="#${t.id}" style="--dot:var(${t.color})"${t.id===current?' aria-current="true"':''}><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICX[t.ic]||''}</svg></span><span class="lb">${t.label}</span><span class="n">${navCount(t)}</span></a>`).join('')};
