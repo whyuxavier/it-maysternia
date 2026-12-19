@@ -603,6 +603,22 @@ dialog{border-radius:16px}
 .subh{display:flex;align-items:center;gap:8px;margin:26px 0 14px;font-size:17px;color:var(--muted)}
 .subh:first-of-type{margin-top:4px}.subh::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot)}
 @media (max-width:600px){.secs .card.stack,.secs .card.stack:nth-child(n){box-shadow:4px 4px 0 -1px var(--card),4px 4px 0 0 var(--line),8px 8px 0 -2px var(--card),8px 8px 0 -1px var(--line),var(--soft),0 0 0 1px var(--line)}.card.stack .cnt{top:12px;right:12px;min-width:30px;height:30px;font-size:14px;border-radius:10px}}
+/* концентричні кути: внутрішній радіус = зовнішній − відступ */
+.card,.card:nth-child(n),.secs .card,.secs .card:nth-child(n){--r:24px;--p:10px;border-radius:var(--r);padding:var(--p)}
+.card .pic{border-radius:calc(var(--r) - var(--p))}
+.card .cpy,.card .hlp,.card.stack .cnt{top:calc(var(--p) + 6px);right:calc(var(--p) + 6px);border-radius:calc(var(--r) - var(--p) - 6px)}
+.card .hlp~.cpy{right:calc(var(--p) + 50px)}
+.ccard{--r:24px;--p:12px;border-radius:var(--r);padding:var(--p)}
+.ccard .pic{border-radius:calc(var(--r) - var(--p))}
+.uitem{--r:24px;--p:10px;border-radius:var(--r);padding:var(--p)}
+.uitem .pic{border-radius:calc(var(--r) - var(--p))}
+.tgrp{--r:24px;--p:14px;border-radius:var(--r);padding:var(--p)}
+.tgrp .tpic,.trow>a.tgo{border-radius:calc(var(--r) - var(--p))}
+.mnav-sheet{--r:24px;--p:10px;border-radius:var(--r);padding:var(--p)}
+.mnav-sheet a,.mnav-sheet button{border-radius:calc(var(--r) - var(--p))}
+@media (min-width:1024px){.side{--r:26px;--p:12px;border-radius:var(--r);padding:var(--p)}.side a{border-radius:calc(var(--r) - var(--p))}}
+@media (max-width:640px){.tgrp{--p:12px}}
+@media (max-width:600px){.card,.card:nth-child(n),.secs .card,.secs .card:nth-child(n){--r:18px;--p:7px}.card .cpy,.card .hlp,.card.stack .cnt{top:calc(var(--p) + 4px);right:calc(var(--p) + 4px);border-radius:calc(var(--r) - var(--p) - 4px)}.card .hlp~.cpy{right:47px}.ccard{--r:20px;--p:10px}}
 </style>
 <!-- BEGIN PLERDY CODE -->
 <script data-plerdy_code='1'>
