@@ -904,7 +904,7 @@ function finish(){Sound.win();document.body.classList.remove('fbopen');const tot
   const now=new Date(),dt=now.toLocaleDateString('uk-UA')+' · '+now.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
   const who=`<div class="who">${IC.user}<b>${esc(PUPIL.name||'—')}</b>${PUPIL.cls?`<span class="cls">${esc(PUPIL.cls)}</span>`:''}</div><div class="when">${IC.cal}${dt} · ${esc(document.title.split(' — ')[0])}</div>`;
   let head;
-  if(S.mode==='mission'){const grade=Math.max(1,Math.round(pts/total*12));head=`${who}<div class="grade">${grade}/12</div><p class="sum">${IC.ok}${right} з ${total} · підказок: ${S.hints} · балів: ${String(pts).replace('.',',')}</p><div id="mood"></div>`;}
+  if(S.mode==='mission'){const grade=Math.max(1,Math.round(pts/total*12));window.ITMRoom&&ITMRoom.done(grade,right+' з '+total);head=`${who}<div class="grade">${grade}/12</div><p class="sum">${IC.ok}${right} з ${total} · підказок: ${S.hints} · балів: ${String(pts).replace('.',',')}</p><div id="mood"></div>`;}
   else{const stars=right>=5?3:right>=4?2:right>=3?1:0;head=`${who}<div class="sectitle" style="margin:6px 0 0">${ROUNDS[S.rounds[0]].name}</div><div class="stars" style="justify-content:center;margin:14px 0">${[1,2,3].map(k=>starSvg(k<=stars)).join('').replace(/20px/g,'34px')}</div><p class="sum">${IC.ok}${right} з ${total} · підказок: ${S.hints}</p>`;}
   R.innerHTML=`<div class="result"><div class="bigcard">${head}${mlist}<div class="resbtns"><button class="btn yel" id="againBtn" title="Пройти ще раз" aria-label="Пройти ще раз">${IC.again}</button><button class="btn" id="toFlights" title="Обрати раунд" aria-label="Обрати раунд">${IC.grid}</button></div></div></div>`;
   const prev={mode:S.mode,rounds:S.rounds};S=null;show('result');
@@ -944,5 +944,7 @@ setSoundUI();setBig();
 (()=>{const r=new URLSearchParams(location.search).get('round');const i=ROUNDS.findIndex(R=>R.id===r);
   openStart(()=>i>=0?startRun('practice',[i]):startRun('mission',[0,1,2,3]));})();
 </script>
+<script>/* кімната тесту: прогрес для вчителя */const _qt=x=>String(x||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().slice(0,90);window.ITMRoomState=()=>S&&S.mode==='mission'?{done:S.log.length,total:totalQ(),right:S.log.filter(x=>x.ok).length,log:S.log.map((x,i)=>({n:(i+1)+'. '+x.round+': '+_qt(x.q.code.filter(l=>l.trim()).pop()),ok:x.ok,a:typeof x.user==='string'?x.user:''}))}:null;</script>
+<script src="../rooms/room.js"></script>
 </body>
 </html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кімнати для класу — ІТ-Майстерня</title>
+<meta name="description" content="Кімнати тестів ІТ-Майстерні: учні проходять тест за посиланням, а вчитель бачить прогрес, оцінки й виходи зі сторінки наживо.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='8' width='52' height='46' rx='10' fill='%23d5c7f1'/%3E%3Crect x='6' y='8' width='52' height='11' rx='5' fill='%23a48fe0'/%3E%3Ccircle cx='17' cy='30' r='4' fill='%23eba497'/%3E%3Crect x='25' y='27' width='26' height='6' rx='3' fill='%23fbfbfa'/%3E%3Crect x='25' y='27' width='18' height='6' rx='3' fill='%236cc395'/%3E%3Ccircle cx='17' cy='43' r='4' fill='%23bddcf3'/%3E%3Crect x='25' y='40' width='26' height='6' rx='3' fill='%23fbfbfa'/%3E%3Crect x='25' y='40' width='10' height='6' rx='3' fill='%23e9c35b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+:root{--ink:#3b3450;--muted:#6f6787;--card:#fbfbfa;--line:rgba(59,52,80,.12);--shadow:rgba(60,56,72,.18);
+ --peach:#f6c6a6;--mint:#bfe3cf;--lilac:#d5c7f1;--sky:#bddcf3;--butter:#f6e19c;--coral:#eba497;--pink:#f5bfd3;--acc:#a48fe0;--ok:#2f7a52;--bad:#b2483a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;background:#eef3fb;background-image:
+ radial-gradient(circle at 8% 10%,#ffe3dc 0,transparent 32%),radial-gradient(circle at 92% 12%,#d9ecff 0,transparent 34%),
+ radial-gradient(circle at 85% 95%,#e6dcff 0,transparent 32%),radial-gradient(circle at 10% 92%,#d8f6e6 0,transparent 30%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:inherit}
+h1,h2,h3{font-family:Rubik,Nunito,sans-serif;margin:0}
+button,input,select{font:inherit;color:inherit}
+.hid{display:none!important}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* шапка */
+header{position:sticky;top:0;z-index:20;background:rgba(238,243,251,.95);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 19px Rubik,sans-serif}
+.logo img{width:34px;height:34px}
+.bar .sp{flex:1}
+.who{font:700 14px Nunito;color:var(--muted);max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb{width:42px;height:42px;border-radius:14px;border:0;display:grid;place-items:center;background:var(--card);box-shadow:0 3px 0 var(--shadow),0 0 0 1px var(--line);cursor:pointer;color:var(--ink)}
+.rb:hover{transform:translateY(-1px)}.rb:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow),0 0 0 1px var(--line)}
+main{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border:0;border-radius:16px;font:800 16px Nunito,sans-serif;background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--shadow),0 0 0 1px var(--line);cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--shadow),0 0 0 1px var(--line)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow),0 0 0 1px var(--line)}
+.btn.main{background:var(--coral)}.btn.mint{background:var(--mint)}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.btn.sm{padding:9px 14px;font-size:15px;border-radius:13px}
+.btn.danger{color:var(--bad)}
+/* hero / вхід */
+.hero{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;padding:34px 0 10px}
+.hero::before{content:"";position:absolute;inset:-30px -10px;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse at 65% 50%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 65% 50%,#000 10%,transparent 70%)}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.5px}
+.hero p.lead{font-size:18px;color:var(--muted);margin:14px 0 22px;max-width:520px}
+.login{display:flex;gap:10px;flex-wrap:wrap;max-width:520px}
+.login input{flex:1 1 240px}
+.inp{width:100%;padding:12px 14px;border-radius:14px;border:2px solid rgba(59,52,80,.14);background:#fff;font:700 16px Nunito;outline:none;color:var(--ink)}
+.inp:focus{border-color:var(--acc)}
+.note{margin-top:12px;font-size:15px;color:var(--muted);min-height:1.5em;max-width:520px}
+.note.ok{color:var(--ok);font-weight:800}.note.err{color:var(--bad);font-weight:800}
+.art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 2px rgba(60,56,72,.22))}
+.art .fill{transform-box:fill-box;transform-origin:left center;animation:fill 1.1s cubic-bezier(.3,.8,.3,1) both}
+.art .f2{animation-delay:.15s}.art .f3{animation-delay:.3s}.art .f4{animation-delay:.45s}
+@keyframes fill{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.art .fill{animation:none}*{transition:none!important}}
+/* картки */
+.panel{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 5px 0 var(--shadow),0 0 0 1px var(--line)}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.head h2{font-size:26px}.head .sp{flex:1}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.room{display:flex;flex-direction:column;gap:6px;text-align:left;border:0;cursor:pointer;background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:0 4px 0 var(--shadow),0 0 0 1px var(--line);transition:transform .15s}
+.room:hover{transform:translateY(-3px)}
+.room h3{font-size:18px}.room .t{color:var(--muted);font-size:15px}
+.room .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:10px;font:800 13px Nunito;background:var(--lilac)}
+.chip.open{background:var(--mint)}.chip.shut{background:#eee9f3;color:var(--muted)}
+.chip.code{font-family:ui-monospace,Consolas,monospace;letter-spacing:1px;background:var(--butter)}
+.empty{padding:40px 10px;text-align:center;color:var(--muted)}
+/* кімната */
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--muted);font:800 15px Nunito;cursor:pointer;padding:6px 0;margin-bottom:8px}
+.rtop{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}
+.rtop h2{font-size:28px;line-height:1.15}.rtop .t{color:var(--muted);margin-top:4px}
+.bigcode{font:800 44px/1 ui-monospace,Consolas,monospace;letter-spacing:6px;text-align:center;padding:14px 20px;border-radius:18px;background:var(--butter);box-shadow:0 4px 0 var(--shadow)}
+.bigcode small{display:block;font:800 13px Nunito;letter-spacing:0;color:var(--muted);margin-bottom:6px}
+.linkrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.linkrow .inp{flex:1 1 300px;font-family:ui-monospace,Consolas,monospace;font-size:14px;background:#f6f4fa}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.sw{display:inline-flex;align-items:center;gap:10px;font:800 15px Nunito;cursor:pointer;border:0;background:none;padding:6px 0}
+.sw i{width:46px;height:26px;border-radius:20px;background:#d8d3e2;position:relative;transition:background .2s;flex:none}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s}
+.sw[aria-checked="true"] i{background:#6cc395}.sw[aria-checked="true"] i::after{transform:translateX(20px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 14px}
+.stat{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 3px 0 var(--shadow),0 0 0 1px var(--line)}
+.stat b{display:block;font:800 26px Rubik}.stat span{font-size:14px;color:var(--muted)}
+.tbl{overflow-x:auto;border-radius:18px;box-shadow:0 4px 0 var(--shadow),0 0 0 1px var(--line);background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:15px;vertical-align:middle}
+th{font:800 13px Nunito;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;background:#f6f4fa}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f7f3fd}
+tbody tr:last-child td{border-bottom:0}
+td.nm b{display:block}td.c{text-align:center}
+.pg{display:flex;align-items:center;gap:9px;min-width:150px}
+.pg .tr{flex:1;height:10px;border-radius:6px;background:#ece8f3;overflow:hidden}
+.pg .tr i{display:block;height:100%;border-radius:6px;background:var(--acc);transition:width .4s}
+.pg.fin .tr i{background:#6cc395}
+.pg small{font:800 13px Nunito;color:var(--muted);white-space:nowrap}
+.gr{display:inline-grid;place-items:center;min-width:38px;height:32px;padding:0 8px;border-radius:10px;font:800 16px Rubik;background:#ece8f3}
+.gr.g3{background:#bfe3cf}.gr.g2{background:#f6e19c}.gr.g1{background:#f5c9c0}
+.ex{font:800 15px Nunito}.ex.warn{color:var(--bad)}
+.stt{font:800 13px Nunito;padding:3px 9px;border-radius:9px;white-space:nowrap}
+.stt.run{background:var(--sky)}.stt.fin{background:var(--mint)}.stt.idle{background:#eee9f3;color:var(--muted)}
+/* діалоги */
+dialog{border:0;border-radius:22px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);color:var(--ink);background:var(--card);box-shadow:0 8px 0 var(--shadow),0 0 0 1px var(--line)}
+dialog::backdrop{background:rgba(30,25,45,.45);backdrop-filter:blur(3px)}
+.dl{padding:22px 22px 24px}
+.dh{display:flex;align-items:center;gap:10px;margin-bottom:14px}.dh h2{flex:1;font-size:22px}
+.x{width:38px;height:38px;border-radius:12px;border:0;background:#f1edf7;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.fl{display:block;margin:14px 0 6px;font:800 14px Nunito}
+select.inp{appearance:auto}
+.grp{background:#f6f4fa;border-radius:16px;padding:6px 14px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.row .l{flex:1}
+.desc{color:var(--muted);font-size:15px;margin:0 0 12px}
+.steps{margin:0;padding-left:20px;color:var(--ink);font-size:15px}.steps li{margin:3px 0}
+.ans{list-style:none;margin:0;padding:0;max-height:55vh;overflow:auto}
+.ans li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}.ans li:first-child{border-top:0}
+.ans .mk{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font:800 14px Nunito}
+.ans .mk.y{background:var(--mint);color:var(--ok)}.ans .mk.n{background:#f5c9c0;color:var(--bad)}
+.ans small{display:block;color:var(--muted)}
+.gh{display:inline-flex;align-items:center;gap:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:100;background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font:800 15px Nunito;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:820px){.hero{grid-template-columns:1fr;gap:22px;padding-top:10px}.rtop{grid-template-columns:1fr}.bigcode{font-size:36px}.stats{grid-template-columns:repeat(2,1fr)}.who{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+ <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="ic-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+ <symbol id="ic-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+ <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></symbol>
+ <symbol id="ic-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M4 9h16M4 15h16M10 9v12"/></symbol>
+ <symbol id="ic-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+ <symbol id="ic-out" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></symbol>
+ <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+</svg>
+
+<header><div class="bar">
+ <a class="logo" href="../../" title="ІТ-Майстерня"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='8' width='52' height='46' rx='10' fill='%23d5c7f1'/%3E%3Crect x='6' y='8' width='52' height='11' rx='5' fill='%23a48fe0'/%3E%3Ccircle cx='17' cy='30' r='4' fill='%23eba497'/%3E%3Crect x='25' y='27' width='26' height='6' rx='3' fill='%23fbfbfa'/%3E%3Crect x='25' y='27' width='18' height='6' rx='3' fill='%236cc395'/%3E%3Ccircle cx='17' cy='43' r='4' fill='%23bddcf3'/%3E%3Crect x='25' y='40' width='26' height='6' rx='3' fill='%23fbfbfa'/%3E%3Crect x='25' y='40' width='10' height='6' rx='3' fill='%23e9c35b'/%3E%3C/svg%3E">Кімнати для класу</a>
+ <span class="sp"></span><span class="who" id="who"></span>
+ <button class="rb" id="menuBtn" title="Меню" aria-label="Меню"><svg class="i"><use href="#ic-menu"/></svg></button>
+</div></header>
+
+<main>
+ <!-- вхід -->
+ <section id="vLogin" class="hero hid">
+  <div>
+   <h1>Тест за посиланням — прогрес на вашому екрані</h1>
+   <p class="lead">Створіть кімнату для класу, надішліть учням посилання й дивіться, хто на якому питанні, які оцінки й хто виходив зі сторінки.</p>
+   <form class="login" id="loginForm"><input class="inp" id="email" type="email" required placeholder="Ваша пошта" autocomplete="email"><button class="btn main" id="sendBtn"><svg class="i"><use href="#ic-mail"/></svg>Увійти</button></form>
+   <p class="note" id="loginNote">Пароль не потрібен — на пошту прийде посилання для входу.</p>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 520 380">
+    <rect x="20" y="20" width="480" height="340" rx="26" fill="#fbfbfa"/>
+    <rect x="20" y="20" width="480" height="56" rx="26" fill="#d5c7f1"/><rect x="20" y="52" width="480" height="24" fill="#d5c7f1"/>
+    <circle cx="52" cy="48" r="7" fill="#eba497"/><circle cx="74" cy="48" r="7" fill="#f6e19c"/><circle cx="96" cy="48" r="7" fill="#bfe3cf"/>
+    <rect x="300" y="34" width="174" height="28" rx="10" fill="#f6e19c"/><text x="387" y="54" text-anchor="middle" font-family="Consolas,monospace" font-weight="800" font-size="17" fill="#3b3450" letter-spacing="3">K7M2QX</text>
+    <g font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="#3b3450">
+     <g transform="translate(0,104)"><circle cx="58" cy="0" r="15" fill="#f6c6a6"/><rect x="86" y="-7" width="96" height="14" rx="7" fill="#e3dcef"/><rect x="200" y="-7" width="190" height="14" rx="7" fill="#ece8f3"/><rect class="fill" x="200" y="-7" width="190" height="14" rx="7" fill="#6cc395"/><rect x="418" y="-15" width="44" height="30" rx="9" fill="#bfe3cf"/><text x="440" y="5" text-anchor="middle">11</text></g>
+     <g transform="translate(0,166)"><circle cx="58" cy="0" r="15" fill="#bddcf3"/><rect x="86" y="-7" width="80" height="14" rx="7" fill="#e3dcef"/><rect x="200" y="-7" width="190" height="14" rx="7" fill="#ece8f3"/><rect class="fill f2" x="200" y="-7" width="136" height="14" rx="7" fill="#a48fe0"/><rect x="418" y="-15" width="44" height="30" rx="9" fill="#ece8f3"/><text x="440" y="5" text-anchor="middle" fill="#6f6787">7/10</text></g>
+     <g transform="translate(0,228)"><circle cx="58" cy="0" r="15" fill="#f5bfd3"/><rect x="86" y="-7" width="104" height="14" rx="7" fill="#e3dcef"/><rect x="200" y="-7" width="190" height="14" rx="7" fill="#ece8f3"/><rect class="fill f3" x="200" y="-7" width="76" height="14" rx="7" fill="#a48fe0"/><rect x="418" y="-15" width="44" height="30" rx="9" fill="#ece8f3"/><text x="440" y="5" text-anchor="middle" fill="#6f6787">4/10</text></g>
+     <g transform="translate(0,290)"><circle cx="58" cy="0" r="15" fill="#bfe3cf"/><rect x="86" y="-7" width="88" height="14" rx="7" fill="#e3dcef"/><rect x="200" y="-7" width="190" height="14" rx="7" fill="#ece8f3"/><rect class="fill f4" x="200" y="-7" width="190" height="14" rx="7" fill="#6cc395"/><rect x="418" y="-15" width="44" height="30" rx="9" fill="#f6e19c"/><text x="440" y="5" text-anchor="middle">8</text></g>
+    </g>
+   </svg>
+  </div>
+ </section>
+
+ <!-- список кімнат -->
+ <section id="vList" class="hid">
+  <div class="head"><h2>Мої кімнати</h2><span class="sp"></span><button class="btn main" id="newBtn"><svg class="i"><use href="#ic-plus"/></svg>Нова кімната</button></div>
+  <div class="rooms" id="rooms"></div>
+ </section>
+
+ <!-- кімната -->
+ <section id="vRoom" class="hid">
+  <button class="back" id="backBtn"><svg class="i"><use href="#ic-back"/></svg>Усі кімнати</button>
+  <div class="panel">
+   <div class="rtop">
+    <div><h2 id="rTitle"></h2><div class="t" id="rSub"></div>
+     <div class="linkrow"><input class="inp" id="rLink" readonly aria-label="Посилання для учнів"><button class="btn mint" id="copyBtn"><svg class="i"><use href="#ic-copy"/></svg>Копіювати</button><a class="btn" id="openBtn" target="_blank" rel="noopener"><svg class="i"><use href="#ic-open"/></svg>Відкрити</a></div>
+     <div class="tools">
+      <button class="sw" id="openSw" role="switch" aria-checked="true"><i></i>Приймати учнів</button>
+      <span class="sp" style="flex:1"></span>
+      <button class="btn sm" id="xlsBtn"><svg class="i"><use href="#ic-sheet"/></svg>Excel</button>
+      <button class="btn sm danger" id="delBtn"><svg class="i"><use href="#ic-trash"/></svg>Видалити</button>
+     </div>
+    </div>
+    <div class="bigcode"><small>Код кімнати</small><span id="rCode"></span></div>
+   </div>
+  </div>
+  <div class="stats">
+   <div class="stat"><b id="sAll">0</b><span>учнів у кімнаті</span></div>
+   <div class="stat"><b id="sFin">0</b><span>завершили</span></div>
+   <div class="stat"><b id="sAvg">—</b><span>середня оцінка</span></div>
+   <div class="stat"><b id="sEx">0</b><span>виходів зі сторінки</span></div>
+  </div>
+  <div class="tbl"><table><thead><tr><th>Учень</th><th>Клас</th><th>Прогрес</th><th class="c">Правильно</th><th class="c">Оцінка</th><th class="c">Виходи</th><th>Статус</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="empty hid" id="noPl">Поки нікого. Надішліть учням посилання або код — вони з'являться тут одразу.</p>
+ </section>
+</main>
+
+<!-- нова кімната -->
+<dialog id="newDlg"><form class="dl" id="newForm" method="dialog">
+ <div class="dh"><h2>Нова кімната</h2><button type="button" class="x" data-close aria-label="Закрити"><svg class="i"><use href="#ic-x"/></svg></button></div>
+ <label class="fl" for="nTest">Тест</label><select class="inp" id="nTest" required></select>
+ <label class="fl" for="nTitle">Назва кімнати</label><input class="inp" id="nTitle" maxlength="80" placeholder="Наприклад, 8-А, 2 група">
+ <div style="margin-top:20px"><button class="btn main" id="createBtn" style="width:100%"><svg class="i"><use href="#ic-plus"/></svg>Створити</button></div>
+ <p class="note err" id="newErr"></p>
+</form></dialog>
+
+<!-- відповіді учня -->
+<dialog id="ansDlg"><div class="dl">
+ <div class="dh"><h2 id="aName"></h2><button type="button" class="x" data-close aria-label="Закрити"><svg class="i"><use href="#ic-x"/></svg></button></div>
+ <p class="desc" id="aSub"></p><ul class="ans" id="aList"></ul>
+ <div style="margin-top:16px;text-align:right"><button class="btn sm danger" id="aDel"><svg class="i"><use href="#ic-trash"/></svg>Прибрати з кімнати</button></div>
+</div></dialog>
+
+<!-- меню -->
+<dialog id="menuDlg"><div class="dl">
+ <div class="dh"><h2>Кімнати для класу</h2><button type="button" class="x" data-close aria-label="Закрити"><svg class="i"><use href="#ic-x"/></svg></button></div>
+ <p class="desc">Тести ІТ-Майстерні з живим прогресом: учні проходять тест за посиланням, а ви бачите результати на своєму екрані.</p>
+ <div class="grp"><ol class="steps"><li>Створіть кімнату й оберіть тест.</li><li>Надішліть учням посилання або код.</li><li>Учень вводить ім'я та клас і проходить тест.</li><li>Прогрес, оцінки й виходи зі сторінки — тут, наживо.</li></ol></div>
+ <div class="grp">
+  <div class="row"><span class="l">Акаунт</span><span id="mWho" style="color:var(--muted);font-size:14px">—</span></div>
+  <div class="row" id="mOutRow"><span class="l">Вийти з акаунта</span><button class="btn sm" id="outBtn"><svg class="i"><use href="#ic-out"/></svg>Вийти</button></div>
+ </div>
+ <a class="btn sm gh" href="https://github.com/whyuxavier/it-maysternia" target="_blank" rel="noopener"><svg class="i"><use href="#ic-star"/></svg>GitHub</a>
+</div></dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SB_URL='https://tgeafyyjiguzvyfcaqdl.supabase.co',SB_KEY='sb_publishable_42ttXYzTtHoj624QWL8iKQ_KrQ9XaM9';
+const APPS_BASE='https://whyuxavier.github.io/it-maysternia/apps/';
+const TESTS=[
+ ['Python, 7 клас',[['linear7','Лінійні програми: що виведе програма?'],['branch7','Розгалуження: що виведе програма?'],['func7','Підпрограми: що виведе програма?'],['win7','Вікна й події: що покаже tkinter?'],['canvas7','Полотно: що намалює Canvas?']]],
+ ['Python, 8 клас',[['terminal','Термінал: що виведе Python?'],['tk-window','Вікно: що покаже tkinter?'],['kosmoport','Космопорт: логічний пропуск'],['loops','Цикли: що виведе програма?'],['python-test-8','Підсумковий тест: Python, 8 клас']]],
+ ['Python, 9 клас',[['review8','Повторення 8 класу: що виведе програма?'],['lists','Списки: що виведе програма?'],['strings','Рядки й словники: що виведе програма?'],['modules','Модулі: що виведе програма?'],['python-test-9','Підсумковий тест: Python, 9 клас']]],
+ ['Дані та безпека',[['text-document-test','Текстові документи, 9 клас'],['iot-test','Інтернет речей, 9 клас'],['data-analysis-test','Аналіз даних, 10 клас']]]];
+const TITLE=Object.fromEntries(TESTS.flatMap(g=>g[1]));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let USER=null,ROOMS=[],ROOM=null,PL=[],chan=null,tick=null;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+function view(v){['vLogin','vList','vRoom'].forEach(x=>$(x).classList.toggle('hid',x!==v));scrollTo(0,0)}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+$('nTest').innerHTML='<option value="">— оберіть тест —</option>'+TESTS.map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(([s,t])=>`<option value="${s}">${esc(t)}</option>`).join('')}</optgroup>`).join('');
+
+/* ---- вхід ---- */
+$('loginForm').onsubmit=async e=>{e.preventDefault();const email=$('email').value.trim();if(!email)return;const n=$('loginNote'),b=$('sendBtn');b.disabled=true;n.className='note';n.textContent='Надсилаємо…';
+  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});b.disabled=false;
+  if(error){n.className='note err';n.textContent=/rate|limit|seconds/i.test(error.message)?'Забагато спроб. Зачекайте трохи й спробуйте ще раз.':'Не вдалося надіслати лист: '+error.message}
+  else{n.className='note ok';n.textContent='Готово! Відкрийте лист на '+email+' і натисніть посилання для входу.'}};
+$('outBtn').onclick=async()=>{await sb.auth.signOut();$('menuDlg').close()};
+$('menuBtn').onclick=()=>$('menuDlg').showModal();
+sb.auth.onAuthStateChange((ev,session)=>{const u=session?session.user:null;if((u&&u.id)===(USER&&USER.id))return;USER=u;
+  $('who').textContent=u?u.email:'';$('mWho').textContent=u?u.email:'не виконано вхід';$('mOutRow').classList.toggle('hid',!u);
+  if(u)route();else{leaveRoom();view('vLogin')}});
+
+/* ---- кімнати ---- */
+async function loadRooms(){const {data,error}=await sb.from('itm_rooms').select('id,code,app,app_title,title,is_open,created_at').order('created_at',{ascending:false});if(error){toast('Помилка завантаження кімнат');return}ROOMS=data;
+  const {data:pl}=await sb.from('itm_room_players').select('room_id');const cnt={};(pl||[]).forEach(p=>cnt[p.room_id]=(cnt[p.room_id]||0)+1);
+  $('rooms').innerHTML=ROOMS.length?ROOMS.map(r=>`<button class="room" data-id="${r.id}"><h3>${esc(r.title||r.app_title)}</h3><span class="t">${esc(r.title?r.app_title:'')}</span>
+   <span class="meta"><span class="chip code">${r.code}</span><span class="chip ${r.is_open?'open':'shut'}">${r.is_open?'Відкрита':'Закрита'}</span><span class="chip">${cnt[r.id]||0} учн.</span><span class="chip shut">${new Date(r.created_at).toLocaleDateString('uk-UA')}</span></span></button>`).join('')
+   :'<div class="panel empty" style="grid-column:1/-1">Кімнат ще немає. Натисніть «Нова кімната», оберіть тест — і отримаєте посилання для учнів.</div>'}
+$('rooms').onclick=e=>{const b=e.target.closest('.room');if(b)go('room='+b.dataset.id)};
+$('newBtn').onclick=()=>{$('newErr').textContent='';$('newDlg').showModal()};
+const genCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const r=crypto.getRandomValues(new Uint32Array(6));r.forEach(x=>s+=A[x%A.length]);return s};
+$('newForm').onsubmit=async e=>{e.preventDefault();const app=$('nTest').value;if(!app){$('newErr').textContent='Оберіть тест.';return}
+  const b=$('createBtn');b.disabled=true;let res;
+  for(let i=0;i<4;i++){res=await sb.from('itm_rooms').insert({code:genCode(),app,app_title:TITLE[app]||app,title:$('nTitle').value.trim()}).select().single();if(!res.error||res.error.code!=='23505')break}
+  b.disabled=false;if(res.error){$('newErr').textContent='Не вдалося створити кімнату: '+res.error.message;return}
+  $('newDlg').close();$('nTitle').value='';go('room='+res.data.id)};
+
+/* ---- одна кімната ---- */
+function leaveRoom(){if(chan){sb.removeChannel(chan);chan=null}clearInterval(tick);ROOM=null}
+async function openRoom(id){leaveRoom();let r=ROOMS.find(x=>x.id===id);
+  if(!r){const {data}=await sb.from('itm_rooms').select('*').eq('id',id).maybeSingle();r=data}
+  if(!r){toast('Кімнату не знайдено');go('');return}
+  ROOM=r;view('vRoom');const link=APPS_BASE+r.app+'/?room='+r.code;
+  $('rTitle').textContent=r.title||r.app_title;$('rSub').textContent=(r.title?r.app_title+' · ':'')+'створено '+new Date(r.created_at).toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+  $('rCode').textContent=r.code;$('rLink').value=link;$('openBtn').href=link;$('openSw').setAttribute('aria-checked',String(r.is_open));
+  await loadPlayers();
+  chan=sb.channel('room-'+r.id).on('postgres_changes',{event:'*',schema:'public',table:'itm_room_players',filter:'room_id=eq.'+r.id},()=>{clearTimeout(openRoom.d);openRoom.d=setTimeout(loadPlayers,250)}).subscribe();
+  tick=setInterval(loadPlayers,15000)}
+async function loadPlayers(){if(!ROOM)return;const {data,error}=await sb.from('itm_room_players').select('*').eq('room_id',ROOM.id).order('joined_at');if(error)return;PL=data;renderPlayers()}
+function status(p){if(p.finished_at)return['fin','Завершив'];return Date.now()-new Date(p.updated_at)<180e3?['run','Проходить']:['idle','Неактивний']}
+function renderPlayers(){const fin=PL.filter(p=>p.finished_at),gr=fin.map(p=>p.grade).filter(g=>g);
+  $('sAll').textContent=PL.length;$('sFin').textContent=fin.length;$('sAvg').textContent=gr.length?(gr.reduce((a,b)=>a+b,0)/gr.length).toFixed(1).replace('.',','):'—';$('sEx').textContent=PL.reduce((a,p)=>a+p.exits,0);
+  $('noPl').classList.toggle('hid',PL.length>0);$('tb').parentNode.parentNode.classList.toggle('hid',!PL.length);
+  $('tb').innerHTML=PL.map(p=>{const [sc,st]=status(p),pct=p.total?Math.round(p.done/p.total*100):0,g=p.grade;
+   return `<tr data-id="${p.id}"><td class="nm"><b>${esc(p.name)}</b></td><td>${esc(p.cls)}</td>
+    <td><div class="pg${p.finished_at?' fin':''}"><span class="tr"><i style="width:${p.finished_at?100:pct}%"></i></span><small>${p.total?p.done+' / '+p.total:'старт'}</small></div></td>
+    <td class="c">${p.done?p.right_n+' з '+p.done:'—'}</td>
+    <td class="c">${g?`<span class="gr g${g>=10?3:g>=7?2:g>=4?0:1}">${g}</span>`:p.finished_at&&p.result?esc(p.result):'—'}</td>
+    <td class="c"><span class="ex${p.exits>=3?' warn':''}">${p.exits}</span></td>
+    <td><span class="stt ${sc}">${st}</span></td></tr>`}).join('')}
+$('tb').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;const p=PL.find(x=>x.id===tr.dataset.id);if(!p)return;
+  $('aName').textContent=p.name+(p.cls?' · '+p.cls:'');
+  $('aSub').textContent=(p.grade?'Оцінка '+p.grade+' з 12 · ':'')+(p.result?p.result+' · ':'')+(p.done?'правильно '+p.right_n+' з '+p.done:'ще не відповідав')+' · виходів: '+p.exits;
+  const log=Array.isArray(p.log)?p.log:[];
+  $('aList').innerHTML=log.length?log.map(x=>`<li><span class="mk ${x.ok?'y':'n'}">${x.ok?'✓':'✗'}</span><span>${esc(x.n)}${x.a!==''&&x.a!=null?`<small>Відповідь: ${esc(x.a)}</small>`:''}</span></li>`).join(''):'<li style="color:var(--muted)">Відповідей ще немає.</li>';
+  $('aDel').dataset.id=p.id;$('aDel').dataset.armed='';$('aDel').lastChild.textContent='Прибрати з кімнати';$('ansDlg').showModal()};
+$('aDel').onclick=async function(){if(!this.dataset.armed){this.dataset.armed=1;this.lastChild.textContent='Натисніть ще раз';return}
+  await sb.from('itm_room_players').delete().eq('id',this.dataset.id);$('ansDlg').close();loadPlayers()};
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('rLink').value)}catch(e){$('rLink').select();document.execCommand('copy')}toast('Посилання скопійовано')};
+$('openSw').onclick=async function(){if(!ROOM)return;const v=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',String(v));
+  const {error}=await sb.from('itm_rooms').update({is_open:v}).eq('id',ROOM.id);if(error){this.setAttribute('aria-checked',String(!v));toast('Не вдалося змінити');return}ROOM.is_open=v;toast(v?'Кімната приймає учнів':'Нові учні не зможуть приєднатися')};
+$('delBtn').onclick=async function(){if(!this.dataset.armed){this.dataset.armed=1;this.lastChild.textContent='Точно видалити?';setTimeout(()=>{this.dataset.armed='';this.lastChild.textContent='Видалити'},3500);return}
+  const {error}=await sb.from('itm_rooms').delete().eq('id',ROOM.id);if(error){toast('Не вдалося видалити');return}toast('Кімнату видалено');go('')};
+$('backBtn').onclick=()=>go('');
+$('xlsBtn').onclick=async()=>{if(!PL.length){toast('Поки немає учнів');return}
+  if(!window.XLSX){toast('Готуємо файл…');await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)}).catch(()=>{})}
+  if(!window.XLSX){toast('Не вдалося завантажити Excel');return}
+  const rows=[['Учень','Клас','Відповідей','Усього питань','Правильно','Оцінка','Результат','Виходи зі сторінки','Статус','Почав','Завершив']].concat(PL.map(p=>[p.name,p.cls,p.done,p.total,p.right_n,p.grade||'',p.result,p.exits,status(p)[1],new Date(p.joined_at).toLocaleString('uk-UA'),p.finished_at?new Date(p.finished_at).toLocaleString('uk-UA'):'']));
+  const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:26},{wch:8},{wch:11},{wch:13},{wch:10},{wch:8},{wch:16},{wch:12},{wch:12},{wch:18},{wch:18}];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Результати');
+  const det=[['Учень','Клас','№','Питання','Правильно','Відповідь']];PL.forEach(p=>(p.log||[]).forEach((x,i)=>det.push([p.name,p.cls,i+1,x.n,x.ok?'так':'ні',x.a??''])));
+  if(det.length>1){const w2=XLSX.utils.aoa_to_sheet(det);w2['!cols']=[{wch:26},{wch:8},{wch:5},{wch:60},{wch:10},{wch:30}];XLSX.utils.book_append_sheet(wb,w2,'Відповіді')}
+  const nm=(ROOM.title||ROOM.app_title).replace(/[\\/:*?"<>|]/g,'').slice(0,60);XLSX.writeFile(wb,`Кімната ${ROOM.code} - ${nm}.xlsx`)};
+
+/* ---- маршрути: #room=id ---- */
+function go(h){location.hash=h}
+async function route(){if(!USER){view('vLogin');return}const m=location.hash.match(/room=([0-9a-f-]{36})/);
+  if(m){if(!ROOMS.length)await loadRooms();openRoom(m[1]);return}
+  leaveRoom();view('vList');await loadRooms();
+  const nw=new URLSearchParams(location.search).get('new');if(nw&&TITLE[nw]){$('nTest').value=nw;history.replaceState(null,'',location.pathname+location.hash);$('newErr').textContent='';$('newDlg').showModal()}}
+addEventListener('hashchange',route);
+sb.auth.getSession().then(({data})=>{if(!data.session){view('vLogin');$('who').textContent='';$('mWho').textContent='не виконано вхід';$('mOutRow').classList.add('hid')}});
+</script>
+</body>
+</html>

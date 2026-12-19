@@ -695,7 +695,7 @@ function finish(){Sound.win();document.body.classList.remove('fbopen');const tot
   const now=new Date(),dt=now.toLocaleDateString('uk-UA')+' · '+now.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
   const who=`<div class="who"><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><b>${esc(PUPIL.name||'—')}</b>${PUPIL.cls?`<span class="cls">${esc(PUPIL.cls)}</span>`:''}</div><div class="when"><svg viewBox="0 0 24 24" class="ic"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${dt} · Космопорт: логічний пропуск</div>`;
   let head;
-  if(S.mode==='mission'){const grade=Math.max(1,Math.round(pts/total*12));
+  if(S.mode==='mission'){const grade=Math.max(1,Math.round(pts/total*12));window.ITMRoom&&ITMRoom.done(grade,right+' з '+total);
     head=`${who}<div class="grade">${grade}/12</div><p class="sum">${IO}${right} з ${total} · підказок: ${S.hints} · балів: ${String(pts).replace('.',',')}</p><div id="mood"></div>`;}
   else{const stars=right>=5?3:right>=4?2:right>=3?1:0;head=`${who}<div class="sectitle" style="margin:6px 0 0">${LEVELS[S.levels[0]].name}</div><div class="stars" style="justify-content:center;margin:14px 0">${[1,2,3].map(k=>starSvg(k<=stars)).join('').replace(/20px/g,'34px')}</div><p class="sum">${IO}${right} з ${total} · підказок: ${S.hints}</p>`;}
   R.innerHTML=`<div class="result"><div class="bigcard">${head}${mlist}<div class="resbtns"><button class="btn yel" id="againBtn" title="Пройти ще раз" aria-label="Пройти ще раз"><svg viewBox="0 0 24 24" class="ic"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button><button class="btn" id="toFlights" title="Обрати рейс" aria-label="Обрати рейс"><svg viewBox="0 0 24 24" class="ic"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button></div></div></div>`;
@@ -732,5 +732,7 @@ setSoundUI();setBig();
 (()=>{const f=new URLSearchParams(location.search).get('flight');const i=LEVELS.findIndex(L=>L.id===f);
   openStart(()=>i>=0?startRun('practice',[i]):startRun('mission',[0,1,2,3]));})();
 </script>
+<script>/* кімната тесту: прогрес для вчителя */const _qt=x=>String(x||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().slice(0,90);window.ITMRoomState=()=>S&&S.mode==='mission'?{done:S.log.length,total:S.levels.length*5,right:S.log.filter(x=>x.ok).length,log:S.log.map((x,i)=>({n:(i+1)+'. '+x.level+': '+x.expr+' ('+x.name+')',ok:x.ok,a:x.user===true?'пропустити':x.user===false?'не пускати':String(x.user)}))}:null;</script>
+<script src="../rooms/room.js"></script>
 </body>
 </html>

@@ -908,5 +908,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- KT-PANEL-END -->
+<script>/* кімната тесту: прогрес для вчителя */const _qt=x=>String(x||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().slice(0,90);window.ITMRoomState=()=>{if(!st||!st.fn)return null;const log=[];let done=0,right=0;LEVELS.forEach((L,li)=>(st.res[li]||[]).forEach((ok,qi)=>{if(ok==null)return;done++;if(ok)right++;const q=L.q[qi]||{};log.push({n:L.t+': '+_qt(q.c||q.q),ok:!!ok})}));return{done,total:LEVELS.reduce((s,L)=>s+L.q.length,0),right,log}};</script>
+<script src="../rooms/room.js"></script>
 </body>
 </html>

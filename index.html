@@ -563,6 +563,28 @@ dialog{border-radius:16px}
 .btn:hover{transform:translateY(-1px)}
 .btn.main{box-shadow:0 6px 14px rgba(124,130,217,.22)}
 .side{transform:none}
+/* тести списком: картинка лише в категорії */
+.tgrp{grid-column:1/-1;display:grid;grid-template-columns:230px 1fr;gap:18px;background:var(--card);border-radius:20px;padding:14px;box-shadow:0 4px 0 var(--shadow),0 0 0 1px var(--line),0 14px 30px -18px var(--shadow);animation:pop .35s ease both}
+.tgrp .tpic{border-radius:14px;background:color-mix(in srgb,var(--lilac) 60%,var(--card));overflow:hidden;align-self:start;aspect-ratio:16/10}
+.tgrp .tpic svg{display:block;width:100%;height:100%}
+.tgrp h3{margin:2px 0 8px;font:800 19px Rubik,sans-serif;color:var(--ink);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tgrp h3 .tag{font:800 13px Nunito,sans-serif;padding:3px 10px;border-radius:10px;background:color-mix(in srgb,var(--lilac) 55%,var(--card));color:var(--ink)}
+.tlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.trow{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line)}
+.trow:first-child{border-top:0}
+.trow>a.tgo{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 6px;text-decoration:none;color:var(--ink);border-radius:12px}
+.trow>a.tgo:hover{background:color-mix(in srgb,var(--lilac) 22%,transparent)}
+.trow .tn{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:800 14px Nunito,sans-serif;background:color-mix(in srgb,var(--lilac) 55%,var(--card))}
+.trow .tt{min-width:0}.trow .tt b{display:block;font:800 16px Nunito,sans-serif;line-height:1.25}
+.trow .tt small{display:block;color:var(--muted);font:600 14px Nunito,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .tb{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;border:0;background:transparent;color:var(--muted);cursor:pointer;text-decoration:none}
+.trow .tb:hover{background:color-mix(in srgb,var(--lilac) 35%,transparent);color:var(--ink)}
+.trow .tb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.trow .tb.ok svg .l{display:none}.trow .tb svg .k{display:none}.trow .tb.ok svg .k{display:block}
+.sech .rlink{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:12px;font:800 14px Nunito,sans-serif;color:var(--ink);text-decoration:none;background:var(--card);box-shadow:0 3px 0 var(--shadow),0 0 0 1px var(--line)}
+.sech .rlink svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sech .rlink:hover{transform:translateY(-1px)}
+@media (max-width:640px){.tgrp{grid-template-columns:1fr;padding:12px}.tgrp .tpic{aspect-ratio:16/7}.trow .tt small{white-space:normal}.sech .rlink span{display:none}}
 /* стоси тестів одного класу й теми на головній */
 .card.stack{font:inherit;color:inherit;text-align:left;border:0;width:100%;cursor:pointer;-webkit-appearance:none;appearance:none}
 .secs .card.stack,.secs .card.stack:nth-child(n){box-shadow:7px 7px 0 -2px var(--card),7px 7px 0 -1px var(--line),14px 14px 0 -4px var(--card),14px 14px 0 -3px var(--line),var(--soft),0 0 0 1px var(--line)}
@@ -954,6 +976,7 @@ const APPS = [
   {teacher:1, same:1, title:'Інструменти для вчителя',  desc:'Добірка ресурсів та програм для уроків від інших розробників та освітян', type:'Бібліотека', art:'teacherlib', bg:'--butter', url:GH+'it-maysternia/apps/teacher-library/'},
   {teacher:1, title:'Генератор QR-кодів',        desc:'QR-код для посилання на весь екран',             type:'Інструмент',  art:'qr',        bg:'--butter', repo:'qr-creator'},
   {teacher:1, title:'Сканер QR-кодів',           desc:'Читає QR-код із камери ноутбука',                 type:'Інструмент',  art:'qrscan',        bg:'--sky',    repo:'qr-scanner'},
+  {teacher:1, title:'Кімнати для класу',          desc:'Тест за посиланням, прогрес учнів наживо',        type:'Інструмент',  art:'data',      bg:'--lilac',  repo:'it-maysternia', url:GH+'it-maysternia/apps/rooms/'},
   {teacher:1, title:'Колесо уроку',               desc:'Колесо імен і варіантів, етапи уроку й таймер',        type:'Інструмент',  art:'randomizer',bg:'--mint',   repo:'class-randomizer', url:GH+'it-maysternia/apps/class-randomizer/'},
   {teacher:1, title:'Таймер для уроку',          desc:'Таймер на весь екран з темами',                  type:'Інструмент',  art:'timer',     bg:'--sky',    repo:'class-randomizer', url:GH+'it-maysternia/apps/class-randomizer/#timer'},
   {teacher:1, title:'Кібертурнір',               desc:'Турнірна сітка для шкільних змагань',            type:'Інструмент',  art:'cyber',     bg:'--lilac',  repo:'cyber-tournament', url:GH+'it-maysternia/apps/cyber-tournament/'},
@@ -1757,24 +1780,28 @@ const TEACHERS=()=>APPS.filter(a=>a.teacher).sort((a,b)=>(b.pin||0)-(a.pin||0)||
 const TOPIC_I=id=>{const i=TOPICS.findIndex(t=>t.id===id);return i<0?99:i};
 const examList=()=>APPS.map((a,i)=>[a,i]).filter(([a])=>a.exam&&fitA(a)).sort(([a,i],[b,j])=>TOPIC_I(a.t)-TOPIC_I(b.t)||(a.g?a.g[0]:0)-(b.g?b.g[0]:0)||(a.g?a.g[1]:0)-(b.g?b.g[1]:0)||i-j).map(([a])=>a);
 const STACK_NAME={algo:'Тести з Python',data:'Тести з даних'};
-function stackCard(list,gid){const a=list[0],n=list.length,w=n%10===1&&n%100!==11?'тест':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'тести':'тестів';
-  return `<button type="button" class="card stack" aria-expanded="false" aria-controls="${gid}" style="--cbg:var(--lilac);--tone:var(${TONE_OF.iot})">
-    <div class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">${artSVG(a.art)}</svg></div>
-    <span class="cnt" aria-hidden="true">${n}</span>
-    <div class="txt"><h3>${STACK_NAME[a.t]||(TOPICS.find(t=>t.id===a.t)||{}).label||'Тести'}, ${grades(a)}</h3><p>${n} ${w}: ${list.map(x=>/^Тест:/.test(x.title)?x.title.replace(/^Тест:\s*/,''):x.title.replace(/:.*$/,'')).join(', ')}</p><span class="tags"><span class="tag chev">Розгорнути<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></span></div></button>`}
-/* головна: тести одного класу й теми зібрані в стос, що розгортається на місці */
-function EXAMS_MAIN(){const list=examList();if(!list.length)return'';const groups=[];
-  list.forEach(a=>{const k=a.t+'|'+(a.g?a.g.join('-'):'');const last=groups[groups.length-1];if(last&&last.k===k)last.items.push(a);else groups.push({k,items:[a]})});
-  const body=groups.map((g,i)=>g.items.length<2?card(g.items[0],'--lilac'):stackCard(g.items,'gm'+i)+`<div class="gmem" id="gm${i}" hidden>${g.items.map(a=>card(a,'--lilac')).join('')}</div>`).join('');
-  return `<div class="sec fold"><h2 class="sech" style="--dot:var(--lilac)"><span class="ic"><svg viewBox="0 0 24 24">${ICX.LCheck||''}</svg></span>Тести<span class="n">${list.length}</span></h2><div class="grid">${body}</div></div>`}
+const ROOMS_URL=GH+'it-maysternia/apps/rooms/';
+const IC_LINK='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/><path class="k" d="M5.5 12.5l4.5 4.5L18.5 8"/></svg>';
+const IC_ROOM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M2 21h20M12 12h.01M16 7h4v14"/></svg>';
+const tShort=x=>/^Тест:/.test(x.title)?x.title.replace(/^Тест:\s*/,''):x.title;
+const appSlug=a=>{const m=(a.url||'').match(/apps\/([^/]+)\//);return m?m[1]:''};
+/* тести одного класу й теми — одна категорія з картинкою, всередині список без картинок */
+function examGroups(list){const groups=[];list.forEach(a=>{const k=a.t+'|'+(a.g?a.g.join('-'):'');const last=groups[groups.length-1];if(last&&last.k===k)last.items.push(a);else groups.push({k,items:[a]})});return groups}
+function tgroup(items){const a=items[0];
+  return `<div class="tgrp"><div class="tpic"><svg viewBox="0 0 320 200" aria-hidden="true">${artSVG(a.art)}</svg></div><div>
+  <h3>${STACK_NAME[a.t]||(TOPICS.find(t=>t.id===a.t)||{}).label||'Тести'}<span class="tag">${grades(a)}</span></h3>
+  <ul class="tlist">${items.map((x,i)=>{const u=x.url||GH+x.repo+'/',sl=appSlug(x);return `<li class="trow"><a class="tgo" href="${u}" target="_blank"${relOf(u)}><span class="tn">${i+1}</span><span class="tt"><b>${tShort(x)}</b><small>${x.desc}</small></span></a>
+    <span class="tb cpy" role="button" tabindex="0" title="Скопіювати посилання" aria-label="Скопіювати посилання: ${x.title.replace(/"/g,'&quot;')}" data-url="${u}">${IC_LINK}</span>${sl?`<a class="tb" href="${ROOMS_URL}?new=${sl}" target="_blank" rel="noopener" title="Кімната для класу: учні проходять за посиланням, ви бачите прогрес" aria-label="Створити кімнату: ${x.title.replace(/"/g,'&quot;')}">${IC_ROOM}</a>`:''}</li>`}).join('')}</ul></div></div>`}
+const examHead=n=>`<h2 class="sech" style="--dot:var(--lilac)"><span class="ic"><svg viewBox="0 0 24 24">${ICX.LCheck||''}</svg></span>Тести<span class="n">${n}</span><a class="rlink" href="${ROOMS_URL}" target="_blank" rel="noopener" title="Учні проходять тест за посиланням, а ви бачите прогрес">${IC_ROOM}<span>Кімнати для класу</span></a></h2>`;
+/* головна: категорії тестів, згорнуто до першого рядка */
+function EXAMS_MAIN(){const list=examList();if(!list.length)return'';
+  return `<div class="sec fold">${examHead(list.length)}<div class="grid">${examGroups(list).map(g=>tgroup(g.items)).join('')}</div></div>`}
 /* вкладка «Тести»: усе видно, з підзаголовками тем */
 function EXAMS(){const list=examList();if(!list.length)return'';
   const parts=TOPICS.map(t=>[t,list.filter(a=>a.t===t.id)]).filter(([,l])=>l.length);
   const rest=list.filter(a=>!TOPICS.some(t=>t.id===a.t));
-  const one=parts.length+(rest.length?1:0)<2;
-  return `<div class="sec"><h2 class="sech" style="--dot:var(--lilac)"><span class="ic"><svg viewBox="0 0 24 24">${ICX.LCheck||''}</svg></span>Тести<span class="n">${list.length}</span></h2>${
-    one?`<div class="grid">${list.map(a=>card(a,'--lilac')).join('')}</div>`:
-    parts.map(([t,l])=>`<h3 class="subh" style="--dot:var(${t.color})">${t.label}</h3><div class="grid">${l.map(a=>card(a,'--lilac')).join('')}</div>`).join('')+(rest.length?`<h3 class="subh" style="--dot:var(--lilac)">Інше</h3><div class="grid">${rest.map(a=>card(a,'--lilac')).join('')}</div>`:'')}</div>`}
+  const one=parts.length+(rest.length?1:0)<2,G=l=>`<div class="grid">${examGroups(l).map(g=>tgroup(g.items)).join('')}</div>`;
+  return `<div class="sec">${examHead(list.length)}${one?G(list):parts.map(([t,l])=>`<h3 class="subh" style="--dot:var(${t.color})">${t.label}</h3>${G(l)}`).join('')+(rest.length?`<h3 class="subh" style="--dot:var(--lilac)">Інше</h3>${G(rest)}`:'')}</div>`}
 function renderGrid(){
   const id=current;let html='';
   if(id==='exams'){renderAge(true);html=EXAMS()}

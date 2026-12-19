@@ -521,4 +521,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- KT-PANEL-END -->
+<script>/* кімната тесту: прогрес для вчителя */const _qt=x=>String(x||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().slice(0,90);window.ITMRoomState=()=>{if(!state||!state.name)return null;const log=[];let done=0,right=0;(state.answers||[]).forEach((arr,si)=>(arr||[]).forEach((v,qi)=>{if(v==null)return;const q=stages[si].questions[qi];done++;const ok=v===q.a;if(ok)right++;log.push({n:_qt(q.q),ok,a:q.options?q.options[v]:''})}));return{done,total:stages.reduce((s,x)=>s+x.questions.length,0),right,log}};</script>
+<script src="../rooms/room.js"></script>
 </body></html>
