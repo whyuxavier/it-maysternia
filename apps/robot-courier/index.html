@@ -155,11 +155,18 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .screen.on{display:block;animation:fadeIn .25s ease both}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}}
 
-.hero{position:relative;padding:44px 0 30px}
+.hero{position:relative;padding:44px 0 30px;min-height:calc(100dvh - 66px);display:flex;align-items:center;overflow:hidden}
+.dmap{position:absolute;inset:0;pointer-events:none}
+.dmap svg{width:100%;height:100%;display:block}
+.hero .hpanel{--r:28px;--p:30px;position:relative;margin:0 auto;max-width:560px;text-align:center;padding:var(--p) calc(var(--p) + 4px);border-radius:var(--r);background:color-mix(in srgb,var(--card) 93%,transparent);box-shadow:0 6px 0 var(--shadow),0 0 0 1px var(--line),0 30px 60px -30px var(--shadow)}
+.hero .hpanel .lead{margin:12px auto 20px}
+.hero .hpanel .btns{justify-content:center}
+.hero .hpanel .btn{border-radius:calc(var(--r) - var(--p) + 8px)}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;
   -webkit-mask-image:radial-gradient(ellipse 70% 75% at 62% 45%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse 70% 75% at 62% 45%,#000 25%,transparent 78%)}
-.hero-grid{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:center}
+.hero-grid{position:relative;display:block;width:100%}
+.hero::before{z-index:0}
 .hero h1{font-size:clamp(38px,5.6vw,62px);letter-spacing:-.02em}
 .hero h1 span{background:linear-gradient(transparent 62%,var(--butter) 62%);padding:0 .06em}
 .lead{font-size:clamp(17px,2vw,19px);color:var(--muted);margin:14px 0 22px;max-width:32ch}
@@ -443,6 +450,8 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 
 body{background-attachment:scroll!important}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:inherit;background-attachment:scroll}
+@media (max-width:700px){.hero{align-items:flex-start;padding:16px 0 26px}.hero .hpanel{--p:20px}}
+@media (max-width:700px) and (max-height:700px){.hero .hpanel .lead{display:none}}
 </style>
 <!-- BEGIN PLERDY CODE -->
 <script data-plerdy_code='1'>
@@ -500,30 +509,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <main>
 <section class="screen on" id="s-start">
   <div class="hero">
+    <div class="dmap" id="dmap" aria-hidden="true"></div>
     <div class="wrap hero-grid">
-      <div>
+      <div class="hpanel">
         <h1>Робот-<span>кур'єр</span></h1>
         <p class="lead">Склади програму з блоків — і робот рознесе посилки по будинках. Від перших кроків до циклів і умов.</p>
         <div class="btns">
           <button class="btn main" id="bPlay"><svg viewBox="0 0 24 24"><path class="ink" d="M7 4l13 8-13 8z"/></svg><span id="bPlayT">Грати</span></button>
           <button class="btn" id="bLevels"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2" class="ink"/><rect x="14" y="3" width="7" height="7" rx="2" class="ink"/><rect x="3" y="14" width="7" height="7" rx="2" class="ink"/><rect x="14" y="14" width="7" height="7" rx="2" class="ink"/></svg>Рівні</button>
+          <button class="btn" id="bCustom" type="button"><svg viewBox="0 0 24 24"><rect x="11" y="2.5" width="2" height="4" class="ink"/><circle cx="12" cy="3" r="2" class="ink"/><rect x="4" y="6.5" width="16" height="13" rx="4.5" class="ink"/><rect x="1.5" y="10.5" width="2.5" height="5" rx="1.2" class="ink"/><rect x="20" y="10.5" width="2.5" height="5" rx="1.2" class="ink"/><circle cx="9" cy="12.3" r="1.9" fill="#fff"/><circle cx="15" cy="12.3" r="1.9" fill="#fff"/><rect x="9" y="15.6" width="6" height="1.7" rx=".85" fill="#fff"/></svg>Налаштувати робота</button>
         </div>
       </div>
-      <div class="art">
-        <div class="hstage">
-          <svg viewBox="0 0 520 380" class="hscene" aria-hidden="true">
-            <g filter="url(#paper)"><path d="M-10 300C120 270 250 290 360 280S480 270 530 280V390H-10Z" fill="#cfe9d6"/></g>
-            <path d="M60 330C160 312 300 326 470 314" stroke="#c9a27a" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round" fill="none"/>
-            <g filter="url(#paper)" class="h-house"><rect x="428" y="168" width="20" height="40" fill="#b9b4c9"/><rect x="348" y="208" width="114" height="86" rx="4" fill="#fffcf5"/><rect x="390" y="238" width="30" height="56" rx="4" fill="#d5c7f1"/><rect x="358" y="224" width="22" height="22" rx="3" fill="#bddcf3"/><rect x="430" y="224" width="22" height="22" rx="3" fill="#bddcf3"/><path d="M330 214L405 150L480 214z" fill="#ee8f80"/></g>
-            <g filter="url(#paper)"><circle cx="70" cy="250" r="34" fill="#86c497"/><circle cx="52" cy="236" r="20" fill="#9fd2a8"/><circle cx="90" cy="262" r="5" fill="#ee8f80"/><circle cx="60" cy="268" r="5" fill="#ee8f80"/></g>
-            <g class="h-check"><circle cx="470" cy="160" r="18" fill="#3f9d6e"/><path d="M461 160l6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
-          </svg>
-          <button class="hbot" id="heroBotBtn" type="button" aria-label="Налаштувати вигляд робота"><svg viewBox="-46 -76 92 134" id="heroBot" filter="url(#paper)"></svg></button>
-          <button class="btn hcust" id="bCustom" type="button"><svg viewBox="0 0 24 24"><rect x="11" y="2.5" width="2" height="4" class="ink"/><circle cx="12" cy="3" r="2" class="ink"/><rect x="4" y="6.5" width="16" height="13" rx="4.5" class="ink"/><rect x="1.5" y="10.5" width="2.5" height="5" rx="1.2" class="ink"/><rect x="20" y="10.5" width="2.5" height="5" rx="1.2" class="ink"/><circle cx="9" cy="12.3" r="1.9" fill="#fff"/><circle cx="15" cy="12.3" r="1.9" fill="#fff"/><rect x="9" y="15.6" width="6" height="1.7" rx=".85" fill="#fff"/></svg>Налаштувати робота</button>
-        </div>
-        <button class="chip c1" id="chipGears" type="button">0 шестерень</button>
-        <span class="chip c3" id="chipStars">0 з 60 зірок</span>
-      </div>
+      <div hidden><svg id="heroBot"></svg><button id="heroBotBtn" type="button"></button><button id="chipGears" type="button"></button><span id="chipStars"></span></div>
     </div>
   </div>
 </section>
@@ -1360,6 +1357,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 :root[data-theme="dark"] .tnote{background:#34323f;color:#ece8f5}:root[data-theme="dark"] .tnote a u{color:#9cc8f0}:root[data-theme="dark"] .tnote button{color:#b5aeca}
 @media (max-width:600px){body:has(.tnote:not([hidden])) #s-start{padding-bottom:104px}.tnote{left:12px;right:12px;bottom:12px;width:auto;grid-template-columns:36px 1fr;padding:10px 46px 12px 12px}.tnote .tf-ic svg{width:36px;height:50px}.tnote button{top:50%;margin-top:-20px}}</style>
 <script>(function(){var K='itm-robot-tnote',n=document.getElementById('tNote'),off=null;try{off=localStorage.getItem(K)}catch(e){}if(off)return;n.hidden=false;
-document.getElementById('tNoteX').onclick=function(){n.hidden=true;try{localStorage.setItem(K,'1')}catch(e){}}})();</script>
+document.getElementById('tNoteX').onclick=function(){n.hidden=true;try{localStorage.setItem(K,'1')}catch(e){}}})();
+/* головна: робот сам розвозить посилки по колу */
+const DEMO_ROWS=['..#.....#.......#...','#........H..........','....>.........G.....','...............H...#','..#.................','...H................','.................#..','.#..................','..................#.','......#...H.....#...'],DEMO_M=['#..#...','...#..#','.#.....','....#..','#......','..#..#.','.......','.>...G.','H......','...H..H','.......','.#.H.#.'];
+let DW=null,DS=null,DT=0;
+function demoPath(a,b,c,d){const p=[];for(let x=a;x<c;x++)p.push([x,b]);for(let y=b;y<d;y++)p.push([c,y]);for(let x=c;x>a;x--)p.push([x,d]);for(let y=d;y>b;y--)p.push([a,y]);return p}
+function demoBuild(){const box=$('dmap');if(!box)return;const wide=innerWidth>700;DW=parse(wide?DEMO_ROWS:DEMO_M);const keep=L;L={num:7};let svg;try{svg=drawMap(DW)}finally{L=keep}
+ svg=svg.replace(/id="(bot|lamp|lampIn|hc\d+|bg\d+)"/g,'id="d-$1"').replace('<svg ','<svg preserveAspectRatio="'+(innerWidth>700?'xMidYMid slice':'xMidYMax slice')+'" ');box.innerHTML=svg;DS={i:0,p:wide?demoPath(4,2,15,8):demoPath(1,7,5,10)}}
+function demoTick(){clearTimeout(DT);DT=setTimeout(demoTick,430);
+ if(!DW||!$('s-start').classList.contains('on')||document.hidden)return;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const P=DS.p,cur=P[DS.i%P.length],nx=P[(DS.i+1)%P.length],nd=nx[0]>cur[0]?1:nx[0]<cur[0]?3:nx[1]>cur[1]?2:0,b=$('d-bot');if(!b)return;
+ if(nd!==DW.bot.d){const df=(nd-DW.bot.d+4)%4;DW.rot+=df===1?90:df===3?-90:180;DW.bot.d=nd;b.querySelector('.dir').style.transform=`rotate(${DW.rot}deg)`;b.querySelector('.spr').innerHTML=robotSVG(ROBOT,LOOK[nd]);return}
+ DS.i++;if(DS.i%P.length===0){DW.houses.forEach((h,i)=>{const e=$('d-hc'+i);if(e)e.style.display='none'});DW.bonus.forEach((g,i)=>{const e=$('d-bg'+i);if(e)e.style.display=''})}
+ DW.bot.x=nx[0];DW.bot.y=nx[1];b.style.transform=`translate(${nx[0]*CELL+CELL/2}px,${nx[1]*CELL+CELL/2}px)`;
+ DW.houses.forEach((h,i)=>{if(Math.abs(h.x-nx[0])+Math.abs(h.y-nx[1])===1){const e=$('d-hc'+i);if(e&&e.style.display==='none'){e.style.display='';e.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.3,1.5,.5,1)'})}}});
+ DW.bonus.forEach((g,i)=>{if(g.x===nx[0]&&g.y===nx[1]){const e=$('d-bg'+i);if(e)e.style.display='none'}})}
+let demoW=innerWidth>700;addEventListener('resize',()=>{const w=innerWidth>700;if(w!==demoW){demoW=w;demoBuild()}});
+new MutationObserver(()=>demoBuild()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+demoBuild();demoTick();
+</script>
 </body>
 </html>
