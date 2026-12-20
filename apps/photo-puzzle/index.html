@@ -255,6 +255,16 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
     .hero-actions .btn{flex:1 1 40%; width:auto; font-size:16px; padding:13px 8px}
     #btnBuiltin{flex-basis:100%}
   }
+
+  /* пейзаж-пазл: шматочки можна перетягувати */
+  .pzbg .pc.loose{cursor:grab; touch-action:none; transition:transform .25s cubic-bezier(.3,1.3,.5,1), box-shadow .2s}
+  .pzbg .pc.loose.drag{cursor:grabbing; transition:none; z-index:5; box-shadow:0 0 0 2px #fffdf7, 0 22px 36px rgba(20,14,8,.45)}
+  .pzbg .pc.loose.done{z-index:1; cursor:default; box-shadow:inset 0 0 0 1px rgba(255,253,247,.35)}
+  .pzbg .pc.loose:not(.done):hover{box-shadow:0 0 0 3px #ffd166, 0 16px 28px rgba(20,14,8,.45)}
+  .pzbg .hole{background:rgba(59,50,38,.28); outline:2px dashed rgba(255,253,247,.7); outline-offset:-5px}
+  body.pz-plain .pzbg{display:none}
+  .pzbg{background:#efe6d6}
+  .pzbg .hole{background:#e6dac4; outline-color:rgba(122,100,70,.45); box-shadow:inset 0 3px 8px rgba(59,50,38,.18)}
 </style>
 <!-- BEGIN PLERDY CODE -->
 <script data-plerdy_code='1'>
@@ -1066,68 +1076,78 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
   window.addEventListener('resize', () => { if (state.src) layout(); });
 
 
-  // ---------- головна: картина на весь екран збирається сама ----------
+  // ---------- головна: пейзаж-пазл на весь екран, зібраний на дві третини; шматочки можна дозбирати ----------
+  const LANDSCAPE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000"><defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d8f2"/><stop offset=".7" stop-color="#f6e6cc"/></linearGradient>
+<linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ea"/><stop offset="1" stop-color="#5fa9d2"/></linearGradient>
+<filter id="ps" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#3b3226" flood-opacity=".22"/></filter></defs>
+<rect width="1600" height="1000" fill="url(#sk)"/>
+<g filter="url(#ps)"><circle cx="1230" cy="230" r="118" fill="#ffe9a8"/><circle cx="1230" cy="230" r="86" fill="#ffd166"/></g>
+<g fill="#fffdf7" filter="url(#ps)"><path d="M180 210a50 50 0 0 1 95-22a42 42 0 0 1 75 16a34 34 0 0 1 10 66H195a38 38 0 0 1-15-60z"/><path d="M820 140a44 44 0 0 1 84-18a36 36 0 0 1 64 14a30 30 0 0 1 8 58H836a34 34 0 0 1-16-54z"/><path d="M1420 360a36 36 0 0 1 68-14a30 30 0 0 1 52 12a25 25 0 0 1 6 46h-114a28 28 0 0 1-12-44z"/></g>
+<g filter="url(#ps)"><path d="M-40 620L260 300L470 520L660 330L930 620Z" fill="#9fb6da"/><path d="M260 300L330 375L300 392L262 360L225 395L205 360Z" fill="#fffdf7"/><path d="M660 330L725 398L690 410L660 385L628 410L610 385Z" fill="#fffdf7"/></g>
+<g filter="url(#ps)"><path d="M700 640L1010 250L1240 520L1420 360L1680 640Z" fill="#7f9ec8"/><path d="M1010 250L1088 345L1048 360L1010 330L972 366L948 330Z" fill="#fffdf7"/><path d="M1420 360L1480 425L1450 435L1420 412L1392 438L1372 412Z" fill="#fffdf7"/></g>
+<path d="M-20 650C200 560 420 600 640 650S1120 560 1620 640V1000H-20Z" fill="#b5d98f" filter="url(#ps)"/>
+<ellipse cx="820" cy="760" rx="430" ry="92" fill="url(#lk)" filter="url(#ps)"/>
+<g fill="#fffdf7" opacity=".7"><rect x="650" y="740" width="120" height="7" rx="3.5"/><rect x="820" y="772" width="160" height="7" rx="3.5"/><rect x="720" y="800" width="90" height="6" rx="3"/></g>
+<path d="M-20 820C240 760 420 800 560 860S980 830 1200 800S1500 800 1620 780V1000H-20Z" fill="#8cc677" filter="url(#ps)"/>
+<path d="M-20 900C300 850 600 920 900 900S1400 860 1620 880V1000H-20Z" fill="#6fb062" filter="url(#ps)"/>
+<g filter="url(#ps)"><rect x="1180" y="640" width="150" height="110" fill="#f4b8a6"/><path d="M1160 650L1255 570L1350 650Z" fill="#e0675a"/><rect x="1238" y="690" width="36" height="60" fill="#8a5a44"/><rect x="1196" y="666" width="30" height="28" fill="#fff4d6"/><rect x="1288" y="666" width="30" height="28" fill="#fff4d6"/></g>
+<g filter="url(#ps)">${[[110,700,1],[200,740,1.3],[330,690,.9],[1440,690,1.2],[1530,730,1],[1390,760,.8],[60,850,1.1],[1500,860,1.2]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-9" y="40" width="18" height="34" fill="#8a5a44"/><path d="M0-70L48 0H-48Z" fill="#4f9d62"/><path d="M0-30L56 46H-56Z" fill="#3f8f5a"/></g>`).join('')}</g>
+<g filter="url(#ps)">${[[480,930,'#ff8fab'],[560,955,'#ffd43b'],[1010,945,'#fffdf7'],[1100,925,'#ff8fab'],[300,960,'#ffd43b']].map(([x,y,c])=>`<g transform="translate(${x} ${y})"><circle r="9" fill="${c}"/><circle r="4" fill="#e8a33d"/></g>`).join('')}</g>
+</svg>`;
   const pzHome = (() => {
     const box = $('#pzbg'); if (!box) return {};
-    const PICS = [ROCKET_BODY, ...BUILTIN.map(b => b.body)].map(b => 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(wrapArt(b)) + '")');
-    let pi = Math.floor(Math.random() * PICS.length), t = 0, run = 0;
-    const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const IMG = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(LANDSCAPE) + '")';
+    const small = () => matchMedia('(max-width: 760px)').matches;
+    let lw = 0;
     function build(){
-      clearTimeout(t); run++;
       document.documentElement.style.setProperty('--hh', document.querySelector('header.top').offsetHeight + 'px');
+      box.innerHTML = ''; document.body.classList.toggle('pz-plain', small());
+      if (small()) return;
       const W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
-      const cell = W < 700 ? 78 : 118, cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
-      const S = Math.max(cols, rows) * cell, ox = (cols * cell - S) / 2, oy = (rows * cell - S) / 2;
-      const pic = document.createElement('div'); pic.className = 'pic out';
+      const cell = 120, cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
+      const k = Math.max(cols * cell / 1600, rows * cell / 1000), BW = 1600 * k, BH = 1000 * k, ox = (cols * cell - BW) / 2, oy = (rows * cell - BH) / 2;
       const panel = $('.hero-text').getBoundingClientRect(), bb = box.getBoundingClientRect();
+      const under = (x, y) => x * cell + cell > panel.left - bb.left - 10 && x * cell < panel.right - bb.left + 10 && y * cell + cell > panel.top - bb.top - 10 && y * cell < panel.bottom - bb.top + 10;
       const free = [];
-      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){
-        const L = x * cell, T = y * cell, hidden = L + cell > panel.left - bb.left - 8 && L < panel.right - bb.left + 8 && T + cell > panel.top - bb.top - 8 && T < panel.bottom - bb.top + 8;
-        if (!hidden && x > 0 && y > 0 && x < cols - 1 && y < rows - 1) free.push([x, y]);
-      }
-      free.forEach(f => f.push(Math.abs(f[0] + .5 - cols / 2) / cols * 2 + Math.abs(f[1] + .5 - rows / 2) / rows + Math.random() * .9)); free.sort((a, b) => a[2] - b[2]);
-      const holes = [], taken = new Set();
-      for (const [x, y] of free){ if (holes.length >= (W < 700 ? 4 : 7)) break;
-        if ([...taken].some(k => { const [a, b] = k.split(',').map(Number); return Math.abs(a - x) < 2 && Math.abs(b - y) < 2 })) continue;
-        taken.add(x + ',' + y); holes.push([x, y]); }
-      const bg = PICS[pi];
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) if (!under(x, y) && y * cell + cell <= H + 20) free.push([x, y, Math.random()]);
+      free.sort((a, b) => a[2] - b[2]);
+      const loose = free.slice(0, Math.round(free.length * .33)), key = new Set(loose.map(([x, y]) => x + ',' + y));
+      const pic = document.createElement('div'); pic.className = 'pic'; pic.style.setProperty('--img', IMG);
+      const bgp = (x, y) => `background-image:var(--img);background-size:${BW}px ${BH}px;background-position:${ox - x * cell}px ${oy - y * cell}px`;
       let html = '';
       for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){
-        const st = `left:${x * cell}px;top:${y * cell}px;width:${cell}px;height:${cell}px;background-image:var(--img);background-size:${S}px ${S}px;background-position:${ox - x * cell}px ${oy - y * cell}px`;
-        if (taken.has(x + ',' + y)) html += `<div class="hole" style="left:${x * cell}px;top:${y * cell}px;width:${cell}px;height:${cell}px"></div>`;
-        else html += `<div class="pc" style="${st}"></div>`;
+        const pos = `left:${x * cell}px;top:${y * cell}px;width:${cell}px;height:${cell}px`;
+        html += key.has(x + ',' + y) ? `<div class="hole" style="${pos}"></div>` : `<div class="pc" style="${pos};${bgp(x, y)}"></div>`;
       }
-      pic.style.setProperty('--img', bg); pic.innerHTML = html;
-      const old = box.querySelectorAll('.pic'); box.appendChild(pic);
-      requestAnimationFrame(() => { pic.classList.remove('out'); old.forEach(o => { o.classList.add('out'); setTimeout(() => o.remove(), 900) }) });
-      const loose = holes.map(([x, y]) => {
-        const e = document.createElement('div'); e.className = 'pc loose';
-        e.style.cssText = `left:${x * cell}px;top:${y * cell}px;width:${cell}px;height:${cell}px;background-image:${bg};background-size:${S}px ${S}px;background-position:${ox - x * cell}px ${oy - y * cell}px`;
-        let dx = (Math.random() < .5 ? -1 : 1) * cell * (.7 + Math.random() * .5), dy = (Math.random() - .5) * cell * 1.2;
-        if (x * cell + dx < 0 || x * cell + dx > W - cell) dx = -dx;
-        e._off = `translate(${dx.toFixed(0)}px,${dy.toFixed(0)}px) rotate(${(Math.random() * 24 - 12).toFixed(0)}deg)`;
-        e.style.transform = reduce() ? 'none' : e._off; pic.appendChild(e); e._x = x; e._y = y; e._dx = dx; e._dy = dy; return e;
+      pic.innerHTML = html; box.appendChild(pic);
+      let left = loose.length;
+      loose.forEach(([x, y]) => {
+        const e = document.createElement('div'); e.className = 'pc loose'; e.setAttribute('title', 'Перетягни на місце');
+        e.style.cssText = `left:${x * cell}px;top:${y * cell}px;width:${cell}px;height:${cell}px;${bgp(x, y)}`;
+        let dx = (Math.random() - .5) * cell * .7, dy = (Math.random() - .5) * cell * .7;
+        if (Math.hypot(dx, dy) < cell * .3) dx += dx < 0 ? -cell * .3 : cell * .3;
+        const rot = Math.random() * 30 - 15;
+        const set = (a, b, r) => { e.style.transform = `translate(${a}px,${b}px) rotate(${r}deg)`; };
+        set(dx, dy, rot);
+        e.addEventListener('pointerdown', ev => {
+          if (e.classList.contains('done')) return;
+          ev.preventDefault(); e.setPointerCapture(ev.pointerId); e.classList.add('drag');
+          const sx = ev.clientX - dx, sy = ev.clientY - dy;
+          const mv = m => { dx = m.clientX - sx; dy = m.clientY - sy; set(dx, dy, 0); };
+          const up = () => {
+            e.removeEventListener('pointermove', mv); e.classList.remove('drag');
+            if (Math.hypot(dx, dy) < cell * .35){
+              dx = dy = 0; set(0, 0, 0); e.classList.add('done', 'snap'); e.removeAttribute('title');
+              try { playSound('snap'); } catch (_) {}
+              if (--left === 0){ try { playSound('win'); } catch (_) {} setTimeout(build, 2500); }
+            } else set(dx, dy, rot * .5);
+          };
+          e.addEventListener('pointermove', mv); e.addEventListener('pointerup', up, { once: true }); e.addEventListener('pointercancel', up, { once: true });
+        });
+        pic.appendChild(e);
       });
-      if (reduce()) return;
-      const cur = document.createElement('div'); cur.className = 'cur';
-      cur.innerHTML = '<svg viewBox="0 0 15 22" width="30" height="38"><path d="M1 1 L1 18 L5.5 14 L8.5 21 L11.5 19.8 L8.5 13 L14 13 Z" fill="#3b3226" stroke="#fffdf7" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-      cur.style.transform = `translate(${W / 2}px,${H + 40}px)`; pic.appendChild(cur);
-      const my = run; let i = 0;
-      const step = () => {
-        if (my !== run) return;
-        if (document.body.dataset.view !== 'home' || document.hidden){ t = setTimeout(step, 800); return; }
-        if (i >= loose.length){ t = setTimeout(() => { pi = (pi + 1) % PICS.length; build(); }, 1800); return; }
-        const e = loose[i++], px = e._x * cell + e._dx + cell * .55, py = e._y * cell + e._dy + cell * .5;
-        cur.style.transform = `translate(${px}px,${py}px)`;
-        t = setTimeout(() => {
-          if (my !== run) return;
-          e.style.transform = 'none'; cur.style.transform = `translate(${e._x * cell + cell * .55}px,${e._y * cell + cell * .5}px)`;
-          t = setTimeout(() => { e.classList.remove('loose'); e.classList.add('snap'); t = setTimeout(step, 450); }, 920);
-        }, 950);
-      };
-      t = setTimeout(step, 900);
     }
-    let lw = 0;
     addEventListener('resize', () => { if (Math.abs(innerWidth - lw) > 30 && document.body.dataset.view === 'home'){ lw = innerWidth; build(); } });
     return { build: () => { lw = innerWidth; build(); } };
   })();
