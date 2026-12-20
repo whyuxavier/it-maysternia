@@ -1,8 +1,8 @@
 // Головна сторінка.
 import { store } from '../core/store.js';
 import { icon, plural } from '../core/ui.js';
-import { CARS, carDataURL } from '../core/cars.js';
-import { tile } from '../core/scenery.js';
+import { CARS, carDataURL, carEl } from '../core/cars.js';
+import { tile, vergeHTML, mountScenery } from '../core/scenery.js';
 import { COURSES } from '../content/lessons.js';
 import { lessonsDone, totalStars, raceStars } from '../core/stats.js';
 
@@ -86,39 +86,38 @@ export function render(el) {
       </div>
     </section>
   </div>`;
-  return mountRoadCars(el);
+  return mountHomeTrack(el);
 }
 
-/* машинки їдуть самою дорогою-фоном сайту (вигляд згори) */
-function mountRoadCars(el) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || store.data.settings.motion === 'reduce') return null;
-  const box = document.createElement('div'); box.className = 'road-cars'; box.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(box);
-  const pool = [[myCarId(), store.data.race.color], ['mini', '#74c0fc'], ['sport', '#7048e8'], ['taxi', null], ['van', '#2f9e44'], ['police', null]];
-  const cars = [];
-  const lanes = [1 / 6, 1 / 2, 5 / 6];
-  pool.forEach(([id, col], i) => {
-    const c = CARS.find(x => x.id === id) ? id : 'sedan';
-    const img = new Image(); img.src = carDataURL(c, col || '#e03131', 3); img.className = 'rc';
-    box.appendChild(img);
-    cars.push({ img, lane: lanes[i % 3], y: Math.random(), v: .05 + Math.random() * .05 + (i === 0 ? .03 : 0) });
-  });
-  let raf = 0, last = performance.now();
-  const vg = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vg')) || Math.min(150, Math.max(10, innerWidth * .03 - 9));
-  function tick(now) {
-    const dt = Math.min(60, now - last) / 1000; last = now;
+/* траса під панеллю: дорога й узбіччя їдуть назад, машинки змагаються на місці — видно швидкість */
+function mountHomeTrack(el) {
+  const hero = el.querySelector('.hero-road');
+  const racers = [[myCarId(), store.data.race.color, 'Ти'], ['mini', '#74c0fc', 'Бублик'], ['sport', '#7048e8', 'Ракета']];
+  hero.insertAdjacentHTML('beforeend', `<div class="track home-track" aria-hidden="true">${vergeHTML('top')}<div class="road">${racers.map(() => '<div class="lane"><div class="runner"></div></div>').join('')}</div>${vergeHTML('bot')}</div>`);
+  const track = hero.querySelector('.home-track'), road = track.querySelector('.road');
+  const runs = [...track.querySelectorAll('.runner')];
+  runs.forEach((r, i) => r.appendChild(carEl(racers[i][0], racers[i][1], 3)));
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || store.data.settings.motion === 'reduce';
+  const scen = mountScenery(track, false);
+  const ph = racers.map((_, i) => ({ a: Math.random() * 6.28, s: .35 + Math.random() * .25, base: i === 0 ? .5 : .38 + i * .08 }));
+  const place = t => {
+    const W = road.clientWidth;
+    runs.forEach((r, i) => { const p = ph[i], f = p.base + Math.sin(t * p.s + p.a) * .1 + Math.sin(t * p.s * .37 + p.a * 2) * .06; r.style.transform = `translateX(${Math.round(W * f - r.offsetWidth / 2 - 6)}px)`; });
+  };
+  if (still) { place(0); return null; }
+  let raf = 0, dist = 0, last = performance.now(), t0 = last;
+  const tick = now => {
+    const dt = Math.min(50, now - last); last = now;
     if (!document.hidden) {
-      const W = innerWidth, H = innerHeight, g = Math.max(10, Math.min(150, Math.max(W * .03 - 9, (W - 1180) / 2 - 12)));
-      cars.forEach(c => {
-        c.y -= c.v * dt; if (c.y < -.15) { c.y = 1.15; c.v = .05 + Math.random() * .06; }
-        const x = g + (W - 2 * g) * c.lane;
-        c.img.style.transform = `translate(${x - c.img.width / 2}px,${c.y * H}px) rotate(-90deg)`;
-      });
+      dist += dt * .045;              // «символи» пройденого шляху
+      scen.set(dist); scen.tick();
+      road.style.setProperty('--off', (-dist * 9 % 48).toFixed(1) + 'px');
+      place((now - t0) / 1000);
     }
     raf = requestAnimationFrame(tick);
-  }
+  };
   raf = requestAnimationFrame(tick);
-  return () => { cancelAnimationFrame(raf); box.remove(); };
+  return () => cancelAnimationFrame(raf);
 }
 
 function card(href, ico, tone, title, text, go) {

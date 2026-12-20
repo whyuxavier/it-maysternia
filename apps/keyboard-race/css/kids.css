@@ -415,3 +415,17 @@ body.bg-field{background:var(--grass) var(--vg-f) 0 0/120px 360px repeat;image-r
 .bg-field .race-head .pill,.bg-field .race-stats>span{border-radius:calc(var(--r) - var(--p))}
 .bg-field .race-page [data-typing]{--r:22px;--p:12px;background:color-mix(in srgb,var(--surface) 94%,transparent);border-radius:var(--r);padding:var(--p);box-shadow:0 4px 0 rgba(40,70,40,.18)}
 .bg-field .race-page [data-typing] .tb,.bg-field .race-page [data-typing] .tb-box{border-radius:calc(var(--r) - var(--p))}
+
+/* ===== головна: поле і траса під панеллю, що «їде» ===== */
+.road-cars{display:none}
+.hero.hero-road{flex-direction:column;gap:2rem}
+.home-track{width:100vw;margin:0 0 0 calc(50% - 50vw);border-radius:0;box-shadow:none;flex:none;align-self:stretch;max-width:none;width:100vw}
+.home-track .runner{margin-left:0;transition:none}
+.home-track .lane{padding-left:0}
+.home-track .lane + .lane{border-top:4px solid transparent}
+.home-track .road{background-image:linear-gradient(90deg,rgba(255,255,255,.8) 50%,transparent 50%),linear-gradient(90deg,rgba(255,255,255,.8) 50%,transparent 50%);background-size:48px 4px,48px 4px;background-repeat:repeat-x;background-position:var(--off,0) 60px,var(--off,0) 116px}
+.bg-field .hero-road .hero-panel{box-shadow:0 5px 0 rgba(40,70,40,.2),0 0 0 1px var(--line)}
+.bg-field .section-head h2,.bg-field .section>h2{display:inline-block;background:color-mix(in srgb,var(--surface) 92%,transparent);padding:.3rem .9rem;border-radius:14px}
+@media (max-width:640px){.hero.hero-road{justify-content:center;gap:1.4rem}}
+.hero.hero-road .home-track{width:100vw!important;max-width:none!important;margin:0!important;align-self:center}
+.hero.hero-road{overflow:visible}
