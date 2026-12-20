@@ -52,7 +52,7 @@ export function render(el, { query }) {
     const rec = store.data.records[cfg.lang];
     const hist = store.data.speed.filter(r => r.lang === cfg.lang).slice(-5).reverse();
     el.innerHTML = `<div class="page">
-      <div class="page-head"><div><h1>Швидкість друку</h1><p>Заїзд на час: обери, що друкувати, і змагайся із суперниками та власним рекордом. Таймер почнеться з першого натискання. За кожен заїзд — каністри бензину для гаража.</p></div>
+      <div class="page-head"><div><h1>Швидкість друку</h1><p>Скільки встигнеш за хвилину? Таймер стартує з першої літери.</p></div>
       <div class="balance">${rec ? `<span class="record">${icon('award')} Рекорд: ${rec.wpm} сл/хв · ${rec.acc}%</span>` : ''}<a class="fuel-pill" href="#/race/garage" title="Гараж">${icon('fuel')} ${fuel()} ${fuelWord(fuel())}</a></div></div>
       <div class="card">
         <div class="cfg-grid">

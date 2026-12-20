@@ -27,7 +27,7 @@ function renderList(el) {
   setLast('Комбінації клавіш');
   const total = SHORTCUTS.length, m = SHORTCUTS.filter(s => mastered(s.id)).length;
   el.innerHTML = `<div class="page">
-    <div class="page-head"><div><h1>Комбінації клавіш</h1><p>Кілька клавіш разом виконують корисні команди. Оберіть комбінацію, подивіться, як вона працює, і спробуйте самі.</p></div>
+    <div class="page-head"><div><h1>Комбінації клавіш</h1><p>Корисні команди з кількох клавіш.</p></div>
     <span class="pill green">Освоєно ${m} з ${total}</span></div>
     <div class="notice" style="margin-bottom:1.2rem">${icon('info')}<div><p><b>Як читати запис «Ctrl + C»:</b> натисніть і утримуйте першу клавішу (Ctrl), потім коротко натисніть другу (C) і відпустіть обидві.</p>
       <p style="margin-top:.4rem">Деякі комбінації керують самою Windows чи браузером — сайт не може їх перехопити. Їх ми тренуємо в безпечній <b>симуляції</b>. На Mac замість Ctrl зазвичай використовують ⌘ Cmd.</p></div></div>

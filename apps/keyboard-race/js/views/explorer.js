@@ -27,7 +27,7 @@ export function render(el, { query }) {
   let kb = null, selected = null, docHandler = null, practiceCleanup = null, gameTimer = null;
 
   el.innerHTML = `<div class="page">
-    <div class="page-head"><div><h1>Знайомство з клавіатурою</h1><p>Що робить кожна клавіша — простими словами. Клацніть клавішу на екрані або натисніть її на своїй клавіатурі.</p></div>
+    <div class="page-head"><div><h1>Знайомство з клавіатурою</h1><p>Натисни клавішу — і дізнаєшся, що вона робить.</p></div>
       <div class="btn-row">
         <div class="seg" role="group" aria-label="Розділ">
           <button type="button" data-tab="explore" aria-pressed="${tab === 'explore'}">Дослідження</button>

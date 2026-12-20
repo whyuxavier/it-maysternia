@@ -26,7 +26,7 @@ function renderList(el, lang) {
   let nextIdx = lessons.findIndex((l, i) => !store.data.lessons[key(lang, i)]?.done);
   el.innerHTML = `<div class="page">
     <div class="page-head">
-      <div><h1>Уроки друку</h1><p>Навчіться друкувати всіма пальцями, не дивлячись на клавіатуру. Уроки йдуть від простого до складного.</p></div>
+      <div><h1>Уроки друку</h1><p>Друкуй усіма пальцями, не дивлячись на клавіатуру.</p></div>
       <div class="seg" role="group" aria-label="Мова курсу">
         <button type="button" data-lang="uk" aria-pressed="${lang === 'uk'}">Українська · ЙЦУКЕН</button>
         <button type="button" data-lang="en" aria-pressed="${lang === 'en'}">English · QWERTY</button>
