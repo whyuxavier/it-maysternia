@@ -1,37 +1,37 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "top": [
   {
    "p": "mouse-racer",
-   "n": 103
+   "n": 105
   },
   {
    "p": "fificlick",
-   "n": 99
+   "n": 94
   },
   {
    "p": "keyboard-race",
-   "n": 81
+   "n": 79
   },
   {
    "p": "robot-courier",
-   "n": 67
-  },
-  {
-   "p": "fifipc",
-   "n": 58
+   "n": 66
   },
   {
    "p": "pixelka",
    "n": 57
   },
   {
+   "p": "fifipc",
+   "n": 52
+  },
+  {
    "p": "key-puzzle",
-   "n": 55
+   "n": 50
   },
   {
    "p": "virtual-pc",
-   "n": 53
+   "n": 47
   },
   {
    "p": "phishing-detector",
