@@ -350,3 +350,58 @@ html[data-motion="reduce"] .lang-knob{transition:none}
 /* «Швидкість друку»: машинка доїхала до краю — відкочується назад і мчить знову */
 .runner.bounce{transition:transform .55s cubic-bezier(.2,.9,.3,1.15)}
 .track.still .runner.bounce{transition:none}
+
+/* ===== грудень 2026: перегони — траса на всю ширину, злита з фоном сайту ===== */
+html{overflow-x:clip}
+.race-page .track{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;box-shadow:0 6px 0 rgba(40,40,60,.12)}
+.race-page .lane{padding-left:calc(var(--gx,0px) + 6px)}
+.race-page .lane-name{left:calc(var(--gx,0px) + 10px)}
+.race-page .finish{right:calc(var(--gx,0px) + 22px)}
+.race-page .countdown{left:0;right:0}
+.race-page .tb-text,.race-page .tb-preview{font-size:clamp(1.45rem,1.1rem + 1vw,1.9rem)}
+.lane.fin::after{content:attr(data-place);position:absolute;right:calc(var(--gx,0px) + 54px);top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 .95rem var(--head);color:#3b3450;background:#e9ecf3;box-shadow:0 2px 0 rgba(0,0,0,.18);z-index:2;animation:plPop .35s cubic-bezier(.3,1.6,.5,1)}
+.lane.fin[data-place="1"]::after{background:#ffd43b}.lane.fin[data-place="2"]::after{background:#dee2e6}.lane.fin[data-place="3"]::after{background:#f0b78a}
+@keyframes plPop{from{transform:translateY(-50%) scale(.3)}}
+.race-stats .pl-chip{background:var(--surface)}
+.race-stats .pl-chip b{font-size:1.15em}
+.race-stats .pl-chip.lead{background:#ffe8a3;color:#3b3450}
+
+/* ===== гараж як у MOUSE RACER ===== */
+.garage-page h1{margin:.2rem 0 1rem}
+.gar{display:grid;grid-template-columns:260px minmax(0,1fr);gap:1.4rem;align-items:start}
+.gar-side{position:sticky;top:84px;display:flex;flex-direction:column;align-items:center;gap:.7rem}
+.gar-road{width:100%;aspect-ratio:1;border-radius:20px;display:grid;place-items:center;background:#3d3f4d;background-image:repeating-linear-gradient(180deg,#fbfbfa 0 18px,transparent 18px 36px),repeating-linear-gradient(180deg,#fbfbfa 0 18px,transparent 18px 36px);background-size:4px 36px;background-position:14% 0,86% 0;background-repeat:repeat-y;box-shadow:0 5px 0 var(--shadow-c),0 0 0 1px var(--line)}
+.gar-road canvas{transform:rotate(-90deg);image-rendering:pixelated;filter:drop-shadow(-4px 4px 0 rgba(0,0,0,.25))}
+.gar-name{font-family:var(--head);font-size:1.25rem}
+.gar-side .balance{display:flex;gap:.5rem}
+.gar-main .car-grid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:.7rem;margin-bottom:1.2rem}
+.gar-main .car-card{padding:.8rem .4rem .7rem;gap:.35rem;font-size:.9rem}
+.gar-main .cc-art{height:104px;min-height:0}
+.gar-main .cc-art canvas{transform:rotate(-90deg);image-rendering:pixelated}
+.gar-main .car-card.sel{background:#ffe8a3;color:#3b3450}
+[data-theme="dark"] .gar-main .car-card.sel{background:#6b5a2a;color:#fff}
+.gar-main .car-card.locked .cc-art{filter:grayscale(1);opacity:.45}
+.gar-main .car-card.locked .cc-name{color:var(--muted)}
+.gar-main .swatches{gap:.55rem}
+.gar-own{margin:0}
+@media (max-width:760px){.gar{grid-template-columns:1fr}.gar-side{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center}.gar-road{width:150px}}
+
+/* повзунок гучності */
+.vol{-webkit-appearance:none;appearance:none;width:min(220px,100%);height:10px;border-radius:99px;background:linear-gradient(90deg,var(--coral) var(--v,80%),var(--line) var(--v,80%));outline:none;cursor:pointer}
+.vol::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fbfbfa;box-shadow:0 2px 0 rgba(0,0,0,.2),0 0 0 2px #3b3450}
+.vol::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fbfbfa;border:2px solid #3b3450}
+.vol:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+/* ===== головна: машинки їдуть дорогою-фоном, панель посередині ===== */
+.road-cars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.road-cars .rc{position:absolute;left:0;top:0;image-rendering:pixelated;transform-origin:50% 50%;filter:drop-shadow(-3px 3px 0 rgba(0,0,0,.18));will-change:transform}
+.layout,.topbar{position:relative;z-index:1}
+.topbar{z-index:5}
+.hero.hero-road{display:flex;justify-content:center;align-items:center;min-height:min(62vh,560px);background:none;box-shadow:none;padding:2rem 0}
+.hero-road .hero-panel{--r:28px;--p:34px;max-width:620px;width:100%;text-align:center;padding:var(--p);border-radius:var(--r);background:color-mix(in srgb,var(--surface) 94%,transparent);box-shadow:0 6px 0 var(--shadow-c),0 0 0 1px var(--line),0 30px 60px -30px rgba(30,25,45,.4)}
+.hero-road h1{font-size:clamp(2.2rem,1.4rem + 3vw,3.6rem);margin:0 0 .6rem;line-height:1.05}
+.hero-road .hero-lead{margin:0 auto 1.3rem;max-width:34ch}
+.hero-road .hero-actions{justify-content:center}
+.hero-road .btn{border-radius:calc(var(--r) - var(--p) + 12px)}
+@media (max-width:640px){.hero.hero-road{min-height:calc(100dvh - 140px);padding:1rem 0}.hero-road .hero-panel{--p:22px}}
+.gar-main .sw,.gar-main .sw-wrap{width:40px}.gar-main .sw{height:40px}

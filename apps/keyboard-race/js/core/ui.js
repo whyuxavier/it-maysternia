@@ -155,6 +155,8 @@ export function confirmDialog(title, text, okLabel = 'Так', danger = false) {
 let actx = null;
 export function sound(type) {
   if (!store.data.settings.sound) return;
+  const VOL = Math.max(0, Math.min(1, store.data.settings.volume ?? 0.8)) * 1.6;
+  if (!VOL) return;
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
     if (actx.state === 'suspended') actx.resume();
@@ -163,7 +165,7 @@ export function sound(type) {
       const o = actx.createOscillator(); const g = actx.createGain();
       o.type = wave; o.frequency.value = freq;
       g.gain.setValueAtTime(0, now + start);
-      g.gain.linearRampToValueAtTime(vol, now + start + 0.01);
+      g.gain.linearRampToValueAtTime(vol * VOL, now + start + 0.01);
       g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
       o.connect(g).connect(actx.destination); o.start(now + start); o.stop(now + start + dur + 0.02);
     };

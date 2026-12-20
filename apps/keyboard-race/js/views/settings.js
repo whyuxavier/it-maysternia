@@ -1,6 +1,6 @@
 // Налаштування.
 import { store } from '../core/store.js';
-import { icon, esc, toast, confirmDialog, modal, speak, speechSupported, ukVoice, dayKey } from '../core/ui.js';
+import { icon, esc, toast, confirmDialog, modal, speak, speechSupported, ukVoice, dayKey, sound } from '../core/ui.js';
 
 export function render(el) {
   const s = store.data.settings;
@@ -27,6 +27,7 @@ export function render(el) {
         <h2 id="s-sound">Звук і голос</h2>
         <div>
           ${sw('sound', 'Звукові сигнали', 'Тихі звуки правильного й неправильного натискання.')}
+          <div class="field vol-row"><span class="lbl">Гучність</span><input type="range" class="vol" data-vol min="0" max="100" step="5" value="${Math.round((s.volume ?? .8) * 100)}" aria-label="Гучність" style="--v:${Math.round((s.volume ?? .8) * 100)}%"></div>
           ${sw('speech', 'Озвучення інструкцій', voiceNote)}
         </div>
         ${speechSupported() ? `<div class="btn-row"><button class="btn small" type="button" data-testvoice>${icon('speak')} Перевірити голос</button></div><p class="muted" data-voice style="margin:0;font-size:.92rem"></p>` : ''}
@@ -56,6 +57,8 @@ export function render(el) {
   </div>`;
 
   const apply = () => window.dispatchEvent(new CustomEvent('ka:settings'));
+  const vol = el.querySelector('[data-vol]');
+  if (vol) { vol.addEventListener('input', () => { s.volume = vol.value / 100; vol.style.setProperty('--v', vol.value + '%'); store.save(); }); vol.addEventListener('change', () => sound('success')); }
   el.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.set;
     let v = b.dataset.v;

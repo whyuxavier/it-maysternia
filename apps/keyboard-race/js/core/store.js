@@ -10,6 +10,7 @@ export function defaultSettings() {
     large: false,           // великий інтерфейс
     contrast: false,        // висока контрастність
     sound: true,
+    volume: 0.8,            // гучність 0..1
     speech: false,
     typingLang: 'uk',       // мова вправ
     kbLayout: 'auto',       // auto | uk | en — що показує віртуальна клавіатура
@@ -58,6 +59,7 @@ export function sanitize(raw) {
   for (const k of Object.keys(ds)) {
     if (k in s && (typeof s[k] === typeof ds[k] || (ds[k] === null && isObj(s[k])))) ds[k] = s[k];
   }
+  if (!(ds.volume >= 0 && ds.volume <= 1)) ds.volume = 0.8;
   if (!['light', 'dark', 'system'].includes(ds.theme)) ds.theme = 'system';
   if (![1, 1.125, 1.25, 1.4].includes(ds.fontScale)) ds.fontScale = 1;
   if (!['uk', 'en'].includes(ds.typingLang)) ds.typingLang = 'uk';

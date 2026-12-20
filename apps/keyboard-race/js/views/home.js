@@ -64,29 +64,61 @@ export function render(el) {
   const best = Math.max(0, ...Object.values(d.race.tracks).map(t => t.bestCpm || 0));
 
   el.innerHTML = `<div class="page">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-text">
+    <section class="hero hero-road" aria-labelledby="hero-title">
+      <div class="hero-panel">
         <h1 id="hero-title">Клавіатурні перегони</h1>
-        <p class="hero-lead">Друкуй без помилок — і машинка мчить до фінішу. Вчись тримати пальці правильно та обганяй суперників.</p>
+        <p class="hero-lead">Друкуй без помилок — і машинка мчить до фінішу.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#/race">${icon('flag')} Почати перегони</a>
           <a class="btn" href="#/academy/${lang}/${next}">${icon('hands')} Уроки друку</a>
         </div>
       </div>
-      <div class="hero-art">${heroArt()}</div>
     </section>
 
     <section class="section" aria-labelledby="mod-title">
       <h2 id="mod-title">Обери режим</h2>
       <div class="grid mods">
-        ${card('#/race', 'flag', 'coral', 'Перегони', '23 траси: літери, склади, слова й речення.', stars ? `${stars} ${plural(stars, 'зірочка', 'зірочки', 'зірочок')}` : 'Рушити')}
-        ${card('#/academy', 'hands', 'sky', 'Уроки друку', 'Крок за кроком вчимося друкувати всіма пальцями.', `${lessonsDone(lang)} з ${COURSES[lang].length} уроків`)}
-        ${card('#/explorer', 'keyboard', 'butter', 'Знайомство з клавіатурою', 'Що робить кожна клавіша, і гра «Знайди клавішу».', `Вивчено клавіш: ${d.keys.length}`)}
-        ${card('#/speed', 'gauge', 'mint', 'Швидкість друку', 'Заїзд на час із суперниками. Заробляй каністри бензину!', best ? `Найкраще в перегонах: ${best} зн/хв` : 'Перевірити')}
-        ${card('#/race/garage', 'car', 'lilac', 'Гараж', 'Машинки за зірочки, ексклюзиви — за каністри.', `${icon('star')} ${stars}`)}
+        ${card('#/race', 'flag', 'coral', 'Перегони', 'Від літер до речень', stars ? `${stars} ${plural(stars, 'зірочка', 'зірочки', 'зірочок')}` : 'Рушити')}
+        ${card('#/academy', 'hands', 'sky', 'Уроки друку', 'Друк усіма пальцями', `${lessonsDone(lang)} з ${COURSES[lang].length} уроків`)}
+        ${card('#/explorer', 'keyboard', 'butter', 'Знайомство з клавіатурою', 'Що робить кожна клавіша', `Вивчено клавіш: ${d.keys.length}`)}
+        ${card('#/speed', 'gauge', 'mint', 'Швидкість друку', 'Заїзд на хвилину', best ? `Найкраще в перегонах: ${best} зн/хв` : 'Перевірити')}
+        ${card('#/race/garage', 'car', 'lilac', 'Гараж', 'Машинки й кольори', `${icon('star')} ${stars}`)}
       </div>
     </section>
   </div>`;
+  return mountRoadCars(el);
+}
+
+/* машинки їдуть самою дорогою-фоном сайту (вигляд згори) */
+function mountRoadCars(el) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || store.data.settings.motion === 'reduce') return null;
+  const box = document.createElement('div'); box.className = 'road-cars'; box.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(box);
+  const pool = [[myCarId(), store.data.race.color], ['mini', '#74c0fc'], ['sport', '#7048e8'], ['taxi', null], ['van', '#2f9e44'], ['police', null]];
+  const cars = [];
+  const lanes = [1 / 6, 1 / 2, 5 / 6];
+  pool.forEach(([id, col], i) => {
+    const c = CARS.find(x => x.id === id) ? id : 'sedan';
+    const img = new Image(); img.src = carDataURL(c, col || '#e03131', 3); img.className = 'rc';
+    box.appendChild(img);
+    cars.push({ img, lane: lanes[i % 3], y: Math.random(), v: .05 + Math.random() * .05 + (i === 0 ? .03 : 0) });
+  });
+  let raf = 0, last = performance.now();
+  const vg = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vg')) || Math.min(150, Math.max(10, innerWidth * .03 - 9));
+  function tick(now) {
+    const dt = Math.min(60, now - last) / 1000; last = now;
+    if (!document.hidden) {
+      const W = innerWidth, H = innerHeight, g = Math.max(10, Math.min(150, Math.max(W * .03 - 9, (W - 1180) / 2 - 12)));
+      cars.forEach(c => {
+        c.y -= c.v * dt; if (c.y < -.15) { c.y = 1.15; c.v = .05 + Math.random() * .06; }
+        const x = g + (W - 2 * g) * c.lane;
+        c.img.style.transform = `translate(${x - c.img.width / 2}px,${c.y * H}px) rotate(-90deg)`;
+      });
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  raf = requestAnimationFrame(tick);
+  return () => { cancelAnimationFrame(raf); box.remove(); };
 }
 
 function card(href, ico, tone, title, text, go) {

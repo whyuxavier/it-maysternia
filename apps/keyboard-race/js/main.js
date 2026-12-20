@@ -58,6 +58,7 @@ $('#infoBtn').addEventListener('click', showInfo);
 /* ---------- швидкий перемикач мови друку (УКР / ENG) ---------- */
 const langSw = $('#langSw');
 function paintLang() {
+  if (!langSw) return;
   const l = store.data.settings.typingLang;
   langSw.setAttribute('aria-checked', String(l === 'en'));
   langSw.querySelectorAll('.lang-t').forEach(t => t.classList.toggle('on', t.dataset.l === l));
@@ -74,8 +75,8 @@ export function setTypingLang(l) {
   if (name === 'academy' && (parts.length >= 2 || query.lang)) location.hash = `#/academy?lang=${l}`;
   else route();
 }
-langSw.addEventListener('click', () => { setTypingLang(store.data.settings.typingLang === 'en' ? 'uk' : 'en'); sound('key'); });
-langSw.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); langSw.click(); } });
+langSw && langSw.addEventListener('click', () => { setTypingLang(store.data.settings.typingLang === 'en' ? 'uk' : 'en'); sound('key'); });
+langSw && langSw.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); langSw.click(); } });
 window.addEventListener('ka:lang', paintLang);
 window.addEventListener('ka:settings', paintLang);
 
@@ -106,11 +107,12 @@ export function showInfo() {
   const dlg = modal({
     title: 'Панель керування',
     body: `
-      <p>Тренажер клавіатури для дітей: перегони друку, уроки сліпого друку й знайомство з клавіатурою. Українська та англійська розкладки.</p>
+      <p>Тренажер клавіатури для дітей: перегони друку, уроки й знайомство з клавіатурою.</p>
       <div class="panel-grid">
         <div class="panel-row"><span>Тема</span><div class="seg" role="group" aria-label="Тема">
           <button type="button" data-th="light" aria-pressed="${s.theme === 'light'}">Світла</button><button type="button" data-th="dark" aria-pressed="${s.theme === 'dark'}">Темна</button><button type="button" data-th="system" aria-pressed="${s.theme === 'system'}">Як у системі</button></div></div>
         <div class="panel-row"><span>${icon('sound')} Звук</span><button type="button" class="switch" data-snd aria-pressed="${!!s.sound}"><span></span></button></div>
+        <div class="panel-row vol-row"><span>Гучність</span><input type="range" class="vol" data-vol min="0" max="100" step="5" value="${Math.round((s.volume ?? .8) * 100)}" aria-label="Гучність" style="--v:${Math.round((s.volume ?? .8) * 100)}%"></div>
         <div class="panel-row"><span>${icon('keyboard')} Мова друку</span><div class="seg" role="group" aria-label="Мова друку">
           <button type="button" data-lng="uk" aria-pressed="${s.typingLang === 'uk'}">УКР</button><button type="button" data-lng="en" aria-pressed="${s.typingLang === 'en'}">ENG</button></div></div>
         <div class="panel-row"><span>${icon('hands')} Учень</span><b>${who ? esc(who) : 'Гість'}</b></div>
@@ -122,16 +124,13 @@ export function showInfo() {
         <li>Помилка зупиняє машинку, доки не натиснеш правильну клавішу.</li>
         <li>Зірочки: фініш, точність від 90%, перше місце.</li>
         <li>«Рекорд» — це привид твого найкращого заїзду на цій трасі.</li>
-        <li>За зірочки в гаражі відкриваються нові машинки й кольори (одразу доступні червоний, зелений і синій).</li>
         <li>«Швидкість друку» — заїзд на час із суперниками й привидом рекорду.</li>
         <li>Вогник у шапці запалюється, коли за день пройдено хоч щось: урок, вправу, заїзд чи гру. Пропустиш день — згасне.</li>
         <li>Каністри бензину: у «Швидкості друку» 1–3 за заїзд (точність від 90%, перше місце чи рекорд), у щоденному тренуванні 2–7 — що довше горить вогник, то більше.</li>
-        <li>За каністри в гаражі купуються ексклюзиви: мотоцикл, спорткар, болід, поліція, швидка, пожежна, танк і особливі кольори.</li>
       </ul>
       <h3>Керування</h3>
       <ul>
         <li><b>Клавіатура:</b> друкуй літери; підсвічена клавіша й колір показують, яким пальцем натискати.</li>
-        <li><b>Миша чи дотик:</b> обирай траси, уроки й машинки.</li>
         <li><kbd class="kc">Esc</kbd> — вийти з поля друку.</li>
       </ul>
       <p style="margin-top:1rem"><a class="gh-link" href="${REPO_URL}" target="_blank" rel="noopener">${icon('github')} Репозиторій на GitHub <span class="star">${icon('star')}</span></a></p>`,
@@ -142,6 +141,9 @@ export function showInfo() {
     e.currentTarget.setAttribute('aria-pressed', String(!!s.sound));
     sound('key');
   });
+  const vol = b.querySelector('[data-vol]');
+  vol.addEventListener('input', () => { s.volume = vol.value / 100; vol.style.setProperty('--v', vol.value + '%'); if (!s.sound && s.volume > 0) { s.sound = true; b.querySelector('[data-snd]').setAttribute('aria-pressed', 'true'); applySettings(); } store.save(); });
+  vol.addEventListener('change', () => sound('success'));
   b.querySelectorAll('[data-th]').forEach(btn => btn.addEventListener('click', () => {
     s.theme = btn.dataset.th; store.save(); applySettings();
     b.querySelectorAll('[data-th]').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));

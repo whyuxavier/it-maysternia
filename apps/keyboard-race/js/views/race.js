@@ -36,19 +36,16 @@ function renderList(el) {
   const stars = totalStars();
   el.innerHTML = `<div class="page">
     <div class="page-head">
-      <div><h1>Перегони</h1><p>Друкуй правильно — і твоя машинка мчить уперед. Обжени суперників і власний рекорд.</p></div>
+      <div><h1>Перегони</h1></div>
       <a class="garage-btn" href="#/race/garage"><span data-car></span><span><b>Гараж</b><small>${icon('star')} ${stars} · ${icon('fuel')} ${fuel()}</small></span></a>
     </div>
     <div class="race-opts">
-      <div class="field"><span class="lbl">Мова</span><div class="seg" role="group" aria-label="Мова">
-        <button type="button" data-lang="uk" aria-pressed="${l === 'uk'}">Українська</button>
-        <button type="button" data-lang="en" aria-pressed="${l === 'en'}">English</button></div></div>
       <div class="field"><span class="lbl">Суперники</span><div class="seg" role="group" aria-label="Суперники">
         ${RIVALS.map(r => `<button type="button" data-rival="${r.id}" aria-pressed="${R().rival === r.id}">${r.name}</button>`).join('')}</div></div>
     </div>
     <section class="speed-banner">
-      <div><h2>${icon('gauge')} Заїзд на час</h2><p>Скільки встигнеш за хвилину? Суперники, привид рекорду й каністри бензину — у «Швидкості друку».</p></div>
-      <a class="btn primary" href="#/speed">${icon('fuel')} Заробити каністри</a>
+      <div><h2>${icon('gauge')} Заїзд на час</h2><p>Скільки встигнеш за хвилину?</p></div>
+      <a class="btn primary" href="#/speed">${icon('flag')} Поїхали</a>
     </section>
     ${GROUPS.map(g => `<h2 class="group-title">${esc(g.name)}</h2>
     <div class="track-grid">
@@ -79,34 +76,35 @@ function renderGarage(el) {
   const card = c => {
     const open = hasCar(c);
     const cls = `car-card${c.price ? ' excl' : ''}${c.id === cur.id ? ' sel' : ''}${open ? '' : ' locked'}${!open && c.price && fl < c.price ? ' cant' : ''}`;
-    const lock = open ? '' : c.price ? `<span class="cc-price">${icon('fuel')} ${c.price}</span>` : `<span class="cc-lock">${icon('lock')} ${icon('star')} ${c.stars}</span>`;
+    const lock = open ? '' : c.price ? `<span class="cc-price">${icon('fuel')} ${c.price}</span>` : `<span class="cc-lock">${icon('star')} ${c.stars}</span>`;
     const label = open ? esc(c.name) : c.price ? `${esc(c.name)}: купити за ${c.price} ${fuelWord(c.price)}` : `${esc(c.name)}: потрібно ${c.stars} зірочок`;
     return `<button type="button" class="${cls}" data-car="${c.id}" ${open || c.price ? '' : 'disabled'} aria-pressed="${c.id === cur.id}" aria-label="${label}">
       <span class="cc-art"></span><span class="cc-name">${esc(c.name)}</span>${lock}</button>`;
   };
-  el.innerHTML = `<div class="page">
+  const swatch = (x, excl) => {
+    const own = hasColor(x.c);
+    const price = own ? '' : excl ? `<span class="sw-price">${icon('fuel')} ${COLOR_PRICE}</span>` : `<span class="sw-price">${icon('star')} ${x.stars}</span>`;
+    return `<span class="sw-wrap"><button type="button" class="sw${x.c === col ? ' sel' : ''}${own ? '' : ' locked'}" data-color="${x.c}" ${!own && !excl ? 'disabled' : ''} ${excl && !own ? 'data-excl="1"' : ''} style="background:${x.c}" aria-label="${esc(x.name)}${own ? '' : excl ? `: ${COLOR_PRICE} каністр` : `: ${x.stars} зірочок`}" aria-pressed="${x.c === col}" title="${esc(x.name)}"></button>${price}</span>`;
+  };
+  const NAMES = { '#e03131': 'Червоний', '#2f9e44': 'Зелений', '#1c7ed6': 'Синій' };
+  el.innerHTML = `<div class="page garage-page">
     <a class="back" href="#/race">${icon('left')} Перегони</a>
-    <div class="page-head"><div><h1>Гараж</h1><p>Зірочки з перегонів відкривають машинки й фарби. Каністри бензину — за кожні 3 зірочки, «Швидкість друку» й щоденне тренування; за них — ексклюзиви.</p></div>
-      <div class="balance"><span class="pill amber">${icon('star')} ${stars} зірочок</span><span class="fuel-pill">${icon('fuel')} ${fl} ${fuelWord(fl)}</span></div></div>
-    <div class="garage-show card"><div data-preview></div><b>${esc(cur.name)}</b></div>
-    <h2>Машинки</h2>
-    <div class="car-grid">${regular.map(card).join('')}</div>
-    <h2>Ексклюзиви</h2>
-    <div class="car-grid">${excl.map(card).join('')}</div>
-    <h2>Колір</h2>
-    ${cur.paintable ? `<div class="swatches">${COLORS.map(c => ({ c, name: { '#e03131': 'Червоний', '#2f9e44': 'Зелений', '#1c7ed6': 'Синій' }[c] })).concat(STAR_COLORS).map(x => {
-        const own = hasColor(x.c);
-        return `<span class="sw-wrap"><button type="button" class="sw${x.c === col ? ' sel' : ''}${own ? '' : ' locked'}" data-color="${x.c}" ${own ? '' : 'disabled'} style="background:${x.c}" aria-label="${esc(x.name)}${own ? '' : `: потрібно ${x.stars} зірочок`}" aria-pressed="${x.c === col}" title="${esc(x.name)}"></button>${own ? '' : `<span class="sw-price">${icon('star')} ${x.stars}</span>`}</span>`;
-      }).join('')}</div>
-      <h3 style="margin:1.2rem 0 0">Ексклюзивні кольори</h3>
-      <div class="swatches" style="margin-top:.6rem">${EXCL_COLORS.map(x => {
-        const own = hasColor(x.c);
-        return `<span class="sw-wrap"><button type="button" class="sw${x.c === col ? ' sel' : ''}${own ? '' : ' locked'}" data-color="${x.c}" data-excl="${own ? '' : 1}" style="background:${x.c}" aria-label="${esc(x.name)}${own ? '' : `: купити за ${COLOR_PRICE} каністр`}" aria-pressed="${x.c === col}" title="${esc(x.name)}"></button>${own ? '' : `<span class="sw-price">${icon('fuel')} ${COLOR_PRICE}</span>`}</span>`;
-      }).join('')}</div>`
-      : `<p class="muted">У машинки «${esc(cur.name)}» свій фірмовий колір.</p>`}
+    <h1>Гараж</h1>
+    <div class="gar">
+      <aside class="gar-side">
+        <div class="gar-road"><div data-preview></div></div>
+        <b class="gar-name">${esc(cur.name)}</b>
+        <div class="balance"><span class="pill amber" title="Зірочки">${icon('star')} ${stars}</span><span class="fuel-pill" title="Каністри бензину">${icon('fuel')} ${fl}</span></div>
+      </aside>
+      <div class="gar-main">
+        <div class="car-grid">${regular.concat(excl).map(card).join('')}</div>
+        ${cur.paintable ? `<div class="swatches">${COLORS.map(c => ({ c, name: NAMES[c] })).concat(STAR_COLORS).map(x => swatch(x, false)).join('')}${EXCL_COLORS.map(x => swatch(x, true)).join('')}</div>`
+          : `<p class="muted gar-own">Фірмовий колір</p>`}
+      </div>
+    </div>
   </div>`;
-  el.querySelector('[data-preview]').appendChild(carEl(cur.id, col, 7));
-  el.querySelectorAll('.car-card').forEach(b => b.querySelector('.cc-art').appendChild(carEl(b.dataset.car, col, 3)));
+  el.querySelector('[data-preview]').appendChild(carEl(cur.id, col, 6));
+  el.querySelectorAll('.car-card').forEach(b => { const c = CARS.find(x => x.id === b.dataset.car); b.querySelector('.cc-art').appendChild(carEl(b.dataset.car, col, c && c.h > 30 ? 2 : 3)); });
   const need = n => toast(`Не вистачає ${n} ${fuelWord(n)}. Заробляй їх у «Швидкості друку» та щоденному тренуванні.`, { icon: 'fuel' });
   el.querySelectorAll('.car-card:not([disabled])').forEach(b => b.addEventListener('click', async () => {
     const c = CARS.find(x => x.id === b.dataset.car);
@@ -150,7 +148,7 @@ function renderRace(el, track, restart) {
       <a class="back" href="#/race">${icon('left')} Траси</a>
       <h1>${esc(track.name)}</h1>
       <span class="pill">${esc(track.what)}</span>
-      <span class="race-stats"><span><b data-cpm>0</b> зн/хв</span><span><b data-acc>100</b>%</span></span>
+      <span class="race-stats"><span class="pl-chip" title="Місце"><b data-pl>1</b>/${racers.filter(r => !r.ghost).length}</span><span><b data-cpm>0</b> зн/хв</span><span><b data-acc>100</b>%</span></span>
     </div>
     <div class="track${reduced() ? ' still' : ''}">
       ${vergeHTML('top')}<div class="road">
@@ -172,9 +170,13 @@ function renderRace(el, track, restart) {
   const scen = mountScenery(el.querySelector('.track'), reduced());
   let block = null, raf = 0, goAt = 0, last = 0, youFrac = 0, finished = false, samples = [], timers = [], alive = true;
 
+  const page = el.querySelector('.race-page');
+  let gx = 0;
+  const setGx = () => { gx = Math.max(0, Math.round((innerWidth - page.clientWidth) / 2)); page.style.setProperty('--gx', gx + 'px'); };
+  setGx();
   function place(r, frac) {
     const ln = r.el.parentElement;
-    const w = ln.clientWidth - r.el.offsetLeft - r.el.offsetWidth - 48;
+    const w = ln.clientWidth - r.el.offsetLeft - r.el.offsetWidth - 48 - gx;
     r.el.style.transform = `translateX(${Math.max(0, frac) * Math.max(0, w)}px)`;
   }
   racers.forEach(r => place(r, 0));
@@ -225,6 +227,12 @@ function renderRace(el, track, restart) {
         place(r, r.pos / text.length);
       }
     });
+    if (!finished) {
+      const yp = youFrac * text.length;
+      const pl = 1 + racers.filter(r => !r.you && !r.ghost && (r.done || r.pos > yp)).length;
+      const pe = el.querySelector('[data-pl]'); if (pe && pe.textContent != pl) { pe.textContent = pl; pe.parentElement.classList.toggle('lead', pl === 1); }
+    }
+    racers.forEach((r, i) => { if (!r.you && !r.ghost && r.done && !r.badge) { r.badge = 1 + racers.filter(x => !x.ghost && x !== r && (x.done && x.done < r.done)).length; lanes[i].classList.add('fin'); lanes[i].dataset.place = r.badge; } });
     if (!finished && t / 200 >= samples.length) samples.push(Math.round(youFrac * 1000) / 1000);
     raf = requestAnimationFrame(loop);
   }
@@ -239,6 +247,7 @@ function renderRace(el, track, restart) {
     // місце: скільки ботів уже фінішували
     const ahead = racers.filter(r => !r.you && !r.ghost && r.done && r.done < ms).length;
     const pl = ahead + 1;
+    const yl = lanes[racers.findIndex(r => r.you)]; if (yl) { yl.classList.add('fin'); yl.dataset.place = pl; }
     const acc = Math.round(st.acc);
     const stars = 1 + (acc >= 90 ? 1 : 0) + (pl === 1 ? 1 : 0);
     const before = raceStars();
@@ -289,7 +298,7 @@ function renderRace(el, track, restart) {
     announce(`${title}. Зірочок: ${res.stars}. ${res.cpm} знаків за хвилину, точність ${res.acc}%.`);
   }
 
-  function onResize() { racers.forEach(r => { if (!r.you && !r.ghost && !goAt) place(r, 0); }); }
+  function onResize() { setGx(); racers.forEach(r => { if (!r.you && !r.ghost && !goAt) place(r, 0); }); }
   addEventListener('resize', onResize);
   function cleanup() {
     alive = false;
