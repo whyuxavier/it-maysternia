@@ -1098,9 +1098,9 @@ function update(dt){
   // появи
   if(!r.dead){
     r.nextV-=d;if(r.nextV<=0)spawnTraffic();
-    r.nextC-=d;if(r.nextC<=0)spawnCoins();
-    if(unlocked){r.nextN-=d;if(r.nextN<=0){r.items.push({kind:'nitro',lane:Math.random()*geo.lanes|0,y:-50,ph:0});r.nextN=rand(5000,8500);}}
-    if(r.M.heal&&r.hearts<r.M.hearts){r.nextH-=d;if(r.nextH<=0){r.items.push({kind:'heart',lane:Math.random()*geo.lanes|0,y:-50,ph:0});r.nextH=rand(9000,15000);}}
+    r.nextC-=d;if(r.nextC<=0&&!r.demo)spawnCoins();
+    if(unlocked&&!r.demo){r.nextN-=d;if(r.nextN<=0){r.items.push({kind:'nitro',lane:Math.random()*geo.lanes|0,y:-50,ph:0});r.nextN=rand(5000,8500);}}
+    if(!r.demo&&r.M.heal&&r.hearts<r.M.hearts){r.nextH-=d;if(r.nextH<=0){r.items.push({kind:'heart',lane:Math.random()*geo.lanes|0,y:-50,ph:0});r.nextH=rand(9000,15000);}}
   }
   Scene.advance(d);
   for(const p of r.parts){p.x+=p.vx*dt;p.y+=(p.vy+r.v*.5)*dt;p.l-=dt;}
