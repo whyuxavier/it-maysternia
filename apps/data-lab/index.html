@@ -351,9 +351,9 @@ tr.new td{animation:flash 2.2s ease-out}
 .hero{min-height:calc(100vh - 56px);display:flex;align-items:center}
 .hero-in{width:100%;grid-template-columns:1fr minmax(340px,520px)}
 .route{list-style:none;position:relative;display:flex;flex-direction:column;gap:6px;padding-left:0}
-.route::before{content:"";position:absolute;left:31px;top:30px;bottom:56px;width:6px;border-radius:3px;background:var(--green);transform-origin:top;animation:lineIn .9s ease forwards}
+.route::before{content:"";position:absolute;left:31px;top:30px;bottom:100px;width:6px;border-radius:3px;background:var(--green);transform-origin:top;animation:lineIn .9s ease forwards}
 @keyframes lineIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-.route::after{content:"";position:absolute;left:33px;bottom:10px;height:46px;border-left:2px dashed #b9c4bf}
+.route::after{content:"";position:absolute;left:33px;bottom:70px;height:30px;border-left:2px dashed #b9c4bf}
 .stop{position:relative;opacity:0;animation:haIn .35s ease forwards}
 .stop button{display:flex;align-items:center;gap:var(--p);width:100%;padding:var(--p);border-radius:20px;text-align:left;background:var(--panel);border:1px solid var(--line);transition:border-color .15s,box-shadow .15s}
 .stop button:hover{border-color:#bfe6d3;box-shadow:0 6px 20px rgba(16,26,22,.07)}
@@ -818,6 +818,9 @@ function FileStation(key, spec) {
           const f = c.values.find(x => normApos(x).toLowerCase() === normApos(v).toLowerCase());
           if (!f) { errs.push(`рядок ${line}: ${h} «${v}» — немає в списку`); bad = true; }
           obj[h] = f || v;
+        } else if (c.type === 'cat') {
+          const f = c.values.find(x => normApos(x).toLowerCase() === normApos(v).toLowerCase());
+          obj[h] = f || (v[0].toUpperCase() + v.slice(1)).slice(0, c.max || 30);
         } else if (c.type === 'login') {
           if (!/^[a-z0-9_.]{3,20}$/i.test(v)) { errs.push(`рядок ${line}: логін «${v}» — лише латиниця, цифри, _ і . (3–20)`); bad = true; }
           obj[h] = v;
@@ -946,6 +949,8 @@ $$('.seg').forEach(seg => seg.addEventListener('click', e => {
    02 Банк «Кишеня»
    ===================================================================== */
 const START = 5000;
+const PALETTE = ['#00b894', '#f39c12', '#0984e3', '#e84393', '#6c5ce7', '#00cec9', '#e17055', '#a29bfe', '#fd79a8', '#55efc4', '#fab1a0', '#74b9ff'];
+function colorOf(map, k) { if (!k) return '#b2bec3'; if (map[k]) return map[k]; let h = 0; for (const ch of String(k)) h = (h * 31 + ch.codePointAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; }
 const CATS = { 'Продукти': '#00b894', 'Кафе': '#f39c12', 'Транспорт': '#0984e3', 'Розваги': '#e84393', 'Одяг': '#6c5ce7', "Зв'язок": '#00cec9', 'Навчання': '#fdcb6e', 'Інше': '#636e72' };
 let bankUser = '', bankFilter = '', bankCon = null;
 function bankDemo() {
@@ -985,10 +990,10 @@ function bankRender() {
   app.innerHTML = `
     <div class="bank-top"><div class="bank-ava">${esc(bankUser[0] || 'К')}</div><div><b>${esc(bankUser)}</b><small>Кишеня · картка •• 4417</small></div></div>
     <div class="bcard"><small>Баланс</small><div class="bal" style="${bal < 0 ? 'color:#ffb3a7' : ''}">${money(bal)}</div><div class="spent">Витрачено ${money(spent)} з ${money(START)}</div></div>
-    <div class="cats">${cats.map(c => `<div class="cat"><span>${esc(c.category)}</span><span class="bar"><i style="width:${(c.total / max * 100).toFixed(0)}%;background:${CATS[c.category] || '#636e72'}"></i></span><span>${money(c.total)}</span></div>`).join('')}</div>
+    <div class="cats">${cats.map(c => `<div class="cat"><span>${esc(c.category)}</span><span class="bar"><i style="width:${(c.total / max * 100).toFixed(0)}%;background:${colorOf(CATS, c.category)}"></i></span><span>${money(c.total)}</span></div>`).join('')}</div>
     <div class="fchips"><button class="fchip ${bankFilter ? '' : 'on'}" data-f="">Усі</button>${cats.map(c => `<button class="fchip ${bankFilter === c.category ? 'on' : ''}" data-f="${esc(c.category)}">${esc(c.category)}</button>`).join('')}</div>
     ${Object.keys(days).map(d => `<div class="tday">${esc(fmtDay(d))}</div>` + days[d].map(r => `
-      <div class="tx"><div class="ico" style="background:${CATS[r.category] || '#636e72'}">${esc((r.shop || '?').replace(/[^\p{L}\p{N}]/gu, '')[0] || '?')}</div>
+      <div class="tx"><div class="ico" style="background:${colorOf(CATS, r.category)}">${esc((r.shop || '?').replace(/[^\p{L}\p{N}]/gu, '')[0] || '?')}</div>
       <div class="mid"><b>${esc(r.shop)}</b><small>${esc(r.comment || r.category)}</small></div><div class="sum">−${money(r.amount || 0)}</div></div>`).join('')).join('') || '<div class="empty-app">Немає транзакцій</div>'}`;
   $$('.fchip', app).forEach(b => b.onclick = () => { bankFilter = b.dataset.f; bankRender(); });
   $('#bankSql').innerHTML = `<b>Застосунок щойно виконав:</b><br>${esc(q)};`;
@@ -996,11 +1001,11 @@ function bankRender() {
 FileStation('bank', {
   story: 'У тебе на картці 5 000 ₴. Банк «Кишеня» вміє імпортувати витрати з таблиці — заповни її, і застосунок покаже, куди поділися гроші.',
   prefix: 'bank', template: 'bank_shablon.csv',
-  task: `Запиши щонайменше 7 покупок. Категорії: ${Object.keys(CATS).join(', ')}`,
+  task: `Запиши щонайменше 7 покупок. Категорію вигадуй сам, наприклад: ${Object.keys(CATS).slice(0, 4).join(', ')}`,
   headers: ['date', 'shop', 'category', 'amount', 'comment'],
   example: [['14.12.2026', 'Сільпо', 'Продукти', '412,50', 'На тиждень'], ['15.12.2026', 'Метро', 'Транспорт', '8', '']],
   minRows: 7,
-  cols: { date: { type: 'date', required: true }, shop: { type: 'text', required: true, max: 40 }, category: { type: 'enum', required: true, values: Object.keys(CATS) }, amount: { type: 'num', required: true, min: 0.01, max: 100000 }, comment: { type: 'text', max: 60 } },
+  cols: { date: { type: 'date', required: true }, shop: { type: 'text', required: true, max: 40 }, category: { type: 'cat', required: true, max: 30, values: Object.keys(CATS) }, amount: { type: 'num', required: true, min: 0.01, max: 100000 }, comment: { type: 'text', max: 60 } },
   demo: bankDemo, onLoad: bankLoad
 });
 
@@ -1041,7 +1046,7 @@ function chartRender() {
   const max = Math.max(1, ...rows.map(r => r.plays || 0)), amax = Math.max(1, ...arts.map(a => a.total || 0));
   app.innerHTML = `<h4>Хвиля</h4><div class="sub">Топ тижня · ${esc(chartUser)}</div>
     <div class="fchips"><button class="fchip ${chartGenre ? '' : 'on'}" data-g="">Усі</button>${gens.map(g => `<button class="fchip ${chartGenre === g.genre ? 'on' : ''}" data-g="${esc(g.genre)}">${esc(g.genre)}</button>`).join('')}</div>
-    ${rows.map((r, i) => `<div class="mrow"><span class="rk">${i + 1}</span><span class="cov" style="background:${GCOL[r.genre] || '#c8d6e5'}">${esc((r.artist || '?')[0])}</span><div style="min-width:0"><b>${esc(r.song)}</b><small>${esc(r.artist)}</small><div class="mbar"><i style="width:${((r.plays || 0) / max * 100).toFixed(0)}%"></i></div></div><span class="pl">${r.plays ?? 0}×</span></div>`).join('')}
+    ${rows.map((r, i) => `<div class="mrow"><span class="rk">${i + 1}</span><span class="cov" style="background:${colorOf(GCOL, r.genre)}">${esc((r.artist || '?')[0])}</span><div style="min-width:0"><b>${esc(r.song)}</b><small>${esc(r.artist)}</small><div class="mbar"><i style="width:${((r.plays || 0) / max * 100).toFixed(0)}%"></i></div></div><span class="pl">${r.plays ?? 0}×</span></div>`).join('')}
     <div class="msec">Топ виконавців</div>
     ${arts.map((a, i) => `<div class="mrow"><span class="rk">${i + 1}</span><span class="cov" style="background:#b48cff">${esc((a.artist || '?')[0])}</span><div style="min-width:0"><b>${esc(a.artist)}</b><div class="mbar"><i style="width:${(a.total / amax * 100).toFixed(0)}%"></i></div></div><span class="pl">${a.total}×</span></div>`).join('')}`;
   $$('.fchip', app).forEach(b => b.onclick = () => { chartGenre = b.dataset.g; chartRender(); });
@@ -1058,11 +1063,11 @@ $('#chartSend').onclick = async () => {
 FileStation('chart', {
   story: 'Музичний сервіс «Хвиля» складає топ тижня з таблиці прослуховувань. Заповни свою — і надішли в чарт класу.',
   prefix: 'chart', template: 'chart_shablon.csv',
-  task: `Запиши щонайменше 5 пісень і скільки разів слухав кожну. Жанри: ${GENRES.join(', ')}`,
+  task: `Запиши щонайменше 5 пісень і скільки разів слухав кожну. Жанр — будь-який, наприклад: ${GENRES.slice(0, 4).join(', ')}`,
   headers: ['artist', 'song', 'genre', 'plays'],
   example: [['Океан Ельзи', 'Обійми', 'Рок', '12'], ['KALUSH', 'Стефанія', 'Реп', '9']],
   minRows: 5,
-  cols: { artist: { type: 'text', required: true, max: 60 }, song: { type: 'text', required: true, max: 80 }, genre: { type: 'enum', required: true, values: GENRES }, plays: { type: 'int', required: true, min: 0, max: 999 } },
+  cols: { artist: { type: 'text', required: true, max: 60 }, song: { type: 'text', required: true, max: 80 }, genre: { type: 'cat', required: true, max: 30, values: GENRES }, plays: { type: 'int', required: true, min: 0, max: 999 } },
   demo: chartDemo, onLoad: chartLoad
 });
 
@@ -1085,7 +1090,7 @@ async function cbLoad() {
     $('#cbArtists').textContent = one('SELECT COUNT(DISTINCT artist) FROM class_chart');
     const fm = Math.max(1, ...top.map(t => t.fans)), gm = Math.max(1, ...gen.map(g => g.songs));
     $('#cbTop').innerHTML = top.length ? top.map((t, i) => `<div class="big-row"><span class="rk">${i + 1}</span><div><b>${esc(t.artist)}</b><div class="bar"><i style="width:${(t.fans / fm * 100).toFixed(0)}%"></i></div></div><span class="n">${t.fans}<small>фанатів</small></span></div>`).join('') : '<div class="res-empty">Поки ніхто не надіслав плейлист</div>';
-    $('#cbGenres').innerHTML = gen.length ? gen.map((g, i) => `<div class="big-row"><span class="rk">${i + 1}</span><div><b>${esc(g.genre || '—')}</b><div class="bar"><i style="width:${(g.songs / gm * 100).toFixed(0)}%;background:${GCOL[g.genre] || '#c8d6e5'}"></i></div></div><span class="n">${g.songs}<small>пісень</small></span></div>`).join('') : '<div class="res-empty">Порожньо</div>';
+    $('#cbGenres').innerHTML = gen.length ? gen.map((g, i) => `<div class="big-row"><span class="rk">${i + 1}</span><div><b>${esc(g.genre || '—')}</b><div class="bar"><i style="width:${(g.songs / gm * 100).toFixed(0)}%;background:${colorOf(GCOL, g.genre)}"></i></div></div><span class="n">${g.songs}<small>пісень</small></span></div>`).join('') : '<div class="res-empty">Порожньо</div>';
     if (!cbCon) cbCon = SqlConsole($('#cbCon'), { tables: ['class_chart'], csvName: 'class_chart' });
     else cbCon.refresh();
   } catch (e) { console.error(e); }
