@@ -340,6 +340,15 @@ tr.new td{animation:flash 2.2s ease-out}
 .gh svg{width:20px;height:20px}
 .gh .star{margin-left:auto;color:var(--amber)}
 
+.tbar .btn{margin-left:4px}
+.btn.danger{background:var(--red);color:#fff}
+.dlg{margin:auto;border:0;border-radius:22px;padding:22px;width:min(420px,92vw);box-shadow:0 20px 60px rgba(16,26,22,.25);color:var(--text)}
+.dlg::backdrop{background:rgba(16,26,22,.4)}
+.dlg h3{font-size:20px;font-weight:800;margin-bottom:6px}
+.dlg p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.dlg .sqlbox{margin-bottom:12px}
+.dlg-err{min-height:18px;font-size:13px;color:var(--red);margin:6px 2px}
+.dlg-act{display:flex;gap:8px;justify-content:flex-end}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--dark);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
@@ -511,7 +520,7 @@ tr.new td{animation:flash 2.2s ease-out}
     <button class="btn ghost" style="width:100%" data-go="how">Як це працює</button>
   </aside>
   <section class="tablecard">
-    <div class="tbar"><b>qr_scans</b><span class="live"><span class="dot" id="liveDot"></span><span id="liveText">наживо</span></span></div>
+    <div class="tbar"><b>qr_scans</b><span class="live"><span class="dot" id="liveDot"></span><span id="liveText">наживо</span></span><button class="btn ghost sm" id="clearBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Очистити</button></div>
     <div class="tscroll">
       <table>
         <thead><tr><th>id</th><th>created_at</th><th>name</th><th>ip</th><th>device</th><th>os</th><th>browser</th><th>screen</th></tr></thead>
@@ -665,6 +674,14 @@ tr.new td{animation:flash 2.2s ease-out}
     </div>
   </div>
 </aside>
+<dialog id="clearDlg" class="dlg">
+  <h3>Очистити таблицю?</h3>
+  <p>Усі записи сканувань буде видалено назавжди.</p>
+  <div class="sqlbox"><span class="kw">DELETE FROM</span> qr_scans;</div>
+  <div class="inputwrap"><input id="tcode" type="password" autocomplete="off" placeholder="Код учителя" aria-label="Код учителя"></div>
+  <div class="dlg-err" id="tcodeErr"></div>
+  <div class="dlg-act"><button class="btn ghost" id="clearNo">Скасувати</button><button class="btn danger" id="clearYes">Видалити все</button></div>
+</dialog>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1296,6 +1313,28 @@ async function loadRows() {
     $('#stRows').textContent = rows.length; $('#stIps').textContent = new Set(rows.map(r => r.ip)).size;
   } catch (e) { $('#liveDot').classList.add('wait'); $('#liveText').textContent = 'немає зв\'язку'; }
 }
+/* очищення табло кодом учителя */
+$('#clearBtn').onclick = () => {
+  let saved = ''; try { saved = localStorage.getItem('dl_tcode') || ''; } catch (e) {}
+  $('#tcode').value = saved; $('#tcodeErr').textContent = '';
+  $('#clearDlg').showModal(); if (!saved) $('#tcode').focus();
+};
+$('#clearNo').onclick = () => $('#clearDlg').close();
+$('#tcode').onkeydown = e => { if (e.key === 'Enter') $('#clearYes').click(); };
+$('#clearYes').onclick = async () => {
+  const code = $('#tcode').value.trim(); if (!code) { $('#tcode').focus(); return; }
+  const b = $('#clearYes'); b.disabled = true; b.textContent = 'Видаляю…';
+  try {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify({ action: 'clear', code }) });
+    if (r.status === 403) { $('#tcodeErr').textContent = 'Неправильний код'; try { localStorage.removeItem('dl_tcode'); } catch (e) {} return; }
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+    try { localStorage.setItem('dl_tcode', code); } catch (e) {}
+    $('#clearDlg').close(); known = new Set(); first = true; await loadRows();
+    toast(`Видалено рядків: ${d.deleted}`);
+  } catch (e) { $('#tcodeErr').textContent = 'Немає зв\'язку з сервером'; }
+  finally { b.disabled = false; b.textContent = 'Видалити все'; }
+};
 const slides = $$('.slide'); let cur = 0;
 slides.forEach(() => $('#dots').appendChild(document.createElement('i')));
 function show(i) {
