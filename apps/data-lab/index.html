@@ -572,7 +572,7 @@ tr.new td{animation:flash 2.2s ease-out}
 
 <!-- ================= 03 ЧАРТ КЛАСУ ================= -->
 <main id="chartboard" class="view hidden"><div class="station">
-  <div class="st-bar"><button class="iconbtn" data-go="chart" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="st-t"><span class="no">03</span><h1>Чарт класу</h1></div><span class="sp"></span></div>
+  <div class="st-bar"><button class="iconbtn" data-go="chart" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="st-t"><span class="no">03</span><h1>Чарт класу</h1></div><span class="sp"></span><div class="st-acts"><button class="btn ghost sm" id="cbClearBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Очистити</button></div></div>
   <div class="kpis"><div class="kpi"><b id="cbStudents">0</b><span>учнів надіслали</span></div><div class="kpi"><b id="cbRows">0</b><span>рядків у таблиці</span></div><div class="kpi"><b id="cbArtists">0</b><span>виконавців</span></div></div>
   <div class="cboard">
     <div class="box"><h2>Топ виконавців</h2><div class="q">SELECT artist, COUNT(DISTINCT student) AS fans<br>FROM class_chart GROUP BY artist<br>ORDER BY fans DESC LIMIT 10</div><div id="cbTop"></div></div>
@@ -633,7 +633,7 @@ tr.new td{animation:flash 2.2s ease-out}
     </div>
     <div class="dsec">
       <h3>Дані</h3>
-      <p>Банк, детектив і паролі працюють лише у твоєму браузері. На сервер ідуть тільки запис «Що знає сервер?» і чарт класу — вони видаляються через 7 днів.</p>
+      <p>Банк, детектив і паролі працюють лише у твоєму браузері. На сервер ідуть тільки запис «Що знає сервер?» і чарт класу. Їх щодня автоматично видаляє база через 7 днів, а вчитель може очистити табло кнопкою «Очистити».</p>
     </div>
     <div class="dsec">
       <a class="gh" href="https://github.com/whyuxavier/it-maysternia" target="_blank" rel="noopener">
@@ -646,8 +646,8 @@ tr.new td{animation:flash 2.2s ease-out}
 </aside>
 <dialog id="clearDlg" class="dlg">
   <h3>Очистити таблицю?</h3>
-  <p>Усі записи сканувань буде видалено назавжди.</p>
-  <div class="sqlbox"><span class="kw">DELETE FROM</span> qr_scans;</div>
+  <p id="clearTxt">Усі записи буде видалено назавжди.</p>
+  <div class="sqlbox"><span class="kw">DELETE FROM</span> <span id="clearSql">qr_scans</span>;</div>
   <div class="inputwrap"><input id="tcode" type="password" autocomplete="off" placeholder="Код учителя" aria-label="Код учителя"></div>
   <div class="dlg-err" id="tcodeErr"></div>
   <div class="dlg-act"><button class="btn ghost" id="clearNo">Скасувати</button><button class="btn danger" id="clearYes">Видалити все</button></div>
@@ -1310,23 +1310,29 @@ async function loadRows() {
   } catch (e) { $('#liveDot').classList.add('wait'); $('#liveText').textContent = 'немає зв\'язку'; }
 }
 /* очищення табло кодом учителя */
-$('#clearBtn').onclick = () => {
+let clearTable = 'qr_scans';
+function openClear(t) {
+  clearTable = t; $('#clearSql').textContent = t;
+  $('#clearTxt').textContent = t === 'qr_scans' ? 'Усі записи сканувань буде видалено назавжди.' : 'Усі пісні в чарті класу буде видалено назавжди.';
   let saved = ''; try { saved = localStorage.getItem('dl_tcode') || ''; } catch (e) {}
   $('#tcode').value = saved; $('#tcodeErr').textContent = '';
   $('#clearDlg').showModal(); if (!saved) $('#tcode').focus();
-};
+}
+$('#clearBtn').onclick = () => openClear('qr_scans');
+$('#cbClearBtn').onclick = () => openClear('chart_entries');
 $('#clearNo').onclick = () => $('#clearDlg').close();
 $('#tcode').onkeydown = e => { if (e.key === 'Enter') $('#clearYes').click(); };
 $('#clearYes').onclick = async () => {
   const code = $('#tcode').value.trim(); if (!code) { $('#tcode').focus(); return; }
   const b = $('#clearYes'); b.disabled = true; b.textContent = 'Видаляю…';
   try {
-    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify({ action: 'clear', code }) });
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify({ action: 'clear', table: clearTable, code }) });
     if (r.status === 403) { $('#tcodeErr').textContent = 'Неправильний код'; try { localStorage.removeItem('dl_tcode'); } catch (e) {} return; }
     if (!r.ok) throw new Error();
     const d = await r.json();
     try { localStorage.setItem('dl_tcode', code); } catch (e) {}
-    $('#clearDlg').close(); known = new Set(); first = true; await loadRows();
+    $('#clearDlg').close();
+    if (clearTable === 'qr_scans') { known = new Set(); first = true; await loadRows(); } else { cbSig = 'x'; await cbLoad(); }
     toast(`Видалено рядків: ${d.deleted}`);
   } catch (e) { $('#tcodeErr').textContent = 'Немає зв\'язку з сервером'; }
   finally { b.disabled = false; b.textContent = 'Видалити все'; }
