@@ -243,7 +243,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
   .pzbg .pic.out{opacity:0}
   .hero-text{--r:28px; --p:30px; position:relative; width:100%; max-width:600px; text-align:center; padding:var(--p) calc(var(--p) + 6px);
     background:color-mix(in srgb, var(--card) 92%, transparent); border-radius:var(--r); box-shadow:0 6px 0 rgba(59,50,38,.16), 0 30px 60px -24px rgba(20,14,8,.5);
-    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+}
   .hero h1{font-size:clamp(32px,5vw,52px)}
   .hero p.lead{margin:0 auto 22px; font-size:clamp(16px,2vw,19px)}
   .hero-actions .btn{border-radius:calc(var(--r) - var(--p) + 10px)}
@@ -1097,10 +1097,27 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 </svg>`;
   const pzHome = (() => {
     const box = $('#pzbg'); if (!box) return {};
-    const IMG = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(LANDSCAPE) + '")';
+    const SVG_URL = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(LANDSCAPE);
+    // SVG з тінями дуже важкий для браузера, якщо малювати його в кожному шматочку окремо,
+    // тому один раз переводимо його в звичайну картинку потрібного розміру.
+    let bmp = { w: 0, h: 0, url: '' }, job = 0;
+    function bitmap(w, h){
+      w = Math.round(w); h = Math.round(h);
+      if (bmp.url && bmp.w === w && bmp.h === h) return Promise.resolve(bmp.url);
+      return new Promise(res => {
+        const im = new Image();
+        im.onload = () => {
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(im, 0, 0, w, h);
+          c.toBlob(b => { if (bmp.url) URL.revokeObjectURL(bmp.url); bmp = { w, h, url: URL.createObjectURL(b) }; res(bmp.url); }, 'image/jpeg', .9);
+        };
+        im.src = SVG_URL;
+      });
+    }
     const small = () => matchMedia('(max-width: 760px)').matches;
     let lw = 0;
     function build(){
+      job++;
       document.documentElement.style.setProperty('--hh', document.querySelector('header.top').offsetHeight + 'px');
       box.innerHTML = ''; document.body.classList.toggle('pz-plain', small());
       if (small()) return;
@@ -1113,7 +1130,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
       for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) if (!under(x, y) && y * cell + cell <= H + 20) free.push([x, y, Math.random()]);
       free.sort((a, b) => a[2] - b[2]);
       const loose = free.slice(0, Math.round(free.length * .33)), key = new Set(loose.map(([x, y]) => x + ',' + y));
-      const pic = document.createElement('div'); pic.className = 'pic'; pic.style.setProperty('--img', IMG);
+      const my = ++job;
+      bitmap(BW, BH).then(url => { if (my === job) draw(url); });
+      function draw(url){
+      const pic = document.createElement('div'); pic.className = 'pic'; pic.style.setProperty('--img', `url("${url}")`);
       const bgp = (x, y) => `background-image:var(--img);background-size:${BW}px ${BH}px;background-position:${ox - x * cell}px ${oy - y * cell}px`;
       let html = '';
       for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){
@@ -1147,6 +1167,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
         });
         pic.appendChild(e);
       });
+      }
     }
     addEventListener('resize', () => { if (Math.abs(innerWidth - lw) > 30 && document.body.dataset.view === 'home'){ lw = innerWidth; build(); } });
     return { build: () => { lw = innerWidth; build(); } };
