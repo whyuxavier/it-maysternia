@@ -472,17 +472,17 @@ tr.new td{animation:flash 2.2s ease-out}
     <div class="field" data-f><span class="k">lang</span><span class="v" id="fLang">…</span></div>
     <div class="field" data-f><span class="k">time</span><span class="v" id="fTime">…</span></div>
   </div>
-  <div id="beforeSave">
+  <div class="done hidden" id="savedNote"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg><span id="doneText">Рядок додано</span></div>
+  <div class="sqlbox hidden" id="sqlOut"></div>
+  <div id="nameBox" class="hidden">
     <div class="inputwrap">
       <input id="nameIn" maxlength="40" autocomplete="off" aria-label="Ім'я" placeholder="Твоє ім'я">
-      <button class="btn primary" id="saveBtn" disabled>Записати в базу</button>
+      <button class="btn primary" id="saveBtn">Підписати рядок</button>
     </div>
+    <div class="dlg-err" id="nameErr"></div>
   </div>
-  <div id="afterSave" class="hidden">
-    <div class="done"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg><span id="doneText">Рядок додано</span></div>
-    <div class="sqlbox" id="sqlOut"></div>
-    <div style="display:flex;gap:10px"><button class="btn primary" style="flex:1" data-go="how">Як це працює</button><button class="btn ghost" data-go="home">Станції</button></div>
-  </div>
+  <div class="sqlbox hidden" id="sqlUpd"></div>
+  <div id="scanActs" class="hidden" style="display:flex;gap:10px"><button class="btn primary" style="flex:1" data-go="how">Як це працює</button><button class="btn ghost" data-go="home">Станції</button></div>
 </main>
 
 <!-- ================= 01 СЕРВЕР: табло ================= -->
@@ -1262,28 +1262,42 @@ async function detect() {
   device = withBrand(device) || (mobile ? 'Android-пристрій' : "Комп'ютер");
   return { device, os: os || 'невідомо', browser: (browser || 'невідомо').trim(), screen: `${screen.width}×${screen.height}`, lang: navigator.language || '—' };
 }
-let info = null, scanInited = false;
+let info = null, scanInited = false, myRow = null;
+const escSql = s => esc(String(s).replace(/'/g, "''"));
 async function initScan() {
   info = await detect();
   const set = (id, v) => { $(id).textContent = v; };
   set('#fDevice', info.device); set('#fOs', info.os); set('#fBrowser', info.browser); set('#fScreen', info.screen); set('#fLang', info.lang);
   set('#fTime', new Date().toLocaleTimeString('uk-UA'));
   $$('[data-f]').forEach((f, i) => setTimeout(() => f.classList.add('on'), 120 + i * 140));
-  try { const r = await api('whoami'); set('#fIp', r.ip); $('#recDot').classList.remove('wait'); $('#recState').textContent = 'запит отримано сервером'; }
-  catch (e) { set('#fIp', 'немає зв\'язку'); $('#recState').textContent = 'сервер не відповідає'; }
-  $('#saveBtn').disabled = false;
-}
-const escSql = s => esc(String(s).replace(/'/g, "''"));
-$('#nameIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('#saveBtn').click(); });
-$('#saveBtn').addEventListener('click', async () => {
-  const name = $('#nameIn').value.trim(); if (!name) { $('#nameIn').focus(); return; }
-  $('#saveBtn').disabled = true; $('#saveBtn').textContent = 'Записую…';
+  $('#recState').textContent = 'записую в базу…';
+  /* щоб оновлення сторінки не додавало новий рядок: пам'ятаємо свій рядок 3 години */
+  try { const m = JSON.parse(sessionStorage.getItem('dl_scan') || 'null'); if (m && Date.now() - m.t < 3 * 3600e3) myRow = m; } catch (e) {}
   try {
-    const r = await api('save', { name, ...info });
-    $('#beforeSave').classList.add('hidden'); $('#afterSave').classList.remove('hidden');
-    $('#doneText').textContent = `Рядок №${r.id} додано в таблицю`; markDone('board');
-    $('#sqlOut').innerHTML = `<span class="kw">INSERT INTO</span> qr_scans\n  (name, ip, device, os)\n<span class="kw">VALUES</span>\n  (<span class="s">'${escSql(name)}'</span>,\n   <span class="s">'${escSql(r.ip)}'</span>,\n   <span class="s">'${escSql(info.device)}'</span>,\n   <span class="s">'${escSql(info.os)}'</span>);\n<span class="c">-- id = ${r.id}</span>`;
-  } catch (e) { $('#saveBtn').disabled = false; $('#saveBtn').textContent = 'Ще раз'; }
+    if (!myRow) { const r = await api('save', info); myRow = { id: r.id, token: r.token, ip: r.ip, t: Date.now() }; try { sessionStorage.setItem('dl_scan', JSON.stringify(myRow)); } catch (e) {} }
+    set('#fIp', myRow.ip); $('#recDot').classList.remove('wait'); $('#recState').textContent = `рядок №${myRow.id} у таблиці qr_scans`;
+    $('#doneText').textContent = `Сервер сам записав рядок №${myRow.id}`; markDone('board');
+    $('#sqlOut').innerHTML = `<span class="kw">INSERT INTO</span> qr_scans\n  (ip, device, os, browser)\n<span class="kw">VALUES</span>\n  (<span class="s">'${escSql(myRow.ip)}'</span>,\n   <span class="s">'${escSql(info.device)}'</span>,\n   <span class="s">'${escSql(info.os)}'</span>,\n   <span class="s">'${escSql(info.browser)}'</span>);\n<span class="c">-- id = ${myRow.id}, name = NULL</span>`;
+    ['#savedNote', '#sqlOut', '#nameBox', '#scanActs'].forEach(x => $(x).classList.remove('hidden'));
+    if (myRow.name) showRenamed(myRow.name);
+  } catch (e) { set('#fIp', 'немає зв\'язку'); $('#recState').textContent = 'сервер не відповідає'; }
+}
+function showRenamed(name) {
+  $('#nameBox').classList.add('hidden'); $('#sqlUpd').classList.remove('hidden');
+  $('#sqlUpd').innerHTML = `<span class="kw">UPDATE</span> qr_scans\n<span class="kw">SET</span> name = <span class="s">'${escSql(name)}'</span>\n<span class="kw">WHERE</span> id = ${myRow.id};`;
+}
+$('#nameIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('#saveBtn').click(); });
+$('#nameIn').addEventListener('input', () => { $('#nameErr').textContent = ''; });
+$('#saveBtn').addEventListener('click', async () => {
+  const name = $('#nameIn').value.trim(); if (!name) { $('#nameErr').textContent = 'Спершу введи ім\'я'; $('#nameIn').focus(); return; }
+  if (!myRow) return;
+  const b = $('#saveBtn'); b.disabled = true; b.textContent = 'Записую…';
+  try {
+    await api('name', { id: myRow.id, token: myRow.token, name });
+    myRow.name = name; try { sessionStorage.setItem('dl_scan', JSON.stringify(myRow)); } catch (e) {}
+    showRenamed(name);
+  } catch (e) { $('#nameErr').textContent = 'Не вдалося підписати рядок, спробуй ще раз'; }
+  finally { b.disabled = false; b.textContent = 'Підписати рядок'; }
 });
 let boardTimer = null, known = new Set(), first = true;
 function initBoard() {
