@@ -3,6 +3,22 @@
 <head>
 <script data-goatcounter="https://whyuxavier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta charset="utf-8">
+<script data-itm-vol>/* ІТ-Майстерня: спільна гучність (0–100%) для всіх звуків сторінки */
+(function(){var V=.8;try{var s=localStorage.getItem('itm-vol');if(s!==null&&!isNaN(+s))V=Math.max(0,Math.min(1,+s))}catch(e){}
+var AC=window.AudioContext||window.webkitAudioContext,MS=[],orig=window.AudioNode&&AudioNode.prototype.connect;
+if(AC&&orig){var mk=function(ctx){if(ctx.__itmM)return ctx.__itmM;var m=ctx.createGain();m.gain.value=V;m.__isM=1;orig.call(m,ctx.destination);ctx.__itmM=m;MS.push(m);return m};
+ AudioNode.prototype.connect=function(d){if(window.AudioDestinationNode&&d instanceof AudioDestinationNode&&!this.__isM){var a=[].slice.call(arguments);a[0]=mk(d.context);return orig.apply(this,a)}return orig.apply(this,arguments)}}
+document.addEventListener('play',function(e){if(e.target&&'volume' in e.target)e.target.volume=V},true);
+var bc=null;window.itmGetVolume=function(){return V};
+window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorage.setItem('itm-vol',String(V))}catch(e){}
+ MS.forEach(function(m){try{m.gain.setTargetAtTime(V,m.context.currentTime,.015)}catch(e){m.gain.value=V}});
+ document.querySelectorAll('audio,video').forEach(function(a){a.volume=V});
+ if(beep&&AC){try{bc=bc||new AC();var o=bc.createOscillator(),g=bc.createGain(),t=bc.currentTime;o.frequency.value=660;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g);g.connect(bc.destination);o.start(t);o.stop(t+.2)}catch(e){}}};
+})();</script>
+<style>.ktp-vol,.itm-vol{-webkit-appearance:none;appearance:none;width:min(180px,48vw);height:10px;border-radius:99px;background:linear-gradient(90deg,#7cc08d var(--v,80%),rgba(127,127,140,.3) var(--v,80%));outline:none;cursor:pointer;margin:0;padding:0;border:0}
+.ktp-vol::-webkit-slider-thumb,.itm-vol::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.ktp-vol::-moz-range-thumb,.itm-vol::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 5px rgba(0,0,0,.3)}</style>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Блок-пазл — гра у стилі Minecraft онлайн</title>
 <link rel="canonical" href="https://whyuxavier.github.io/it-maysternia/apps/block-puzzle/">
@@ -669,6 +685,8 @@ function build(){
     if(r.hide){o.classList.add('ktp-hide');var rr=r.hideRow&&o.closest(r.hideRow);if(rr)rr.classList.add('ktp-hide')}
     grp.appendChild(row);
   });
+  if(C.snd&&window.itmSetVolume&&!grp.querySelector('.ktp-vol')){var vr=document.createElement('div');vr.className='ktp-row';var vv=Math.round(itmGetVolume()*100);vr.innerHTML='<span>Гучність</span><input type="range" class="ktp-vol" min="0" max="100" step="5" value="'+vv+'" aria-label="Гучність" style="--v:'+vv+'%">';var vi=vr.lastChild;
+    vi.addEventListener('input',function(e){e.stopPropagation();itmSetVolume(vi.value/100);vi.style.setProperty('--v',vi.value+'%')});vi.addEventListener('change',function(){itmSetVolume(vi.value/100,true)});vi.addEventListener('click',function(e){e.stopPropagation()});grp.insertBefore(vr,grp.children[1]||null)}
   if(grp.children.length){
     var at=C.after?box.querySelector(C.after)||$(C.after):t;
     if(at&&at.parentNode)at.parentNode.insertBefore(grp,at.nextSibling);else box.insertBefore(grp,box.firstChild);

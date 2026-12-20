@@ -2,6 +2,22 @@
 <html lang="uk" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<script data-itm-vol>/* ІТ-Майстерня: спільна гучність (0–100%) для всіх звуків сторінки */
+(function(){var V=.8;try{var s=localStorage.getItem('itm-vol');if(s!==null&&!isNaN(+s))V=Math.max(0,Math.min(1,+s))}catch(e){}
+var AC=window.AudioContext||window.webkitAudioContext,MS=[],orig=window.AudioNode&&AudioNode.prototype.connect;
+if(AC&&orig){var mk=function(ctx){if(ctx.__itmM)return ctx.__itmM;var m=ctx.createGain();m.gain.value=V;m.__isM=1;orig.call(m,ctx.destination);ctx.__itmM=m;MS.push(m);return m};
+ AudioNode.prototype.connect=function(d){if(window.AudioDestinationNode&&d instanceof AudioDestinationNode&&!this.__isM){var a=[].slice.call(arguments);a[0]=mk(d.context);return orig.apply(this,a)}return orig.apply(this,arguments)}}
+document.addEventListener('play',function(e){if(e.target&&'volume' in e.target)e.target.volume=V},true);
+var bc=null;window.itmGetVolume=function(){return V};
+window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorage.setItem('itm-vol',String(V))}catch(e){}
+ MS.forEach(function(m){try{m.gain.setTargetAtTime(V,m.context.currentTime,.015)}catch(e){m.gain.value=V}});
+ document.querySelectorAll('audio,video').forEach(function(a){a.volume=V});
+ if(beep&&AC){try{bc=bc||new AC();var o=bc.createOscillator(),g=bc.createGain(),t=bc.currentTime;o.frequency.value=660;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g);g.connect(bc.destination);o.start(t);o.stop(t+.2)}catch(e){}}};
+})();</script>
+<style>.ktp-vol,.itm-vol{-webkit-appearance:none;appearance:none;width:min(180px,48vw);height:10px;border-radius:99px;background:linear-gradient(90deg,#7cc08d var(--v,80%),rgba(127,127,140,.3) var(--v,80%));outline:none;cursor:pointer;margin:0;padding:0;border:0}
+.ktp-vol::-webkit-slider-thumb,.itm-vol::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.ktp-vol::-moz-range-thumb,.itm-vol::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 5px rgba(0,0,0,.3)}</style>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Космопорт: логічний пропуск — and, or, not у Python</title>
 <link rel="canonical" href="https://whyuxavier.github.io/it-maysternia/apps/kosmoport/">
@@ -734,5 +750,27 @@ setSoundUI();setBig();
 </script>
 <script>/* кімната тесту: прогрес для вчителя */const _qt=x=>String(x||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().slice(0,90);window.ITMRoomState=()=>S&&S.mode==='mission'?{done:S.log.length,total:S.levels.length*5,right:S.log.filter(x=>x.ok).length,log:S.log.map((x,i)=>({n:(i+1)+'. '+x.level+': '+x.expr+' ('+x.name+')',ok:x.ok,a:x.user===true?'пропустити':x.user===false?'не пускати':String(x.user)}))}:null;</script>
 <script src="../rooms/room.js"></script>
+<script data-itm-volrow>/* повзунок гучності під перемикачем «Звук» у панелі налаштувань */
+(function(){if(!window.itmSetVolume)return;
+var RS=[];function add(){RS=RS.filter(function(r){var p=r.previousElementSibling;if(!r.isConnected)return false;if(p&&(p.classList.contains('ktp-hide')||getComputedStyle(p).display==='none')){r.remove();return false}return true});document.querySelectorAll('[role=switch],button,input[type=checkbox]').forEach(function(sw){
+  var lab=(sw.getAttribute('aria-label')||'')+' '+(sw.title||'');var row=sw.parentElement;if(!row)return;
+  if(!/Звук/i.test(row.textContent||'')&&row.parentElement&&/^\s*Звук/i.test(row.parentElement.textContent||''))row=row.parentElement;
+  if(sw.tagName==='BUTTON'&&/^\W*ЗВУК\s*:/i.test((sw.textContent||'').trim())){row=sw;lab='Звук'}
+  var txt=(row.textContent||'').trim();
+  if(!/(^|\s)Звук/i.test(lab)&&!/^Звук/i.test(txt))return;
+  if(sw.closest('header,.topbar,.top,.hud,nav'))return;
+  if(row.classList.contains('ktp-hide')||sw.classList.contains('ktp-hide')||row.closest('.ktp-hide'))return;
+  if(!/^Звук/i.test(txt)&&!/(^|\s)Звук/i.test(lab))return;
+  if(row.children.length<2&&!/Звук/.test(txt))return;
+  if(row.__vol||(row.nextElementSibling&&row.nextElementSibling.__isVol))return;
+  if(row.offsetParent===null&&!row.closest('dialog,[hidden]'))return;
+  row.__vol=1;var r=document.createElement(/^(LABEL|BUTTON)$/.test(row.tagName)?'div':row.tagName);r.className=row.className;r.__isVol=1;
+  var v=Math.round(itmGetVolume()*100);r.innerHTML='<span>Гучність</span><input type="range" class="itm-vol" min="0" max="100" step="5" value="'+v+'" aria-label="Гучність" style="--v:'+v+'%">';
+  if(getComputedStyle(row).display.indexOf('flex')<0){r.style.display='flex';r.style.alignItems='center';r.style.justifyContent='space-between';r.style.gap='12px'}
+  var i=r.lastChild;i.addEventListener('input',function(e){e.stopPropagation();itmSetVolume(i.value/100);i.style.setProperty('--v',i.value+'%')});
+  i.addEventListener('change',function(){itmSetVolume(i.value/100,true)});['click','pointerdown','keydown'].forEach(function(ev){i.addEventListener(ev,function(e){e.stopPropagation()})});
+  row.parentNode.insertBefore(r,row.nextSibling);RS.push(r)})}
+new MutationObserver(function(){clearTimeout(add.t);add.t=setTimeout(add,60)}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['open','hidden','class']});
+add()})();</script>
 </body>
 </html>
