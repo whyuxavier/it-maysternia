@@ -315,6 +315,33 @@ document.addEventListener('DOMContentLoaded',function(){fill();new MutationObser
 </script>
 <!-- END PLERDY CODE -->
 <style>.ktp-th .ktp-tl{font:800 15px Nunito,sans-serif;margin:0 0 8px;color:inherit}.ktp-seg{display:flex;gap:6px;padding:4px;border-radius:14px;background:rgba(128,128,150,.16)}.ktp-seg button{flex:1;border:0;border-radius:11px;padding:9px 6px;font:800 14px Nunito,sans-serif;background:none;color:inherit;cursor:pointer}.ktp-seg button[aria-pressed="true"]{background:rgba(255,255,255,.92);color:#2a2838;box-shadow:0 2px 0 rgba(0,0,0,.14)}</style>
+<style id="ex-hero">
+/* головна: жива таблиця на весь екран */
+main#app>.hero.ex{position:relative;width:100vw;margin:-20px 0 18px calc(50% - 50vw);min-height:calc(100dvh - 63px);display:flex;align-items:center;justify-content:center;padding:28px 16px;overflow:hidden;isolation:isolate}
+.xs{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--s1);font:14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);font-variant-numeric:tabular-nums}
+.xs .gl{position:absolute;left:var(--rw);top:var(--rh);right:0;bottom:0;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:var(--cw) var(--rh)}
+.xs .ch,.xs .rn{position:absolute;display:flex;align-items:center;justify-content:center;background:var(--s2);color:var(--mt);font-size:12px;box-shadow:inset -1px -1px 0 var(--bd)}
+.xs .c{position:absolute;height:var(--rh);display:flex;align-items:center;padding:0 9px;white-space:nowrap;overflow:hidden;transition:opacity .4s,background .3s}
+.xs .c.n{justify-content:flex-end}.xs .c.b{font-weight:700}.xs .c.h{background:color-mix(in srgb,var(--ac) 40%,transparent);font-weight:700}
+.xs .c.t{background:color-mix(in srgb,var(--ok) 45%,transparent);font-weight:800;color:var(--ok-tx)}
+.xs .c.f{font:13px ui-monospace,Consolas,monospace;color:var(--ac-tx)}
+.xs .c.hide{opacity:0}
+.xs .sel{position:absolute;left:0;top:0;border:2px solid var(--ok-tx);background:color-mix(in srgb,var(--ok) 18%,transparent);transition:transform .32s cubic-bezier(.4,.1,.3,1),width .32s,height .32s;pointer-events:none;z-index:2}
+.xs .sel::after{content:"";position:absolute;right:-5px;bottom:-5px;width:8px;height:8px;background:var(--ok-tx);border:2px solid var(--s1)}
+.xs .fx{position:absolute;display:flex;align-items:center;gap:8px;height:30px;border-radius:10px;background:var(--pw-card,#fff);box-shadow:0 4px 0 var(--pw-shadow),0 0 0 1px var(--pw-line);padding:0 12px;font:13px ui-monospace,Consolas,monospace;color:var(--ac-tx);z-index:3;transition:opacity .3s}
+.xs .fx{transition:left .4s,top .4s}@media (max-width:700px){.xs .fx{display:none}}
+.xs .fx i{font-style:italic;color:var(--mt)}
+.xs .chart{position:absolute;display:flex;align-items:flex-end;gap:10px;padding:14px 14px 10px;border-radius:16px;background:var(--pw-card,#fff);box-shadow:0 5px 0 var(--pw-shadow),0 0 0 1px var(--pw-line);z-index:3}
+.xs .chart b{flex:1;border-radius:6px 6px 2px 2px;background:var(--pc4,#6b82c7);transition:height .6s cubic-bezier(.3,1.3,.5,1);min-height:4px}
+.xs .chart b:nth-child(2n){opacity:.75}
+.xs::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 40% 46% at 50% 50%,var(--bg) 25%,transparent 100%);opacity:.55;pointer-events:none}
+.ex .hpanel{--r:26px;--p:30px;position:relative;width:100%;max-width:600px;text-align:center;padding:var(--p) calc(var(--p) + 4px);border-radius:var(--r);background:color-mix(in srgb,var(--pw-card) 92%,transparent);box-shadow:0 6px 0 var(--pw-shadow),0 0 0 1px var(--pw-line),0 30px 60px -30px var(--pw-shadow);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ex .hpanel h1{font-size:clamp(30px,5.4vw,52px);letter-spacing:.02em;margin-bottom:10px}
+.ex .hpanel p{margin:0 auto 4px;color:var(--mt);max-width:44ch}
+.ex .hpanel .row{justify-content:center;margin-bottom:0}
+.ex .hpanel .btn{border-radius:calc(var(--r) - var(--p) + 8px)}
+@media (max-width:700px){main#app>.hero.ex{align-items:center;margin-top:-14px;padding:14px 12px;min-height:calc(100dvh - 63px)}.ex .hpanel{--p:20px}.xs::after{background:linear-gradient(var(--bg) 0,transparent 60%)}}
+</style>
 </head>
 <body>
 <header class="top"><button class="brand" data-a="home"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>EXCEL TOURNAMENT</button><div class="hr"><span class="chip" id="rk"></span><button class="btn sm ib" id="ib" data-a="info" aria-label="Про турнір" title="Про турнір" hidden><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></div></header>
@@ -485,6 +512,54 @@ S=Object.assign({best:null,rank:0,ach:{},done:{}},S);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ================= Сесія, екрани ================= */
+
+/* головна: жива таблиця — значення вводяться, автозаповнення, СУМ і діаграма */
+let XS={t:0,run:0};
+function xsStart(){const box=document.getElementById('xs');clearTimeout(XS.t);XS.run++;if(!box)return;const my=XS.run;
+ const W=box.clientWidth,H=box.clientHeight,mob=W<700,cw=mob?92:112,rh=30,rw=40;
+ box.style.setProperty('--cw',cw+'px');box.style.setProperty('--rh',rh+'px');box.style.setProperty('--rw',rw+'px');
+ const cols=Math.ceil((W-rw)/cw)+1,rows=Math.ceil((H-rh)/rh)+1,L=n=>{let s='';n++;while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=(n-1-m)/26|0}return s};
+ let h='<div class="gl"></div>';for(let c=0;c<cols;c++)h+=`<div class="ch" style="left:${rw+c*cw}px;top:0;width:${cw}px;height:${rh}px">${L(c)}</div>`;
+ for(let r=0;r<rows;r++)h+=`<div class="rn" style="left:0;top:${rh+r*rh}px;width:${rw}px;height:${rh}px">${r+1}</div>`;
+ h+=`<div class="ch" style="left:0;top:0;width:${rw}px;height:${rh}px"></div>`;box.innerHTML=h;
+ const P=box.parentElement.querySelector('.hpanel').getBoundingClientRect(),B=box.getBoundingClientRect();
+ const pl=P.left-B.left,pr=P.right-B.left,pt=P.top-B.top,pb=P.bottom-B.top;
+ const cx=c=>rw+c*cw,cy=r=>rh+r*rh;
+ // місця для таблиць: зліва, справа від панелі або під нею
+ const spots=[];const fits=(c0,r0,w,hh)=>{const x0=cx(c0),x1=cx(c0+w),y0=cy(r0),y1=cy(r0+hh);return x1<W-4&&y1<H-4&&(x1<pl-12||x0>pr+12||y0>pb+12||y1<pt-12)};
+ const ND=mob?4:5,rowsNeeded=ND+3;
+ if(!mob){for(let c=0;c+2<cols;c++){if(fits(c,2,2,rowsNeeded)){spots.push([c,2]);break}}
+  for(let c=cols-3;c>=0;c--){if(fits(c,Math.max(2,Math.round((H/rh)/2)-2),2,rowsNeeded)){spots.push([c,Math.max(2,Math.round((H/rh)/2)-2)]);break}}}
+ else{const r0=Math.ceil((pb-rh)/rh)+1;if(fits(0,r0,2,ND+2))spots.push([0,r0]);else if(fits(0,0,2,ND+2))spots.push([0,0])}
+ const NAMES=['Оля','Максим','Ірина','Тарас','Софія','Дмитро','Аня','Богдан','Віка','Назар'],MON=['Січень','Лютий','Березень','Квітень','Травень'];
+ const cells=[];const cell=(c,r,txt,cls='')=>{const e=document.createElement('div');e.className='c '+cls;e.style.cssText=`left:${cx(c)}px;top:${cy(r)}px;width:${cw}px`;e.textContent=txt;box.appendChild(e);cells.push(e);return e};
+ const sel=document.createElement('div');sel.className='sel';box.appendChild(sel);
+ const fx=document.createElement('div');fx.className='fx';fx.innerHTML='<i>fx</i><span></span>';box.appendChild(fx);
+ const goSel=(c,r,w=1,hh=1)=>{sel.style.transform=`translate(${cx(c)-1}px,${cy(r)-1}px)`;sel.style.width=(w*cw+2)+'px';sel.style.height=(hh*rh+2)+'px'};
+ const setFx=t=>{fx.querySelector('span').textContent=t};
+ if(!spots.length){sel.remove();fx.remove();return}
+ fx.style.left=Math.max(8,Math.min(W-280,cx(spots[0][0])))+'px';fx.style.top=(cy(spots[0][1])-rh*1.6)+'px';fx.style.width=Math.min(260,W-16)+'px';
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const steps=[];const wait=(ms,f)=>steps.push([ms,f]);
+ spots.forEach(([c,r],bi)=>{wait(10,()=>{fx.style.left=Math.max(8,Math.min(W-280,cx(c)))+'px';fx.style.top=(cy(r)-rh*1.6)+'px'});const auto=bi===1||(mob&&Math.random()<.5);const A=L(c),Bc=L(c+1);
+  cell(c,r,auto?'Місяць':'Учень','h');cell(c+1,r,auto?'Продажі':'Бали','h n');
+  const vals=Array.from({length:ND},()=>auto?20+Math.random()*80|0:4+Math.random()*8|0),names=[...NAMES].sort(()=>Math.random()-.5);
+  const lab=[],num=[];for(let i=0;i<ND;i++){lab.push(cell(c,r+1+i,auto?MON[i]:names[i],'hide'));num.push(cell(c+1,r+1+i,String(vals[i]),'n hide'))}
+  const tl=cell(c,r+ND+1,auto?'Середнє':'Разом','b hide'),tv=cell(c+1,r+ND+1,'','n t hide');
+  const fml=auto?`=AVERAGE(${Bc}${r+2}:${Bc}${r+ND+1})`:`=SUM(${Bc}${r+2}:${Bc}${r+ND+1})`,res=auto?Math.round(vals.reduce((a,b)=>a+b)/ND):vals.reduce((a,b)=>a+b);
+  let ch=null;if(bi===1||(!mob&&spots.length===1)){ch=document.createElement('div');ch.className='chart';const cwid=Math.min(2*cw,220),ov=(x,y,w,hh)=>x<pr+12&&x+w>pl-12&&y<pb+12&&y+hh>pt-12;let chx=cx(c),chy=cy(r+8);if(chy+rh*5>H-8||ov(chx,chy,cwid,rh*5)){chx=cx(c)>W/2?cx(c+2)+16:cx(c)-cwid-16;chy=cy(r+1)}if(chx<8||chx+cwid>W-8||ov(chx,chy,cwid,rh*5)){chx=cx(c);chy=Math.max(cy(1),cy(r)-rh*5-24)}ch.style.cssText=`left:${chx}px;top:${chy}px;width:${cwid}px;height:${rh*5}px`;ch.innerHTML='<b></b>'.repeat(5);box.appendChild(ch)}
+  if(auto){wait(500,()=>{goSel(c,r+1);setFx(MON[0]);lab[0].classList.remove('hide')});
+   for(let i=1;i<ND;i++)wait(260,()=>{goSel(c,r+1,1,i+1);setFx('Автозаповнення…');lab[i].classList.remove('hide')})}
+  else for(let i=0;i<ND;i++)wait(520,()=>{goSel(c,r+1+i);setFx(names[i]);lab[i].classList.remove('hide')});
+  for(let i=0;i<ND;i++)wait(420,()=>{goSel(c+1,r+1+i);setFx(String(vals[i]));num[i].classList.remove('hide');if(ch)ch.children[i].style.height=(vals[i]/(auto?100:12)*100)+'%'});
+  wait(600,()=>{goSel(c+1,r+1,1,ND);setFx(fml);tl.classList.remove('hide')});
+  wait(900,()=>{goSel(c+1,r+ND+1);tv.textContent=fml;tv.classList.add('f');tv.classList.remove('hide')});
+  wait(800,()=>{tv.textContent=String(res);tv.classList.remove('f')});
+ });
+ if(reduce){steps.forEach(s=>s[1]());return}
+ wait(3200,()=>xsStart());
+ let i=0;const next=()=>{if(my!==XS.run||!box.isConnected)return;if(document.hidden){XS.t=setTimeout(next,800);return}const [ms,f]=steps[i++]||[];if(!f)return;XS.t=setTimeout(()=>{if(my!==XS.run||!box.isConnected)return;f();next()},ms)};next()}
+addEventListener('resize',()=>{const b=document.getElementById('xs');if(b&&Math.abs((XS.w||0)-innerWidth)>40){XS.w=innerWidth;xsStart()}});
 const $=s=>document.querySelector(s),app=$('#app');
 let cleanups=[],cur={},ses;
 const clean=()=>{cleanups.forEach(f=>f());cleanups=[];cur={};const b=$('#ib');if(b)b.hidden=true};
@@ -503,13 +578,14 @@ function home(){
   clean();$('#ib').hidden=false;$('#rk').textContent='Ранг: '+RANKS[S.rank||0];
   const done=Object.entries(S.done);
   const M=[['bolt','Тренування','Уся база запитань і завдань без обмеження часу, з підказками та поясненнями.','Усі теми, необмежені повтори','Без ліміту','prac'],['target','Турнір','Випадкові запитання й практичні завдання, бали за швидкість, ранги та досягнення.','Знання, формули, швидкість','≈ 15 хв','tour'],['grid','Тестування','Контрольна робота на 30 хвилин з оцінкою за 12-бальною шкалою.','Теорія й практика, без підказок','30 хв','asm']];
-  app.innerHTML=`<section class="hero hx"><div><h1>EXCEL TOURNAMENT</h1><p>Формули, автозаповнення, сортування — усе в справжній таблиці. Тренуйся, набирай бали й підвищуй ранг.</p><div class="row"><button class="btn pri" data-a="tour">Почати турнір</button><button class="btn" data-a="prac">Тренування</button></div></div><svg class="hv" viewBox="0 0 440 294" aria-hidden="true" focusable="false"><rect class="w" x="10" y="14" width="420" height="250" rx="14"/><circle cx="30" cy="34" r="4" fill="var(--bd)"/><circle cx="46" cy="34" r="4" fill="var(--bd)"/><circle cx="62" cy="34" r="4" fill="var(--bd)"/><text class="m" x="80" y="38" style="font-size:12px">Результати.xlsx</text><rect class="f" x="22" y="52" width="36" height="26" rx="6"/><text class="m mo" x="40" y="69" text-anchor="middle" style="font-style:italic">fx</text><rect class="f" x="64" y="52" width="346" height="26" rx="6"/><text class="mo" x="74" y="70">=SUM(B2:B4)</text><clipPath id="hvc"><rect x="66" y="54" width="342" height="22" rx="4"/></clipPath><g clip-path="url(#hvc)"><rect class="cv" x="70" y="54" width="110" height="22"/></g><rect class="f" x="22" y="90" width="230" height="22"/><rect class="f" x="22" y="112" width="24" height="140"/><text class="m" x="34" y="131" text-anchor="middle" style="font-size:12px">1</text><text class="m" x="34" y="159" text-anchor="middle" style="font-size:12px">2</text><text class="m" x="34" y="187" text-anchor="middle" style="font-size:12px">3</text><text class="m" x="34" y="215" text-anchor="middle" style="font-size:12px">4</text><text class="m" x="34" y="243" text-anchor="middle" style="font-size:12px">5</text><text class="m" x="106" y="105" text-anchor="middle" style="font-size:12px">A</text><text class="m" x="213" y="105" text-anchor="middle" style="font-size:12px">B</text><path class="ln" d="M22 90H252"/><path class="ln" d="M22 112H252"/><path class="ln" d="M22 140H252"/><path class="ln" d="M22 168H252"/><path class="ln" d="M22 196H252"/><path class="ln" d="M22 224H252"/><path class="ln" d="M22 252H252"/><path class="ln" d="M22 90V252"/><path class="ln" d="M46 90V252"/><path class="ln" d="M174 90V252"/><path class="ln" d="M252 90V252"/><text class="b" x="54" y="131">Тема</text><text class="b" x="244" y="131" text-anchor="end">Бали</text><text x="54" y="159">Формули</text><text x="244" y="159" text-anchor="end">8</text><text x="54" y="187">Автозаповнення</text><text x="244" y="187" text-anchor="end">6</text><text x="54" y="215">Сортування</text><text x="244" y="215" text-anchor="end">5</text><text class="b" x="54" y="243">Разом</text><rect class="rg" x="174" y="140" width="78" height="84"/><g class="tt"><rect x="174" y="224" width="78" height="28" fill="none" stroke="var(--ok)" stroke-width="2"/><text class="b gn" x="244" y="243" text-anchor="end">19</text><rect x="248" y="248" width="8" height="8" rx="2" fill="var(--ok)" stroke="var(--s1)" stroke-width="2"/></g><path class="ln" d="M268 240H410"/><rect class="br" x="276" y="144" width="28" height="96" rx="4" style="animation-delay:1.3s;opacity:1.00"/><text class="m mo" x="290" y="256" text-anchor="middle" style="font-size:10px">B2</text><rect class="br" x="318" y="168" width="28" height="72" rx="4" style="animation-delay:1.4s;opacity:0.78"/><text class="m mo" x="332" y="256" text-anchor="middle" style="font-size:10px">B3</text><rect class="br" x="360" y="180" width="28" height="60" rx="4" style="animation-delay:1.5s;opacity:0.56"/><text class="m mo" x="374" y="256" text-anchor="middle" style="font-size:10px">B4</text><g transform="rotate(5 362 14)"><rect class="chip" x="330" y="2" width="64" height="24" rx="12"/><text class="mo" x="362" y="18" text-anchor="middle" style="font-size:12px">=IF()</text></g><g transform="rotate(-4 70 274)"><rect class="chip" x="16" y="262" width="108" height="24" rx="12"/><text class="mo" x="70" y="278" text-anchor="middle" style="font-size:12px">=VLOOKUP()</text></g><circle cx="416" cy="270" r="20" fill="var(--ac)"/><path transform="translate(404 258)" d="M12 3l2.7 5.9 6.3.7-4.7 4.3 1.3 6.3L12 17l-5.6 3.2 1.3-6.3L3 9.6l6.3-.7z" style="fill:var(--pc0)" /></svg></section>
+  app.innerHTML=`<section class="hero ex"><div class="xs" id="xs" aria-hidden="true"></div><div class="hpanel"><h1>EXCEL TOURNAMENT</h1><p>Формули, автозаповнення, сортування — усе в справжній таблиці. Тренуйся, набирай бали й підвищуй ранг.</p><div class="row"><button class="btn pri" data-a="tour">Почати турнір</button><button class="btn" data-a="prac">Тренування</button><button class="btn" data-a="asm">Тестування</button></div></div></section>
   <div class="stats"><div class="card"><div class="mt">Поточний ранг</div><h2>${RANKS[S.rank||0]}</h2></div>
   <div class="card"><div class="mt">Найкращий результат</div><h2>${S.best?`${S.best.pts} з ${S.best.max} балів`:'Ще немає'}</h2></div>
   <div class="card"><div class="mt">Пройдені завдання арени</div>${done.length?done.map(([k,v])=>`<div>${CH[k].n}: ${v.p} б · ${fmtT(v.t)}</div>`).join(''):'<div>Поки що жодного</div>'}</div></div>
   <div class="cards">${M.map(m=>`<article class="card"><div class="tag">${ic(m[0])}<h3>${m[1]}</h3></div><p>${m[2]}</p><p class="mt">Навички: ${m[3]}</p><p class="mt">Час: ${m[4]}</p><button class="btn" data-a="${m[5]}">${{prac:'Відкрити тренування',tour:'Почати турнір',asm:'Почати тестування'}[m[5]]}</button></article>`).join('')}</div>
   <h3>Досягнення</h3><div class="ach">${Object.entries(ACH).map(([k,v])=>`<span class="${S.ach[k]?'on':''}">${v}</span>`).join('')}</div>
   <div class="row"><button class="btn dng sm" data-a="reset">Скинути прогрес</button></div>`;
+  xsStart();
 }
 let topic=null;
 const tbl=t=>{const P=k=>[k.charCodeAt(0),+k.slice(1)],ks=Object.keys(t.c).concat(t.ask&&!(t.ask in t.c)?[t.ask]:[]),ps=ks.map(P),

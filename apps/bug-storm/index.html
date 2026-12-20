@@ -209,6 +209,33 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
   .rt th{background:#eee;color:#000}.rt th,.rt td{border-color:#ccc}
   .tw{border-color:#ccc}.muted{color:#444}
 }
+
+/* головна: живий «шторм» вікон помилок на весь екран */
+#home{overflow:hidden}
+#home::before{display:none}
+.storm{position:absolute;inset:0;z-index:-1;overflow:hidden;background-image:linear-gradient(var(--wgrid) 1px,transparent 1px),linear-gradient(90deg,var(--wgrid) 1px,transparent 1px);background-size:32px 32px}
+.storm::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 52% at 50% 48%,var(--bg) 30%,transparent 100%);opacity:.75;pointer-events:none}
+.sc{position:absolute;top:0;left:0;width:var(--cw);border-radius:12px;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 20px var(--shadow);font:600 13px/1.45 var(--mono);overflow:hidden;will-change:transform;transition:transform var(--fall,1.6s) cubic-bezier(.55,0,.75,.35),opacity .35s,border-color .25s}
+.sc.land{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .35s,border-color .25s}
+.sc .h{display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--errT);color:var(--errD);font-size:11px;letter-spacing:.3px}
+.sc .h i{width:8px;height:8px;border-radius:50%;background:var(--err)}
+.sc .c{padding:8px 10px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc .c u{text-decoration:wavy underline var(--err) 1.5px;text-underline-offset:3px}
+.sc.ok{border-color:var(--ok)}
+.sc.ok .h{background:var(--okT);color:var(--okD)}.sc.ok .h i{background:var(--ok)}
+.sc.ok .c u{text-decoration:none;color:var(--okD)}
+.sc.gone{opacity:0}
+.hero{display:flex;justify-content:center;align-items:center;max-width:none;padding:32px 16px}
+.hpanel{--r:24px;--p:30px;width:100%;max-width:540px;text-align:center;padding:var(--p);border-radius:var(--r);background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid var(--line);box-shadow:0 30px 70px -30px var(--shadow);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hpanel .lead{margin:0 auto 18px}
+.hpanel .selrow,.hpanel .btns,.hpanel .chips{justify-content:center}
+.hpanel .btns{display:flex;gap:10px;flex-wrap:wrap}
+.hpanel .btn{border-radius:calc(var(--r) - var(--p) + 6px)}
+.hpanel .btn svg{width:18px;height:18px}
+.hpanel .chips{margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px}.chip svg{width:15px;height:15px}
+@media(max-width:700px){.hero{align-items:center;padding:14px 12px}.hpanel{--p:20px}.hpanel .lead{font-size:16px}.storm::after{background:linear-gradient(var(--bg) 0,transparent 55%)}}
+@media(prefers-reduced-motion:reduce){.sc{transition:none!important}}
 </style>
 <!-- BEGIN PLERDY CODE -->
 <script data-plerdy_code='1'>
@@ -241,18 +268,19 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 
 <main>
 <section id="home" class="screen on">
+  <div class="storm" id="storm" aria-hidden="true"></div>
   <div class="hero">
-    <div>
+    <div class="hpanel">
       <h1>Баг-<em>шторм</em></h1>
       <p class="lead">Вікна з помилками в коді падають і складаються в стос. Виправ рядок у консолі, поки їх не завалило.</p>
       <div class="selrow"><div class="seg" data-track-seg><button data-tr="html">HTML і CSS</button><button data-tr="py">Python</button></div></div>
       <div class="btns">
-        <button class="btn pri" id="playBtn">▶ Грати</button>
-        <button class="btn sec" id="testBtn">📝 Тестування</button>
+        <button class="btn pri" id="playBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Грати</button>
+        <button class="btn sec" id="testBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 13l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Тестування</button>
       </div>
-      <div class="chips"><span class="chip">🏆 <b id="sBest">0</b></span><span class="chip">⚡ XP <b id="sXp">0</b></span></div>
+      <div class="chips"><span class="chip" title="Рекорд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3M12 13v4M8 20h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b id="sBest">0</b></span><span class="chip" title="Досвід">XP <b id="sXp">0</b></span></div>
     </div>
-    <div class="art">
+    <div hidden>
       <svg class="hero-svg" id="heroHtml" hidden viewBox="0 0 560 420" role="img" aria-label="Редактор коду з вікном помилки, яку виправляють у консолі">
         <defs><linearGradient id="hg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9c1ee"/><stop offset="1" stop-color="#b3dbe5"/></linearGradient></defs>
         <!-- editor -->
@@ -1255,6 +1283,38 @@ function state(r,o){
 function sync(){document.querySelectorAll('.ktp-sw').forEach(function(sw){sw.setAttribute('aria-checked',state(sw._r,sw._o))})}
 window.ktpSync=sync;window.ktpBuild=build;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,0)});else setTimeout(init,0);
+})();
+
+/* головна: падають вікна помилок, складаються в стовпці й «виправляються» */
+(function(){const box=qs('#storm');if(!box)return;
+ const SN={html:[['HTML','<h7>Заголовок</h7>','h7'],['HTML','<p>Текст</P>','</P>'],['CSS','color: #12345;','#12345'],['HTML','<img src="cat.png>','"cat.png'],['CSS','font-size: 20 px;','20 px'],['HTML','<a herf="#">Тут</a>','herf'],['CSS','backround: red;','backround'],['HTML','<ul><li>Один</ul>','<li>Один'],['CSS','margin 10px;','margin '],['HTML','<br></br>','</br>']],
+  py:[['SyntaxError','print("Привіт)','"Привіт)'],['NameError','prnt(x)','prnt'],['SyntaxError','if x > 5','x > 5'],['IndentationError','for i in range(3):','range(3):'],['TypeError','"5" + 3','"5" + 3'],['SyntaxError','while x = 0:','x = 0'],['NameError','Print("Ок")','Print'],['SyntaxError','def go()','go()'],['ValueError','int("abc")','"abc"'],['SyntaxError','x = [1, 2, 3','[1, 2, 3']]};
+ const FIX={h7:'h2','</P>':'</p>','#12345':'#123456','"cat.png':'"cat.png"','20 px':'20px',herf:'href',backround:'background','<li>Один':'<li>Один</li>','margin ':'margin:','</br>':'','"Привіт)':'"Привіт")',prnt:'print','x > 5':'x > 5:','range(3):':'range(3):','"5" + 3':'"5" + "3"','x = 0':'x == 0',Print:'print','go()':'go():','"abc"':'"12"','[1, 2, 3':'[1, 2, 3]'};
+ const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ let cols=[],cw=180,ch=70,W=0,H=0,timer=0,live=[];
+ function layout(){W=box.clientWidth;H=box.clientHeight;cw=W<520?Math.floor((W-36)/2):Math.min(188,Math.floor((W-40)/3));const n=Math.max(2,Math.floor(W/(cw+18)));const gap=(W-n*cw)/(n+1);
+  const bb=box.getBoundingClientRect(),pr=qs('.hpanel').getBoundingClientRect();
+  cols=Array.from({length:n},(_,i)=>{const x=gap+i*(cw+gap),under=x+cw>pr.left-bb.left-10&&x<pr.right-bb.left+10,room=under?H-(pr.bottom-bb.top)-16:H*.92;return {x,stack:[],max:Math.max(1,Math.floor(room/78))}});box.style.setProperty('--cw',cw+'px');box.querySelectorAll('.sc').forEach(e=>e.remove());live=[]}
+ function restack(c){let y=H;c.stack.forEach(e=>{y-=e.offsetHeight+8;e.classList.add('land');e.style.transform=`translate(${c.x}px,${y}px) rotate(${e._r}deg)`})}
+ function drop(){if(!qs('#home').classList.contains('on')||document.hidden)return;
+  const set=SN[track==='html'?'html':'py'];let j;do{j=Math.random()*set.length|0}while(j===drop.last&&set.length>1);drop.last=j;const [t,code,bad]=set[j];
+  // не ставимо у стовпці під панеллю, якщо вони вже високі
+  const free=cols.filter(c=>c.stack.length<c.max);if(!free.length){fixOne(true);return}
+  const c=free[Math.random()*free.length|0],e=document.createElement('div');e.className='sc';e._r=(Math.random()*6-3).toFixed(1);
+  e.innerHTML=`<div class="h"><i></i>${esc(t)}</div><div class="c">${esc(code).replace(esc(bad),'<u>'+esc(bad)+'</u>')}</div>`;e._bad=bad;e._code=code;
+  e.style.transform=`translate(${c.x}px,${-120}px) rotate(${e._r}deg)`;box.appendChild(e);c.stack.push(e);live.push(e);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{let y=H;c.stack.forEach(x=>{y-=x.offsetHeight+8});e.style.setProperty('--fall',(.9+y/H*.9).toFixed(2)+'s');e.style.transform=`translate(${c.x}px,${y}px) rotate(${e._r}deg)`;e._c=c}));
+  if(Math.random()<.45)setTimeout(()=>fixOne(false),1400)}
+ function fixOne(force){const cand=live.filter(e=>!e.classList.contains('ok'));if(!cand.length)return;
+  const e=force?cand[0]:cand[Math.random()*cand.length|0];const u=e.querySelector('u');
+  if(u){const f=FIX[e._bad];u.textContent=f!=null?f:e._bad}e.classList.add('ok');e.querySelector('.h').innerHTML='<i></i>✓ Виправлено';
+  setTimeout(()=>{e.classList.add('gone');setTimeout(()=>{const c=e._c;if(c){c.stack=c.stack.filter(x=>x!==e);restack(c)}live=live.filter(x=>x!==e);e.remove()},380)},700)}
+ function loop(){clearTimeout(timer);timer=setTimeout(loop,1100);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)drop()}
+ layout();
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){for(let i=0;i<cols.length*2;i++){drop()}}
+ let rw=W;addEventListener('resize',()=>{if(Math.abs(box.clientWidth-rw)>40){rw=box.clientWidth;layout()}});
+ document.querySelectorAll('[data-track-seg] button').forEach(b=>b.addEventListener('click',()=>{layout()}));
+ for(let i=0;i<Math.min(6,cols.length);i++)setTimeout(drop,i*220);loop();
 })();
 </script>
 <!-- KT-PANEL-END -->

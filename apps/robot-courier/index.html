@@ -450,7 +450,7 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 
 body{background-attachment:scroll!important}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:inherit;background-attachment:scroll}
-@media (max-width:700px){.hero{align-items:flex-start;padding:16px 0 26px}.hero .hpanel{--p:20px}}
+@media (max-width:700px){.hero{align-items:center;padding:12px 0;min-height:calc(100dvh - 66px);height:calc(100dvh - 66px)}.hero .hpanel{--p:20px}}
 @media (max-width:700px) and (max-height:700px){.hero .hpanel .lead{display:none}}
 </style>
 <!-- BEGIN PLERDY CODE -->
@@ -1355,22 +1355,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .tnote button{position:absolute;right:4px;top:4px;width:40px;height:40px;padding:0;border:0;border-radius:12px;background:none;color:#6f6787;font:800 17px Nunito,sans-serif;cursor:pointer}
 .tnote button:hover{background:rgba(59,52,80,.08)}
 :root[data-theme="dark"] .tnote{background:#34323f;color:#ece8f5}:root[data-theme="dark"] .tnote a u{color:#9cc8f0}:root[data-theme="dark"] .tnote button{color:#b5aeca}
-@media (max-width:600px){body:has(.tnote:not([hidden])) #s-start{padding-bottom:104px}.tnote{left:12px;right:12px;bottom:12px;width:auto;grid-template-columns:36px 1fr;padding:10px 46px 12px 12px}.tnote .tf-ic svg{width:36px;height:50px}.tnote button{top:50%;margin-top:-20px}}</style>
+@media (max-width:600px){.tnote{left:12px;right:12px;bottom:12px;width:auto;grid-template-columns:36px 1fr;padding:10px 46px 12px 12px}.tnote .tf-ic svg{width:36px;height:50px}.tnote button{top:50%;margin-top:-20px}}</style>
 <script>(function(){var K='itm-robot-tnote',n=document.getElementById('tNote'),off=null;try{off=localStorage.getItem(K)}catch(e){}if(off)return;n.hidden=false;
 document.getElementById('tNoteX').onclick=function(){n.hidden=true;try{localStorage.setItem(K,'1')}catch(e){}}})();
 /* головна: робот сам розвозить посилки по колу */
-const DEMO_ROWS=['..#.....#.......#...','#........H..........','....>.........G.....','...............H...#','..#.................','...H................','.................#..','.#..................','..................#.','......#...H.....#...'],DEMO_M=['#..#...','...#..#','.#.....','....#..','#......','..#..#.','.......','.>...G.','H......','...H..H','.......','.#.H.#.'];
+const DEMO_ROWS=['..#.....#.......#...','#........H..........','....>.........G.....','...............H...#','..#.................','...H................','.................#..','.#..................','..................#.','......#...H.....#...'],DEMO_M=['#..#...','...#..#','.#.....','....#..','#......','..#..#.','.......','#..H..#','.......','..H....','.>...G.','...H..H','.......','.#.H.#.'];
 let DW=null,DS=null,DT=0;
 function demoPath(a,b,c,d){const p=[];for(let x=a;x<c;x++)p.push([x,b]);for(let y=b;y<d;y++)p.push([c,y]);for(let x=c;x>a;x--)p.push([x,d]);for(let y=d;y>b;y--)p.push([a,y]);return p}
 function demoBuild(){const box=$('dmap');if(!box)return;const wide=innerWidth>700;DW=parse(wide?DEMO_ROWS:DEMO_M);const keep=L;L={num:7};let svg;try{svg=drawMap(DW)}finally{L=keep}
- svg=svg.replace(/id="(bot|lamp|lampIn|hc\d+|bg\d+)"/g,'id="d-$1"').replace('<svg ','<svg preserveAspectRatio="'+(innerWidth>700?'xMidYMid slice':'xMidYMax slice')+'" ');box.innerHTML=svg;DS={i:0,p:wide?demoPath(4,2,15,8):demoPath(1,7,5,10)}}
+ svg=svg.replace(/id="(bot|lamp|lampIn|hc\d+|bg\d+)"/g,'id="d-$1"').replace('<svg ','<svg preserveAspectRatio="'+(innerWidth>700?'xMidYMid slice':'xMidYMax slice')+'" ');box.innerHTML=svg;DS={i:0,p:wide?demoPath(4,2,15,8):demoPath(1,10,5,12)}}
+/* фара демо-робота їде разом із ним (темна тема) */
+function demoLamp(){const g=$('d-lamp');if(!g||!DW)return;if(DW.la==null)DW.la=DW.bot.d*90;
+ const df=((DW.bot.d*90-DW.la)%360+540)%360-180;DW.la+=df;g.style.transition='transform .32s cubic-bezier(.4,.1,.3,1)';
+ g.style.transform=`translate(${DW.bot.x*CELL+CELL/2}px,${DW.bot.y*CELL+CELL/2}px) rotate(${DW.la}deg)`;const i=$('d-lampIn');if(i)i.innerHTML=lampIn(DW)}
 function demoTick(){clearTimeout(DT);DT=setTimeout(demoTick,430);
  if(!DW||!$('s-start').classList.contains('on')||document.hidden)return;
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const P=DS.p,cur=P[DS.i%P.length],nx=P[(DS.i+1)%P.length],nd=nx[0]>cur[0]?1:nx[0]<cur[0]?3:nx[1]>cur[1]?2:0,b=$('d-bot');if(!b)return;
- if(nd!==DW.bot.d){const df=(nd-DW.bot.d+4)%4;DW.rot+=df===1?90:df===3?-90:180;DW.bot.d=nd;b.querySelector('.dir').style.transform=`rotate(${DW.rot}deg)`;b.querySelector('.spr').innerHTML=robotSVG(ROBOT,LOOK[nd]);return}
+ if(nd!==DW.bot.d){const df=(nd-DW.bot.d+4)%4;DW.rot+=df===1?90:df===3?-90:180;DW.bot.d=nd;b.querySelector('.dir').style.transform=`rotate(${DW.rot}deg)`;b.querySelector('.spr').innerHTML=robotSVG(ROBOT,LOOK[nd]);demoLamp();return}
  DS.i++;if(DS.i%P.length===0){DW.houses.forEach((h,i)=>{const e=$('d-hc'+i);if(e)e.style.display='none'});DW.bonus.forEach((g,i)=>{const e=$('d-bg'+i);if(e)e.style.display=''})}
- DW.bot.x=nx[0];DW.bot.y=nx[1];b.style.transform=`translate(${nx[0]*CELL+CELL/2}px,${nx[1]*CELL+CELL/2}px)`;
+ DW.bot.x=nx[0];DW.bot.y=nx[1];b.style.transform=`translate(${nx[0]*CELL+CELL/2}px,${nx[1]*CELL+CELL/2}px)`;demoLamp();
  DW.houses.forEach((h,i)=>{if(Math.abs(h.x-nx[0])+Math.abs(h.y-nx[1])===1){const e=$('d-hc'+i);if(e&&e.style.display==='none'){e.style.display='';e.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.3,1.5,.5,1)'})}}});
  DW.bonus.forEach((g,i)=>{if(g.x===nx[0]&&g.y===nx[1]){const e=$('d-bg'+i);if(e)e.style.display='none'}})}
 let demoW=innerWidth>700;addEventListener('resize',()=>{const w=innerWidth>700;if(w!==demoW){demoW=w;demoBuild()}});

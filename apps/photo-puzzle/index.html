@@ -210,6 +210,35 @@
 /* швидка прокрутка: фон окремим шаром, без перемальовування */
 body{background-attachment:scroll!important}
 body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:inherit;background-attachment:scroll}
+
+  /* ---------- головна: картина на весь екран, що сама збирається з шматочків ---------- */
+  body[data-view="home"]{overflow:hidden}
+  body[data-view="home"] main{position:relative}
+  .hero{position:relative; display:flex; justify-content:center; align-items:center; max-width:none; margin:0; padding:24px 16px;
+    min-height:calc(100dvh - var(--hh,77px)); height:calc(100dvh - var(--hh,77px)); overflow:hidden; isolation:isolate}
+  .pzbg{position:absolute; inset:0; z-index:-1; overflow:hidden; background:#2a2520}
+  .pzbg .pc{position:absolute; background-repeat:no-repeat; border-radius:4px; box-shadow:inset 0 0 0 1px rgba(255,253,247,.35)}
+  .pzbg .hole{position:absolute; border-radius:6px; background:rgba(42,37,32,.55); outline:3px dashed rgba(255,253,247,.75); outline-offset:-6px}
+  .pzbg .pc.loose{z-index:3; box-shadow:0 0 0 2px #fffdf7, 0 14px 26px rgba(20,14,8,.45); transition:transform .9s cubic-bezier(.5,0,.2,1)}
+  .pzbg .pc.snap{animation:pzSnap .35s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes pzSnap{50%{scale:1.07}}
+  .pzbg .cur{position:absolute; left:0; top:0; width:30px; height:38px; z-index:4; transition:transform .9s cubic-bezier(.5,0,.2,1); filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+  .pzbg .pic{position:absolute; inset:0; transition:opacity .8s}
+  .pzbg .pic.out{opacity:0}
+  .hero-text{--r:28px; --p:30px; position:relative; width:100%; max-width:600px; text-align:center; padding:var(--p) calc(var(--p) + 6px);
+    background:color-mix(in srgb, var(--card) 92%, transparent); border-radius:var(--r); box-shadow:0 6px 0 rgba(59,50,38,.16), 0 30px 60px -24px rgba(20,14,8,.5);
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+  .hero h1{font-size:clamp(32px,5vw,52px)}
+  .hero p.lead{margin:0 auto 22px; font-size:clamp(16px,2vw,19px)}
+  .hero-actions .btn{border-radius:calc(var(--r) - var(--p) + 10px)}
+  @media (max-width:760px){
+    .hero{align-items:center; padding:14px 12px}
+    .hero-text{--p:20px}
+    .hero p.lead{display:none}
+    .hero-actions{flex-direction:row; flex-wrap:wrap; max-width:none}
+    .hero-actions .btn{flex:1 1 40%; width:auto; font-size:16px; padding:13px 8px}
+    #btnBuiltin{flex-basis:100%}
+  }
 </style>
 <!-- BEGIN PLERDY CODE -->
 <script data-plerdy_code='1'>
@@ -244,6 +273,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 <main>
   <!-- ГОЛОВНА -->
   <section id="home" class="hero">
+    <div class="pzbg" id="pzbg" aria-hidden="true"></div>
     <div class="hero-text">
       <h1>Зроби пазл зі свого фото!</h1>
       <p class="lead">Завантаж власне фото, зроби знімок або обери готову картинку й склади її по шматочках. Перетягуй шматочки мишкою, і коли шматочок буде поруч зі своїм місцем, він сам встане.</p>
@@ -255,43 +285,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
       </div>
     </div>
 
-    <div class="hero-art">
-      <svg class="hero-svg" viewBox="0 0 400 320" role="img" aria-label="Пазл на дошці: шматочок переїжджає на порожнє місце, поруч курсор миші">
-        <defs>
-          <filter id="ps" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="600"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#2a2018" flood-opacity=".38"/></filter>
-          <!-- ракета: та сама сцена, що й готова картинка -->
-          <g id="rocketScene">
-            <rect width="600" height="600" fill="#2c3e66"/>
-            <circle cx="80" cy="80" r="4" fill="#fffdf7"/><circle cx="200" cy="140" r="3" fill="#fffdf7"/>
-            <circle cx="520" cy="90" r="4" fill="#fffdf7"/><circle cx="460" cy="260" r="3" fill="#fffdf7"/>
-            <circle cx="120" cy="300" r="3" fill="#fffdf7"/><circle cx="540" cy="380" r="4" fill="#fffdf7"/>
-            <circle cx="120" cy="480" r="90" fill="#ef7d57"/>
-            <path d="M265 430 Q300 520 335 430Z" fill="#f2c14e"/>
-            <path d="M300 120 C360 180 370 330 350 430 L250 430 C230 330 240 180 300 120Z" fill="#fffdf7"/>
-            <path d="M250 360 L210 430 L250 430Z" fill="#ef7d57"/>
-            <path d="M350 360 L390 430 L350 430Z" fill="#ef7d57"/>
-            <circle cx="300" cy="260" r="40" fill="#5b8fd1"/>
-          </g>
-        </defs>
-        <!-- дошка 3×3 з ракетою: вісім шматочків на місці -->
-        <rect x="40" y="50" width="210" height="210" rx="12" fill="#e6dac3"/>
-        <svg x="40" y="50" width="70" height="70" viewBox="0 0 200 200"><use href="#rocketScene"/></svg>
-        <svg x="110" y="50" width="70" height="70" viewBox="200 0 200 200"><use href="#rocketScene"/></svg>
-        <svg x="180" y="50" width="70" height="70" viewBox="400 0 200 200"><use href="#rocketScene"/></svg>
-        <svg x="40" y="120" width="70" height="70" viewBox="0 200 200 200"><use href="#rocketScene"/></svg>
-        <svg x="110" y="120" width="70" height="70" viewBox="200 200 200 200"><use href="#rocketScene"/></svg>
-        <svg x="180" y="120" width="70" height="70" viewBox="400 200 200 200"><use href="#rocketScene"/></svg>
-        <svg x="40" y="190" width="70" height="70" viewBox="0 400 200 200"><use href="#rocketScene"/></svg>
-        <svg x="110" y="190" width="70" height="70" viewBox="200 400 200 200"><use href="#rocketScene"/></svg>
-        <!-- порожній слот -->
-        <rect x="180" y="190" width="70" height="70" fill="none" stroke="#3b3226" stroke-opacity=".4" stroke-dasharray="6 6" stroke-width="2"/>
-        <!-- останній шматочок і курсор переїжджають на слот -->
-        <g class="hand-move">
-          <svg x="280" y="190" width="70" height="70" viewBox="400 400 200 200"><use href="#rocketScene"/></svg>
-          <path transform="translate(300 206)" d="M0 0 L0 18 L5 14 L8 21 L11 20 L8 13 L14 13 Z" fill="#3b3226" stroke="#fffdf7" stroke-width="1.5" stroke-linejoin="round"/>
-        </g>
-      </svg>
-    </div>
+    <div hidden><svg><defs><g id="rocketScene"></g></defs></svg></div>
   </section>
 
   <!-- ГРА -->
@@ -700,6 +694,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
     $('#home').hidden = false;
     $('#game').hidden = true;
     $('#backBtn').hidden = true;
+    if (typeof pzHome !== 'undefined' && pzHome.build) requestAnimationFrame(() => pzHome.build());
   }
 
   // ---------- пазл ----------
@@ -1054,12 +1049,81 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 
   window.addEventListener('resize', () => { if (state.src) layout(); });
 
+
+  // ---------- головна: картина на весь екран збирається сама ----------
+  const pzHome = (() => {
+    const box = $('#pzbg'); if (!box) return {};
+    const PICS = [ROCKET_BODY, ...BUILTIN.map(b => b.body)].map(b => 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(wrapArt(b)) + '")');
+    let pi = Math.floor(Math.random() * PICS.length), t = 0, run = 0;
+    const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function build(){
+      clearTimeout(t); run++;
+      document.documentElement.style.setProperty('--hh', document.querySelector('header.top').offsetHeight + 'px');
+      const W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+      const cell = W < 700 ? 78 : 118, cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
+      const S = Math.max(cols, rows) * cell, ox = (cols * cell - S) / 2, oy = (rows * cell - S) / 2;
+      const pic = document.createElement('div'); pic.className = 'pic out';
+      const panel = $('.hero-text').getBoundingClientRect(), bb = box.getBoundingClientRect();
+      const free = [];
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){
+        const L = x * cell, T = y * cell, hidden = L + cell > panel.left - bb.left - 8 && L < panel.right - bb.left + 8 && T + cell > panel.top - bb.top - 8 && T < panel.bottom - bb.top + 8;
+        if (!hidden && x > 0 && y > 0 && x < cols - 1 && y < rows - 1) free.push([x, y]);
+      }
+      free.forEach(f => f.push(Math.abs(f[0] + .5 - cols / 2) / cols * 2 + Math.abs(f[1] + .5 - rows / 2) / rows + Math.random() * .9)); free.sort((a, b) => a[2] - b[2]);
+      const holes = [], taken = new Set();
+      for (const [x, y] of free){ if (holes.length >= (W < 700 ? 4 : 7)) break;
+        if ([...taken].some(k => { const [a, b] = k.split(',').map(Number); return Math.abs(a - x) < 2 && Math.abs(b - y) < 2 })) continue;
+        taken.add(x + ',' + y); holes.push([x, y]); }
+      const bg = PICS[pi];
+      let html = '';
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){
+        const st = `left:${x * cell}px;top:${y * cell}px;width:${cell}px;height:${cell}px;background-image:var(--img);background-size:${S}px ${S}px;background-position:${ox - x * cell}px ${oy - y * cell}px`;
+        if (taken.has(x + ',' + y)) html += `<div class="hole" style="left:${x * cell}px;top:${y * cell}px;width:${cell}px;height:${cell}px"></div>`;
+        else html += `<div class="pc" style="${st}"></div>`;
+      }
+      pic.style.setProperty('--img', bg); pic.innerHTML = html;
+      const old = box.querySelectorAll('.pic'); box.appendChild(pic);
+      requestAnimationFrame(() => { pic.classList.remove('out'); old.forEach(o => { o.classList.add('out'); setTimeout(() => o.remove(), 900) }) });
+      const loose = holes.map(([x, y]) => {
+        const e = document.createElement('div'); e.className = 'pc loose';
+        e.style.cssText = `left:${x * cell}px;top:${y * cell}px;width:${cell}px;height:${cell}px;background-image:${bg};background-size:${S}px ${S}px;background-position:${ox - x * cell}px ${oy - y * cell}px`;
+        let dx = (Math.random() < .5 ? -1 : 1) * cell * (.7 + Math.random() * .5), dy = (Math.random() - .5) * cell * 1.2;
+        if (x * cell + dx < 0 || x * cell + dx > W - cell) dx = -dx;
+        e._off = `translate(${dx.toFixed(0)}px,${dy.toFixed(0)}px) rotate(${(Math.random() * 24 - 12).toFixed(0)}deg)`;
+        e.style.transform = reduce() ? 'none' : e._off; pic.appendChild(e); e._x = x; e._y = y; e._dx = dx; e._dy = dy; return e;
+      });
+      if (reduce()) return;
+      const cur = document.createElement('div'); cur.className = 'cur';
+      cur.innerHTML = '<svg viewBox="0 0 15 22" width="30" height="38"><path d="M1 1 L1 18 L5.5 14 L8.5 21 L11.5 19.8 L8.5 13 L14 13 Z" fill="#3b3226" stroke="#fffdf7" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+      cur.style.transform = `translate(${W / 2}px,${H + 40}px)`; pic.appendChild(cur);
+      const my = run; let i = 0;
+      const step = () => {
+        if (my !== run) return;
+        if (document.body.dataset.view !== 'home' || document.hidden){ t = setTimeout(step, 800); return; }
+        if (i >= loose.length){ t = setTimeout(() => { pi = (pi + 1) % PICS.length; build(); }, 1800); return; }
+        const e = loose[i++], px = e._x * cell + e._dx + cell * .55, py = e._y * cell + e._dy + cell * .5;
+        cur.style.transform = `translate(${px}px,${py}px)`;
+        t = setTimeout(() => {
+          if (my !== run) return;
+          e.style.transform = 'none'; cur.style.transform = `translate(${e._x * cell + cell * .55}px,${e._y * cell + cell * .5}px)`;
+          t = setTimeout(() => { e.classList.remove('loose'); e.classList.add('snap'); t = setTimeout(step, 450); }, 920);
+        }, 950);
+      };
+      t = setTimeout(step, 900);
+    }
+    let lw = 0;
+    addEventListener('resize', () => { if (Math.abs(innerWidth - lw) > 30 && document.body.dataset.view === 'home'){ lw = innerWidth; build(); } });
+    return { build: () => { lw = innerWidth; build(); } };
+  })();
+
   // ---------- старт ----------
   document.getElementById('rocketScene').innerHTML = ROCKET_BODY;
   buildPicks();
   updateSoundBtn();
   updateResume();
   updateHud();
+  if (!document.body.dataset.view) document.body.dataset.view = 'home';
+  requestAnimationFrame(() => pzHome.build && pzHome.build());
 })();
 </script>
 <!-- KT-PANEL-START -->
