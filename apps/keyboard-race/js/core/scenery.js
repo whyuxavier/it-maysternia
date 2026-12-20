@@ -40,6 +40,9 @@ export function tile(side) {
   return (cache[side] = c.toDataURL());
 }
 
+// Поле навколо траси (фон сторінки) їде разом з узбіччям — увесь світ рухається, а не лише смужка.
+function moveField(x) { if (document.body.classList.contains('bg-field')) document.body.style.backgroundPosition = `${x.toFixed(1)}px 0`; }
+export function resetField() { document.body.style.backgroundPosition = ''; }
 export const vergeHTML = side => `<div class="verge ${side}" aria-hidden="true"></div>`;
 
 // Підключає узбіччя до траси. set(chars) — скільки проїхала твоя машинка; tick() — у кожному кадрі.
@@ -50,10 +53,11 @@ export function mountScenery(trackEl, still = false) {
   const apply = () => vs.forEach(v => {
     const x = cur.toFixed(1) + 'px';
     v.style.backgroundPosition = v.classList.contains('top') ? `${x} 100%, ${x} 0` : `${x} 0, ${x} 100%`;
-  });
+  }) || moveField(cur);
   apply();
   return {
     set(chars) { target = -chars * 9; },
+    jump(chars) { cur = target = -chars * 9; apply(); },
     tick() {
       if (still) return;
       if (Math.abs(target - cur) < .3) return;

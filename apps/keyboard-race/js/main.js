@@ -187,6 +187,7 @@ function route() {
   const { name, parts, query } = parse();
   const view = ROUTES[name] || home;
   const navName = name === 'race' && parts[0] === 'garage' ? 'garage' : name;
+  document.body.style.backgroundPosition = '';
   document.body.classList.toggle('bg-field', view === home || (name === 'race' && !!parts[0] && parts[0] !== 'garage'));
   if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
   stopSpeech();

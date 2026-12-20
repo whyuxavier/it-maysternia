@@ -2,7 +2,7 @@
 import { store } from '../core/store.js';
 import { icon, plural } from '../core/ui.js';
 import { CARS, carDataURL, carEl } from '../core/cars.js';
-import { tile, vergeHTML, mountScenery } from '../core/scenery.js';
+import { tile, vergeHTML, mountScenery, resetField } from '../core/scenery.js';
 import { COURSES } from '../content/lessons.js';
 import { lessonsDone, totalStars, raceStars } from '../core/stats.js';
 
@@ -109,15 +109,15 @@ function mountHomeTrack(el) {
   const tick = now => {
     const dt = Math.min(50, now - last); last = now;
     if (!document.hidden) {
-      dist += dt * .045;              // «символи» пройденого шляху
-      scen.set(dist); scen.tick();
+      dist += dt * .032;              // «символи» пройденого шляху
+      scen.jump(dist);
       road.style.setProperty('--off', (-dist * 9 % 48).toFixed(1) + 'px');
       place((now - t0) / 1000);
     }
     raf = requestAnimationFrame(tick);
   };
   raf = requestAnimationFrame(tick);
-  return () => cancelAnimationFrame(raf);
+  return () => { cancelAnimationFrame(raf); resetField(); };
 }
 
 function card(href, ico, tone, title, text, go) {
