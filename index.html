@@ -2019,7 +2019,6 @@ function route(){
 addEventListener('hashchange',()=>{teachHash();oldHash();route()});
 if(!ME)swapStore('');
 teachHash();setTeach(TEACH);syncWho();oldHash();markNew();route();loadUpdates();
-if(!ME&&!TEACH&&Object.keys(PROF).length&&document.body.classList.contains('home'))openWho();
 
 /* ===== Сніг: лише на головній, лише в темній темі й лише взимку (snow.js вантажиться тільки тоді) ===== */
 (()=>{const el=document.getElementById('snow');let snow=null,loading=false;
