@@ -1179,6 +1179,8 @@ header{background:color-mix(in srgb,var(--page) 82%,transparent);border-bottom:1
 .kb{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .kb .k.stuck{background:#ffd84d;box-shadow:0 4px 0 #e0ad00}
 body.novoice .vrow{display:none}
+.an-slot{display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.35)}.an-slot span{font:900 40px Rubik,Nunito,sans-serif;color:rgba(59,52,80,.18)}
+.an-cap{font-size:clamp(30px,3.4vw,44px)!important;transition:transform .2s}.an-ok .an-cap{background:#e6f6ec;border-color:#8fcfac;box-shadow:0 4px 0 #8fcfac}
 </style>
 <!-- BEGIN PLERDY CODE -->
 <script data-plerdy_code='1'>
@@ -3362,6 +3364,36 @@ function GIFT(n,shuffles){return function(){
   })();
 }}
 
+/* --- Анаграми: переплутані літери — перетягни їх у правильному порядку --- */
+const ANAG_W=[
+ [['КІТ',()=>G.kitten()],['ДІМ',()=>G.house()],['ДУБ',()=>G.oak()],['КУЩ',()=>G.bush()]],
+ [['РИБА',()=>G.fish()],['ГРИБ',()=>G.mushroom()],['КЛЮЧ',()=>G.key()],['ПТАХ',()=>G.bird()],['ЯЙЦЕ',()=>G.egg()]],
+ [['ЗІРКА',()=>G.star()],['ДВЕРІ',()=>G.door()],['КОШИК',()=>G.basket()],['ПАПКА',()=>G.folder()],['КУРЧА',()=>G.chick()]],
+ [['ЯБЛУКО',()=>G.apple()],['ГАРБУЗ',()=>G.pumpkin()],['МАШИНА',()=>G.car()],['ПЕЧИВО',()=>G.cookie()]]];
+function ANAG(k,R=3){return function(){
+  instr('drag',null,k===0?'Перетягни літери на свої місця':'Склади слово за малюнком');
+  const words=shuffle(ANAG_W[k].slice()).slice(0,R);let r=0;prog(0,R);let items=[];
+  const clear=()=>{items.forEach(e=>e.remove());items=[];};
+  function round(){
+    clear();const [w,art]=words[r],L=[...w],n=L.length,sz=n<=4?118:n===5?104:92,gap=sz+14,x0=600-(n-1)*gap/2;
+    const pic=put(art(),600,175,170,170,'pop2');items.push(pic);
+    const slots=L.map((ch,i)=>{const t=put(`<div class="pzslot an-slot">${k===0?`<span>${ch}</span>`:i===0&&k===1?`<span>${ch}</span>`:''}</div>`,x0+i*gap,375,sz,sz,'target');t._ch=ch;items.push(t);return t;});
+    let ord;do{ord=shuffle(L.map((_,i)=>i))}while(n>1&&ord.every((v,i)=>L[v]===L[i]));
+    let got=0;
+    ord.forEach((li,j)=>{const it=put(`<div class="cap an-cap">${L[li]}</div>`,x0+j*gap,575,sz,sz);it._ch=L[li];items.push(it);
+      it.firstChild.style.transform=`rotate(${((Math.random()-.5)*16).toFixed(0)}deg)`;
+      draggable(it,{targets:slots,r:sz*.6,
+        onGrab:()=>{it.firstChild.style.transform='scale(1.06)'},
+        accept:(a,t)=>!t._full&&t._ch===a._ch,
+        onPlace:(a,t)=>{t._full=1;a.firstChild.style.transform='none';a.classList.add('an-ok');sfx.collect();got++;
+          if(got===n){r++;prog(r,R);burst(600,375,16);sfx.note&&sfx.note(r);
+            if(r===R){S.busy=true;later(win,900);}else{praise(true);later(round,1100);}}},
+        onMiss:(t)=>{it.firstChild.style.transform=`rotate(${((Math.random()-.5)*16).toFixed(0)}deg)`;if(t)gentle(t._full?'Тут уже є літера':'Ця літера стоїть в іншому місці');}});
+    });
+  }
+  round();
+}}
+
 /* ================= нові рівні: по одному в кожну категорію ================= */
 function MI_parts(){
   const Q=shuffle(['L','R','W','L','R','W','L','R']),N=Q.length;let n=0;prog(0,N);
@@ -3573,6 +3605,11 @@ const CATS={
    {name:'Ще більше подарунків',skill:'Пошук серед восьми подарунків',icon:'L',scene:'forest',build:GIFT(8,3)},
    {name:'Швидкий вихор',skill:'Пошук серед восьми подарунків із довгим перемішуванням',icon:'L',scene:'clearing',build:GIFT(8,5)},
    {name:'Супервихор',skill:'Дуже довге перемішування восьми подарунків',icon:'L',scene:'castle',build:GIFT(8,7)}]},
+  {id:'anagram',title:'Анаграми',desc:'Переплутані літери — перетягни й склади слово',c:'c3',art:()=>`<div class="cap">Я</div>`,levels:[
+   {name:'Слова з 3 літер',skill:'Перетягування літер у порядку слова (з підказкою)',icon:'drag',scene:'clearing',build:ANAG(0)},
+   {name:'Слова з 4 літер',skill:'Складання слова з літер за малюнком',icon:'drag',scene:'village',build:ANAG(1)},
+   {name:'Слова з 5 літер',skill:'Складання довшого слова без підказок',icon:'drag',scene:'forest',build:ANAG(2)},
+   {name:'Слова з 6 літер',skill:'Складання довгого слова з перемішаних літер',icon:'drag',scene:'castle',build:ANAG(3)}]},
  ]
 };
 
