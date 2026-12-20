@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<script data-goatcounter="https://whyuxavier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Лабораторія даних</title>
+<link rel="canonical" href="https://whyuxavier.github.io/it-maysternia/apps/data-lab/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Лабораторія даних — бази даних і SQL">
+<meta property="og:description" content="Інтерактиви про бази даних і SQL для 9–12 класу: банк, чарт, SQL-детектив, паролі.">
+<meta property="og:url" content="https://whyuxavier.github.io/it-maysternia/apps/data-lab/">
+<meta name="description" content="Лабораторія даних — інтерактиви про бази даних і SQL для 9–12 класу: банк, чарт, SQL-детектив, паролі.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101a16'/%3E%3Cellipse cx='32' cy='18' rx='18' ry='7' fill='%2334c38a'/%3E%3Cpath d='M14 18v28c0 4 8 7 18 7s18-3 18-7V18c0 4-8 7-18 7s-18-3-18-7z' fill='%231f9d6b'/%3E%3Cpath d='M14 32c0 4 8 7 18 7s18-3 18-7M14 39c0 4 8 7 18 7s18-3 18-7' fill='none' stroke='%23101a16' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<style>
+:root{
+  --bg:#f6f7f8; --panel:#fff; --line:#e3e6e9; --line2:#eef0f2;
+  --text:#16201c; --muted:#6b7672; --green:#1f9d6b; --green2:#34c38a; --greenbg:#e8f7f0;
+  --dark:#101a16; --amber:#b7791f; --amberbg:#fdf4e3; --red:#c2412d; --redbg:#fdecea;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --r:16px; --p:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hidden{display:none!important}
+a{color:var(--green)}
+
+/* ---------- шапка ---------- */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;text-decoration:none;color:var(--text)}
+.logo svg{width:28px;height:28px}
+.crumb{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--text);font-weight:500}
+.sp{flex:1}
+.iconbtn{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);background:var(--panel);flex:none}
+.iconbtn:hover{background:var(--line2)}
+.iconbtn svg{width:20px;height:20px}
+
+/* ---------- кнопки, поля ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.primary{background:var(--green);color:#fff}
+.btn.primary:hover{background:#188a5d}
+.btn.dark{background:var(--dark);color:#fff}
+.btn.ghost{border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.btn.ghost:hover{background:var(--line2)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sm{height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.inputwrap{display:flex;gap:var(--p);padding:var(--p);border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.inputwrap:focus-within{border-color:var(--green);box-shadow:0 0 0 3px var(--greenbg)}
+.inputwrap input{flex:1;min-width:0;border:0;outline:0;font-size:16px;padding:0 10px;background:none}
+.inputwrap .btn{border-radius:calc(var(--r) - var(--p))}
+select,input[type=text],input[type=number]{height:36px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--panel);font-size:14px;outline:0;min-width:0}
+select:focus,input:focus{border-color:var(--green)}
+
+/* ---------- головна ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--panel)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse at 70% 50%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 50%,#000 10%,transparent 70%);opacity:.8}
+.hero-in{position:relative;max-width:1180px;margin:0 auto;padding:56px 24px;display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.02;font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
+.hero p{font-size:18px;line-height:1.5;color:#3a4541;max-width:470px;margin-bottom:24px}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.hero-art svg{width:100%;height:auto;display:block}
+.ha-row{opacity:0;animation:haIn .4s ease forwards}
+@keyframes haIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.stations{max-width:1180px;margin:0 auto;padding:36px 24px 60px}
+.stations h2{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;text-align:left;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--panel);transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#bfe6d3;box-shadow:0 6px 20px rgba(16,26,22,.06)}
+.card .no{font-family:var(--mono);font-size:12px;color:var(--green)}
+.card h3{font-size:19px;font-weight:700}
+.card p{font-size:14px;line-height:1.45;color:var(--muted)}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--greenbg);display:grid;place-items:center;color:var(--green)}
+.card .ic svg{width:24px;height:24px}
+.card.soon{border-style:dashed;background:transparent;cursor:default}
+.card.soon:hover{box-shadow:none;border-color:var(--line)}
+.card.soon .ic{background:var(--line2);color:var(--muted)}
+
+/* ---------- станція ---------- */
+.station{max-width:1320px;margin:0 auto;padding:20px 20px 48px}
+.st-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.st-head h1{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.st-head p{color:var(--muted);margin-top:4px;line-height:1.45}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:20px}
+
+/* файли */
+.files{display:grid;grid-template-columns:1fr 1fr;gap:var(--p);padding:var(--p);margin-bottom:16px}
+.steps{padding:14px 16px}
+.steps h3,.chk h3{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px}
+.steps ol{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:8px}
+.steps li{counter-increment:s;display:flex;gap:10px;font-size:15px;line-height:1.4}
+.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:7px;background:var(--line2);font-family:var(--mono);font-size:13px;display:grid;place-items:center;color:var(--muted)}
+.steps code,.chk code{font-family:var(--mono);font-size:13px;background:var(--line2);padding:1px 6px;border-radius:5px}
+.steps .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.drop{border:2px dashed var(--line);border-radius:calc(20px - var(--p));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;cursor:pointer;min-height:150px;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--green);background:var(--greenbg)}
+.drop svg{width:34px;height:34px;color:var(--green)}
+.drop b{font-size:16px}
+.drop span{font-size:13px;color:var(--muted)}
+.chk{grid-column:1/-1;padding:14px 16px;border-top:1px solid var(--line2)}
+.chk ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.chk li{display:flex;gap:10px;font-size:14px;line-height:1.45;align-items:flex-start}
+.chk li i{flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;margin-top:1px}
+.chk li.ok i{background:var(--greenbg);color:var(--green)}
+.chk li.warn i{background:var(--amberbg);color:var(--amber)}
+.chk li.err i{background:var(--redbg);color:var(--red)}
+.chk li small{display:block;color:var(--muted);font-family:var(--mono);font-size:12px}
+
+/* застосунок + БД */
+.split{display:grid;grid-template-columns:380px 1fr;gap:16px;align-items:start}
+.split>*,.cboard>*{min-width:0}
+.seg{display:none;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:12px}
+.seg button{flex:1;height:38px;border-radius:10px;font-weight:600;font-size:14px;color:var(--muted)}
+.seg button.on{background:var(--dark);color:#fff}
+.appcol{display:flex;flex-direction:column;align-items:center;gap:10px;position:sticky;top:72px}
+.phone{width:340px;max-width:100%;height:660px;border-radius:44px;background:#0d1411;padding:10px;box-shadow:0 18px 40px rgba(16,26,22,.18)}
+.screen{position:relative;height:100%;border-radius:calc(44px - 10px);overflow:hidden;display:flex;flex-direction:column}
+.screen .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:12px;background:#0d1411;z-index:3}
+.screen .scroll{flex:1;overflow-y:auto;padding:44px 16px 20px}
+.screen .scroll::-webkit-scrollbar{width:0}
+.appsql{width:340px;max-width:100%;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;word-break:break-word}
+.appsql b{color:var(--green);font-weight:500}
+.empty-app{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:20px;opacity:.75;font-size:15px;line-height:1.45}
+.empty-app svg{width:48px;height:48px}
+
+/* консоль SQL */
+.con{padding:var(--p);display:flex;flex-direction:column;gap:var(--p)}
+.con-top{display:flex;align-items:center;gap:8px;padding:8px 10px 4px;flex-wrap:wrap}
+.con-top .tabs{display:flex;gap:2px;padding:3px;background:var(--line2);border-radius:10px}
+.con-top .tabs button{height:30px;padding:0 12px;border-radius:7px;font-size:13px;font-weight:600;color:var(--muted)}
+.con-top .tabs button.on{background:var(--panel);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tchips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.tchip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line);font-family:var(--mono);font-size:12px}
+.tchip:hover{background:var(--line2)}
+.tchip svg{width:14px;height:14px;color:var(--green)}
+.builder{display:grid;grid-template-columns:96px 1fr;gap:8px 10px;align-items:center;padding:12px;border:1px solid var(--line2);border-radius:calc(20px - var(--p));background:#fbfbfc}
+.builder>label{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--green)}
+.builder .line{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cchip{height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-family:var(--mono);font-size:12px}
+.cchip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.builder .and{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.code{width:100%;min-height:96px;resize:vertical;border:0;outline:0;border-radius:calc(20px - var(--p));background:var(--dark);color:#d7e3de;font-family:var(--mono);font-size:15px;line-height:1.55;padding:14px 16px}
+.con-act{display:flex;align-items:center;gap:10px;padding:2px 4px;flex-wrap:wrap}
+.con-act .msg{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.con-act .msg.err{color:var(--red)}
+.con-act .msg.ok{color:var(--green)}
+.result{border:1px solid var(--line2);border-radius:calc(20px - var(--p));overflow:auto;max-height:440px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:14px}
+th{position:sticky;top:0;background:#fbfbfc;text-align:left;font-weight:500;font-size:12px;color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;z-index:1}
+td{padding:9px 12px;border-bottom:1px solid var(--line2);white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+td.null{color:#b3bbb7;font-style:italic}
+.res-empty{padding:24px;text-align:center;color:var(--muted);font-size:14px}
+
+/* ---------- Банк «Кишеня» ---------- */
+.bank{background:#f3f1ff;color:#1e1b3a}
+.bank-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.bank-ava{width:38px;height:38px;border-radius:50%;background:#6c5ce7;color:#fff;display:grid;place-items:center;font-weight:700}
+.bank-top b{font-size:15px}.bank-top small{display:block;font-size:12px;color:#7a76a0}
+.bcard{border-radius:20px;padding:18px;color:#fff;background:linear-gradient(135deg,#2d2a5a,#6c5ce7);margin-bottom:14px}
+.bcard small{opacity:.75;font-size:13px}
+.bcard .bal{font-size:32px;font-weight:800;letter-spacing:-.02em;margin:4px 0 10px}
+.bcard .spent{font-size:13px;opacity:.9}
+.cats{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;background:#fff;border-radius:16px;padding:12px}
+.cat{display:grid;grid-template-columns:86px 1fr 70px;gap:8px;align-items:center;font-size:12px}
+.cat .bar{height:8px;border-radius:4px;background:#eeecfb;overflow:hidden}
+.cat .bar i{display:block;height:100%;border-radius:4px}
+.cat span:last-child{text-align:right;font-weight:600}
+.fchips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px}
+.fchips::-webkit-scrollbar{height:0}
+.fchip{flex:none;height:30px;padding:0 12px;border-radius:15px;background:#fff;font-size:13px;font-weight:600;color:#4b4775}
+.fchip.on{background:#2d2a5a;color:#fff}
+.tday{font-size:12px;font-weight:700;color:#7a76a0;margin:12px 4px 6px}
+.tx{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px;margin-bottom:6px}
+.tx .ico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.tx .mid{flex:1;min-width:0}
+.tx .mid b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .mid small{display:block;font-size:12px;color:#7a76a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .sum{font-weight:700;font-size:14px;white-space:nowrap}
+
+/* ---------- Музика «Хвиля» ---------- */
+.music{background:#14101f;color:#f1ecff}
+.music h4{font-size:22px;font-weight:800;margin-bottom:2px}
+.music .sub{font-size:13px;color:#a79fc4;margin-bottom:14px}
+.music .fchip{background:#251d38;color:#cfc5ee}
+.music .fchip.on{background:#b48cff;color:#14101f}
+.mrow{display:grid;grid-template-columns:24px 42px 1fr auto;gap:10px;align-items:center;padding:8px 4px;border-radius:12px}
+.mrow .rk{font-family:var(--mono);font-size:13px;color:#a79fc4;text-align:center}
+.mrow .cov{width:42px;height:42px;border-radius:8px;display:grid;place-items:center;font-weight:800;color:#14101f}
+.mrow b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow small{display:block;font-size:12px;color:#a79fc4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .pl{font-family:var(--mono);font-size:12px;color:#cfc5ee}
+.mbar{height:4px;border-radius:2px;background:#251d38;margin-top:5px;overflow:hidden}
+.mbar i{display:block;height:100%;background:#b48cff;border-radius:2px}
+.msec{font-size:15px;font-weight:700;margin:18px 4px 6px}
+.send{display:flex;gap:var(--p);margin-top:4px;width:340px;max-width:100%}
+.send .btn{flex:1}
+
+/* табло чарту */
+.cboard{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cboard .box{padding:18px}
+.cboard h2{font-size:24px;font-weight:800;margin-bottom:4px}
+.cboard .q{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.5}
+.big-row{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line2)}
+.big-row .rk{font-family:var(--mono);font-size:18px;color:var(--muted)}
+.big-row b{font-size:22px}
+.big-row .bar{height:8px;border-radius:4px;background:var(--line2);margin-top:6px;overflow:hidden}
+.big-row .bar i{display:block;height:100%;background:var(--green);border-radius:4px;transition:width .5s}
+.big-row .n{font-family:var(--mono);font-size:16px;text-align:right;white-space:nowrap}
+.big-row .n small{display:block;font-size:12px;color:var(--muted)}
+.kpis{display:flex;gap:10px;margin-bottom:16px}
+.kpi{flex:1;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.kpi b{font-family:var(--mono);font-size:30px;display:block}
+.kpi span{font-size:13px;color:var(--muted)}
+
+/* ---------- Детектив ---------- */
+.case{background:#fbf7ef;color:#2b2418}
+.case h4{font-size:20px;font-weight:800;margin-bottom:4px}
+.case .tag{font-family:var(--mono);font-size:11px;color:#9a8460;letter-spacing:.06em;text-transform:uppercase}
+.case p{font-size:14px;line-height:1.5;margin:10px 0}
+.clue{background:#fff;border-radius:14px;padding:12px;margin-bottom:8px;border:1px solid #efe6d3}
+.clue b{display:flex;align-items:center;gap:8px;font-size:14px}
+.clue b i{flex:none;width:22px;height:22px;border-radius:7px;background:#efe6d3;display:grid;place-items:center;font-style:normal;font-family:var(--mono);font-size:12px}
+.clue.ok b i{background:var(--green);color:#fff}
+.clue p{font-size:13px;margin:6px 0 0;color:#5f5440}
+.clue .hint{font-family:var(--mono);font-size:12px;color:#9a8460;margin-top:6px;cursor:pointer;text-decoration:underline dotted}
+.clue code{font-family:var(--mono);font-size:12px;background:#f5efe2;padding:1px 5px;border-radius:4px;word-break:break-word}
+.verdict{background:#fff;border-radius:16px;padding:var(--p);border:1px solid #efe6d3;display:flex;gap:var(--p);margin-top:10px}
+.verdict input{flex:1;min-width:0;border:0;outline:0;padding:0 10px;font-size:15px;background:none}
+.verdict .btn{border-radius:calc(16px - var(--p))}
+.solved{margin-top:10px;padding:12px;border-radius:14px;background:var(--greenbg);color:#11663f;font-size:14px;line-height:1.5}
+.solved code{display:block;margin-top:8px;font-family:var(--mono);font-size:12px;background:#fff;padding:8px;border-radius:8px;white-space:pre-wrap;color:#16201c}
+.wrong{margin-top:8px;font-size:13px;color:var(--red)}
+
+/* ---------- Паролі ---------- */
+.pw{background:#f2f6fb;color:#172233}
+.pw h4{font-size:20px;font-weight:800}
+.pw .sub{font-size:13px;color:#6a7a90;margin:2px 0 14px}
+.pwcard{background:#fff;border-radius:16px;padding:12px;margin-bottom:10px}
+.pwcard h5{font-size:13px;color:#6a7a90;margin-bottom:8px;font-weight:600}
+.modes{display:flex;gap:4px;padding:4px;background:#e8eef6;border-radius:12px}
+.modes button{flex:1;height:34px;border-radius:9px;font-size:12px;font-weight:700;color:#55657c}
+.modes button.on{background:#172233;color:#fff}
+.hashdemo input{width:100%;height:38px;border:1px solid #dde5ef;border-radius:10px;padding:0 10px;font-size:14px;outline:0}
+.hashdemo .h{font-family:var(--mono);font-size:11px;line-height:1.45;word-break:break-all;margin-top:8px;color:#3b4b63}
+.urow{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid #eef2f7;font-size:13px}
+.urow:last-child{border-bottom:0}
+.urow b{flex:none;width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.urow span{flex:1;font-family:var(--mono);font-size:11px;color:#55657c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.urow em{flex:none;font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px}
+.urow em.bad{background:var(--redbg);color:var(--red)}
+.urow em.good{background:var(--greenbg);color:var(--green)}
+.attack{width:100%;height:44px;border-radius:12px;background:#c2412d;color:#fff;font-weight:700;font-size:14px;margin-top:4px}
+.warnline{font-size:12px;color:#8a5a12;background:var(--amberbg);border-radius:10px;padding:8px 10px;margin-bottom:10px;line-height:1.4}
+
+/* ---------- Що знає сервер? ---------- */
+#scan{min-height:calc(100vh - 56px);display:flex;flex-direction:column;justify-content:center;padding:24px 16px 32px;max-width:560px;margin:0 auto}
+#scan h1{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.record{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:16px}
+.record-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted);background:#fbfbfc}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green2);flex:none}
+.dot.wait{background:var(--amber);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+.field{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line2);align-items:baseline;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
+.field:last-child{border-bottom:0}
+.field.on{opacity:1;transform:none}
+.field .k{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.field .v{font-family:var(--mono);font-size:15px;font-weight:500;word-break:break-word}
+.field .v.big{font-size:18px;color:var(--green)}
+.sqlbox{font-family:var(--mono);font-size:13px;line-height:1.6;background:var(--dark);color:#d7e3de;border-radius:var(--r);padding:14px 16px;margin-bottom:16px;overflow-x:auto;white-space:pre}
+.sqlbox .kw{color:#5ee0a8}.sqlbox .s{color:#f3c87a}.sqlbox .c{color:#7d8f88}
+.done{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:var(--r);background:var(--greenbg);color:#11663f;font-weight:600;margin-bottom:12px}
+#board{display:grid;grid-template-columns:340px 1fr;gap:20px;padding:20px;min-height:calc(100vh - 56px)}
+.qrcard{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:16px;align-self:start;position:sticky;top:76px}
+.qrcard h2{font-size:26px;font-weight:800;text-align:center;line-height:1.2}
+#qr{width:100%;aspect-ratio:1;border-radius:12px;background:#fff;padding:8px;border:1px solid var(--line2)}
+#qr svg{width:100%;height:100%;display:block}
+.qrurl{font-family:var(--mono);font-size:13px;color:var(--muted);text-align:center;word-break:break-all}
+.stats{display:flex;gap:10px;width:100%}
+.stat{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-family:var(--mono);font-size:28px}
+.stat span{font-size:12px;color:var(--muted)}
+.tablecard{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.tbar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:15px}
+.tbar .live{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.tscroll{overflow:auto;flex:1}
+#board table{font-size:18px}
+#board td{padding:12px 14px}
+#board td.name{font-weight:700;font-family:Inter,sans-serif}
+tr.new td{animation:flash 2.2s ease-out}
+@keyframes flash{0%{background:#c9f0dd}100%{background:transparent}}
+.empty{padding:60px 20px;text-align:center;color:var(--muted);font-size:18px}
+
+/* слайди */
+#how{min-height:calc(100vh - 56px);display:flex;flex-direction:column}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.slide{display:none;width:100%;max-width:980px}
+.slide.on{display:block;animation:sIn .35s ease}
+@keyframes sIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.slide .num{font-family:var(--mono);font-size:13px;color:var(--green);margin-bottom:10px}
+.slide h2{font-size:clamp(26px,4.4vw,50px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:18px}
+.slide p{font-size:clamp(17px,2.2vw,26px);line-height:1.45;color:#3a4541;max-width:800px}
+.slide p+p{margin-top:12px}
+.slide svg.diag{width:100%;height:auto;margin-top:22px}
+.ua{margin-top:18px;font-family:var(--mono);font-size:clamp(13px,1.6vw,18px);background:var(--dark);color:#d7e3de;border-radius:var(--r);padding:16px;word-break:break-all;line-height:1.5}
+.slide .sqlbox{font-size:clamp(13px,1.8vw,21px);margin-top:20px}
+.nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px 24px}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:4px;background:var(--line);transition:.25s}
+.dots i.on{width:24px;background:var(--green)}
+.nav .iconbtn{width:52px;height:52px;border-radius:14px}
+
+/* ---------- панель керування ---------- */
+.scrim{position:fixed;inset:0;background:rgba(16,26,22,.35);z-index:40;opacity:0;pointer-events:none;transition:.2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);background:var(--panel);z-index:50;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.on{transform:none}
+.dhead{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 16px;border-bottom:1px solid var(--line);font-weight:700;flex:none}
+.dbody{padding:16px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.dsec{border:1px solid var(--line);border-radius:var(--r);padding:var(--p)}
+.dsec h3{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:8px 10px 6px}
+.dsec p,.dsec li{font-size:14px;line-height:1.5;color:#3a4541}
+.dsec p{padding:0 10px 8px}
+.dsec ol{padding:0 10px 8px 30px}
+.navitem{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:calc(var(--r) - var(--p));font-weight:600;font-size:15px;text-align:left}
+.navitem:hover,.navitem.cur{background:var(--line2)}
+.navitem svg{width:20px;height:20px;color:var(--green);flex:none}
+.gh{display:flex;align-items:center;gap:10px;padding:12px;border-radius:calc(var(--r) - var(--p));text-decoration:none;color:var(--text);font-weight:600;font-size:15px}
+.gh:hover{background:var(--line2)}
+.gh svg{width:20px;height:20px}
+.gh .star{margin-left:auto;color:var(--amber)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--dark);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+@media (max-width:1000px){
+  .split{grid-template-columns:1fr}
+  .seg{display:flex}
+  .appcol{position:static}
+  .split[data-tab=app] .dbcol{display:none}
+  .split[data-tab=db] .appcol{display:none}
+  .cboard{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .hero-in{grid-template-columns:1fr;padding:40px 20px 32px;min-height:calc(100svh - 56px);align-content:center}
+  .grid{grid-template-columns:1fr 1fr}
+  .files{grid-template-columns:1fr}
+  #board{grid-template-columns:1fr;padding:12px}
+  .qrcard{position:static}
+  #board table{font-size:15px}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .crumb{display:none}
+  .station{padding:14px 12px 40px}
+  .builder{grid-template-columns:1fr;gap:4px}
+  .builder>label{margin-top:6px}
+  .phone{height:600px}
+  .field{grid-template-columns:92px 1fr}
+  .kpis{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .ha-row,.field{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#101a16"/><ellipse cx="32" cy="18" rx="18" ry="7" fill="#34c38a"/><path d="M14 18v28c0 4 8 7 18 7s18-3 18-7V18c0 4-8 7-18 7s-18-3-18-7z" fill="#1f9d6b"/><path d="M14 32c0 4 8 7 18 7s18-3 18-7M14 39c0 4 8 7 18 7s18-3 18-7" fill="none" stroke="#101a16" stroke-width="2.5"/></svg>
+    <span>Лабораторія даних</span>
+  </a>
+  <div class="crumb" id="crumb"></div>
+  <div class="sp"></div>
+  <button class="iconbtn" id="menuBtn" aria-label="Панель керування">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</header>
+
+<!-- ================= ГОЛОВНА ================= -->
+<main id="home" class="view">
+  <section class="hero">
+    <div class="hero-in">
+      <div>
+        <div class="eyebrow">Бази даних і SQL · 9–12 клас</div>
+        <h1>Лабораторія даних</h1>
+        <p>Заповни файл, завантаж у базу і подивись, як рядки таблиці стають банком, чартом чи доказом.</p>
+        <div class="acts">
+          <a class="btn primary" href="#stations">До станцій</a>
+          <a class="btn ghost" href="#board">Табло для панелі</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 560 400" font-family="Inter,sans-serif" aria-hidden="true">
+          <!-- телефон -->
+          <rect x="30" y="30" width="170" height="340" rx="30" fill="#101a16"/>
+          <rect x="38" y="38" width="154" height="324" rx="23" fill="#f3f1ff"/>
+          <rect x="88" y="44" width="54" height="12" rx="6" fill="#101a16"/>
+          <rect x="50" y="68" width="130" height="70" rx="14" fill="#6c5ce7"/>
+          <text x="62" y="92" font-size="11" fill="#fff" opacity=".8">Баланс</text>
+          <text x="62" y="120" font-size="22" font-weight="800" fill="#fff">3 415 ₴</text>
+          <g class="ha-row" style="animation-delay:.5s"><rect x="50" y="152" width="130" height="40" rx="10" fill="#fff"/><circle cx="68" cy="172" r="11" fill="#f39c12"/><rect x="86" y="164" width="50" height="7" rx="3" fill="#2d2a5a"/><rect x="86" y="176" width="34" height="6" rx="3" fill="#c7c3e6"/><text x="174" y="176" font-size="10" font-weight="700" fill="#2d2a5a" text-anchor="end">−85</text></g>
+          <g class="ha-row" style="animation-delay:.8s"><rect x="50" y="198" width="130" height="40" rx="10" fill="#fff"/><circle cx="68" cy="218" r="11" fill="#00b894"/><rect x="86" y="210" width="44" height="7" rx="3" fill="#2d2a5a"/><rect x="86" y="222" width="30" height="6" rx="3" fill="#c7c3e6"/><text x="174" y="222" font-size="10" font-weight="700" fill="#2d2a5a" text-anchor="end">−412</text></g>
+          <g class="ha-row" style="animation-delay:1.1s"><rect x="50" y="244" width="130" height="40" rx="10" fill="#fff"/><circle cx="68" cy="264" r="11" fill="#0984e3"/><rect x="86" y="256" width="56" height="7" rx="3" fill="#2d2a5a"/><rect x="86" y="268" width="26" height="6" rx="3" fill="#c7c3e6"/><text x="174" y="268" font-size="10" font-weight="700" fill="#2d2a5a" text-anchor="end">−8</text></g>
+          <!-- стрілка -->
+          <path d="M214 200h44" stroke="#1f9d6b" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+          <path d="M214 200l10-7v14z" fill="#1f9d6b"/>
+          <!-- вікно таблиці -->
+          <rect x="270" y="58" width="270" height="226" rx="16" fill="#fff" stroke="#e3e6e9" stroke-width="2"/>
+          <path d="M270 74a16 16 0 0 1 16-16h238a16 16 0 0 1 16 16v14H270z" fill="#fbfbfc"/>
+          <circle cx="288" cy="74" r="4" fill="#e3e6e9"/><circle cx="302" cy="74" r="4" fill="#e3e6e9"/><circle cx="316" cy="74" r="4" fill="#e3e6e9"/>
+          <text x="334" y="78" font-family="JetBrains Mono,monospace" font-size="11" fill="#16201c">transactions</text>
+          <g font-family="JetBrains Mono,monospace" font-size="10" fill="#6b7672"><text x="284" y="110">id</text><text x="312" y="110">shop</text><text x="400" y="110">category</text><text x="490" y="110">amount</text></g>
+          <path d="M270 120h270" stroke="#e3e6e9"/>
+          <g font-family="JetBrains Mono,monospace" font-size="11" fill="#16201c">
+            <g class="ha-row" style="animation-delay:.4s"><text x="284" y="144" fill="#6b7672">1</text><text x="312" y="144">Сільпо</text><text x="400" y="144">Продукти</text><text x="526" y="144" text-anchor="end">412</text><path d="M270 156h270" stroke="#eef0f2"/></g>
+            <g class="ha-row" style="animation-delay:.7s"><text x="284" y="180" fill="#6b7672">2</text><text x="312" y="180">Кав'ярня</text><text x="400" y="180">Кафе</text><text x="526" y="180" text-anchor="end">85</text><path d="M270 192h270" stroke="#eef0f2"/></g>
+            <g class="ha-row" style="animation-delay:1s"><text x="284" y="216" fill="#6b7672">3</text><text x="312" y="216">Метро</text><text x="400" y="216">Транспорт</text><text x="526" y="216" text-anchor="end">8</text><path d="M270 228h270" stroke="#eef0f2"/></g>
+            <g class="ha-row" style="animation-delay:1.3s"><rect x="271" y="236" width="268" height="34" fill="#e8f7f0"/><text x="284" y="258" fill="#6b7672">4</text><text x="312" y="258">Кіно</text><text x="400" y="258">Розваги</text><text x="526" y="258" text-anchor="end">180</text></g>
+          </g>
+          <!-- SQL -->
+          <rect x="270" y="300" width="270" height="70" rx="14" fill="#101a16"/>
+          <text x="288" y="330" font-family="JetBrains Mono,monospace" font-size="12" fill="#5ee0a8">SELECT <tspan fill="#d7e3de">SUM(amount)</tspan></text>
+          <text x="288" y="352" font-family="JetBrains Mono,monospace" font-size="12" fill="#5ee0a8">FROM <tspan fill="#d7e3de">transactions;</tspan></text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="stations" id="stations">
+    <h2>Станції</h2>
+    <div class="grid">
+      <button class="card" data-go="board">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg></div>
+        <span class="no">01</span><h3>Що знає сервер?</h3><p>Скануй QR-код і подивись, що сервер записав про твій телефон.</p>
+      </button>
+      <button class="card" data-go="bank">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></div>
+        <span class="no">02</span><h3>Банк «Кишеня»</h3><p>Таблиця витрат у CSV-файлі перетворюється на історію банківського застосунку.</p>
+      </button>
+      <button class="card" data-go="chart">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <span class="no">03</span><h3>Музичний чарт</h3><p>Твій плейлист у файлі, топ через GROUP BY і спільний чарт класу.</p>
+      </button>
+      <button class="card" data-go="detective">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div>
+        <span class="no">04</span><h3>SQL-детектив</h3><p>З їдальні зник пиріжок. Знайди винного запитами до шкільної бази.</p>
+      </button>
+      <button class="card" data-go="passwords">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <span class="no">05</span><h3>Паролі в базі</h3><p>Чому паролі зберігають як хеш і що буває після витоку бази.</p>
+      </button>
+      <div class="card soon">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        <span class="no">06</span><h3>Скоро</h3><p>Тут з'являться нові станції.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= 01 СЕРВЕР: учень ================= -->
+<main id="scan" class="view hidden">
+  <div class="eyebrow">Новий запит до сервера</div>
+  <h1>Ось що сервер уже знає про тебе</h1>
+  <div class="record">
+    <div class="record-head"><span class="dot wait" id="recDot"></span><span id="recState">отримую дані…</span></div>
+    <div class="field" data-f><span class="k">ip</span><span class="v big" id="fIp">…</span></div>
+    <div class="field" data-f><span class="k">device</span><span class="v" id="fDevice">…</span></div>
+    <div class="field" data-f><span class="k">os</span><span class="v" id="fOs">…</span></div>
+    <div class="field" data-f><span class="k">browser</span><span class="v" id="fBrowser">…</span></div>
+    <div class="field" data-f><span class="k">screen</span><span class="v" id="fScreen">…</span></div>
+    <div class="field" data-f><span class="k">lang</span><span class="v" id="fLang">…</span></div>
+    <div class="field" data-f><span class="k">time</span><span class="v" id="fTime">…</span></div>
+  </div>
+  <div id="beforeSave">
+    <div class="inputwrap">
+      <input id="nameIn" maxlength="40" autocomplete="off" aria-label="Ім'я" placeholder="Твоє ім'я">
+      <button class="btn primary" id="saveBtn" disabled>Записати в базу</button>
+    </div>
+  </div>
+  <div id="afterSave" class="hidden">
+    <div class="done"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg><span id="doneText">Рядок додано</span></div>
+    <div class="sqlbox" id="sqlOut"></div>
+    <div style="display:flex;gap:10px"><button class="btn primary" style="flex:1" data-go="how">Як це працює</button><button class="btn ghost" data-go="home">Станції</button></div>
+  </div>
+</main>
+
+<!-- ================= 01 СЕРВЕР: табло ================= -->
+<main id="board" class="view hidden">
+  <aside class="qrcard">
+    <h2>Скануй QR-код</h2>
+    <div id="qr"></div>
+    <div class="qrurl" id="qrUrl"></div>
+    <div class="stats">
+      <div class="stat"><b id="stRows">0</b><span>рядків</span></div>
+      <div class="stat"><b id="stIps">0</b><span>різних IP</span></div>
+    </div>
+    <button class="btn ghost" style="width:100%" data-go="how">Як це працює</button>
+  </aside>
+  <section class="tablecard">
+    <div class="tbar"><b>qr_scans</b><span class="live"><span class="dot" id="liveDot"></span><span id="liveText">наживо</span></span></div>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>id</th><th>created_at</th><th>name</th><th>ip</th><th>device</th><th>os</th><th>browser</th><th>screen</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty" id="empty">Таблиця порожня. Чекаємо першого сканування…</div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= 01 СЕРВЕР: слайди ================= -->
+<main id="how" class="view hidden">
+  <div class="stage" id="stage">
+    <section class="slide"><div class="num">01</div><h2>Ти щойно відсканував QR-код. Що сталося?</h2><p>Телефон відкрив сайт, тобто надіслав <b>запит</b> на сервер. Разом із запитом поїхали дані про тебе, і ти навіть нічого не вводив.</p></section>
+    <section class="slide"><div class="num">02</div><h2>Шлях запиту</h2>
+      <svg class="diag" viewBox="0 0 900 230" font-family="Inter,sans-serif">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9d6b"/></marker></defs>
+        <g stroke="#1f9d6b" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#ar)" fill="none"><path d="M150 105H262"/><path d="M380 105H492"/><path d="M620 105H732"/></g>
+        <rect x="70" y="40" width="70" height="125" rx="14" fill="#fff" stroke="#16201c" stroke-width="3"/><rect x="82" y="58" width="46" height="80" rx="4" fill="#e8f7f0"/>
+        <g fill="#16201c"><rect x="92" y="70" width="10" height="10"/><rect x="108" y="70" width="10" height="10"/><rect x="92" y="86" width="10" height="10"/><rect x="104" y="92" width="6" height="6"/><rect x="112" y="100" width="6" height="6"/><rect x="92" y="108" width="10" height="10"/></g>
+        <rect x="270" y="85" width="105" height="44" rx="10" fill="#fff" stroke="#16201c" stroke-width="3"/><circle cx="292" cy="107" r="4" fill="#34c38a"/><circle cx="308" cy="107" r="4" fill="#34c38a"/>
+        <path d="M300 70q22-18 44 0M308 78q14-10 28 0" stroke="#16201c" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M520 135h80a28 28 0 0 0 0-56a38 38 0 0 0-72-8a30 30 0 0 0-8 64z" fill="#fff" stroke="#16201c" stroke-width="3"/>
+        <rect x="740" y="45" width="90" height="120" rx="10" fill="#fff" stroke="#16201c" stroke-width="3"/><ellipse cx="785" cy="78" rx="28" ry="9" fill="#34c38a"/><path d="M757 78v50c0 5 12 9 28 9s28-4 28-9V78c0 5-12 9-28 9s-28-4-28-9z" fill="#1f9d6b"/>
+        <g font-size="19" font-weight="600" fill="#16201c" text-anchor="middle"><text x="105" y="200">Телефон</text><text x="322" y="200">Wi-Fi школи</text><text x="560" y="200">Інтернет</text><text x="785" y="200">Сервер і БД</text></g>
+      </svg></section>
+    <section class="slide"><div class="num">03</div><h2>Що сервер бачить без жодного «дозволу»</h2><p><b>IP-адреса</b> — «зворотна адреса» на конверті, інакше відповідь не дійде.</p><p><b>User-Agent</b> — рядок, яким браузер представляється. Ось твій:</p><div class="ua" id="uaText"></div></section>
+    <section class="slide"><div class="num">04</div><h2>Чому в половини класу однакова IP?</h2><p>Усі телефони в шкільному Wi-Fi виходять в інтернет через <b>один роутер</b>. Для сервера ви всі приходите з однієї адреси. Це називається <b>NAT</b>.</p><p>Хто на мобільному інтернеті, той отримав адресу свого оператора.</p></section>
+    <section class="slide"><div class="num">05</div><h2>База даних — це таблиці</h2><p><b>Стовпець</b> — поле (що зберігаємо), <b>рядок</b> — запис (один об'єкт). У кожного запису є <b>id</b>, щоб його не сплутати з іншим.</p></section>
+    <section class="slide"><div class="num">06</div><h2>Мова баз даних — SQL</h2><p>Коли ти натиснув кнопку, сервер виконав приблизно таке:</p>
+      <div class="sqlbox"><span class="kw">INSERT INTO</span> qr_scans (name, ip, device)
+<span class="kw">VALUES</span> (<span class="s">'Максим'</span>, <span class="s">'91.203.10.7'</span>, <span class="s">'Samsung'</span>);
+
+<span class="c">-- а табло на панелі щоразу питає:</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> qr_scans <span class="kw">ORDER BY</span> id <span class="kw">DESC</span>;</div></section>
+    <section class="slide"><div class="num">07</div><h2>Кожен сайт робить так само</h2><p>Ігри, соцмережі, магазини записують у свої бази, звідки й з чого ти зайшов. Часто ще більше: що ти клікав і скільки часу дивився.</p><p>Тому перш ніж сканувати незнайомий QR-код, подумай, <b>куди</b> він тебе веде.</p></section>
+  </div>
+  <div class="nav">
+    <button class="iconbtn" id="prev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="dots" id="dots"></div>
+    <button class="iconbtn" id="next" aria-label="Далі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</main>
+
+<!-- ================= 02 БАНК ================= -->
+<main id="bank" class="view hidden"><div class="station">
+  <div class="st-head"><button class="iconbtn" data-go="home" aria-label="До станцій"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div><div class="eyebrow">Станція 02</div><h1>Банк «Кишеня»</h1><p>У тебе 5 000 ₴. Запиши у файл, на що їх витратив, і завантаж у банк.</p></div></div>
+  <div class="box files" id="bankFiles"></div>
+  <div class="seg"><button data-tab="app" class="on">Застосунок</button><button data-tab="db">База даних</button></div>
+  <div class="split" data-tab="app">
+    <div class="appcol">
+      <div class="phone"><div class="screen bank"><div class="notch"></div><div class="scroll" id="bankApp"></div></div></div>
+      <div class="appsql" id="bankSql"></div>
+    </div>
+    <div class="dbcol box" id="bankCon"><div class="res-empty">Тут з'явиться таблиця <code>transactions</code>, щойно ти завантажиш файл</div></div>
+  </div>
+</div></main>
+
+<!-- ================= 03 ЧАРТ ================= -->
+<main id="chart" class="view hidden"><div class="station">
+  <div class="st-head"><button class="iconbtn" data-go="home" aria-label="До станцій"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div><div class="eyebrow">Станція 03</div><h1>Музичний чарт</h1><p>Запиши у файл пісні, які слухав цього тижня, і склади свій топ, а потім чарт усього класу.</p></div></div>
+  <div class="box files" id="chartFiles"></div>
+  <div class="seg"><button data-tab="app" class="on">Застосунок</button><button data-tab="db">База даних</button></div>
+  <div class="split" data-tab="app">
+    <div class="appcol">
+      <div class="phone"><div class="screen music"><div class="notch"></div><div class="scroll" id="chartApp"></div></div></div>
+      <div class="appsql" id="chartSql"></div>
+      <div class="send"><button class="btn primary" id="chartSend" disabled>Надіслати в чарт класу</button><button class="btn ghost" data-go="chartboard">Табло</button></div>
+    </div>
+    <div class="dbcol box" id="chartCon"><div class="res-empty">Тут з'явиться таблиця <code>songs</code>, щойно ти завантажиш файл</div></div>
+  </div>
+</div></main>
+
+<!-- ================= 03 ЧАРТ КЛАСУ ================= -->
+<main id="chartboard" class="view hidden"><div class="station">
+  <div class="st-head"><button class="iconbtn" data-go="chart" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div><div class="eyebrow">Станція 03 · табло</div><h1>Чарт класу</h1><p>Дані з усіх надісланих файлів за останні 3 години.</p></div></div>
+  <div class="kpis"><div class="kpi"><b id="cbStudents">0</b><span>учнів надіслали</span></div><div class="kpi"><b id="cbRows">0</b><span>рядків у таблиці</span></div><div class="kpi"><b id="cbArtists">0</b><span>виконавців</span></div></div>
+  <div class="cboard">
+    <div class="box"><h2>Топ виконавців</h2><div class="q">SELECT artist, COUNT(DISTINCT student) AS fans<br>FROM class_chart GROUP BY artist<br>ORDER BY fans DESC LIMIT 10</div><div id="cbTop"></div></div>
+    <div class="box"><h2>Жанри</h2><div class="q">SELECT genre, COUNT(*) AS songs<br>FROM class_chart GROUP BY genre<br>ORDER BY songs DESC</div><div id="cbGenres"></div></div>
+  </div>
+  <div class="box" id="cbCon" style="margin-top:16px"></div>
+</div></main>
+
+<!-- ================= 04 ДЕТЕКТИВ ================= -->
+<main id="detective" class="view hidden"><div class="station">
+  <div class="st-head"><button class="iconbtn" data-go="home" aria-label="До станцій"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div><div class="eyebrow">Станція 04</div><h1>SQL-детектив</h1><p>Знайди винного лише запитами до бази. Результат кожного запиту можна зберегти у файл-доказ.</p></div></div>
+  <div class="seg"><button data-tab="app" class="on">Справа</button><button data-tab="db">База даних</button></div>
+  <div class="split" data-tab="app">
+    <div class="appcol">
+      <div class="phone"><div class="screen case"><div class="notch"></div><div class="scroll" id="caseApp"></div></div></div>
+    </div>
+    <div class="dbcol box" id="detCon"></div>
+  </div>
+</div></main>
+
+<!-- ================= 05 ПАРОЛІ ================= -->
+<main id="passwords" class="view hidden"><div class="station">
+  <div class="st-head"><button class="iconbtn" data-go="home" aria-label="До станцій"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div><div class="eyebrow">Станція 05</div><h1>Паролі в базі</h1><p>Створи файл з акаунтами вигаданого сайту, обери, як база зберігає паролі, і влаштуй «витік».</p></div></div>
+  <div class="box files" id="pwFiles"></div>
+  <div class="seg"><button data-tab="app" class="on">Застосунок</button><button data-tab="db">База даних</button></div>
+  <div class="split" data-tab="app">
+    <div class="appcol">
+      <div class="phone"><div class="screen pw"><div class="notch"></div><div class="scroll" id="pwApp"></div></div></div>
+      <div class="appsql" id="pwSql"></div>
+    </div>
+    <div class="dbcol box" id="pwCon"><div class="res-empty">Тут з'являться таблиці <code>users_plain</code> і <code>users_hashed</code>, щойно ти завантажиш файл</div></div>
+  </div>
+</div></main>
+
+<!-- ================= Панель керування ================= -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dhead"><span>Панель керування</span>
+    <button class="iconbtn" id="closeBtn" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dbody">
+    <div class="dsec">
+      <button class="navitem" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Станції</button>
+      <button class="navitem" data-go="board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>Табло «Що знає сервер?»</button>
+      <button class="navitem" data-go="chartboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Табло «Чарт класу»</button>
+    </div>
+    <div class="dsec">
+      <h3>Про лабораторію</h3>
+      <p>Інтерактиви про бази даних для 9–12 класу: учні працюють з CSV-файлами, бачать таблицю й застосунок поруч і пишуть SQL-запити.</p>
+    </div>
+    <div class="dsec">
+      <h3>Як працювати з файлом</h3>
+      <ol>
+        <li>Завантаж шаблон на станції.</li>
+        <li>Відкрий у Excel, LibreOffice Calc або Google Таблицях.</li>
+        <li>Заповни, не змінюючи назв стовпців.</li>
+        <li>Збережи як «CSV UTF-8» з назвою, як у завданні.</li>
+        <li>Перетягни файл на сайт.</li>
+      </ol>
+    </div>
+    <div class="dsec">
+      <h3>Дані</h3>
+      <p>Банк, детектив і паролі працюють лише у твоєму браузері. На сервер ідуть тільки запис «Що знає сервер?» і чарт класу — вони видаляються через 7 днів.</p>
+    </div>
+    <div class="dsec">
+      <a class="gh" href="https://github.com/whyuxavier/it-maysternia" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+        GitHub
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>
+      </a>
+    </div>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   Загальне
+   ===================================================================== */
+const API = 'https://tgeafyyjiguzvyfcaqdl.supabase.co/functions/v1/qr-scan';
+const KEY = 'sb_publishable_42ttXYzTtHoj624QWL8iKQ_KrQ9XaM9';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sqlStr = s => "'" + String(s).replace(/'/g, "''") + "'";
+const money = n => (Math.round(n * 100) / 100).toLocaleString('uk-UA', { maximumFractionDigits: 2 }) + ' ₴';
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600); }
+
+async function api(action, data = {}) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify({ action, ...data }) });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
+/* ---------- SQLite у браузері ---------- */
+let db = null;
+const dbReady = (async () => {
+  try {
+    const SQL = await initSqlJs({ locateFile: f => 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/' + f });
+    db = new SQL.Database();
+  } catch (e) { console.error(e); toast('Не вдалося завантажити рушій бази даних. Перевір інтернет.'); }
+})();
+function all(sql, params) {
+  const st = db.prepare(sql); if (params) st.bind(params);
+  const out = []; while (st.step()) out.push(st.getAsObject()); st.free(); return out;
+}
+function one(sql) { const r = db.exec(sql); return r.length ? r[0].values[0][0] : null; }
+function colsOf(t) { return all(`PRAGMA table_info(${t})`).map(c => ({ name: c.name, type: (c.type || '').toUpperCase() })); }
+
+function renderResult(el, res, note) {
+  if (!res || !res.length) { el.innerHTML = `<div class="res-empty">${note || 'Запит виконано. Рядків для показу немає.'}</div>`; return; }
+  const r = res[res.length - 1];
+  const rows = r.values.slice(0, 300);
+  el.innerHTML = '<table><thead><tr>' + r.columns.map(c => `<th>${esc(c)}</th>`).join('') + '</tr></thead><tbody>' +
+    rows.map(v => '<tr>' + v.map(x => x === null ? '<td class="null">NULL</td>' : `<td title="${esc(x)}">${esc(x)}</td>`).join('') + '</tr>').join('') +
+    '</tbody></table>';
+}
+
+/* ---------- CSV ---------- */
+function decodeFile(buf) {
+  try { return { text: new TextDecoder('utf-8', { fatal: true }).decode(buf), enc: 'UTF-8' }; }
+  catch (e) { return { text: new TextDecoder('windows-1251').decode(buf), enc: 'Windows-1251' }; }
+}
+function parseCSV(text) {
+  text = text.replace(/^\uFEFF/, '');
+  const first = text.split(/\r?\n/)[0] || '';
+  const delim = (first.split(';').length >= first.split(',').length) ? ';' : ',';
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === delim) { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); rows.push(row); row = []; cell = '';
+    } else cell += c;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return { rows: rows.filter(r => r.some(x => x.trim() !== '')), delim };
+}
+function downloadText(name, text) {
+  const blob = new Blob(['\uFEFF' + text], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+const normApos = s => s.replace(/[’ʼ`´]/g, "'");
+
+/* ---------- Блок роботи з файлом ---------- */
+/* spec: { prefix, template, headers:[...], example:[[...]], minRows, cols:{h:{type, values, label}}, onLoad(rows, student) } */
+function FileStation(el, spec) {
+  const ext = spec.prefix + '_прізвище.csv';
+  el.innerHTML = `
+    <div class="steps"><h3>Завдання з файлом</h3><ol>
+      <li><span>Завантаж шаблон <code>${esc(spec.template)}</code></span></li>
+      <li><span>Відкрий у Excel, LibreOffice Calc або Google Таблицях</span></li>
+      <li><span>${spec.task}</span></li>
+      <li><span>Збережи як <code>CSV UTF-8</code> з назвою <code>${esc(ext)}</code></span></li>
+    </ol>
+    <div class="row"><button class="btn dark sm" data-a="tpl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Шаблон</button><button class="btn ghost sm" data-a="demo">Демо-дані</button></div>
+    </div>
+    <label class="drop"><input type="file" accept=".csv,.xlsx,.xls,.txt,.ods" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0l-5 5m5-5l5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+      <b>Перетягни файл сюди</b><span>або натисни, щоб вибрати</span></label>
+    <div class="chk hidden"><h3>Перевірка файлу</h3><ul></ul></div>`;
+  const drop = $('.drop', el), input = $('input', drop), chk = $('.chk', el), ul = $('ul', chk);
+  $('[data-a=tpl]', el).onclick = () => downloadText(spec.template, [spec.headers, ...spec.example].map(r => r.join(';')).join('\r\n') + '\r\n');
+  $('[data-a=demo]', el).onclick = async () => { await dbReady; spec.onLoad(spec.demo(), 'Демо'); chk.classList.add('hidden'); toast('Завантажено демо-дані'); };
+  ['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', ev => { const f = ev.dataTransfer.files[0]; if (f) check(f); });
+  input.onchange = () => { if (input.files[0]) check(input.files[0]); input.value = ''; };
+
+  async function check(file) {
+    await dbReady;
+    const items = []; let fatal = false;
+    const add = (st, t, small) => items.push({ st, t, small });
+    const name = file.name;
+    const extM = name.match(/\.([^.]+)$/); const fext = extM ? extM[1].toLowerCase() : '';
+    if (fext === 'csv') add('ok', 'Формат файлу: <code>.csv</code>');
+    else {
+      fatal = true;
+      if (['xlsx', 'xls', 'ods'].includes(fext)) add('err', `Це файл таблиці <code>.${esc(fext)}</code>, а потрібен <code>.csv</code>`, 'Файл → Зберегти як → тип «CSV UTF-8 (розділювач — кома)»');
+      else add('err', `Формат <code>.${esc(fext || '?')}</code> не підходить, потрібен <code>.csv</code>`);
+    }
+    const re = new RegExp('^' + spec.prefix + "_([\\p{L}'’ʼ-]{2,})\\.csv$", 'iu');
+    const nm = name.match(re);
+    const student = nm ? nm[1].replace(/^./, c => c.toUpperCase()) : '';
+    if (nm) add('ok', `Назва файлу: <code>${esc(name)}</code>`);
+    else add(fext === 'csv' ? 'warn' : 'err', `Назва <code>${esc(name)}</code> не за правилом`, `Має бути ${ext}, без пробілів і цифр`);
+    if (fatal) return show(items);
+
+    const { text, enc } = decodeFile(await file.arrayBuffer());
+    if (enc === 'UTF-8') add('ok', 'Кодування: UTF-8');
+    else add('warn', 'Кодування: Windows-1251 — прочитав, але правильно зберігати як «CSV UTF-8»');
+    const { rows, delim } = parseCSV(text);
+    add('ok', `Роздільник: <code>${delim}</code>`);
+    if (!rows.length) { add('err', 'Файл порожній'); return show(items); }
+    const head = rows[0].map(h => h.trim().toLowerCase());
+    const missing = spec.headers.filter(h => !head.includes(h));
+    if (missing.length) { add('err', `Не знайдено стовпці: <code>${esc(missing.join(', '))}</code>`, 'Назви стовпців у першому рядку не можна змінювати'); return show(items); }
+    add('ok', 'Назви стовпців правильні');
+    const idx = Object.fromEntries(spec.headers.map(h => [h, head.indexOf(h)]));
+    const data = []; const errs = [];
+    rows.slice(1).forEach((r, k) => {
+      const line = k + 2; const obj = {}; let bad = false;
+      for (const h of spec.headers) {
+        const c = spec.cols[h]; let v = (r[idx[h]] ?? '').trim();
+        if (!v) { if (c.required) { errs.push(`рядок ${line}: порожнє поле ${h}`); bad = true; } obj[h] = null; continue; }
+        if (c.type === 'date') {
+          let m = v.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/), iso = null;
+          if (m) iso = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+          else if (/^\d{4}-\d{2}-\d{2}$/.test(v)) iso = v;
+          if (!iso || isNaN(new Date(iso))) { errs.push(`рядок ${line}: дата «${v}» — потрібно ДД.ММ.РРРР`); bad = true; }
+          obj[h] = iso;
+        } else if (c.type === 'num' || c.type === 'int') {
+          const n = Number(v.replace(/\s|₴|грн/gi, '').replace(',', '.'));
+          if (isNaN(n) || n < (c.min ?? 0) || n > (c.max ?? 1e7) || (c.type === 'int' && !Number.isInteger(n))) { errs.push(`рядок ${line}: ${h} = «${v}» — потрібне ${c.type === 'int' ? 'ціле ' : ''}число`); bad = true; }
+          obj[h] = n;
+        } else if (c.type === 'enum') {
+          const f = c.values.find(x => normApos(x).toLowerCase() === normApos(v).toLowerCase());
+          if (!f) { errs.push(`рядок ${line}: ${h} «${v}» — немає в списку`); bad = true; }
+          obj[h] = f || v;
+        } else if (c.type === 'login') {
+          if (!/^[a-z0-9_.]{3,20}$/i.test(v)) { errs.push(`рядок ${line}: логін «${v}» — лише латиниця, цифри, _ і . (3–20)`); bad = true; }
+          obj[h] = v;
+        } else obj[h] = v.slice(0, c.max || 80);
+      }
+      if (!bad) data.push(obj);
+    });
+    if (errs.length) add('err', `Помилки в ${errs.length} ${errs.length === 1 ? 'клітинці' : 'клітинках'}`, errs.slice(0, 6).join('<br>') + (errs.length > 6 ? '<br>…' : ''));
+    else add('ok', 'Усі значення правильного типу');
+    if (data.length >= spec.minRows) add('ok', `Рядків з даними: ${data.length}`);
+    else { add('err', `Рядків з даними: ${data.length}, а потрібно щонайменше ${spec.minRows}`); return show(items); }
+    if (errs.length) return show(items);
+    show(items);
+    spec.onLoad(data, student || 'Учень');
+    toast(`Файл завантажено в базу: ${data.length} рядків`);
+  }
+  function show(items) {
+    chk.classList.remove('hidden');
+    ul.innerHTML = items.map(i => `<li class="${i.st}"><i>${i.st === 'ok' ? '✓' : i.st === 'warn' ? '!' : '✕'}</i><div>${i.t}${i.small ? `<small>${i.small}</small>` : ''}</div></li>`).join('');
+  }
+}
+
+/* ---------- SQL-консоль з конструктором ---------- */
+function SqlConsole(el, cfg) {
+  el.innerHTML = `<div class="con">
+    <div class="con-top"><div class="tabs"><button data-m="b" class="on">Конструктор</button><button data-m="t">Свій SQL</button></div>
+      <div class="tchips"></div></div>
+    <div class="builder">
+      <label>SELECT</label><div class="line cols"></div>
+      <label>FROM</label><div class="line"><select class="tbl"></select></div>
+      <label>WHERE</label><div class="line conds"></div>
+      <label>ORDER BY</label><div class="line"><select class="ocol"></select><select class="odir"><option>ASC</option><option>DESC</option></select></div>
+      <label>LIMIT</label><div class="line"><input type="number" class="lim" min="1" max="999" placeholder="—" style="width:90px"></div>
+    </div>
+    <textarea class="code" spellcheck="false" aria-label="SQL-запит"></textarea>
+    <div class="con-act"><button class="btn primary sm run"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Виконати</button><span class="msg"></span><span class="sp"></span><button class="btn ghost sm csv">Зберегти результат .csv</button></div>
+    <div class="result"><div class="res-empty">Тут з'явиться результат запиту</div></div></div>`;
+  const B = $('.builder', el), code = $('.code', el), tbl = $('.tbl', el), msg = $('.msg', el), res = $('.result', el);
+  let mode = 'b', last = null;
+  const OPS = ['=', '!=', '>', '<', '>=', '<=', 'LIKE'];
+  cfg.tables.forEach(t => tbl.add(new Option(t, t)));
+  $('.tchips', el).innerHTML = cfg.tables.map(t => `<button class="tchip" data-t="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>${t}</button>`).join('');
+  $$('.tchip', el).forEach(b => b.onclick = () => { setMode('b'); tbl.value = b.dataset.t; fillCols(); build(); run(); });
+  $$('.tabs button', el).forEach(b => b.onclick = () => setMode(b.dataset.m));
+  function setMode(m) { mode = m; $$('.tabs button', el).forEach(b => b.classList.toggle('on', b.dataset.m === m)); B.classList.toggle('hidden', m === 't'); if (m === 'b') build(); else code.focus(); }
+  function condHTML(n) { return `<span class="and">${n ? 'AND' : ''}</span><select class="wc"><option value="">—</option></select><select class="wo">${OPS.map(o => `<option>${o}</option>`).join('')}</select><input type="text" class="wv" placeholder="значення" style="width:130px">`; }
+  $('.conds', B).innerHTML = `<div class="line c1">${condHTML(0)}</div><div class="line c2">${condHTML(1)}</div>`;
+  let cols = [];
+  function fillCols() {
+    if (!db) return;
+    cols = colsOf(tbl.value);
+    $('.cols', B).innerHTML = cols.map(c => `<button class="cchip" data-c="${c.name}">${c.name}</button>`).join('');
+    $$('.cchip', B).forEach(b => b.onclick = () => { b.classList.toggle('on'); build(); });
+    $$('.wc', B).forEach(s => { s.innerHTML = '<option value="">—</option>' + cols.map(c => `<option>${c.name}</option>`).join(''); });
+    $('.ocol', B).innerHTML = '<option value="">—</option>' + cols.map(c => `<option>${c.name}</option>`).join('');
+  }
+  function build() {
+    if (mode !== 'b') return;
+    const sel = $$('.cchip.on', B).map(b => b.dataset.c);
+    let s = `SELECT ${sel.length ? sel.join(', ') : '*'}\nFROM ${tbl.value}`;
+    const conds = [];
+    $$('.conds > .line', B).forEach(l => {
+      const c = $('.wc', l).value, o = $('.wo', l).value, v = $('.wv', l).value.trim();
+      if (!c || v === '') return;
+      const t = (cols.find(x => x.name === c) || {}).type || '';
+      let val;
+      if (o === 'LIKE') val = sqlStr(v.includes('%') ? v : `%${v}%`);
+      else if (/INT|REAL|NUM/.test(t) && !isNaN(Number(v))) val = v;
+      else val = sqlStr(v);
+      conds.push(`${c} ${o} ${val}`);
+    });
+    if (conds.length) s += `\nWHERE ${conds.join('\n  AND ')}`;
+    const oc = $('.ocol', B).value; if (oc) s += `\nORDER BY ${oc} ${$('.odir', B).value}`;
+    const lim = $('.lim', B).value; if (lim) s += `\nLIMIT ${parseInt(lim)}`;
+    code.value = s + ';';
+  }
+  B.addEventListener('input', build); B.addEventListener('change', build);
+  tbl.onchange = () => { fillCols(); build(); };
+  code.addEventListener('input', () => { if (mode === 'b') setMode('t'); });
+  code.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') run(); });
+  $('.run', el).onclick = run;
+  $('.csv', el).onclick = () => {
+    if (!last || !last.length) { toast('Спершу виконай запит з результатом'); return; }
+    const r = last[last.length - 1];
+    const q = v => { const s = v === null ? '' : String(v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    downloadText((cfg.csvName || 'result') + '.csv', [r.columns, ...r.values].map(row => row.map(q).join(';')).join('\r\n') + '\r\n');
+  };
+  function run() {
+    if (!db) { toast('База ще завантажується'); return; }
+    const sql = code.value.trim(); if (!sql) return;
+    if (/\b(DROP|ALTER|ATTACH|DETACH|PRAGMA|VACUUM)\b/i.test(sql)) { msg.className = 'msg err'; msg.textContent = 'У лабораторії не можна змінювати будову таблиць'; return; }
+    try {
+      const t0 = performance.now();
+      const r = db.exec(sql); last = r;
+      const ch = db.getRowsModified();
+      const ms = (performance.now() - t0).toFixed(1);
+      const n = r.length ? r[r.length - 1].values.length : 0;
+      msg.className = 'msg ok';
+      msg.textContent = /^\s*(INSERT|UPDATE|DELETE)/i.test(sql) ? `Змінено рядків: ${ch} · ${ms} мс` : `Рядків: ${n} · ${ms} мс`;
+      renderResult(res, r, /^\s*(INSERT|UPDATE|DELETE)/i.test(sql) ? `Змінено рядків: ${ch}. Подивись на застосунок!` : null);
+      cfg.onRun && cfg.onRun(sql, r);
+    } catch (e) {
+      msg.className = 'msg err'; msg.textContent = 'Помилка: ' + e.message.replace(/^.*?:\s*/, '');
+    }
+  }
+  if (db) { fillCols(); build(); }
+  return {
+    refresh() { const keep = tbl.value; fillCols(); tbl.value = keep; build(); },
+    set(sql) { setMode('t'); code.value = sql; },
+    run, setTable(t) { tbl.value = t; fillCols(); build(); }
+  };
+}
+
+/* перемикач Застосунок / База на мобільних */
+$$('.seg').forEach(seg => seg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $$('button', seg).forEach(x => x.classList.toggle('on', x === b));
+  seg.nextElementSibling.dataset.tab = b.dataset.tab;
+}));
+
+/* =====================================================================
+   02 Банк «Кишеня»
+   ===================================================================== */
+const START = 5000;
+const CATS = { 'Продукти': '#00b894', 'Кафе': '#f39c12', 'Транспорт': '#0984e3', 'Розваги': '#e84393', 'Одяг': '#6c5ce7', "Зв'язок": '#00cec9', 'Навчання': '#fdcb6e', 'Інше': '#636e72' };
+let bankUser = '', bankFilter = '', bankCon = null;
+function bankDemo() {
+  return [
+    ['14.12.2026', 'Сільпо', 'Продукти', 412.5, 'На тиждень'], ['14.12.2026', 'Кав\'ярня «Зерно»', 'Кафе', 85, 'Какао'],
+    ['15.12.2026', 'Метро', 'Транспорт', 8, ''], ['15.12.2026', 'Kyivstar', "Зв'язок", 250, 'Поповнення'],
+    ['16.12.2026', 'Multiplex', 'Розваги', 180, 'Кіно з друзями'], ['17.12.2026', 'Книгарня Є', 'Навчання', 320, 'Збірник задач'],
+    ['18.12.2026', 'АТБ', 'Продукти', 156.3, ''], ['19.12.2026', 'Sinsay', 'Одяг', 599, 'Худі'],
+    ['20.12.2026', 'McDonald\'s', 'Кафе', 214, 'Після тренування']
+  ].map(r => ({ date: r[0].split('.').reverse().join('-'), shop: r[1], category: r[2], amount: r[3], comment: r[4] || null }));
+}
+function bankLoad(rows, student) {
+  db.run('DROP TABLE IF EXISTS transactions');
+  db.run('CREATE TABLE transactions (id INTEGER PRIMARY KEY, date TEXT, shop TEXT, category TEXT, amount REAL, comment TEXT)');
+  const st = db.prepare('INSERT INTO transactions (date, shop, category, amount, comment) VALUES (?,?,?,?,?)');
+  rows.forEach(r => st.run([r.date, r.shop, r.category, r.amount, r.comment]));
+  st.free();
+  bankUser = student; bankFilter = '';
+  if (!bankCon) bankCon = SqlConsole($('#bankCon'), { tables: ['transactions'], csvName: 'bank_result', onRun: () => bankRender() });
+  bankCon.setTable('transactions'); bankCon.run();
+  bankRender();
+}
+function bankRender() {
+  const app = $('#bankApp');
+  if (!db || !one("SELECT count(*) FROM sqlite_master WHERE name='transactions'")) {
+    app.innerHTML = `<div class="empty-app"><svg viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Завантаж файл з витратами, і тут з'явиться твоя історія покупок</div>`;
+    $('#bankSql').innerHTML = '<b>Застосунок чекає на дані</b>'; return;
+  }
+  const q = `SELECT * FROM transactions${bankFilter ? ` WHERE category = ${sqlStr(bankFilter)}` : ''} ORDER BY date DESC, id DESC`;
+  let rows, spent, cats;
+  try { rows = all(q); spent = one('SELECT COALESCE(SUM(amount),0) FROM transactions') || 0; cats = all('SELECT category, SUM(amount) AS total FROM transactions GROUP BY category ORDER BY total DESC'); }
+  catch (e) { app.innerHTML = `<div class="empty-app">Застосунок не може прочитати таблицю: ${esc(e.message)}</div>`; return; }
+  const max = Math.max(1, ...cats.map(c => c.total));
+  const days = {}; rows.forEach(r => (days[r.date] = days[r.date] || []).push(r));
+  const fmtDay = d => { const x = new Date(d + 'T12:00'); if (isNaN(x)) return d; const t = x.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', weekday: 'short' }); return t[0].toUpperCase() + t.slice(1); };
+  const bal = START - spent;
+  app.innerHTML = `
+    <div class="bank-top"><div class="bank-ava">${esc(bankUser[0] || 'К')}</div><div><b>${esc(bankUser)}</b><small>Кишеня · картка •• 4417</small></div></div>
+    <div class="bcard"><small>Баланс</small><div class="bal" style="${bal < 0 ? 'color:#ffb3a7' : ''}">${money(bal)}</div><div class="spent">Витрачено ${money(spent)} з ${money(START)}</div></div>
+    <div class="cats">${cats.map(c => `<div class="cat"><span>${esc(c.category)}</span><span class="bar"><i style="width:${(c.total / max * 100).toFixed(0)}%;background:${CATS[c.category] || '#636e72'}"></i></span><span>${money(c.total)}</span></div>`).join('')}</div>
+    <div class="fchips"><button class="fchip ${bankFilter ? '' : 'on'}" data-f="">Усі</button>${cats.map(c => `<button class="fchip ${bankFilter === c.category ? 'on' : ''}" data-f="${esc(c.category)}">${esc(c.category)}</button>`).join('')}</div>
+    ${Object.keys(days).map(d => `<div class="tday">${esc(fmtDay(d))}</div>` + days[d].map(r => `
+      <div class="tx"><div class="ico" style="background:${CATS[r.category] || '#636e72'}">${esc((r.shop || '?').replace(/[^\p{L}\p{N}]/gu, '')[0] || '?')}</div>
+      <div class="mid"><b>${esc(r.shop)}</b><small>${esc(r.comment || r.category)}</small></div><div class="sum">−${money(r.amount || 0)}</div></div>`).join('')).join('') || '<div class="empty-app">Немає транзакцій</div>'}`;
+  $$('.fchip', app).forEach(b => b.onclick = () => { bankFilter = b.dataset.f; bankRender(); });
+  $('#bankSql').innerHTML = `<b>Застосунок щойно виконав:</b><br>${esc(q)};`;
+}
+FileStation($('#bankFiles'), {
+  prefix: 'bank', template: 'bank_shablon.csv',
+  task: `Запиши щонайменше 7 покупок. Категорії: ${Object.keys(CATS).join(', ')}`,
+  headers: ['date', 'shop', 'category', 'amount', 'comment'],
+  example: [['14.12.2026', 'Сільпо', 'Продукти', '412,50', 'На тиждень'], ['15.12.2026', 'Метро', 'Транспорт', '8', '']],
+  minRows: 7,
+  cols: { date: { type: 'date', required: true }, shop: { type: 'text', required: true, max: 40 }, category: { type: 'enum', required: true, values: Object.keys(CATS) }, amount: { type: 'num', required: true, min: 0.01, max: 100000 }, comment: { type: 'text', max: 60 } },
+  demo: bankDemo, onLoad: bankLoad
+});
+
+/* =====================================================================
+   03 Музичний чарт
+   ===================================================================== */
+let chartUser = '', chartGenre = '', chartCon = null, chartRows = [];
+const GENRES = ['Поп', 'Рок', 'Реп', 'Електронна', 'Інді', 'Фольк', 'Інше'];
+const GCOL = { 'Поп': '#ff9ff3', 'Рок': '#ff6b6b', 'Реп': '#feca57', 'Електронна': '#48dbfb', 'Інді': '#1dd1a1', 'Фольк': '#ffb86b', 'Інше': '#c8d6e5' };
+function chartDemo() {
+  return [['Океан Ельзи', 'Обійми', 'Рок', 12], ['KALUSH', 'Стефанія', 'Реп', 9], ['Jerry Heil', 'Ой, Мамо', 'Поп', 7], ['Go_A', 'Шум', 'Електронна', 6],
+    ['Христина Соловій', 'Тримай', 'Фольк', 5], ['Океан Ельзи', 'Без бою', 'Рок', 4], ['Latexfauna', 'Ковдра', 'Інді', 8], ['Wellboy', 'Гуси', 'Поп', 3]]
+    .map(r => ({ artist: r[0], song: r[1], genre: r[2], plays: r[3] }));
+}
+function chartLoad(rows, student) {
+  db.run('DROP TABLE IF EXISTS songs');
+  db.run('CREATE TABLE songs (id INTEGER PRIMARY KEY, artist TEXT, song TEXT, genre TEXT, plays INTEGER)');
+  const st = db.prepare('INSERT INTO songs (artist, song, genre, plays) VALUES (?,?,?,?)');
+  rows.forEach(r => st.run([r.artist, r.song, r.genre, r.plays])); st.free();
+  chartUser = student; chartRows = rows; chartGenre = '';
+  $('#chartSend').disabled = student === 'Демо';
+  $('#chartSend').textContent = 'Надіслати в чарт класу';
+  if (!chartCon) chartCon = SqlConsole($('#chartCon'), { tables: ['songs'], csvName: 'chart_result', onRun: () => chartRender() });
+  chartCon.setTable('songs'); chartCon.run();
+  chartRender();
+}
+function chartRender() {
+  const app = $('#chartApp');
+  if (!db || !one("SELECT count(*) FROM sqlite_master WHERE name='songs'")) {
+    app.innerHTML = `<div class="empty-app"><svg viewBox="0 0 24 24" fill="none" stroke="#b48cff" stroke-width="1.6"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Завантаж свій плейлист, і «Хвиля» складе твій топ</div>`;
+    $('#chartSql').innerHTML = '<b>Застосунок чекає на дані</b>'; return;
+  }
+  const q = `SELECT * FROM songs${chartGenre ? ` WHERE genre = ${sqlStr(chartGenre)}` : ''} ORDER BY plays DESC LIMIT 10`;
+  const qa = 'SELECT artist, SUM(plays) AS total FROM songs GROUP BY artist ORDER BY total DESC LIMIT 5';
+  let rows, arts, gens;
+  try { rows = all(q); arts = all(qa); gens = all('SELECT DISTINCT genre FROM songs WHERE genre IS NOT NULL'); }
+  catch (e) { app.innerHTML = `<div class="empty-app">Не можу прочитати таблицю: ${esc(e.message)}</div>`; return; }
+  const max = Math.max(1, ...rows.map(r => r.plays || 0)), amax = Math.max(1, ...arts.map(a => a.total || 0));
+  app.innerHTML = `<h4>Хвиля</h4><div class="sub">Топ тижня · ${esc(chartUser)}</div>
+    <div class="fchips"><button class="fchip ${chartGenre ? '' : 'on'}" data-g="">Усі</button>${gens.map(g => `<button class="fchip ${chartGenre === g.genre ? 'on' : ''}" data-g="${esc(g.genre)}">${esc(g.genre)}</button>`).join('')}</div>
+    ${rows.map((r, i) => `<div class="mrow"><span class="rk">${i + 1}</span><span class="cov" style="background:${GCOL[r.genre] || '#c8d6e5'}">${esc((r.artist || '?')[0])}</span><div style="min-width:0"><b>${esc(r.song)}</b><small>${esc(r.artist)}</small><div class="mbar"><i style="width:${((r.plays || 0) / max * 100).toFixed(0)}%"></i></div></div><span class="pl">${r.plays ?? 0}×</span></div>`).join('')}
+    <div class="msec">Топ виконавців</div>
+    ${arts.map((a, i) => `<div class="mrow"><span class="rk">${i + 1}</span><span class="cov" style="background:#b48cff">${esc((a.artist || '?')[0])}</span><div style="min-width:0"><b>${esc(a.artist)}</b><div class="mbar"><i style="width:${(a.total / amax * 100).toFixed(0)}%"></i></div></div><span class="pl">${a.total}×</span></div>`).join('')}`;
+  $$('.fchip', app).forEach(b => b.onclick = () => { chartGenre = b.dataset.g; chartRender(); });
+  $('#chartSql').innerHTML = `<b>Застосунок щойно виконав:</b><br>${esc(q)};<br>${esc(qa)};`;
+}
+$('#chartSend').onclick = async () => {
+  const btn = $('#chartSend'); btn.disabled = true; btn.textContent = 'Надсилаю…';
+  try {
+    const rows = all('SELECT artist, song, genre, plays FROM songs LIMIT 20');
+    const r = await api('chart_add', { student: chartUser, rows });
+    btn.textContent = `Надіслано: ${r.added} рядків`; toast('Твої пісні вже в чарті класу');
+  } catch (e) { btn.disabled = false; btn.textContent = 'Спробувати ще раз'; toast('Немає зв\'язку з сервером'); }
+};
+FileStation($('#chartFiles'), {
+  prefix: 'chart', template: 'chart_shablon.csv',
+  task: `Запиши щонайменше 5 пісень і скільки разів слухав кожну. Жанри: ${GENRES.join(', ')}`,
+  headers: ['artist', 'song', 'genre', 'plays'],
+  example: [['Океан Ельзи', 'Обійми', 'Рок', '12'], ['KALUSH', 'Стефанія', 'Реп', '9']],
+  minRows: 5,
+  cols: { artist: { type: 'text', required: true, max: 60 }, song: { type: 'text', required: true, max: 80 }, genre: { type: 'enum', required: true, values: GENRES }, plays: { type: 'int', required: true, min: 0, max: 999 } },
+  demo: chartDemo, onLoad: chartLoad
+});
+
+/* ---------- табло чарту класу ---------- */
+let cbTimer = null, cbCon = null, cbSig = '';
+async function cbLoad() {
+  await dbReady; if (!db) return;
+  try {
+    const { rows } = await api('chart_top');
+    const sig = rows.length + ':' + rows.map(r => r.plays).join(',').length;
+    if (sig === cbSig && cbCon) return; cbSig = sig;
+    db.run('DROP TABLE IF EXISTS class_chart');
+    db.run('CREATE TABLE class_chart (id INTEGER PRIMARY KEY, student TEXT, artist TEXT, song TEXT, genre TEXT, plays INTEGER)');
+    const st = db.prepare('INSERT INTO class_chart (student, artist, song, genre, plays) VALUES (?,?,?,?,?)');
+    rows.forEach(r => st.run([r.student, r.artist, r.song, r.genre, r.plays])); st.free();
+    const top = all('SELECT artist, COUNT(DISTINCT student) AS fans, SUM(plays) AS plays FROM class_chart GROUP BY artist ORDER BY fans DESC, plays DESC LIMIT 10');
+    const gen = all('SELECT genre, COUNT(*) AS songs FROM class_chart GROUP BY genre ORDER BY songs DESC');
+    $('#cbStudents').textContent = one('SELECT COUNT(DISTINCT student) FROM class_chart');
+    $('#cbRows').textContent = rows.length;
+    $('#cbArtists').textContent = one('SELECT COUNT(DISTINCT artist) FROM class_chart');
+    const fm = Math.max(1, ...top.map(t => t.fans)), gm = Math.max(1, ...gen.map(g => g.songs));
+    $('#cbTop').innerHTML = top.length ? top.map((t, i) => `<div class="big-row"><span class="rk">${i + 1}</span><div><b>${esc(t.artist)}</b><div class="bar"><i style="width:${(t.fans / fm * 100).toFixed(0)}%"></i></div></div><span class="n">${t.fans}<small>фанатів</small></span></div>`).join('') : '<div class="res-empty">Поки ніхто не надіслав плейлист</div>';
+    $('#cbGenres').innerHTML = gen.length ? gen.map((g, i) => `<div class="big-row"><span class="rk">${i + 1}</span><div><b>${esc(g.genre || '—')}</b><div class="bar"><i style="width:${(g.songs / gm * 100).toFixed(0)}%;background:${GCOL[g.genre] || '#c8d6e5'}"></i></div></div><span class="n">${g.songs}<small>пісень</small></span></div>`).join('') : '<div class="res-empty">Порожньо</div>';
+    if (!cbCon) cbCon = SqlConsole($('#cbCon'), { tables: ['class_chart'], csvName: 'class_chart' });
+    else cbCon.refresh();
+  } catch (e) { console.error(e); }
+}
+
+/* =====================================================================
+   04 SQL-детектив
+   ===================================================================== */
+let detCon = null, detInit = false, detDone = JSON.parse(localStorage.getItem('dl_det') || '[]');
+function detSetup() {
+  if (detInit) return; detInit = true;
+  db.run(`
+  CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, class TEXT, hoodie TEXT);
+  INSERT INTO students VALUES
+   (1,'Олена Коваль','9-А','сірий'),(2,'Максим Бондар','9-А','чорний'),(3,'Софія Ткаченко','9-Б','білий'),(4,'Артем Шевчук','10-А','синій'),
+   (5,'Діана Кравець','10-А','червоний'),(6,'Іван Олійник','10-Б','зелений'),(7,'Марта Поліщук','9-Б','червоний'),(8,'Назар Савчук','11-А','чорний'),
+   (9,'Вероніка Лисенко','11-А','сірий'),(10,'Богдан Руденко','9-А','синій'),(11,'Ярина Марченко','10-Б','білий'),(12,'Денис Кузьменко','11-Б','чорний'),
+   (13,'Анастасія Гнатюк','9-Б','жовтий'),(14,'Тарас Мельник','10-Б','червоний'),(15,'Катерина Павленко','11-Б','зелений'),(16,'Олег Захарченко','10-А','сірий'),
+   (17,'Злата Соловей','9-А','рожевий'),(18,'Роман Дячук','11-А','червоний'),(19,'Аліна Остапчук','10-Б','синій'),(20,'Віктор Гончар','11-Б','білий');
+  CREATE TABLE turnstile (id INTEGER PRIMARY KEY, student_id INTEGER, time TEXT, place TEXT, direction TEXT);
+  INSERT INTO turnstile (student_id,time,place,direction) VALUES
+   (2,'08:12','вхід у школу','вхід'),(14,'08:20','вхід у школу','вхід'),(5,'08:25','вхід у школу','вхід'),
+   (6,'09:40','їдальня','вхід'),(6,'09:55','їдальня','вихід'),(12,'10:05','їдальня','вхід'),(12,'10:20','їдальня','вихід'),
+   (3,'10:36','їдальня','вхід'),(7,'10:37','їдальня','вхід'),(18,'10:38','їдальня','вхід'),(11,'10:41','їдальня','вхід'),(14,'10:42','їдальня','вхід'),
+   (7,'10:40','їдальня','вихід'),(10,'10:43','спортзал','вхід'),(14,'10:45','їдальня','вихід'),(18,'10:47','їдальня','вихід'),(3,'10:49','їдальня','вихід'),(11,'10:52','їдальня','вихід'),
+   (5,'11:20','їдальня','вхід'),(5,'11:31','їдальня','вихід'),(1,'11:22','бібліотека','вхід'),(16,'12:05','їдальня','вхід'),(16,'12:18','їдальня','вихід');
+  CREATE TABLE purchases (id INTEGER PRIMARY KEY, student_id INTEGER, time TEXT, item TEXT, price REAL);
+  INSERT INTO purchases (student_id,time,item,price) VALUES
+   (6,'09:47','чай',10),(12,'10:11','сосиска в тісті',28),(3,'10:40','сік',22),(18,'10:43','пиріжок з вишнею',18),
+   (7,'10:38','булочка',15),(11,'10:50','чай',10),(5,'11:25','піца',35),(16,'12:10','пиріжок з картоплею',16);
+  CREATE TABLE camera (id INTEGER PRIMARY KEY, time TEXT, zone TEXT, description TEXT);
+  INSERT INTO camera (time,zone,description) VALUES
+   ('10:30','коридор','Прибиральниця миє підлогу'),('10:38','їдальня','На вітрині лишилося 2 пиріжки з вишнею'),
+   ('10:43','каса','Учень у червоному худі купує пиріжок з вишнею'),('10:44','їдальня','Учень у червоному худі бере останній пиріжок з вітрини й одразу йде до виходу, не до каси'),
+   ('10:46','коридор','Хтось у капюшоні йде в бік спортзалу'),('11:00','їдальня','Кухарка помічає порожню вітрину');`);
+  detCon = SqlConsole($('#detCon'), { tables: ['camera', 'turnstile', 'students', 'purchases'], csvName: 'dokaz' });
+  detCon.setTable('camera'); detCon.run();
+}
+const CLUES = [
+  { t: 'Подивись записи камер', p: 'Що бачили камери в їдальні?', h: "SELECT * FROM camera WHERE zone = 'їдальня';" },
+  { t: 'Хто був у їдальні', p: 'Хто заходив у їдальню між 10:35 і 10:45?', h: "SELECT * FROM turnstile\nWHERE place = 'їдальня' AND time >= '10:35' AND time <= '10:45';" },
+  { t: 'Прикмета підозрюваного', p: 'Знайди серед них тих, хто в червоному худі.', h: "SELECT * FROM students WHERE hoodie = 'червоний';" },
+  { t: 'Хто заплатив', p: 'Хто з підозрюваних купив пиріжок на касі? Його можна виключити.', h: 'SELECT * FROM purchases WHERE student_id IN (7, 14, 18);' }
+];
+function detRender() {
+  const app = $('#caseApp');
+  const solved = localStorage.getItem('dl_det_solved') === '1';
+  app.innerHTML = `<div class="tag">Справа №1 · їдальня</div><h4>Зниклий пиріжок</h4>
+    <p>Сьогодні о 10:44 з вітрини їдальні зник останній пиріжок з вишнею. Каса його не пробивала. Усе, що в нас є, — шкільна база даних.</p>
+    ${CLUES.map((c, i) => `<div class="clue ${detDone.includes(i) ? 'ok' : ''}" data-i="${i}"><b><i>${detDone.includes(i) ? '✓' : i + 1}</i>${c.t}</b><p>${c.p}</p><div class="hint" data-h="${i}">Підказка</div></div>`).join('')}
+    <div class="verdict"><input id="culprit" placeholder="Ім'я та прізвище винного" autocomplete="off"><button class="btn primary sm" id="accuse">Звинуватити</button></div>
+    <div id="detOut">${solved ? solvedHTML() : ''}</div>`;
+  $$('.hint', app).forEach(h => h.onclick = () => {
+    const i = +h.dataset.h; detCon.set(CLUES[i].h);
+    if (!detDone.includes(i)) { detDone.push(i); localStorage.setItem('dl_det', JSON.stringify(detDone)); }
+    if (innerWidth <= 1000) $('#detective .seg button[data-tab=db]').click();
+    detRender();
+  });
+  $$('.clue', app).forEach(c => c.addEventListener('dblclick', () => { const i = +c.dataset.i; if (!detDone.includes(i)) { detDone.push(i); localStorage.setItem('dl_det', JSON.stringify(detDone)); detRender(); } }));
+  $('#accuse').onclick = () => {
+    const v = $('#culprit').value.trim().toLowerCase();
+    if (!v) return;
+    if (/тарас|мельник/.test(v)) { localStorage.setItem('dl_det_solved', '1'); $('#detOut').innerHTML = solvedHTML(); toast('Справу розкрито!'); }
+    else $('#detOut').innerHTML = `<div class="wrong">Алібі в цієї людини є. Перевір, хто з «червоних» нічого не купив.</div>`;
+  };
+  $('#culprit').onkeydown = e => { if (e.key === 'Enter') $('#accuse').click(); };
+}
+function solvedHTML() {
+  return `<div class="solved"><b>Справу розкрито: Тарас Мельник, 10-Б.</b> Він був у їдальні о 10:42–10:45, у червоному худі й нічого не купував. А тепер спробуй знайти його <b>одним запитом</b>:
+  <code>SELECT name, class FROM students
+WHERE hoodie = 'червоний'
+  AND id IN (SELECT student_id FROM turnstile
+     WHERE place = 'їдальня'
+       AND time BETWEEN '10:35' AND '10:45')
+  AND id NOT IN (SELECT student_id FROM purchases);</code></div>`;
+}
+
+/* =====================================================================
+   05 Паролі
+   ===================================================================== */
+const COMMON = ['123456', 'password', '12345678', 'qwerty', '123456789', '12345', '1234', '111111', '1234567', '123123', 'abc123', 'football', 'monkey', 'letmein', 'shadow', 'master', '666666', 'qwertyuiop', '123321', '1234567890', 'superman', '1qaz2wsx', '7777777', '121212', '000000', 'qazwsx', '123qwe', 'zxcvbnm', 'asdfgh', 'sunshine', 'iloveyou', 'starwars', '112233', 'computer', 'princess', 'summer', 'love', 'matrix', 'minecraft', 'roblox', 'admin', 'qwerty123', 'password1', '1q2w3e4r', 'ukraine', 'kyiv', 'kotyk', 'sonechko', 'zaichik', 'fortnite', 'brawlstars', 'school', 'pass', 'dragon', 'batman', 'football1', 'messi', 'ronaldo', 'pokemon', 'naruto', 'qwe123', 'q1w2e3r4', 'asdf1234', 'privet', 'ukraina', 'slavaukraini', '11111111', '987654321', 'hello', 'welcome'];
+let pwMode = 'plain', pwCon = null, pwSalted = false;
+async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+function pwDemo() { return [['olena_k', 'qwerty123'], ['max2010', 'minecraft'], ['sofiia.t', 'Kit_Na_Dahu!27'], ['nazar_s', '123456'], ['zlata', 'sonechko']].map(r => ({ login: r[0], password: r[1] })); }
+async function pwLoad(rows) {
+  db.run('DROP TABLE IF EXISTS users_plain'); db.run('DROP TABLE IF EXISTS users_hashed');
+  db.run('CREATE TABLE users_plain (id INTEGER PRIMARY KEY, login TEXT, password TEXT)');
+  db.run('CREATE TABLE users_hashed (id INTEGER PRIMARY KEY, login TEXT, salt TEXT, password_hash TEXT)');
+  const st = db.prepare('INSERT INTO users_plain (login, password) VALUES (?,?)');
+  rows.forEach(r => st.run([r.login, r.password])); st.free();
+  pwMode = 'plain';
+  await pwStore();
+  if (!pwCon) pwCon = SqlConsole($('#pwCon'), { tables: ['users_plain', 'users_hashed'], csvName: 'users_result', onRun: () => pwRender() });
+  pwCon.setTable('users_hashed'); pwCon.run();
+  pwRender();
+}
+async function pwStore() {
+  db.run('DELETE FROM users_hashed');
+  const users = all('SELECT id, login, password FROM users_plain');
+  for (const u of users) {
+    const salt = pwMode === 'salt' ? [...crypto.getRandomValues(new Uint8Array(4))].map(x => x.toString(16).padStart(2, '0')).join('') : null;
+    const h = pwMode === 'plain' ? u.password : await sha((salt || '') + u.password);
+    db.run('INSERT INTO users_hashed (id, login, salt, password_hash) VALUES (?,?,?,?)', [u.id, u.login, salt, h]);
+  }
+}
+let pwAttack = null;
+function pwRender() {
+  const app = $('#pwApp');
+  if (!db || !one("SELECT count(*) FROM sqlite_master WHERE name='users_hashed'")) {
+    app.innerHTML = `<div class="empty-app"><svg viewBox="0 0 24 24" fill="none" stroke="#172233" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Завантаж файл з вигаданими акаунтами</div>`;
+    $('#pwSql').innerHTML = '<b>Застосунок чекає на дані</b>'; return;
+  }
+  const q = 'SELECT login, salt, password_hash FROM users_hashed';
+  const users = all(q);
+  app.innerHTML = `<h4>ШкільнийЧат</h4><div class="sub">Як сайт зберігає ваші паролі?</div>
+    <div class="modes"><button data-m="plain" class="${pwMode === 'plain' ? 'on' : ''}">Відкрито</button><button data-m="hash" class="${pwMode === 'hash' ? 'on' : ''}">Хеш</button><button data-m="salt" class="${pwMode === 'salt' ? 'on' : ''}">Хеш + сіль</button></div>
+    <div class="pwcard" style="margin-top:10px"><h5>Що лежить у базі</h5>${users.map(u => `<div class="urow"><b>${esc(u.login)}</b><span>${esc(u.salt ? u.salt + ' · ' : '')}${esc(u.password_hash)}</span>${pwAttack ? (pwAttack[u.login] != null ? `<em class="bad">${esc(pwAttack[u.login])}</em>` : '<em class="good">захищено</em>') : ''}</div>`).join('')}</div>
+    <button class="attack" id="attackBtn">Хакер отримав копію бази</button>
+    <div class="pwcard hashdemo" style="margin-top:10px"><h5>Спробуй сам: SHA-256</h5><input id="hashIn" placeholder="введи будь-яке слово"><div class="h" id="hashOut">—</div></div>`;
+  $$('.modes button', app).forEach(b => b.onclick = async () => { pwMode = b.dataset.m; pwAttack = null; await pwStore(); pwCon && pwCon.refresh(); pwCon && pwCon.run(); pwRender(); });
+  $('#attackBtn').onclick = async () => {
+    const t0 = performance.now(); const res = {};
+    const dict = {}; for (const w of COMMON) dict[await sha(w)] = w;
+    for (const u of users) {
+      if (pwMode === 'plain') res[u.login] = u.password_hash;
+      else if (pwMode === 'hash') res[u.login] = dict[u.password_hash] ?? null;
+      else res[u.login] = null;
+    }
+    pwAttack = res; pwRender();
+    const n = Object.values(res).filter(v => v != null).length;
+    toast(`За ${(performance.now() - t0).toFixed(0)} мс зламано ${n} з ${users.length} паролів`);
+  };
+  $('#hashIn').oninput = async e => { $('#hashOut').textContent = e.target.value ? await sha(e.target.value) : '—'; };
+  $('#pwSql').innerHTML = `<b>Сайт зберігає:</b> ${pwMode === 'plain' ? 'пароль як є' : pwMode === 'hash' ? 'SHA-256(пароль)' : 'SHA-256(сіль + пароль)'}<br>${esc(q)};`;
+}
+FileStation($('#pwFiles'), {
+  prefix: 'users', template: 'users_shablon.csv',
+  task: 'Вигадай щонайменше 5 акаунтів: прості й складні паролі. <b>Справжні паролі не пиши!</b>',
+  headers: ['login', 'password'],
+  example: [['olena_k', 'qwerty123'], ['sofiia.t', 'Kit_Na_Dahu!27']],
+  minRows: 5,
+  cols: { login: { type: 'login', required: true }, password: { type: 'text', required: true, max: 40 } },
+  demo: pwDemo, onLoad: rows => pwLoad(rows)
+});
+
+/* =====================================================================
+   01 Що знає сервер?
+   ===================================================================== */
+const BRANDS = [[/^SM-/i, 'Samsung'], [/^Pixel/i, 'Google'], [/^(Redmi|POCO|Mi )/i, 'Xiaomi'], [/^(CPH|RMX)/i, 'OPPO/realme'], [/^moto/i, 'Motorola'], [/^(V2\d)/i, 'vivo']];
+const withBrand = m => { if (!m) return m; for (const [re, b] of BRANDS) if (re.test(m) && !m.startsWith(b)) return b + ' ' + m; return m; };
+async function detect() {
+  const ua = navigator.userAgent; let device = '', os = '', browser = '';
+  const iPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (/iPhone/.test(ua)) device = 'iPhone'; else if (iPad) device = 'iPad';
+  const ios = ua.match(/OS (\d+)[_.](\d+)/);
+  if (device) os = 'iOS ' + (ios ? ios[1] + '.' + ios[2] : '');
+  else if (/Android/.test(ua)) { const v = ua.match(/Android (\d+(?:\.\d+)?)/); os = 'Android' + (v ? ' ' + v[1] : ''); const m = ua.match(/Android [^;]+; ([^;)]+?)(?: Build|\))/); if (m && m[1] !== 'K' && !/wv/.test(m[1])) device = m[1].trim(); }
+  else if (/Windows NT 10/.test(ua)) os = 'Windows 10/11'; else if (/Windows/.test(ua)) os = 'Windows';
+  else if (/Mac OS X/.test(ua)) { os = 'macOS'; device = 'Mac'; } else if (/CrOS/.test(ua)) os = 'ChromeOS'; else if (/Linux/.test(ua)) os = 'Linux';
+  try { if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) { const h = await navigator.userAgentData.getHighEntropyValues(['model', 'platformVersion']); if (h.model) device = h.model; if (h.platform === 'Android' && h.platformVersion) os = 'Android ' + h.platformVersion.split('.')[0]; if (h.platform === 'Windows' && h.platformVersion) os = parseInt(h.platformVersion) >= 13 ? 'Windows 11' : 'Windows 10'; } } catch (e) {}
+  const bv = re => { const m = ua.match(re); return m ? m[1].split('.')[0] : ''; };
+  if (/Edg\//.test(ua)) browser = 'Edge ' + bv(/Edg\/([\d.]+)/); else if (/OPR\//.test(ua)) browser = 'Opera ' + bv(/OPR\/([\d.]+)/);
+  else if (/SamsungBrowser/.test(ua)) browser = 'Samsung Internet ' + bv(/SamsungBrowser\/([\d.]+)/); else if (/CriOS/.test(ua)) browser = 'Chrome ' + bv(/CriOS\/([\d.]+)/);
+  else if (/FxiOS/.test(ua)) browser = 'Firefox ' + bv(/FxiOS\/([\d.]+)/); else if (/Firefox\//.test(ua)) browser = 'Firefox ' + bv(/Firefox\/([\d.]+)/);
+  else if (/Chrome\//.test(ua)) browser = 'Chrome ' + bv(/Chrome\/([\d.]+)/); else if (/Safari\//.test(ua)) browser = 'Safari ' + bv(/Version\/([\d.]+)/);
+  if (/Telegram/i.test(ua)) browser += ' (Telegram)'; if (/Instagram/i.test(ua)) browser = 'Instagram';
+  const mobile = /Mobi|Android|iPhone|iPad/.test(ua) || iPad;
+  device = withBrand(device) || (mobile ? 'Android-пристрій' : "Комп'ютер");
+  return { device, os: os || 'невідомо', browser: (browser || 'невідомо').trim(), screen: `${screen.width}×${screen.height}`, lang: navigator.language || '—' };
+}
+let info = null, scanInited = false;
+async function initScan() {
+  info = await detect();
+  const set = (id, v) => { $(id).textContent = v; };
+  set('#fDevice', info.device); set('#fOs', info.os); set('#fBrowser', info.browser); set('#fScreen', info.screen); set('#fLang', info.lang);
+  set('#fTime', new Date().toLocaleTimeString('uk-UA'));
+  $$('[data-f]').forEach((f, i) => setTimeout(() => f.classList.add('on'), 120 + i * 140));
+  try { const r = await api('whoami'); set('#fIp', r.ip); $('#recDot').classList.remove('wait'); $('#recState').textContent = 'запит отримано сервером'; }
+  catch (e) { set('#fIp', 'немає зв\'язку'); $('#recState').textContent = 'сервер не відповідає'; }
+  $('#saveBtn').disabled = false;
+}
+const escSql = s => esc(String(s).replace(/'/g, "''"));
+$('#nameIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('#saveBtn').click(); });
+$('#saveBtn').addEventListener('click', async () => {
+  const name = $('#nameIn').value.trim(); if (!name) { $('#nameIn').focus(); return; }
+  $('#saveBtn').disabled = true; $('#saveBtn').textContent = 'Записую…';
+  try {
+    const r = await api('save', { name, ...info });
+    $('#beforeSave').classList.add('hidden'); $('#afterSave').classList.remove('hidden');
+    $('#doneText').textContent = `Рядок №${r.id} додано в таблицю`;
+    $('#sqlOut').innerHTML = `<span class="kw">INSERT INTO</span> qr_scans\n  (name, ip, device, os)\n<span class="kw">VALUES</span>\n  (<span class="s">'${escSql(name)}'</span>,\n   <span class="s">'${escSql(r.ip)}'</span>,\n   <span class="s">'${escSql(info.device)}'</span>,\n   <span class="s">'${escSql(info.os)}'</span>);\n<span class="c">-- id = ${r.id}</span>`;
+  } catch (e) { $('#saveBtn').disabled = false; $('#saveBtn').textContent = 'Ще раз'; }
+});
+let boardTimer = null, known = new Set(), first = true;
+function initBoard() {
+  const url = location.origin + location.pathname + '#scan';
+  $('#qrUrl').textContent = url.replace(/^https?:\/\//, '');
+  if (window.qrcode) { const q = qrcode(0, 'M'); q.addData(url); q.make(); $('#qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
+  loadRows(); if (!boardTimer) boardTimer = setInterval(loadRows, 3000);
+}
+async function loadRows() {
+  try {
+    const { rows } = await api('list');
+    $('#liveDot').classList.remove('wait'); $('#liveText').textContent = 'наживо';
+    const tb = $('#tbody'); tb.textContent = '';
+    rows.forEach(r => {
+      const tr = document.createElement('tr'); if (!first && !known.has(r.id)) tr.className = 'new'; known.add(r.id);
+      [['', r.id], ['', new Date(r.created_at).toLocaleTimeString('uk-UA')], ['name', r.name], ['', r.ip], ['', r.device], ['', r.os], ['', r.browser], ['', r.screen]].forEach(([c, v]) => {
+        const td = document.createElement('td'); if (v == null || v === '') { td.className = 'null'; td.textContent = 'NULL'; } else { if (c) td.className = c; td.textContent = v; } tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    first = false;
+    $('#empty').classList.toggle('hidden', rows.length > 0);
+    $('#stRows').textContent = rows.length; $('#stIps').textContent = new Set(rows.map(r => r.ip)).size;
+  } catch (e) { $('#liveDot').classList.add('wait'); $('#liveText').textContent = 'немає зв\'язку'; }
+}
+const slides = $$('.slide'); let cur = 0;
+slides.forEach(() => $('#dots').appendChild(document.createElement('i')));
+function show(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+  [...$('#dots').children].forEach((d, k) => d.classList.toggle('on', k === cur));
+  $('#prev').style.visibility = cur ? 'visible' : 'hidden'; $('#next').style.visibility = cur < slides.length - 1 ? 'visible' : 'hidden';
+}
+$('#prev').onclick = () => show(cur - 1); $('#next').onclick = () => show(cur + 1);
+document.addEventListener('keydown', e => {
+  if (view !== 'how') return;
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(cur + 1); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(cur - 1);
+});
+let tx = null;
+$('#stage').addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
+$('#stage').addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+$('#uaText').textContent = navigator.userAgent;
+
+/* =====================================================================
+   Маршрути й панель
+   ===================================================================== */
+const VIEWS = { home: '', scan: '01 / <b>що знає сервер</b>', board: '01 / <b>qr_scans</b>', how: '01 / <b>як це працює</b>', bank: '02 / <b>transactions</b>', chart: '03 / <b>songs</b>', chartboard: '03 / <b>class_chart</b>', detective: '04 / <b>справа №1</b>', passwords: '05 / <b>users</b>' };
+let view = '';
+async function route() {
+  let h = location.hash.slice(1) || 'home';
+  if (h === 'stations') { h = 'home'; }
+  if (!(h in VIEWS)) h = 'home';
+  const prev = view; view = h;
+  $$('.view').forEach(v => v.classList.toggle('hidden', v.id !== h));
+  $('#crumb').innerHTML = VIEWS[h];
+  $$('.navitem').forEach(n => n.classList.toggle('cur', n.dataset.go === h));
+  if (h === 'scan' && !scanInited) { scanInited = true; initScan(); }
+  if (h === 'board') initBoard(); else if (boardTimer) { clearInterval(boardTimer); boardTimer = null; }
+  if (h === 'chartboard') { cbLoad(); if (!cbTimer) cbTimer = setInterval(cbLoad, 5000); } else if (cbTimer) { clearInterval(cbTimer); cbTimer = null; }
+  if (h === 'how') show(0);
+  if (location.hash !== '#stations' && prev !== h) window.scrollTo(0, 0);
+  if (location.hash === '#stations') $('#stations').scrollIntoView();
+  await dbReady; if (!db) return;
+  if (h === 'bank') bankRender();
+  if (h === 'chart') chartRender();
+  if (h === 'detective') { detSetup(); detRender(); }
+  if (h === 'passwords') pwRender();
+}
+function openMenu(on) { $('#drawer').classList.toggle('on', on); $('#scrim').classList.toggle('on', on); $('#drawer').setAttribute('aria-hidden', !on); }
+$('#menuBtn').onclick = () => openMenu(true);
+$('#closeBtn').onclick = $('#scrim').onclick = () => openMenu(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  openMenu(false); location.hash = b.dataset.go === 'home' ? '' : b.dataset.go;
+  if (b.dataset.go === 'home') route();
+});
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
