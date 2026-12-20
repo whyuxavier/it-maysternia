@@ -405,3 +405,13 @@ html{overflow-x:clip}
 .hero-road .btn{border-radius:calc(var(--r) - var(--p) + 12px)}
 @media (max-width:640px){.hero.hero-road{min-height:calc(100dvh - 140px);padding:1rem 0}.hero-road .hero-panel{--p:22px}}
 .gar-main .sw,.gar-main .sw-wrap{width:40px}.gar-main .sw{height:40px}
+
+/* ===== заїзд: замість сірого асфальту — поле з травою, траса проходить через нього ===== */
+body.bg-field{background:var(--grass) var(--vg-f) 0 0/120px 360px repeat;image-rendering:pixelated}
+[data-theme="dark"] body.bg-field{background:#93cf6f var(--vg-f) 0 0/120px 360px repeat}
+[data-theme="dark"] body.bg-field::after{content:"";display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;-webkit-backdrop-filter:brightness(.72) saturate(.85);backdrop-filter:brightness(.72) saturate(.85)}
+.bg-field .race-page .track{box-shadow:none}
+.bg-field .race-head{--r:20px;--p:10px;background:color-mix(in srgb,var(--surface) 94%,transparent);border-radius:var(--r);padding:var(--p) 14px;box-shadow:0 4px 0 rgba(40,70,40,.18)}
+.bg-field .race-head .pill,.bg-field .race-stats>span{border-radius:calc(var(--r) - var(--p))}
+.bg-field .race-page [data-typing]{--r:22px;--p:12px;background:color-mix(in srgb,var(--surface) 94%,transparent);border-radius:var(--r);padding:var(--p);box-shadow:0 4px 0 rgba(40,70,40,.18)}
+.bg-field .race-page [data-typing] .tb,.bg-field .race-page [data-typing] .tb-box{border-radius:calc(var(--r) - var(--p))}

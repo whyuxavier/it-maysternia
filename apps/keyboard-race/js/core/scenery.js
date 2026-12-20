@@ -75,14 +75,16 @@ export function pageTile(side, dark = false) {
   g.fillStyle = '#93cf6f'; g.fillRect(0, 0, W, H);
   for (let i = 0; i < 260; i++) { g.fillStyle = r() < .5 ? '#7fbf5e' : '#a6da84'; g.fillRect(r() * W | 0, r() * H | 0, 1, 1 + (r() * 2 | 0)); }
   const near = x => side === 'l' ? W - 1 - x : x; // відстань від дороги → координата
-  // ліхтарі біля дороги
-  for (const y of [18, 78]) {
+  // ліхтарі біля дороги (на полі — без них)
+  if (side !== 'f') for (const y of [18, 78]) {
     const bx = near(3), dir = side === 'l' ? 1 : -1;
     g.fillStyle = '#6c7380'; g.fillRect(bx - 1, y, 2, 2);
     for (let k = 1; k <= 4; k++) g.fillRect(bx + dir * k, y + 1, 1, 1);
     g.fillStyle = '#ffe066'; g.fillRect(bx + dir * 5, y, 1, 3);
   }
-  const items = side === 'l'
+  const items = side === 'f'
+    ? [['tree', 6, 10], ['flow', 30, 18], ['bush', 20, 40], ['tree', 33, 58], ['flow', 8, 74], ['tree', 16, 96], ['bush', 34, 110]]
+    : side === 'l'
     ? [['tree', 10, 6], ['bush', 18, 34], ['tree', 24, 52], ['flow', 9, 64], ['tree', 12, 92], ['bush', 26, 104], ['flow', 30, 20], ['tree', 33, 76]]
     : [['bush', 12, 8], ['tree', 22, 26], ['flow', 9, 44], ['tree', 14, 60], ['tree', 30, 88], ['bush', 16, 108], ['flow', 28, 6], ['tree', 34, 44]];
   for (const [kind, d, y] of items) {
@@ -97,7 +99,7 @@ export function pageTile(side, dark = false) {
       for (let k = 0; k < 4; k++) { g.fillStyle = cols[k % 3]; g.fillRect(x + (k % 2) * 2 - 1, y + (k * 3) % 7, 1, 1); }
     }
   }
-  g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(near(0), 0, 1, H);
+  if (side !== 'f') { g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(near(0), 0, 1, H); }
   if (dark) { g.globalCompositeOperation = 'multiply'; g.fillStyle = '#8f8aa3'; g.fillRect(0, 0, W, H); }
   return (cache[key] = c.toDataURL());
 }
@@ -105,7 +107,7 @@ export function pageTile(side, dark = false) {
 // Ставить тайли узбіч у CSS-змінні сторінки.
 export function mountPageVerges() {
   const st = document.documentElement.style;
-  for (const side of ['l', 'r']) {
+  for (const side of ['l', 'r', 'f']) {
     st.setProperty(`--vg-${side}`, `url(${pageTile(side)})`);
     st.setProperty(`--vg-${side}-d`, `url(${pageTile(side, true)})`);
   }
