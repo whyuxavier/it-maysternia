@@ -25,7 +25,7 @@
   --r:16px; --p:6px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+.view{scroll-margin-top:56px}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;min-height:100vh}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
@@ -418,9 +418,131 @@ tr.new td{animation:flash 2.2s ease-out}
   .field{grid-template-columns:92px 1fr}
   .kpis{flex-wrap:wrap}
 }
+/* ---------- завдання ---------- */
+.task{padding:10px 12px;margin-bottom:14px}
+.tk-top{display:flex;align-items:center;gap:14px}
+.tk-dots{display:flex;gap:4px;flex:none}
+.tk-dots button{width:30px;height:30px;border-radius:9px;background:var(--line2);font-family:var(--mono);font-size:13px;color:var(--muted)}
+.tk-dots button.ok{background:var(--greenbg);color:#11663f}
+.tk-dots button.cur{outline:2px solid var(--green);outline-offset:1px}
+.tk-text{flex:1;min-width:0;font-size:17px;line-height:1.4;font-weight:600}
+.tk-text code{font-family:var(--mono);font-size:.9em;background:var(--line2);padding:1px 6px;border-radius:5px;font-weight:500}
+.tk-act{flex:none}
+.tk-fb{font-size:15px;line-height:1.45;color:#8a5a12;padding:8px 4px 2px}
+.tk-fb:empty{display:none}
+.tk-fb.ok{color:#11663f}
+.tk-hint{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--line2);font-size:15px;line-height:1.45}
+.tk-hint .sqlbox{margin:10px 0;font-size:14px}
+.tk-opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tk-opts button{flex:1 1 220px;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:15px;font-weight:500;text-align:left;line-height:1.35}
+.tk-opts button:hover{border-color:var(--green);background:var(--greenbg)}
+/* ---------- конструктор ---------- */
+.builder .conds{display:flex;flex-direction:column;gap:6px}
+.builder .fn{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);color:var(--muted)}
+.builder .rm{width:28px;height:28px;border-radius:8px;color:var(--muted);font-size:18px;line-height:1}
+.builder .rm:hover{background:var(--redbg);color:var(--red)}
+.builder input[type=text]{width:140px}
+.adds{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.adds button{height:32px;padding:0 11px;border-radius:9px;border:1px dashed #b9c4bf;font-family:var(--mono);font-size:13px;color:#11663f}
+.adds button:hover{background:var(--greenbg);border-style:solid}
+.cchip{height:32px;font-size:13px}
+.tchip{font-size:13px}.tchip.on{border-color:var(--green);background:var(--greenbg)}
+.code{min-height:84px;font-size:16px}
+.result table{font-size:15px}
+.result th{font-size:13px}
+.con-act .msg{font-size:14px}
+.appsql{font-size:13px;white-space:pre-line}
+.phone{height:min(660px,calc(100vh - 230px));min-height:480px}
+[data-rid]{cursor:pointer}
+tr.pick td{background:var(--greenbg)}
+.tx.pick,.mrow.pick,.post.pick{box-shadow:0 0 0 2px var(--green)}
+/* ---------- соцмережа ---------- */
+.soc{background:#eef4f7;color:#14232b}
+.soc h4{font-size:22px;font-weight:800;margin-bottom:10px}
+.post{background:#fff;border-radius:16px;padding:12px;margin-bottom:8px}
+.p-top{display:flex;align-items:center;gap:8px;font-size:14px}
+.ava{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.post p{font-size:15px;line-height:1.4;margin:8px 0;overflow-wrap:anywhere}
+.like{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:10px;background:#eef4f7;font-weight:600;font-size:14px}
+.like svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.like.on{background:#fdecef;color:#b8274a}.like.on svg{fill:currentColor}
+/* ---------- детектив ---------- */
+.ev-h{font-size:14px;font-weight:700;margin:14px 0 8px}
+.clue:not(.ok) b{color:#8a7448;font-weight:500}
+.clue.ok{display:flex;gap:10px}.clue.ok p{margin:0;font-size:14px}
+/* ---------- інструкція, звіт ---------- */
+.prog{display:flex;gap:3px;padding:3px;margin:8px 0 6px;background:var(--line2);border-radius:11px}
+.prog button{flex:1;height:32px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.prog button.on{background:var(--panel);color:var(--text)}
+.prog-t{display:block;font-size:14px;color:#3a4541}
+.dlg.wide{width:min(680px,94vw)}
+.rep{font-family:inherit;font-size:16px;margin-bottom:16px}
+.rep td:not(:first-child),.rep th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.rep tfoot td{font-weight:700;border-bottom:0}
+.sw{margin-left:auto;width:40px;height:24px;border-radius:12px;background:#cfd6d3;position:relative;flex:none;transition:background .15s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:9px;background:#fff;transition:transform .15s}
+[aria-checked=true] .sw{background:var(--green)}[aria-checked=true] .sw::after{transform:translateX(16px)}
+html.big .station,html.big .stage{zoom:1.25}
+/* ---------- слайди ---------- */
+.mini{margin-top:22px;border:1px solid var(--line);border-radius:var(--r);overflow:auto;background:var(--panel)}
+.mini table{font-size:clamp(14px,1.7vw,20px)}.mini th{font-size:clamp(12px,1.3vw,16px)}.mini .hl td{background:var(--greenbg)}
+#meRec{margin-top:16px}#meRec .k{font-size:15px}#meRec .v{font-size:clamp(16px,1.6vw,20px)}
+.dlg .inputwrap input{height:40px}
+.dlg .inputwrap{margin-top:12px}
+.game{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.g-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.g-row b{font-size:17px}
+.g-row small{grid-column:1/-1;font-size:14px;line-height:1.4;color:var(--muted);min-height:20px}
+.g-btn{display:flex;gap:6px}
+.g-btn button{height:38px;padding:0 12px;border-radius:10px;background:var(--line2);font-size:14px;font-weight:600}
+.g-btn .ok{background:var(--green);color:#fff}.g-btn .bad{background:var(--redbg);color:var(--red)}
+/* ---------- головна ---------- */
+.route::after{display:none}
+.stop button{position:relative}
+.stop .pr{display:block;height:5px;border-radius:3px;background:var(--line2);overflow:hidden}
+.stop .pr i{display:block;height:100%;background:var(--green)}
+@media (min-width:861px){
+  body.at-home{height:100vh;height:100dvh;overflow:hidden}
+  #home .hero{height:calc(100vh - 56px);height:calc(100dvh - 56px);min-height:0;border:0}
+  #home .hero-in{max-width:1320px;height:100%;padding:clamp(12px,3vh,36px) 28px clamp(16px,3.4vh,36px);grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr) auto;gap:clamp(12px,3vh,36px) 40px}
+  .hero h1{font-size:clamp(34px,min(5vw,9vh),66px)}
+  .hero-art{height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+  .hero-art svg{width:100%;height:100%;max-height:430px}
+  .route{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+  .route::before{left:6%;right:6%;top:37px;bottom:auto;width:auto;height:4px;transform-origin:left;animation-name:lineX}
+  @keyframes lineX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .stop,.stop button{height:100%}
+  .stop button{flex-direction:column;align-items:flex-start;gap:8px;padding:10px;border-radius:18px}
+  .stop .pin{width:52px;height:52px;border:0;border-radius:8px}
+  .stop .tx2{padding:0 2px;flex:1}
+  .stop .tx2 b{font-size:clamp(14px,1.25vw,17px);line-height:1.2;margin:0 0 3px}
+  .stop .pr{width:100%}
+}
+@media (min-width:861px) and (max-height:620px){
+  .stop .pin{width:40px;height:40px}.route::before{top:29px}.stop .tx2 span{display:none}
+  .hero p{font-size:16px;margin-bottom:14px}
+}
+@media (max-width:860px){
+  .htext{min-height:calc(56svh - 56px)}
+  .hero-art{margin:4px 0 12px}
+  .stop button{flex-wrap:wrap;padding:8px}
+  .stop .pr{flex:1 0 100%}
+  .route::before{bottom:40px}
+  .game{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .tk-top{flex-wrap:wrap;gap:10px}
+  .tk-text{flex:1 0 100%;order:2;font-size:16px}
+  .tk-act{order:3;margin-left:auto}
+  .tk-dots{flex-wrap:wrap}
+  .phone{height:600px}
+  .g-row{grid-template-columns:1fr}
+  .g-btn button{flex:1}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .ha-row,.field{opacity:1;transform:none}
+  .ha-row,.field,.stop{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
 </style>
@@ -444,14 +566,33 @@ tr.new td{animation:flash 2.2s ease-out}
   <section class="hero">
     <div class="hero-in">
       <div class="htext">
-        <div class="eyebrow">Бази даних і SQL · 9–12 клас</div>
         <h1>Лабораторія даних</h1>
-        <p>Маршрут з п'яти станцій: від запиту до сервера до SQL-розслідування.</p>
+        <p>Заповни таблицю, перетвори її на застосунок і навчися питати базу мовою SQL.</p>
         <div class="acts">
           <button class="btn primary" id="goNext">Почати маршрут</button>
-          <a class="btn ghost" href="#chartboard">Чарт класу</a>
+          <button class="btn ghost" data-report>Мій звіт</button>
         </div>
       </div>
+      <div class="hero-art"><svg viewBox="0 0 600 372" font-family="Inter,sans-serif" role="img" aria-label="Телефон із покупками, таблиця бази даних і SQL-запит">
+          <rect x="20" y="6" width="172" height="360" rx="30" fill="#101a16"/><rect x="28" y="14" width="156" height="344" rx="22" fill="#f3f1ff"/><rect x="80" y="21" width="52" height="12" rx="6" fill="#101a16"/>
+          <rect x="40" y="46" width="132" height="74" rx="14" fill="#6c5ce7"/><text x="53" y="70" font-size="12" fill="#fff" opacity=".85">Баланс</text><text x="53" y="100" font-size="23" font-weight="800" fill="#fff">4 315 ₴</text>
+          <g class="ha-row" style="animation-delay:.35s"><rect x="40" y="132" width="132" height="46" rx="12" fill="#fff"/><circle cx="60" cy="155" r="12" fill="#00b894"/><text x="80" y="159" font-size="12" font-weight="600" fill="#1e1b3a">Сільпо</text><text x="164" y="159" font-size="12" font-weight="700" fill="#1e1b3a" text-anchor="end">−412</text></g>
+          <g class="ha-row" style="animation-delay:.55s"><rect x="40" y="186" width="132" height="46" rx="12" fill="#fff"/><circle cx="60" cy="209" r="12" fill="#f39c12"/><text x="80" y="213" font-size="12" font-weight="600" fill="#1e1b3a">Кав'ярня</text><text x="164" y="213" font-size="12" font-weight="700" fill="#1e1b3a" text-anchor="end">−85</text></g>
+          <g class="ha-row" style="animation-delay:.75s"><rect x="40" y="240" width="132" height="46" rx="12" fill="#fff"/><circle cx="60" cy="263" r="12" fill="#0984e3"/><text x="80" y="267" font-size="12" font-weight="600" fill="#1e1b3a">Метро</text><text x="164" y="267" font-size="12" font-weight="700" fill="#1e1b3a" text-anchor="end">−8</text></g>
+          <g class="ha-row" style="animation-delay:.95s"><rect x="38" y="292" width="136" height="50" rx="13" fill="#e8f7f0" stroke="#1f9d6b" stroke-width="2"/><circle cx="60" cy="317" r="12" fill="#e84393"/><text x="80" y="321" font-size="12" font-weight="600" fill="#1e1b3a">Кіно</text><text x="164" y="321" font-size="12" font-weight="700" fill="#1e1b3a" text-anchor="end">−180</text></g>
+          <path class="ha-row" style="animation-delay:1.1s" d="M174 317C214 317 206 213 246 213" stroke="#1f9d6b" stroke-width="3" fill="none"/>
+          <rect x="246" y="22" width="340" height="216" rx="16" fill="#fff" stroke="#dfe4e2" stroke-width="2"/><text x="266" y="50" font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" fill="#16201c">transactions</text>
+          <path d="M246 64h340M246 92h340" stroke="#e3e6e9" stroke-width="1.5"/>
+          <g font-family="JetBrains Mono,monospace" font-size="12" fill="#6b7672"><text x="266" y="83">id</text><text x="302" y="83">shop</text><text x="400" y="83">category</text><text x="570" y="83" text-anchor="end">amount</text></g>
+          <g font-family="JetBrains Mono,monospace" font-size="13" fill="#16201c">
+            <g class="ha-row" style="animation-delay:.3s"><text x="266" y="115">1</text><text x="302" y="115">Сільпо</text><text x="400" y="115">Продукти</text><text x="570" y="115" text-anchor="end">412</text></g>
+            <g class="ha-row" style="animation-delay:.5s"><text x="266" y="149">2</text><text x="302" y="149">Кав'ярня</text><text x="400" y="149">Кафе</text><text x="570" y="149" text-anchor="end">85</text></g>
+            <g class="ha-row" style="animation-delay:.7s"><text x="266" y="183">3</text><text x="302" y="183">Метро</text><text x="400" y="183">Транспорт</text><text x="570" y="183" text-anchor="end">8</text></g>
+            <g class="ha-row" style="animation-delay:.9s"><rect x="247" y="196" width="338" height="34" fill="#e8f7f0"/><text x="266" y="218">4</text><text x="302" y="218">Кіно</text><text x="400" y="218">Розваги</text><text x="570" y="218" text-anchor="end">180</text></g>
+          </g>
+          <rect x="246" y="256" width="340" height="96" rx="16" fill="#101a16"/>
+          <g font-family="JetBrains Mono,monospace" font-size="15" fill="#d7e3de"><text x="268" y="288"><tspan fill="#5ee0a8">SELECT</tspan> SUM(amount)</text><text x="268" y="312"><tspan fill="#5ee0a8">FROM</tspan> transactions;</text><text x="268" y="337" fill="#f3c87a">685</text></g>
+        </svg></div>
       <ol class="route" id="route"></ol>
     </div>
   </section>
@@ -460,7 +601,12 @@ tr.new td{animation:flash 2.2s ease-out}
 <!-- ================= 01 СЕРВЕР: слайди ================= -->
 <main id="how" class="view hidden">
   <div class="stage" id="stage">
-    <section class="slide"><div class="num">01</div><h2>Що відбувається, коли ти відкриваєш сайт?</h2><p>Браузер надсилає <b>запит</b> на сервер. Разом із запитом їдуть дані про тебе, хоча ти нічого не вводив.</p></section>
+    <section class="slide"><div class="num">01</div><h2>Що відбувається, коли ти відкриваєш сайт?</h2><p>Браузер надсилає <b>запит</b> на сервер. Разом із запитом їдуть дані про тебе, хоча ти нічого не вводив.</p><svg class="diag" viewBox="0 0 900 250" font-family="Inter,sans-serif">
+        <rect x="20" y="20" width="330" height="200" rx="16" fill="#fff" stroke="#16201c" stroke-width="3"/><path d="M20 62h330" stroke="#16201c" stroke-width="3"/><circle cx="44" cy="41" r="6" fill="#c2412d"/><circle cx="64" cy="41" r="6" fill="#f3c87a"/><circle cx="84" cy="41" r="6" fill="#34c38a"/><rect x="104" y="31" width="228" height="20" rx="10" fill="#eef0f2"/><text x="118" y="46" font-size="14" fill="#6b7672">moya-gra.ua</text>
+        <rect x="44" y="84" width="120" height="110" rx="10" fill="#e8f7f0"/><rect x="182" y="88" width="140" height="14" rx="7" fill="#dfe4e2"/><rect x="182" y="116" width="110" height="14" rx="7" fill="#dfe4e2"/><rect x="182" y="160" width="90" height="30" rx="10" fill="#1f9d6b"/>
+        <path d="M366 120H690" stroke="#1f9d6b" stroke-width="3" stroke-dasharray="8 7"/><path d="M704 120l-16-9v18z" fill="#1f9d6b"/>
+        <rect x="424" y="70" width="210" height="100" rx="14" fill="#101a16"/><g font-family="JetBrains Mono,monospace" font-size="16" fill="#d7e3de"><text x="442" y="100"><tspan fill="#5ee0a8">GET</tspan> /index.html</text><text x="442" y="126">ip, браузер,</text><text x="442" y="150">мова, екран</text></g>
+        <rect x="720" y="40" width="140" height="160" rx="14" fill="#fff" stroke="#16201c" stroke-width="3"/><g fill="#eef0f2"><rect x="736" y="58" width="108" height="34" rx="8"/><rect x="736" y="102" width="108" height="34" rx="8"/><rect x="736" y="146" width="108" height="34" rx="8"/></g><g fill="#34c38a"><circle cx="754" cy="75" r="6"/><circle cx="754" cy="119" r="6"/><circle cx="754" cy="163" r="6"/></g><text x="790" y="232" font-size="19" font-weight="600" text-anchor="middle" fill="#16201c">Сервер</text></svg></section>
     <section class="slide"><div class="num">02</div><h2>Шлях запиту</h2>
       <svg class="diag" viewBox="0 0 900 230" font-family="Inter,sans-serif">
         <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9d6b"/></marker></defs>
@@ -474,8 +620,8 @@ tr.new td{animation:flash 2.2s ease-out}
         <g font-size="19" font-weight="600" fill="#16201c" text-anchor="middle"><text x="105" y="200">Телефон</text><text x="322" y="200">Wi-Fi школи</text><text x="560" y="200">Інтернет</text><text x="785" y="200">Сервер і БД</text></g>
       </svg></section>
     <section class="slide"><div class="num">03</div><h2>Що сервер бачить без жодного «дозволу»</h2><p><b>IP-адреса</b> — «зворотна адреса» на конверті, інакше відповідь не дійде.</p><p>А ще браузер сам розповідає про твій пристрій. Ось що він видав би й цьому сайту:</p><div class="record" id="meRec"></div></section>
-    <section class="slide"><div class="num">04</div><h2>Чому в усього класу однакова IP?</h2><p>Усі телефони в шкільному Wi-Fi виходять в інтернет через <b>один роутер</b>. Для сервера ви всі приходите з однієї адреси. Це називається <b>NAT</b>.</p><p>Хто на мобільному інтернеті, той отримав адресу свого оператора.</p></section>
-    <section class="slide"><div class="num">05</div><h2>Куди це записується? У базу даних</h2><p>База — це таблиці. <b>Стовпець</b> — поле (що зберігаємо), <b>рядок</b> — запис (один відвідувач). У кожного запису є <b>id</b>, щоб його не сплутати з іншим.</p></section>
+    <section class="slide"><div class="num">04</div><h2>Чому в усього класу однакова IP?</h2><p>Усі телефони в шкільному Wi-Fi виходять в інтернет через <b>один роутер</b>. Для сервера ви всі приходите з однієї адреси. Це називається <b>NAT</b>.</p><p>Хто на мобільному інтернеті, той отримав адресу свого оператора.</p><svg class="diag" viewBox="0 0 900 250" font-family="Inter,sans-serif"><rect x="30" y="6" width="52" height="88" rx="11" fill="#fff" stroke="#16201c" stroke-width="3"/><text x="100" y="56" font-family="JetBrains Mono,monospace" font-size="16" fill="#6b7672">192.168.0.12</text><path d="M220 50L418 125" stroke="#1f9d6b" stroke-width="3" stroke-dasharray="8 7"/><rect x="30" y="146" width="52" height="88" rx="11" fill="#fff" stroke="#16201c" stroke-width="3"/><text x="100" y="196" font-family="JetBrains Mono,monospace" font-size="16" fill="#6b7672">192.168.0.15</text><path d="M220 190L418 125" stroke="#1f9d6b" stroke-width="3" stroke-dasharray="8 7"/><rect x="424" y="98" width="120" height="54" rx="12" fill="#fff" stroke="#16201c" stroke-width="3"/><circle cx="450" cy="125" r="5" fill="#34c38a"/><circle cx="470" cy="125" r="5" fill="#34c38a"/><path d="M462 84q22-18 44 0M470 92q14-10 28 0" stroke="#16201c" stroke-width="3" fill="none" stroke-linecap="round"/><text x="484" y="184" font-size="18" font-weight="600" text-anchor="middle" fill="#16201c">Роутер</text><path d="M552 125H690" stroke="#1f9d6b" stroke-width="3" stroke-dasharray="8 7"/><path d="M704 125l-16-9v18z" fill="#1f9d6b"/><rect x="712" y="94" width="176" height="62" rx="14" fill="#e8f7f0" stroke="#1f9d6b" stroke-width="3"/><text x="800" y="131" font-family="JetBrains Mono,monospace" font-size="19" font-weight="700" text-anchor="middle" fill="#11663f">91.203.10.7</text><text x="800" y="184" font-size="18" font-weight="600" text-anchor="middle" fill="#16201c">Одна для всіх</text></svg></section>
+    <section class="slide"><div class="num">05</div><h2>Куди це записується? У базу даних</h2><p>База — це таблиці. <b>Стовпець</b> — поле (що зберігаємо), <b>рядок</b> — запис (один відвідувач). У кожного запису є <b>id</b>, щоб його не сплутати з іншим.</p><div class="mini"><table><thead><tr><th>id</th><th>ip</th><th>device</th><th>os</th></tr></thead><tbody><tr><td>1</td><td>91.203.10.7</td><td>iPhone</td><td>iOS 26.1</td></tr><tr class="hl"><td>2</td><td>91.203.10.7</td><td>Samsung SM-A546B</td><td>Android 16</td></tr><tr><td>3</td><td>46.211.4.90</td><td>Комп'ютер</td><td>Windows 11</td></tr></tbody></table></div></section>
     <section class="slide"><div class="num">06</div><h2>Мова баз даних — SQL</h2><p>Сайт, що веде журнал відвідувань, на кожен запит виконує приблизно таке:</p>
       <div class="sqlbox"><span class="kw">INSERT INTO</span> visits (ip, device, os)
 <span class="kw">VALUES</span> (<span class="s">'91.203.10.7'</span>, <span class="s">'Samsung SM-A546B'</span>, <span class="s">'Android 15'</span>);
@@ -483,6 +629,7 @@ tr.new td{animation:flash 2.2s ease-out}
 <span class="c">-- а адміністратор сайту потім питає:</span>
 <span class="kw">SELECT</span> * <span class="kw">FROM</span> visits <span class="kw">ORDER BY</span> id <span class="kw">DESC</span>;</div></section>
     <section class="slide"><div class="num">07</div><h2>Кожен сайт робить так само</h2><p>Ігри, соцмережі, магазини записують у свої бази, звідки й з чого ти зайшов. Часто ще більше: що ти клікав і скільки часу дивився.</p><p>Тому перш ніж відкрити незнайоме посилання чи QR-код, подумай, <b>куди</b> він тебе веде.</p></section>
+    <section class="slide"><div class="num">08</div><h2>Перевір себе: що сайт дізнається сам?</h2><p>Познач кожне: сайт бачить це одразу чи лише тоді, коли ти сам скажеш або дозволиш.</p><div class="game" id="game"></div></section>
   </div>
   <div class="nav">
     <button class="iconbtn" id="prev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -494,6 +641,7 @@ tr.new td{animation:flash 2.2s ease-out}
 <!-- ================= 02 БАНК ================= -->
 <main id="bank" class="view hidden"><div class="station">
   <div class="st-bar"><button class="iconbtn" data-go="home" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="st-t"><span class="no">02</span><h1>Банк «Кишеня»</h1></div><span class="sp"></span><div class="st-acts" id="bankActs"></div></div>
+  <div class="box task" id="bankTask"></div>
   <div class="seg"><button data-tab="app" class="on">Застосунок</button><button data-tab="db">База даних</button></div>
   <div class="split" data-tab="app">
     <div class="appcol">
@@ -507,6 +655,7 @@ tr.new td{animation:flash 2.2s ease-out}
 <!-- ================= 03 ЧАРТ ================= -->
 <main id="chart" class="view hidden"><div class="station">
   <div class="st-bar"><button class="iconbtn" data-go="home" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="st-t"><span class="no">03</span><h1>Музичний чарт</h1></div><span class="sp"></span><div class="st-acts" id="chartActs"></div></div>
+  <div class="box task" id="chartTask"></div>
   <div class="seg"><button data-tab="app" class="on">Застосунок</button><button data-tab="db">База даних</button></div>
   <div class="split" data-tab="app">
     <div class="appcol">
@@ -529,9 +678,24 @@ tr.new td{animation:flash 2.2s ease-out}
   <div class="box" id="cbCon" style="margin-top:16px"></div>
 </div></main>
 
-<!-- ================= 04 ДЕТЕКТИВ ================= -->
+<!-- ================= 04 СОЦМЕРЕЖА ================= -->
+<main id="social" class="view hidden"><div class="station">
+  <div class="st-bar"><button class="iconbtn" data-go="home" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="st-t"><span class="no">04</span><h1>Соцмережа</h1></div><span class="sp"></span><div class="st-acts"><button class="btn ghost sm" id="erBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="6" rx="1"/><rect x="14" y="15" width="7" height="6" rx="1"/><path d="M6 9v9h8"/></svg>Схема бази</button></div></div>
+  <div class="box task" id="socialTask"></div>
+  <div class="seg"><button data-tab="app" class="on">Застосунок</button><button data-tab="db">База даних</button></div>
+  <div class="split" data-tab="app">
+    <div class="appcol">
+      <div class="phone"><div class="screen soc"><div class="notch"></div><div class="scroll" id="socialApp"></div></div></div>
+      <div class="appsql" id="socialSql"></div>
+    </div>
+    <div class="dbcol box" id="socialCon"></div>
+  </div>
+</div></main>
+
+<!-- ================= 05 ДЕТЕКТИВ ================= -->
 <main id="detective" class="view hidden"><div class="station">
-  <div class="st-bar"><button class="iconbtn" data-go="home" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="st-t"><span class="no">04</span><h1>SQL-детектив</h1></div><span class="sp"></span></div>
+  <div class="st-bar"><button class="iconbtn" data-go="home" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="st-t"><span class="no">05</span><h1>SQL-детектив</h1></div><span class="sp"></span></div>
+  <div class="box task" id="detTask"></div>
   <div class="seg"><button data-tab="app" class="on">Справа</button><button data-tab="db">База даних</button></div>
   <div class="split" data-tab="app">
     <div class="appcol">
@@ -543,14 +707,15 @@ tr.new td{animation:flash 2.2s ease-out}
 
 <!-- ================= 05 ПАРОЛІ ================= -->
 <main id="passwords" class="view hidden"><div class="station">
-  <div class="st-bar"><button class="iconbtn" data-go="home" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="st-t"><span class="no">05</span><h1>Паролі в базі</h1></div><span class="sp"></span><div class="st-acts" id="pwActs"></div></div>
+  <div class="st-bar"><button class="iconbtn" data-go="home" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="st-t"><span class="no">06</span><h1>Паролі в базі</h1></div><span class="sp"></span><div class="st-acts" id="pwActs"></div></div>
+  <div class="box task" id="pwTask"></div>
   <div class="seg"><button data-tab="app" class="on">Застосунок</button><button data-tab="db">База даних</button></div>
   <div class="split" data-tab="app">
     <div class="appcol">
       <div class="phone"><div class="screen pw"><div class="notch"></div><div class="scroll" id="pwApp"></div></div></div>
       <div class="appsql" id="pwSql"></div>
     </div>
-    <div class="dbcol box" id="pwCon"><div class="res-empty">Тут з'являться таблиці <code>users_plain</code> і <code>users_hashed</code>, щойно ти завантажиш файл</div></div>
+    <div class="dbcol box" id="pwCon"><div class="res-empty">Тут з'явиться таблиця <code>accounts</code>, щойно ти завантажиш файл</div></div>
   </div>
 </div></main>
 
@@ -562,26 +727,27 @@ tr.new td{animation:flash 2.2s ease-out}
   <div class="dbody">
     <div class="dsec">
       <button class="navitem" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Станції</button>
+      <button class="navitem" data-report><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>Мій звіт</button>
       <button class="navitem" data-go="how"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Що знає сервер?</button>
       <button class="navitem" data-go="chartboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Табло «Чарт класу»</button>
+      <button class="navitem" id="bigBtn" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Великий шрифт для панелі<span class="sw"></span></button>
     </div>
     <div class="dsec">
       <h3>Про лабораторію</h3>
-      <p>Інтерактиви про бази даних для 9–12 класу: учні працюють з CSV-файлами, бачать таблицю й застосунок поруч і пишуть SQL-запити.</p>
+      <p>Шість станцій про бази даних для 9–12 класу: CSV-файли, SQL-запити з автоперевіркою, зв'язки між таблицями й безпека паролів.</p>
     </div>
     <div class="dsec">
-      <h3>Як працювати з файлом</h3>
+      <h3>Правила</h3>
       <ol>
-        <li>Завантаж шаблон на станції.</li>
-        <li>Відкрий у Excel, LibreOffice Calc або Google Таблицях.</li>
-        <li>Заповни, не змінюючи назв стовпців.</li>
-        <li>Збережи як «CSV UTF-8» з назвою, як у завданні.</li>
-        <li>Перетягни файл на сайт.</li>
+        <li>Виконуй завдання над робочим полем: сайт перевіряє кожен запит.</li>
+        <li>Застряг — натисни «Підказка». Їх кількість видно у звіті.</li>
+        <li>Зіпсував таблицю — «Відновити дані».</li>
+        <li>Наприкінці збережи звіт і покажи вчителю.</li>
       </ol>
     </div>
     <div class="dsec">
       <h3>Дані</h3>
-      <p>Банк, детектив і паролі працюють лише у твоєму браузері. На сервер іде тільки чарт класу: база щодня видаляє записи, старші за 7 днів, а вчитель може очистити табло кнопкою «Очистити».</p>
+      <p>Твої файли, запити й звіт лишаються у твоєму браузері. На сервер іде тільки чарт класу: база щодня видаляє записи, старші за 7 днів, а вчитель може очистити табло кнопкою «Очистити».</p>
     </div>
     <div class="dsec">
       <a class="gh" href="https://github.com/whyuxavier/it-maysternia" target="_blank" rel="noopener">
@@ -600,6 +766,25 @@ tr.new td{animation:flash 2.2s ease-out}
   <div class="dlg-err" id="tcodeErr"></div>
   <div class="dlg-act"><button class="btn ghost" id="clearNo">Скасувати</button><button class="btn danger" id="clearYes">Видалити все</button></div>
 </dialog>
+<dialog id="repDlg" class="dlg wide">
+  <button class="iconbtn dlg-x" data-x aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h3>Мій звіт</h3>
+  <div class="inputwrap"><input id="repName" maxlength="40" autocomplete="off" placeholder="Прізвище та ім'я" aria-label="Прізвище та ім'я"></div>
+  <div class="dlg-err" id="repErr"></div>
+  <div id="repBody"></div>
+  <div class="dlg-act"><button class="btn ghost" id="repReset">Новий учень</button><button class="btn primary" id="repSave">Зберегти звіт .csv</button></div>
+</dialog>
+<dialog id="erDlg" class="dlg wide">
+  <button class="iconbtn dlg-x" data-x aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h3>Схема бази</h3><p>Лінія показує, на який id посилається зовнішній ключ.</p>
+  <svg viewBox="0 0 640 210" font-family="JetBrains Mono,monospace" font-size="15" style="width:100%;height:auto">
+    <g fill="none" stroke="#1f9d6b" stroke-width="2.5"><path d="M160 74H200V106H240"/><path d="M400 74H440V138H480"/><path d="M90 170V194H458V106H480"/></g>
+    <g fill="#fff" stroke="#cfd6d3" stroke-width="2"><rect x="10" y="14" width="150" height="156" rx="12"/><rect x="240" y="14" width="160" height="156" rx="12"/><rect x="480" y="14" width="150" height="156" rx="12"/></g>
+    <g font-weight="700" fill="#16201c"><text x="26" y="42">users</text><text x="256" y="42">posts</text><text x="496" y="42">likes</text></g>
+    <g fill="#1f9d6b" font-weight="700"><text x="26" y="80">id</text><text x="256" y="80">id</text><text x="496" y="80">id</text></g>
+    <g fill="#16201c"><text x="26" y="112">name</text><text x="26" y="144">city</text><text x="256" y="112">user_id</text><text x="256" y="144">text</text><text x="496" y="112">user_id</text><text x="496" y="144">post_id</text></g>
+  </svg>
+</dialog>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -613,7 +798,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const sqlStr = s => "'" + String(s).replace(/'/g, "''") + "'";
 const money = n => (Math.round(n * 100) / 100).toLocaleString('uk-UA', { maximumFractionDigits: 2 }) + ' ₴';
-function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600); }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
 
 async function api(action, data = {}) {
   const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify({ action, ...data }) });
@@ -636,12 +821,11 @@ function all(sql, params) {
 function one(sql) { const r = db.exec(sql); return r.length ? r[0].values[0][0] : null; }
 function colsOf(t) { return all(`PRAGMA table_info(${t})`).map(c => ({ name: c.name, type: (c.type || '').toUpperCase() })); }
 
-function renderResult(el, res, note) {
+function renderResult(el, res, note, rid) {
   if (!res || !res.length) { el.innerHTML = `<div class="res-empty">${note || 'Запит виконано. Рядків для показу немає.'}</div>`; return; }
-  const r = res[res.length - 1];
-  const rows = r.values.slice(0, 300);
+  const r = res[res.length - 1], k = rid ? r.columns.indexOf('id') : -1;
   el.innerHTML = '<table><thead><tr>' + r.columns.map(c => `<th>${esc(c)}</th>`).join('') + '</tr></thead><tbody>' +
-    rows.map(v => '<tr>' + v.map(x => x === null ? '<td class="null">NULL</td>' : `<td title="${esc(x)}">${esc(x)}</td>`).join('') + '</tr>').join('') +
+    r.values.slice(0, 300).map(v => `<tr${k < 0 ? '' : ` data-rid="${esc(v[k])}"`}>` + v.map(x => x === null ? '<td class="null">NULL</td>' : `<td title="${esc(x)}">${esc(x)}</td>`).join('') + '</tr>').join('') +
     '</tbody></table>';
 }
 
@@ -677,8 +861,148 @@ function downloadText(name, text) {
 }
 const normApos = s => s.replace(/[’ʼ`´]/g, "'");
 
+/* ---------- прогрес, завдання й автоперевірка ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const PROG = store.get('dl_prog', {});
+const prog = k => PROG[k] || (PROG[k] = { d: [], h: {} });
+const LESSONS = {}, STRIP = {};
+const solvedIn = k => (LESSONS[k] || []).filter(t => prog(k).d.includes(t.id)).length;
+const isDone = k => !!LESSONS[k] && solvedIn(k) === LESSONS[k].length;
+const near = (a, b, e = .011) => a !== null && a !== '' && !isNaN(a) && Math.abs(Number(a) - Number(b)) <= e;
+const same = (a, b) => typeof b === 'number' ? near(a, b) : String(a) === String(b);
+const query = sql => { const r = db.exec(sql); return r.length ? r[0] : { columns: [], values: [] }; };
+const hasTable = t => !!db && !!one(`SELECT count(*) FROM sqlite_master WHERE name = '${t}'`);
+const LOST = 'У таблиці не лишилося потрібних рядків. Натисни «Відновити дані».';
+
+/* рядки таблиці: порядок не важливий, стовпці можна вибрати будь-які */
+function ckRows(c, ...refs) {
+  let msg = '';
+  for (const ref of refs) {
+    const R = query(ref);
+    if (!R.values.length) { msg = msg || LOST; continue; }
+    const ix = c.r.columns.map(n => R.columns.indexOf(n));
+    if (!ix.length) { msg = msg || 'Запит не знайшов жодного рядка.'; continue; }
+    if (ix.includes(-1)) { msg = msg || 'Не та таблиця або зайва функція. Покажи звичайні стовпці потрібної таблиці.'; continue; }
+    if (c.r.values.length !== R.values.length) { msg = msg || `Рядків у тебе: ${c.r.values.length}, а має бути: ${R.values.length}.`; continue; }
+    const key = v => JSON.stringify(v);
+    const a = c.r.values.map(key).sort(), b = R.values.map(v => key(ix.map(i => v[i]))).sort();
+    if (a.every((x, i) => x === b[i])) return true;
+    msg = msg || 'Кількість рядків збігається, але рядки не ті. Перевір умову.';
+  }
+  return msg;
+}
+/* перші N за спаданням */
+function ckTop(c, table, col, n) {
+  const R = query(`SELECT ${col} FROM ${table} ORDER BY ${col} DESC LIMIT ${n}`), i = c.r.columns.indexOf(col);
+  if (!R.values.length) return LOST;
+  if (i < 0) return `Покажи й стовпець ${col}, щоб було видно порядок.`;
+  if (c.r.values.length !== R.values.length) return `Рядків має бути: ${R.values.length}. Обмеж їх через LIMIT.`;
+  return R.values.every((v, k) => same(c.r.values[k][i], v[0])) || 'Порядок не той. Від більшого до меншого — це DESC.';
+}
+/* одне число */
+function ckNum(c, sql, need) {
+  for (const [re, m] of need || []) if (!re.test(c.sql)) return m;
+  const v = query(sql).values[0]; if (!v || v[0] === null) return LOST;
+  if (c.r.values.length !== 1) return `Має вийти один рядок з одним числом, а в тебе рядків: ${c.r.values.length}.`;
+  return c.r.values[0].some(x => near(x, v[0], .06)) || 'Число не те. Перевір функцію, стовпець і умову.';
+}
+/* пари «ключ — значення»; refs — кілька прийнятних варіантів */
+function ckPairs(c, refs, need, sorted) {
+  for (const [re, m] of need || []) if (!re.test(c.sql)) return m;
+  let msg = '';
+  for (const ref of [].concat(refs)) {
+    const R = query(ref).values;
+    if (!R.length) { msg = msg || LOST; continue; }
+    if (c.r.values.length !== R.length) { msg = msg || `Рядків у тебе: ${c.r.values.length}, а має бути: ${R.length}.`; continue; }
+    if (!R.every(p => c.r.values.some(row => p.every(x => row.some(y => same(y, x)))))) { msg = msg || 'Рядків стільки, скільки треба, але значення не ті.'; continue; }
+    if (sorted) {
+      const i = c.r.columns.findIndex((_, k) => R.every(p => c.r.values.some(row => same(row[k], p[p.length - 1]))));
+      if (c.r.values.some((row, k) => k && Number(row[i]) > Number(c.r.values[k - 1][i]))) return 'Числа правильні. Лишилося впорядкувати їх від більшого до меншого.';
+    }
+    return true;
+  }
+  return msg;
+}
+const NEED = {
+  sum: [/\bSUM\s*\(/i, 'Тут потрібна функція SUM.'], count: [/\bCOUNT\s*\(/i, 'Тут потрібна функція COUNT.'], avg: [/\bAVG\s*\(/i, 'Тут потрібна функція AVG.'],
+  group: [/\bGROUP\s+BY\b/i, 'Потрібно згрупувати рядки: GROUP BY.'], join: [/\bJOIN\b/i, 'Дані лежать у двох таблицях. З\'єднай їх через JOIN.'],
+  having: [/\bHAVING\b/i, 'Умову на групу пишуть у HAVING, а не у WHERE.']
+};
+
+const sqlHl = s => esc(s).replace(/\b(SELECT|FROM|WHERE|AND|OR|ORDER BY|GROUP BY|HAVING|LIMIT|INSERT INTO|VALUES|UPDATE|SET|DELETE|LEFT JOIN|JOIN|ON|IN|NOT|IS NULL|BETWEEN|DESC|ASC|AS)\b/g, '<span class="kw">$1</span>');
+
+function TaskStrip(key, opt = {}) {
+  const el = $('#' + key + 'Task'), list = LESSONS[key];
+  let i = 0, fb = null, hintOpen = 0;
+  const done = t => prog(key).d.includes(t.id);
+  const first = () => { const k = list.findIndex(t => !done(t)); return k < 0 ? list.length - 1 : k; };
+  const text = v => typeof v === 'function' ? v() : v;
+  function render() {
+    const t = list[i], ok = done(t), left = list.some(x => !done(x));
+    el.innerHTML = `<div class="tk-top"><div class="tk-dots">${list.map((x, k) => `<button class="${done(x) ? 'ok' : ''} ${k === i ? 'cur' : ''}" data-k="${k}" aria-label="Завдання ${k + 1}${done(x) ? ', виконано' : ''}">${done(x) ? '✓' : k + 1}</button>`).join('')}</div>
+      <div class="tk-text">${text(t.t)}</div>
+      <div class="tk-act">${ok ? `<button class="btn primary sm" data-a="next">${left ? 'Далі' : 'Наступна станція'}</button>`
+        : t.kind === 'file' ? '<button class="btn primary sm" data-a="open">Відкрити інструкцію</button>'
+        : t.kind === 'quiz' || t.kind === 'act' ? '' : `<button class="btn ghost sm" data-a="hint">${hintOpen ? 'Ще підказка' : 'Підказка'}</button>`}</div></div>
+      ${t.kind === 'quiz' && !ok ? `<div class="tk-opts">${t.opts.map((o, k) => `<button data-o="${k}">${o}</button>`).join('')}</div>` : ''}
+      ${!ok && hintOpen ? `<div class="tk-hint"><p>${text(t.h1)}</p>${hintOpen > 1 ? `<div class="sqlbox">${sqlHl(text(t.h2))}</div><button class="btn ghost sm" data-a="paste">Вставити заготовку</button>` : ''}</div>` : ''}
+      <div class="tk-fb ${ok ? 'ok' : ''}" aria-live="polite">${ok ? text(t.done) : fb ? esc(fb) : ''}</div>`;
+    if (hintOpen > 1) { const b = $('[data-a=hint]', el); if (b) b.remove(); }
+  }
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const t = list[i];
+    if (b.dataset.k !== undefined) { i = +b.dataset.k; fb = null; hintOpen = 0; }
+    else if (b.dataset.o !== undefined) { if (+b.dataset.o === t.right) return api2.solve(t.id); fb = t.wrong[+b.dataset.o] || 'Ні, подумай ще.'; }
+    else if (b.dataset.a === 'open') return FILETASK[key]();
+    else if (b.dataset.a === 'hint') { hintOpen++; prog(key).h[t.id] = Math.max(prog(key).h[t.id] || 0, hintOpen); store.set('dl_prog', PROG); }
+    else if (b.dataset.a === 'paste') { const c = opt.con && opt.con(); if (c) { c.set(text(t.h2)); showDb(key); } else toast('Спершу завантаж файл'); return; }
+    else if (b.dataset.a === 'next') {
+      if (list.some(x => !done(x))) { i = first(); fb = null; hintOpen = 0; }
+      else { const k = STOPS.findIndex(s => s.key === key), n = STOPS.slice(k + 1).concat(STOPS).find(s => !isDone(s.key)); location.hash = n ? n.go : ''; return; }
+    }
+    render();
+  });
+  const api2 = STRIP[key] = {
+    render, reset() { i = first(); render(); },
+    solve(id) {
+      const p = prog(key); if (!p.d.includes(id)) { p.d.push(id); store.set('dl_prog', PROG); }
+      const k = list.findIndex(t => t.id === id); if (k >= 0 && (list[i].id === id || done(list[i]))) i = k;
+      fb = null; hintOpen = 0; render(); opt.onSolve && opt.onSolve();
+    },
+    /* викликає консоль після кожного запиту учня */
+    judge(c) {
+      const t = list[i]; if (done(t) || (t.kind && t.kind !== 'sql')) return;
+      let v; try { v = t.check(c); } catch (e) { v = 'Не можу перевірити: ' + e.message; }
+      if (v === true) api2.solve(t.id); else { fb = v; render(); }
+    },
+    say(m) { fb = m; render(); }
+  };
+  i = first(); render();
+}
+function showDb(key) { const p = $('#' + key + 'Task').closest('.view'), b = $('.seg [data-tab=db]', p); if (b && getComputedStyle(b.parentNode).display !== 'none') b.click(); }
+
+/* клік по рядку таблиці підсвічує його в застосунку, і навпаки */
+function linkPick(page, table) {
+  const P = $('#' + page), app = $('.screen .scroll', P), con = $('.dbcol', P);
+  const scrollIn = (box, x) => box.scrollTo({ top: box.scrollTop + x.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 2, behavior: 'smooth' });
+  P.addEventListener('click', e => {
+    if (e.target.closest('button,input,a')) return;
+    const it = e.target.closest('[data-rid]'); if (!it) return;
+    const id = it.dataset.rid, inApp = app.contains(it);
+    $$('.pick', P).forEach(x => x.classList.remove('pick'));
+    const a = $(`[data-rid="${id}"]`, app), b = $(`tr[data-rid="${id}"]`, con);
+    [a, b].forEach(x => x && x.classList.add('pick'));
+    if (inApp) { if (b) scrollIn($('.result', con), b); toast(`Це рядок id = ${id} таблиці ${table}`); }
+    else if (a) scrollIn(app, a);
+  });
+}
+
 /* ---------- Робота з файлом: кнопки в шапці, завдання й перевірка — у вікнах ---------- */
-const TASKS = {};
+const FILETASK = {};
 const dropAll = document.createElement('div'); dropAll.className = 'dropall'; dropAll.innerHTML = '<b>Відпусти файл, щоб завантажити</b>'; document.body.appendChild(dropAll);
 function FileStation(key, spec) {
   const acts = $('#' + key + 'Acts'), page = acts.closest('.view');
@@ -686,25 +1010,27 @@ function FileStation(key, spec) {
   const I = { task: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>',
     dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>',
     up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4m0 0l-5 5m5-5l5 5M4 20h16"/></svg>' };
-  acts.innerHTML = `<button class="btn ghost sm" data-a="task">${I.task}Завдання</button><button class="btn ghost sm" data-a="tpl">${I.dl}Шаблон</button><label class="btn primary sm">${I.up}Завантажити файл<input type="file" accept=".csv,.xlsx,.xls,.txt,.ods" hidden></label>`;
+  acts.innerHTML = `<button class="btn ghost sm" data-a="task">${I.task}Інструкція</button><label class="btn primary sm">${I.up}Завантажити файл<input type="file" accept=".csv,.xlsx,.xls,.txt,.ods" hidden></label>`;
   const input = $('input', acts);
   const task = document.createElement('dialog'); task.className = 'dlg';
   task.innerHTML = `<button class="iconbtn dlg-x" data-x aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <h3>Завдання</h3><p>${spec.story}</p>
+    <h3>Як підготувати файл</h3><p>${spec.story}</p>
     <div class="steps"><ol>
       <li><span>Завантаж шаблон <code>${esc(spec.template)}</code></span></li>
-      <li><span>Відкрий у Excel, LibreOffice Calc або Google Таблицях</span></li>
       <li><span>${spec.task}</span></li>
-      <li><span>Збережи як <code>CSV UTF-8</code> з назвою <code>${esc(ext)}</code></span></li>
+      <li><span>Збережи з назвою <code>${esc(ext)}</code>:<span class="prog"><button data-p="0" class="on">Excel</button><button data-p="1">Google</button><button data-p="2">LibreOffice</button></span><span class="prog-t"></span></span></li>
       <li><span>Натисни «Завантажити файл» або перетягни файл на сторінку</span></li>
     </ol></div>
-    <div class="dlg-act"><button class="btn ghost" data-a="demo">Демо-дані</button><button class="btn ghost" data-a="tpl">${I.dl}Шаблон</button><button class="btn primary" data-x>Зрозуміло</button></div>`;
+    <div class="dlg-act"><button class="btn ghost" data-a="demo">Демо без заліку</button><button class="btn primary" data-a="tpl">${I.dl}Завантажити шаблон</button></div>`;
+  const PROGT = ['Файл → Зберегти як → тип «CSV UTF-8 (розділювач — кома)». Звичайний «CSV» псує українські літери.', 'Файл → Імпортувати шаблон, заповнити. Далі Файл → Завантажити → CSV і перейменувати файл.', 'Файл → Зберегти як → «Текст CSV». У вікні вибрати кодування UTF-8.'];
+  const showProg = k => { $$('.prog button', task).forEach((b, i) => b.classList.toggle('on', i === k)); $('.prog-t', task).textContent = PROGT[k]; };
+  $$('.prog button', task).forEach(b => b.onclick = () => showProg(+b.dataset.p)); showProg(0);
   const chk = document.createElement('dialog'); chk.className = 'dlg';
   chk.innerHTML = `<h3>Перевірка файлу</h3><p class="cf"></p><div class="chk"><ul></ul></div><div class="dlg-act"></div>`;
   document.body.append(task, chk);
   const tpl = () => downloadText(spec.template, [spec.headers, ...spec.example].map(r => r.join(';')).join('\r\n') + '\r\n');
   const openTask = () => task.showModal();
-  TASKS[key] = openTask;
+  FILETASK[key] = openTask;
   $$('[data-a=task]', acts).forEach(b => b.onclick = openTask);
   $$('[data-a=tpl]', acts).forEach(b => b.onclick = tpl);
   $$('[data-a=tpl]', task).forEach(b => b.onclick = tpl);
@@ -787,102 +1113,133 @@ function FileStation(key, spec) {
   function show(items, ok, n) {
     $('.cf', chk).textContent = ok ? `Файл завантажено в базу: ${n} рядків.` : 'Файл не завантажено. Виправ помилки й збережи його ще раз.';
     $('ul', chk).innerHTML = items.map(i => `<li class="${i.st}"><i>${i.st === 'ok' ? '✓' : i.st === 'warn' ? '!' : '✕'}</i><div>${i.t}${i.small ? `<small>${i.small}</small>` : ''}</div></li>`).join('');
-    $('.dlg-act', chk).innerHTML = ok ? '<button class="btn primary" data-x>Подивитися результат</button>' : '<button class="btn ghost" data-t>Завдання</button><button class="btn primary" data-x>Закрити</button>';
+    $('.dlg-act', chk).innerHTML = ok ? '<button class="btn primary" data-x>До завдань</button>' : '<button class="btn ghost" data-t>Інструкція</button><button class="btn primary" data-x>Закрити</button>';
     $('[data-x]', chk).onclick = () => chk.close();
     const t = $('[data-t]', chk); if (t) t.onclick = () => { chk.close(); openTask(); };
     chk.showModal();
   }
 }
-const emptyApp = (key, icon, text) => `<div class="empty-app">${icon}${text}<button class="btn primary sm" onclick="TASKS['${key}']()">Відкрити завдання</button></div>`;
+const emptyApp = (key, icon, text) => `<div class="empty-app">${icon}${text}<button class="btn primary sm" onclick="FILETASK['${key}']()">Як підготувати файл</button></div>`;
 
 /* ---------- SQL-консоль з конструктором ---------- */
+const ERR = [
+  [/_{2,}/, () => 'Заміни ___ на своє значення.'],
+  [/no such column: (.+)/, m => `Немає стовпця ${m[1]}. Якщо це текст, візьми його в одинарні лапки: '${m[1]}'.`],
+  [/no such table: (.+)/, m => `Немає таблиці ${m[1]}. Назви таблиць — угорі праворуч.`],
+  [/ambiguous column name: (.+)/, m => `Стовпець ${m[1]} є в обох таблицях. Уточни: таблиця.${m[1]}`],
+  [/near "(.+?)": syntax error/, m => `Помилка біля «${m[1]}». Перевір порядок слів, коми й лапки.`],
+  [/incomplete input/, () => 'Запит обривається. Допиши його до кінця.'],
+  [/unrecognized token/, () => 'Схоже, лапка не закрита.'],
+  [/misuse of aggregate/, () => 'Функції SUM, COUNT, AVG не можна писати у WHERE. Для груп є HAVING.'],
+  [/(\d+) values for (\d+) columns/, m => `Стовпців ${m[2]}, а значень ${m[1]}. Їх має бути порівну.`]
+];
+function sqlError(sql, m) { if (/_{3}/.test(sql)) return ERR[0][1](); for (const [re, f] of ERR.slice(1)) { const x = m.match(re); if (x) return f(x); } return m; }
+
 function SqlConsole(el, cfg) {
   el.innerHTML = `<div class="con">
-    <div class="con-top"><div class="tabs"><button data-m="b" class="on">Конструктор</button><button data-m="t">Свій SQL</button></div>
-      <div class="tchips"></div></div>
-    <div class="builder">
-      <label>SELECT</label><div class="line cols"></div>
-      <label>FROM</label><div class="line"><select class="tbl"></select></div>
-      <label>WHERE</label><div class="line conds"></div>
-      <label>ORDER BY</label><div class="line"><select class="ocol"></select><select class="odir"><option>ASC</option><option>DESC</option></select></div>
-      <label>LIMIT</label><div class="line"><input type="number" class="lim" min="1" max="999" placeholder="—" style="width:90px"></div>
-    </div>
-    <textarea class="code" spellcheck="false" aria-label="SQL-запит"></textarea>
-    <div class="con-act"><button class="btn primary sm run"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Виконати</button><span class="msg"></span><span class="sp"></span><button class="btn ghost sm csv">Зберегти результат .csv</button></div>
+    <div class="con-top"><div class="tabs"><button data-m="b" class="on">Конструктор</button><button data-m="t">Свій SQL</button></div><div class="tchips"></div></div>
+    <div class="builder"></div>
+    <textarea class="code" spellcheck="false" autocapitalize="off" aria-label="SQL-запит"></textarea>
+    <div class="con-act"><button class="btn primary sm run"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Виконати</button><span class="msg" aria-live="polite"></span><span class="sp"></span>${cfg.reset ? '<button class="btn ghost sm rst">Відновити дані</button>' : ''}<button class="btn ghost sm csv">Зберегти .csv</button></div>
     <div class="result"><div class="res-empty">Тут з'явиться результат запиту</div></div></div>`;
-  const B = $('.builder', el), code = $('.code', el), tbl = $('.tbl', el), msg = $('.msg', el), res = $('.result', el);
-  let mode = 'b', last = null;
-  const OPS = ['=', '!=', '>', '<', '>=', '<=', 'LIKE'];
-  cfg.tables.forEach(t => tbl.add(new Option(t, t)));
-  $('.tchips', el).innerHTML = cfg.tables.map(t => `<button class="tchip" data-t="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>${t}</button>`).join('');
-  $$('.tchip', el).forEach(b => b.onclick = () => { setMode('b'); tbl.value = b.dataset.t; fillCols(); build(); run(); });
-  $$('.tabs button', el).forEach(b => b.onclick = () => setMode(b.dataset.m));
-  function setMode(m) { mode = m; $$('.tabs button', el).forEach(b => b.classList.toggle('on', b.dataset.m === m)); B.classList.toggle('hidden', m === 't'); if (m === 'b') build(); else code.focus(); }
-  function condHTML(n) { return `<span class="and">${n ? 'AND' : ''}</span><select class="wc"><option value="">—</option></select><select class="wo">${OPS.map(o => `<option>${o}</option>`).join('')}</select><input type="text" class="wv" placeholder="значення" style="width:130px">`; }
-  $('.conds', B).innerHTML = `<div class="line c1">${condHTML(0)}</div><div class="line c2">${condHTML(1)}</div>`;
-  let cols = [];
-  function fillCols() {
-    if (!db) return;
-    cols = colsOf(tbl.value);
-    $('.cols', B).innerHTML = cols.map(c => `<button class="cchip" data-c="${c.name}">${c.name}</button>`).join('');
-    $$('.cchip', B).forEach(b => b.onclick = () => { b.classList.toggle('on'); build(); });
-    $$('.wc', B).forEach(s => { s.innerHTML = '<option value="">—</option>' + cols.map(c => `<option>${c.name}</option>`).join(''); });
-    $('.ocol', B).innerHTML = '<option value="">—</option>' + cols.map(c => `<option>${c.name}</option>`).join('');
+  const B = $('.builder', el), code = $('.code', el), msg = $('.msg', el), res = $('.result', el);
+  const OPS = ['=', '!=', '>', '<', '>=', '<=', 'LIKE', 'IN', 'IS NULL'], FN = ['COUNT', 'SUM', 'AVG', 'MAX', 'MIN'];
+  let mode = 'b', last = null, S, cols = [];
+  const blank = t => ({ t, cols: [], fn: null, join: null, where: [], group: null, order: null, limit: null });
+  const opts = (list, v, none) => (none ? '<option value="">—</option>' : '') + list.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('');
+  const tchips = () => { $('.tchips', el).innerHTML = cfg.tables.map(t => `<button class="tchip ${S && S.t === t ? 'on' : ''}" data-t="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>${t}</button>`).join(''); };
+  function loadCols() {
+    cols = colsOf(S.t).map(c => ({ n: S.join ? S.t + '.' + c.name : c.name, type: c.type }));
+    if (S.join) cols = cols.concat(colsOf(S.join.t).map(c => ({ n: S.join.t + '.' + c.name, type: c.type })));
+  }
+  const fnExpr = () => S.fn ? `${S.fn.f}(${S.fn.c})` : '';
+  function draw() {
+    loadCols(); const N = cols.map(c => c.n), J = (cfg.joins || {})[S.t] || [], x = k => `<button class="rm" data-rm="${k}" aria-label="Прибрати">×</button>`;
+    B.innerHTML = `
+      <label>SELECT</label><div class="line">${N.map(n => `<button class="cchip ${S.cols.includes(n) ? 'on' : ''}" data-c="${n}">${n}</button>`).join('')}
+        ${S.fn ? `<span class="fn"><select data-s="fn.f" aria-label="Функція">${opts(FN, S.fn.f)}</select>(<select data-s="fn.c" aria-label="Стовпець функції">${opts(['*', ...N], S.fn.c)}</select>)${x('fn')}</span>` : ''}</div>
+      ${S.join ? `<label>JOIN</label><div class="line"><select data-s="join.k" aria-label="Вид з'єднання">${opts(['JOIN', 'LEFT JOIN'], S.join.k)}</select><select data-s="join.t" aria-label="Друга таблиця">${opts(J.map(j => j.t), S.join.t)}</select><span class="and">ON ${J.find(j => j.t === S.join.t).on}</span>${x('join')}</div>` : ''}
+      ${S.where.length ? `<label>WHERE</label><div class="conds">${S.where.map((w, i) => `<div class="line">${i ? '<span class="and">AND</span>' : ''}<select data-s="where.${i}.c" aria-label="Стовпець умови">${opts(N, w.c, 1)}</select><select data-s="where.${i}.o" aria-label="Знак">${opts(OPS, w.o)}</select>${w.o === 'IS NULL' ? '' : `<input type="text" data-s="where.${i}.v" value="${esc(w.v)}" placeholder="${w.o === 'IN' ? '1, 2, 3' : 'значення'}" aria-label="Значення">`}${x('where.' + i)}</div>`).join('')}</div>` : ''}
+      ${S.group !== null ? `<label>GROUP BY</label><div class="line"><select data-s="group" aria-label="Групувати за">${opts(N, S.group, 1)}</select>${x('group')}</div>` : ''}
+      ${S.order ? `<label>ORDER BY</label><div class="line"><select data-s="order.c" aria-label="Сортувати за">${opts(S.fn ? [...N, fnExpr()] : N, S.order.c, 1)}</select><select data-s="order.d" aria-label="Напрям">${opts(['ASC', 'DESC'], S.order.d)}</select>${x('order')}</div>` : ''}
+      ${S.limit !== null ? `<label>LIMIT</label><div class="line"><input type="number" min="1" max="999" data-s="limit" value="${S.limit}" style="width:90px" aria-label="Скільки рядків">${x('limit')}</div>` : ''}
+      <div class="adds">${S.fn ? '' : '<button data-add="fn">+ функція</button>'}${J.length && !S.join ? '<button data-add="join">+ JOIN</button>' : ''}<button data-add="where">+ ${S.where.length ? 'умова' : 'WHERE'}</button>${S.group === null ? '<button data-add="group">+ GROUP BY</button>' : ''}${S.order ? '' : '<button data-add="order">+ ORDER BY</button>'}${S.limit === null ? '<button data-add="limit">+ LIMIT</button>' : ''}</div>`;
+    tchips(); build();
   }
   function build() {
-    if (mode !== 'b') return;
-    const sel = $$('.cchip.on', B).map(b => b.dataset.c);
-    let s = `SELECT ${sel.length ? sel.join(', ') : '*'}\nFROM ${tbl.value}`;
-    const conds = [];
-    $$('.conds > .line', B).forEach(l => {
-      const c = $('.wc', l).value, o = $('.wo', l).value, v = $('.wv', l).value.trim();
-      if (!c || v === '') return;
-      const t = (cols.find(x => x.name === c) || {}).type || '';
-      let val;
-      if (o === 'LIKE') val = sqlStr(v.includes('%') ? v : `%${v}%`);
-      else if (/INT|REAL|NUM/.test(t) && !isNaN(Number(v))) val = v;
-      else val = sqlStr(v);
-      conds.push(`${c} ${o} ${val}`);
-    });
-    if (conds.length) s += `\nWHERE ${conds.join('\n  AND ')}`;
-    const oc = $('.ocol', B).value; if (oc) s += `\nORDER BY ${oc} ${$('.odir', B).value}`;
-    const lim = $('.lim', B).value; if (lim) s += `\nLIMIT ${parseInt(lim)}`;
-    code.value = s + ';';
+    if (mode !== 'b' || !S) return;
+    const sel = [...S.cols]; if (S.group && !sel.includes(S.group)) sel.unshift(S.group); if (S.fn) sel.push(fnExpr());
+    let s = `SELECT ${sel.length ? sel.join(', ') : '*'}\nFROM ${S.t}`;
+    if (S.join) s += `\n${S.join.k} ${S.join.t} ON ${cfg.joins[S.t].find(j => j.t === S.join.t).on}`;
+    const cs = S.where.map(w => {
+      if (!w.c) return ''; if (w.o === 'IS NULL') return `${w.c} IS NULL`;
+      const v = w.v.trim(); if (!v) return '';
+      const num = /INT|REAL|NUM/.test((cols.find(c => c.n === w.c) || {}).type || '');
+      const lit = z => { const k = z.trim().replace(',', '.'); return num && k !== '' && !isNaN(k) ? k : sqlStr(z.trim()); };
+      if (w.o === 'IN') return `${w.c} IN (${v.split(',').filter(z => z.trim()).map(lit).join(', ')})`;
+      if (w.o === 'LIKE') return `${w.c} LIKE ${sqlStr(v.includes('%') ? v : `%${v}%`)}`;
+      return `${w.c} ${w.o} ${lit(v)}`;
+    }).filter(Boolean);
+    if (cs.length) s += `\nWHERE ${cs.join('\n  AND ')}`;
+    if (S.group) s += `\nGROUP BY ${S.group}`;
+    if (S.order && S.order.c) s += `\nORDER BY ${S.order.c} ${S.order.d}`;
+    if (S.limit) s += `\nLIMIT ${parseInt(S.limit) || 1}`;
+    code.value = s + ';'; fit();
   }
-  B.addEventListener('input', build); B.addEventListener('change', build);
-  tbl.onchange = () => { fillCols(); build(); };
-  code.addEventListener('input', () => { if (mode === 'b') setMode('t'); });
+  function fit() { code.style.height = 'auto'; if (code.scrollHeight) code.style.height = code.scrollHeight + 2 + 'px'; }
+  B.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.c) { const k = S.cols.indexOf(d.c); k < 0 ? S.cols.push(d.c) : S.cols.splice(k, 1); }
+    else if (d.add === 'fn') S.fn = { f: 'COUNT', c: '*' };
+    else if (d.add === 'join') { S = Object.assign(blank(S.t), { join: { k: 'JOIN', t: cfg.joins[S.t][0].t } }); }
+    else if (d.add === 'where') S.where.push({ c: '', o: '=', v: '' });
+    else if (d.add === 'group') S.group = '';
+    else if (d.add === 'order') S.order = { c: '', d: 'ASC' };
+    else if (d.add === 'limit') S.limit = '3';
+    else if (d.rm) { const [k, i] = d.rm.split('.'); if (k === 'where') S.where.splice(+i, 1); else if (k === 'join') S = blank(S.t); else S[k] = null; }
+    draw();
+  });
+  function setVal(e) {
+    const p = e.target.dataset.s; if (!p) return;
+    const k = p.split('.'); let o = S; while (k.length > 1) o = o[k.shift()];
+    o[k[0]] = e.target.value;
+    if (p === 'join.t') { const j = S.join; S = blank(S.t); S.join = j; }
+    if (e.type === 'change' && /^(join|fn|where\.\d+\.o)/.test(p)) { if (S.order && /\(/.test(S.order.c)) S.order.c = fnExpr(); draw(); } else build();
+  }
+  B.addEventListener('input', setVal); B.addEventListener('change', setVal);
+  $('.tchips', el).addEventListener('click', e => { const b = e.target.closest('.tchip'); if (!b) return; S = blank(b.dataset.t); setMode('b'); draw(); run(true); });
+  $$('.tabs button', el).forEach(b => b.onclick = () => { setMode(b.dataset.m); if (b.dataset.m === 'b') build(); else code.focus(); });
+  function setMode(m) { mode = m; $$('.tabs button', el).forEach(b => b.classList.toggle('on', b.dataset.m === m)); B.classList.toggle('hidden', m === 't'); }
+  code.addEventListener('input', () => { if (mode === 'b') setMode('t'); fit(); });
   code.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') run(); });
-  $('.run', el).onclick = run;
+  $('.run', el).onclick = () => run();
+  if (cfg.reset) $('.rst', el).onclick = () => { cfg.reset(); toast('Дані відновлено'); };
   $('.csv', el).onclick = () => {
-    if (!last || !last.length) { toast('Спершу виконай запит з результатом'); return; }
-    const r = last[last.length - 1];
+    if (!last || !last.values.length) { toast('Спершу виконай запит з результатом'); return; }
     const q = v => { const s = v === null ? '' : String(v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-    downloadText((cfg.csvName || 'result') + '.csv', [r.columns, ...r.values].map(row => row.map(q).join(';')).join('\r\n') + '\r\n');
+    downloadText((cfg.csvName || 'result') + '.csv', [last.columns, ...last.values].map(row => row.map(q).join(';')).join('\r\n') + '\r\n');
   };
-  function run() {
+  /* silent — запустив сам сайт, а не учень: завдання не перевіряємо */
+  function run(silent) {
     if (!db) { toast('База ще завантажується'); return; }
     const sql = code.value.trim(); if (!sql) return;
-    if (/\b(DROP|ALTER|ATTACH|DETACH|PRAGMA|VACUUM)\b/i.test(sql)) { msg.className = 'msg err'; msg.textContent = 'У лабораторії не можна змінювати будову таблиць'; return; }
+    if (/\b(DROP|ALTER|CREATE|ATTACH|DETACH|PRAGMA|VACUUM)\b/i.test(sql)) { msg.className = 'msg err'; msg.textContent = 'У лабораторії не можна змінювати будову таблиць'; return; }
     try {
-      const t0 = performance.now();
-      const r = db.exec(sql); last = r;
-      const ch = db.getRowsModified();
-      const ms = (performance.now() - t0).toFixed(1);
-      const n = r.length ? r[r.length - 1].values.length : 0;
-      msg.className = 'msg ok';
-      msg.textContent = /^\s*(INSERT|UPDATE|DELETE)/i.test(sql) ? `Змінено рядків: ${ch} · ${ms} мс` : `Рядків: ${n} · ${ms} мс`;
-      renderResult(res, r, /^\s*(INSERT|UPDATE|DELETE)/i.test(sql) ? `Змінено рядків: ${ch}. Подивись на застосунок!` : null);
+      const mod = /^\s*(INSERT|UPDATE|DELETE|REPLACE)/i.test(sql), t0 = performance.now(), r = db.exec(sql);
+      const changed = mod ? db.getRowsModified() : 0, ms = (performance.now() - t0).toFixed(1);
+      last = r.length ? r[r.length - 1] : { columns: [], values: [] };
+      msg.className = 'msg ok'; msg.textContent = (mod ? `Змінено рядків: ${changed}` : `Рядків: ${last.values.length}`) + ` · ${ms} мс`;
+      const from = sql.match(/\bFROM\s+(\w+)/i), rid = !/\bJOIN\b/i.test(sql) && from && from[1] === cfg.pick;
+      renderResult(res, r, mod ? `Змінено рядків: ${changed}. Подивись на застосунок!` : null, rid);
       cfg.onRun && cfg.onRun(sql, r);
-    } catch (e) {
-      msg.className = 'msg err'; msg.textContent = 'Помилка: ' + e.message.replace(/^.*?:\s*/, '');
-    }
+      if (!silent && cfg.key && STRIP[cfg.key]) STRIP[cfg.key].judge({ sql, r: last, mod, changed });
+    } catch (e) { msg.className = 'msg err'; msg.textContent = sqlError(sql, e.message); if (!silent && cfg.key && STRIP[cfg.key]) STRIP[cfg.key].say(null); }
   }
-  if (db) { fillCols(); build(); }
+  S = blank(cfg.tables[0]); if (db && hasTable(S.t)) draw();
   return {
-    refresh() { const keep = tbl.value; fillCols(); tbl.value = keep; build(); },
-    set(sql) { setMode('t'); code.value = sql; },
-    run, setTable(t) { tbl.value = t; fillCols(); build(); }
+    refresh() { S = blank(S.t); draw(); },
+    set(sql) { setMode('t'); code.value = sql; fit(); code.focus(); },
+    run, setTable(t) { S = blank(t); setMode('b'); draw(); }
   };
 }
 
@@ -910,16 +1267,22 @@ function bankDemo() {
     ['20.12.2026', 'McDonald\'s', 'Кафе', 214, 'Після тренування']
   ].map(r => ({ date: r[0].split('.').reverse().join('-'), shop: r[1], category: r[2], amount: r[3], comment: r[4] || null }));
 }
+let bankSrc = null;
 function bankLoad(rows, student) {
+  bankSrc = { rows, student }; if (student !== 'Демо') store.set('dl_data_bank', bankSrc);
   db.run('DROP TABLE IF EXISTS transactions');
   db.run('CREATE TABLE transactions (id INTEGER PRIMARY KEY, date TEXT, shop TEXT, category TEXT, amount REAL, comment TEXT)');
   const st = db.prepare('INSERT INTO transactions (date, shop, category, amount, comment) VALUES (?,?,?,?,?)');
   rows.forEach(r => st.run([r.date, r.shop, r.category, r.amount, r.comment]));
   st.free();
-  bankUser = student; bankFilter = ''; markDone('bank');
-  if (!bankCon) bankCon = SqlConsole($('#bankCon'), { tables: ['transactions'], csvName: 'bank_result', onRun: () => bankRender() });
-  bankCon.setTable('transactions'); bankCon.run();
-  bankRender();
+  /* межа й категорія для завдань беруться з файлу самого учня, тож відповіді в усіх різні */
+  const am = rows.map(r => r.amount).sort((a, b) => a - b), mid = am[am.length >> 1], stp = mid > 100 ? 50 : mid > 10 ? 5 : 1;
+  bankX = Math.max(0, Math.ceil(mid / stp) * stp - stp);
+  bankCat = one('SELECT category FROM transactions GROUP BY category ORDER BY COUNT(*) DESC, category LIMIT 1');
+  bankUser = student; bankFilter = '';
+  if (!bankCon) bankCon = SqlConsole($('#bankCon'), { key: 'bank', pick: 'transactions', tables: ['transactions'], csvName: 'bank_result', onRun: () => bankRender(), reset: () => bankLoad(bankSrc.rows, bankSrc.student) });
+  bankCon.setTable('transactions'); bankCon.run(true);
+  bankRender(); STRIP.bank.render(); if (student !== 'Демо') STRIP.bank.solve('file');
 }
 function bankRender() {
   const app = $('#bankApp');
@@ -933,7 +1296,7 @@ function bankRender() {
   catch (e) { app.innerHTML = `<div class="empty-app">Застосунок не може прочитати таблицю: ${esc(e.message)}</div>`; return; }
   const max = Math.max(1, ...cats.map(c => c.total));
   const days = {}; rows.forEach(r => (days[r.date] = days[r.date] || []).push(r));
-  const fmtDay = d => { const x = new Date(d + 'T12:00'); if (isNaN(x)) return d; const t = x.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', weekday: 'short' }); return t[0].toUpperCase() + t.slice(1); };
+  const fmtDay = d => { const x = new Date(d + 'T12:00'); if (isNaN(x)) return 'Без дати'; const t = x.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', weekday: 'short' }); return t[0].toUpperCase() + t.slice(1); };
   const bal = START - spent;
   app.innerHTML = `
     <div class="bank-top"><div class="bank-ava">${esc(bankUser[0] || 'К')}</div><div><b>${esc(bankUser)}</b><small>Кишеня · картка •• 4417</small></div></div>
@@ -941,7 +1304,7 @@ function bankRender() {
     <div class="cats">${cats.map(c => `<div class="cat"><span>${esc(c.category)}</span><span class="bar"><i style="width:${(c.total / max * 100).toFixed(0)}%;background:${colorOf(CATS, c.category)}"></i></span><span>${money(c.total)}</span></div>`).join('')}</div>
     <div class="fchips"><button class="fchip ${bankFilter ? '' : 'on'}" data-f="">Усі</button>${cats.map(c => `<button class="fchip ${bankFilter === c.category ? 'on' : ''}" data-f="${esc(c.category)}">${esc(c.category)}</button>`).join('')}</div>
     ${Object.keys(days).map(d => `<div class="tday">${esc(fmtDay(d))}</div>` + days[d].map(r => `
-      <div class="tx"><div class="ico" style="background:${colorOf(CATS, r.category)}">${esc((r.shop || '?').replace(/[^\p{L}\p{N}]/gu, '')[0] || '?')}</div>
+      <div class="tx" data-rid="${r.id}"><div class="ico" style="background:${colorOf(CATS, r.category)}">${esc((r.shop || '?').replace(/[^\p{L}\p{N}]/gu, '')[0] || '?')}</div>
       <div class="mid"><b>${esc(r.shop)}</b><small>${esc(r.comment || r.category)}</small></div><div class="sum">−${money(r.amount || 0)}</div></div>`).join('')).join('') || '<div class="empty-app">Немає транзакцій</div>'}`;
   $$('.fchip', app).forEach(b => b.onclick = () => { bankFilter = b.dataset.f; bankRender(); });
   $('#bankSql').innerHTML = `<b>Застосунок щойно виконав:</b><br>${esc(q)};`;
@@ -968,17 +1331,19 @@ function chartDemo() {
     ['Христина Соловій', 'Тримай', 'Фольк', 5], ['Океан Ельзи', 'Без бою', 'Рок', 4], ['Latexfauna', 'Ковдра', 'Інді', 8], ['Wellboy', 'Гуси', 'Поп', 3]]
     .map(r => ({ artist: r[0], song: r[1], genre: r[2], plays: r[3] }));
 }
+let chartSrc = null;
 function chartLoad(rows, student) {
+  chartSrc = { rows, student }; if (student !== 'Демо') store.set('dl_data_chart', chartSrc);
   db.run('DROP TABLE IF EXISTS songs');
   db.run('CREATE TABLE songs (id INTEGER PRIMARY KEY, artist TEXT, song TEXT, genre TEXT, plays INTEGER)');
   const st = db.prepare('INSERT INTO songs (artist, song, genre, plays) VALUES (?,?,?,?)');
   rows.forEach(r => st.run([r.artist, r.song, r.genre, r.plays])); st.free();
-  chartUser = student; chartRows = rows; chartGenre = ''; markDone('chart');
+  chartUser = student; chartRows = rows; chartGenre = '';
   $('#chartSend').disabled = student === 'Демо';
   $('#chartSend').textContent = 'Надіслати в чарт класу';
-  if (!chartCon) chartCon = SqlConsole($('#chartCon'), { tables: ['songs'], csvName: 'chart_result', onRun: () => chartRender() });
-  chartCon.setTable('songs'); chartCon.run();
-  chartRender();
+  if (!chartCon) chartCon = SqlConsole($('#chartCon'), { key: 'chart', pick: 'songs', tables: ['songs'], csvName: 'chart_result', onRun: () => chartRender(), reset: () => chartLoad(chartSrc.rows, chartSrc.student) });
+  chartCon.setTable('songs'); chartCon.run(true);
+  chartRender(); if (student !== 'Демо') STRIP.chart.solve('file');
 }
 function chartRender() {
   const app = $('#chartApp');
@@ -994,7 +1359,7 @@ function chartRender() {
   const max = Math.max(1, ...rows.map(r => r.plays || 0)), amax = Math.max(1, ...arts.map(a => a.total || 0));
   app.innerHTML = `<h4>Хвиля</h4><div class="sub">Топ тижня · ${esc(chartUser)}</div>
     <div class="fchips"><button class="fchip ${chartGenre ? '' : 'on'}" data-g="">Усі</button>${gens.map(g => `<button class="fchip ${chartGenre === g.genre ? 'on' : ''}" data-g="${esc(g.genre)}">${esc(g.genre)}</button>`).join('')}</div>
-    ${rows.map((r, i) => `<div class="mrow"><span class="rk">${i + 1}</span><span class="cov" style="background:${colorOf(GCOL, r.genre)}">${esc((r.artist || '?')[0])}</span><div style="min-width:0"><b>${esc(r.song)}</b><small>${esc(r.artist)}</small><div class="mbar"><i style="width:${((r.plays || 0) / max * 100).toFixed(0)}%"></i></div></div><span class="pl">${r.plays ?? 0}×</span></div>`).join('')}
+    ${rows.map((r, i) => `<div class="mrow" data-rid="${r.id}"><span class="rk">${i + 1}</span><span class="cov" style="background:${colorOf(GCOL, r.genre)}">${esc((r.artist || '?')[0])}</span><div style="min-width:0"><b>${esc(r.song)}</b><small>${esc(r.artist)}</small><div class="mbar"><i style="width:${((r.plays || 0) / max * 100).toFixed(0)}%"></i></div></div><span class="pl">${r.plays ?? 0}×</span></div>`).join('')}
     <div class="msec">Топ виконавців</div>
     ${arts.map((a, i) => `<div class="mrow"><span class="rk">${i + 1}</span><span class="cov" style="background:#b48cff">${esc((a.artist || '?')[0])}</span><div style="min-width:0"><b>${esc(a.artist)}</b><div class="mbar"><i style="width:${(a.total / amax * 100).toFixed(0)}%"></i></div></div><span class="pl">${a.total}×</span></div>`).join('')}`;
   $$('.fchip', app).forEach(b => b.onclick = () => { chartGenre = b.dataset.g; chartRender(); });
@@ -1045,9 +1410,60 @@ async function cbLoad() {
 }
 
 /* =====================================================================
-   04 SQL-детектив
+   04 Соцмережа: ключі, зв'язки, JOIN
    ===================================================================== */
-let detCon = null, detInit = false, detDone = JSON.parse(localStorage.getItem('dl_det') || '[]');
+let socCon = null, socLast = '';
+function socSetup() {
+  ['likes', 'posts', 'users'].forEach(t => db.run('DROP TABLE IF EXISTS ' + t));
+  db.run(`CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, city TEXT);
+  INSERT INTO users VALUES (1,'Ти','Бориспіль'),(2,'Аня','Київ'),(3,'Марко','Львів'),(4,'Соля','Одеса'),(5,'Дмитро','Луцьк');
+  CREATE TABLE posts (id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id), text TEXT);
+  INSERT INTO posts VALUES (1,2,'Хто вже зробив інформатику?'),(2,3,'Кіт знову спить на клавіатурі'),(3,2,'Перший сніг!'),(4,4,'Шукаю команду на хакатон'),(5,5,'Продам старий велосипед'),(6,3,'Вивчив JOIN за один вечір');
+  CREATE TABLE likes (id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id), post_id INTEGER REFERENCES posts(id));
+  INSERT INTO likes (user_id, post_id) VALUES (3,1),(4,1),(2,2),(4,2),(5,2),(3,3),(4,3),(5,3),(1,3),(5,4),(2,6),(4,6);`);
+  if (!socCon) socCon = SqlConsole($('#socialCon'), { key: 'social', pick: 'posts', tables: ['posts', 'users', 'likes'], csvName: 'social_result', onRun: socRender, reset: socSetup,
+    joins: { posts: [{ t: 'users', on: 'posts.user_id = users.id' }, { t: 'likes', on: 'likes.post_id = posts.id' }], likes: [{ t: 'posts', on: 'likes.post_id = posts.id' }, { t: 'users', on: 'likes.user_id = users.id' }], users: [{ t: 'posts', on: 'posts.user_id = users.id' }] } });
+  socCon.setTable('posts'); socCon.run(true); socRender();
+}
+function socRender() {
+  const q = 'SELECT posts.id, posts.text, users.name, COUNT(likes.id) AS n\nFROM posts\nJOIN users ON posts.user_id = users.id\nLEFT JOIN likes ON likes.post_id = posts.id\nGROUP BY posts.id ORDER BY posts.id DESC';
+  const rows = all(q), mine = new Set(all('SELECT post_id FROM likes WHERE user_id = 1').map(r => r.post_id));
+  $('#socialApp').innerHTML = `<h4>Стрічка</h4>
+    ${rows.map(r => `<div class="post" data-rid="${r.id}"><div class="p-top"><span class="ava" style="background:${colorOf({}, r.name)}">${esc((r.name || '?')[0])}</span><b>${esc(r.name)}</b></div><p>${esc(r.text)}</p>
+      <button class="like ${mine.has(r.id) ? 'on' : ''}" data-like="${r.id}" aria-pressed="${mine.has(r.id)}" aria-label="Лайк"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-9-9a4.8 4.8 0 0 1 9-3.6A4.8 4.8 0 0 1 21 11c-2 4.4-9 9-9 9z"/></svg>${r.n}</button></div>`).join('') || '<div class="empty-app">Постів немає</div>'}`;
+  $('#socialSql').innerHTML = `<b>Застосунок щойно виконав:</b><br>${esc(socLast || q)};`; socLast = '';
+}
+$('#socialApp').addEventListener('click', e => {
+  const b = e.target.closest('[data-like]'); if (!b) return;
+  const id = +b.dataset.like, sql = b.classList.contains('on') ? `DELETE FROM likes WHERE user_id = 1 AND post_id = ${id}` : `INSERT INTO likes (user_id, post_id) VALUES (1, ${id})`;
+  db.run(sql); socCon.setTable('likes'); socLast = sql; socCon.run(true);
+});
+const LIKEN = (key, left) => `SELECT posts.${key}, COUNT(likes.id) FROM posts ${left} JOIN likes ON likes.post_id = posts.id GROUP BY posts.id`;
+LESSONS.social = [
+  { id: 'fk', kind: 'quiz', t: 'Глянь на таблицю <code>posts</code>: замість імені автора там <code>user_id</code>. Навіщо?', right: 1,
+    opts: ['Щоб приховати автора', 'Щоб ім\'я зберігалося в одному місці', 'Бо текст у таблицях не можна'],
+    wrong: ['Ні: автора легко знайти за номером у таблиці users.', '', 'Можна: у posts є стовпець text.'],
+    done: 'Так. Змінить Аня ім\'я — виправимо один рядок в users, а не кожен її пост. Стовпець user_id — це зовнішній ключ.' },
+  { id: 'where', t: 'Знайди всі пости Марка. Його <code>id</code> подивись у таблиці <code>users</code>.', h1: 'Марко — це id = 3. У posts шукай рядки, де user_id дорівнює 3.', h2: 'SELECT * FROM posts\nWHERE user_id = ___;',
+    check: c => ckRows(c, 'SELECT * FROM posts WHERE user_id = 3'), done: 'Є. Ти пройшов зв\'язком між таблицями вручну. Далі це зробить JOIN.' },
+  { id: 'cnt', t: 'Скільки лайків у поста «Перший сніг!»? Порахуй запитом.', h1: 'Це пост з id = 3. Кожен лайк — окремий рядок у likes, тож порахуй рядки.', h2: 'SELECT COUNT(*) FROM likes\nWHERE post_id = ___;',
+    check: c => ckNum(c, 'SELECT COUNT(*) FROM likes WHERE post_id = 3', [NEED.count]), done: 'Правильно. Число під сердечком ніде не зберігається: застосунок щоразу його рахує.' },
+  { id: 'join', t: 'Покажи текст кожного поста разом з іменем автора.', h1: 'Текст лежить у posts, ім\'я — в users. Додай JOIN у конструкторі й обери два стовпці.', h2: 'SELECT posts.text, users.name\nFROM posts\nJOIN users ON posts.___ = users.___;',
+    check: c => ckPairs(c, 'SELECT posts.text, users.name FROM posts JOIN users ON posts.user_id = users.id', [NEED.join]), done: 'Це і є JOIN: база сама знайшла для кожного user_id потрібний рядок в users.' },
+  { id: 'per', t: 'Скільки лайків у кожного поста? Покажи текст і кількість.', h1: 'З\'єднай posts з likes, згрупуй за текстом поста і порахуй рядки в кожній групі.', h2: 'SELECT posts.text, COUNT(likes.id)\nFROM posts\nJOIN likes ON likes.post_id = posts.id\nGROUP BY ___;',
+    check: c => ckPairs(c, [LIKEN('text', ''), LIKEN('text', 'LEFT'), LIKEN('id', ''), LIKEN('id', 'LEFT')], [NEED.join, NEED.group]), done: 'Саме так стрічка дізнається числа під сердечками.' },
+  { id: 'left', t: 'Який пост не лайкнув ніхто? Звичайний JOIN його губить.', h1: 'LEFT JOIN лишає всі пости. Де лайка немає, у стовпцях likes буде NULL.', h2: 'SELECT posts.text\nFROM posts\nLEFT JOIN likes ON likes.post_id = posts.id\nWHERE likes.id IS ___;',
+    check: c => /\bLEFT\b|\bNOT\b/i.test(c.sql) ? ckPairs(c, ['SELECT text FROM posts WHERE id NOT IN (SELECT post_id FROM likes)', 'SELECT id FROM posts WHERE id NOT IN (SELECT post_id FROM likes)']) : 'Спробуй LEFT JOIN: він лишає й ті пости, для яких пари немає.', done: 'Знайдено. JOIN показує лише пари, LEFT JOIN — усе з лівої таблиці.' },
+  { id: 'ins', t: 'Напиши власний пост через <code>INSERT</code>. Ти — користувач з <code>id = 1</code>.', h1: 'Перейди на «Свій SQL». Треба вказати user_id і text, а id база поставить сама.', h2: 'INSERT INTO posts (user_id, text)\nVALUES (1, \'___\');',
+    check: c => !/^\s*INSERT/i.test(c.sql) ? 'Новий рядок додає команда INSERT.' : one("SELECT COUNT(*) FROM posts WHERE user_id = 1 AND TRIM(text) <> ''") ? true : 'Рядок додано, але автор не ти. Перевір user_id.', done: 'Твій пост у стрічці. Кожна кнопка «Опублікувати» робить саме INSERT.' },
+  { id: 'hav', t: 'Складне: покажи лише пости, у яких більше двох лайків.', h1: 'Спершу згрупуй, як у завданні 5. Умова на вже пораховану групу пишеться в HAVING.', h2: 'SELECT posts.text, COUNT(likes.id)\nFROM posts\nJOIN likes ON likes.post_id = posts.id\nGROUP BY posts.id\nHAVING ___;',
+    check: c => ckPairs(c, [LIKEN('text', '') + ' HAVING COUNT(*) > 2', LIKEN('id', '') + ' HAVING COUNT(*) > 2'].map(q => q.replace(/, COUNT\(likes\.id\)/, '')), [NEED.group, NEED.having]), done: 'Чудово. WHERE відбирає рядки до групування, HAVING — групи після нього.' }
+];
+
+/* =====================================================================
+   05 SQL-детектив
+   ===================================================================== */
+let detCon = null, detInit = false;
 function detSetup() {
   if (detInit) return; detInit = true;
   db.run(`
@@ -1074,105 +1490,87 @@ function detSetup() {
    ('10:30','коридор','Прибиральниця миє підлогу'),('10:38','їдальня','На вітрині лишилося 2 пиріжки з вишнею'),
    ('10:43','каса','Учень у червоному худі купує пиріжок з вишнею'),('10:44','їдальня','Учень у червоному худі бере останній пиріжок з вітрини й одразу йде до виходу, не до каси'),
    ('10:46','коридор','Хтось у капюшоні йде в бік спортзалу'),('11:00','їдальня','Кухарка помічає порожню вітрину');`);
-  detCon = SqlConsole($('#detCon'), { tables: ['camera', 'turnstile', 'students', 'purchases'], csvName: 'dokaz' });
-  detCon.setTable('camera'); detCon.run();
+  detCon = SqlConsole($('#detCon'), { key: 'det', joins: { students: [{ t: 'turnstile', on: 'turnstile.student_id = students.id' }, { t: 'purchases', on: 'purchases.student_id = students.id' }], turnstile: [{ t: 'students', on: 'turnstile.student_id = students.id' }], purchases: [{ t: 'students', on: 'purchases.student_id = students.id' }] }, reset: () => { ['students', 'turnstile', 'purchases', 'camera'].forEach(t => db.run('DROP TABLE IF EXISTS ' + t)); detInit = false; detSetup(); }, tables: ['camera', 'turnstile', 'students', 'purchases'], csvName: 'dokaz' });
+  detCon.setTable('camera'); detCon.run(true);
 }
-const CLUES = [
-  { t: 'Подивись записи камер', p: 'Що бачили камери в їдальні?', h: "SELECT * FROM camera WHERE zone = 'їдальня';" },
-  { t: 'Хто був у їдальні', p: 'Хто заходив у їдальню між 10:35 і 10:45?', h: "SELECT * FROM turnstile\nWHERE place = 'їдальня' AND time >= '10:35' AND time <= '10:45';" },
-  { t: 'Прикмета підозрюваного', p: 'Знайди серед них тих, хто в червоному худі.', h: "SELECT * FROM students WHERE hoodie = 'червоний';" },
-  { t: 'Хто заплатив', p: 'Хто з підозрюваних купив пиріжок на касі? Його можна виключити.', h: 'SELECT * FROM purchases WHERE student_id IN (7, 14, 18);' }
-];
 function detRender() {
-  const app = $('#caseApp');
-  const solved = localStorage.getItem('dl_det_solved') === '1';
-  app.innerHTML = `<div class="tag">Справа №1 · їдальня</div><h4>Зниклий пиріжок</h4>
-    <p>Сьогодні о 10:44 з вітрини їдальні зник останній пиріжок з вишнею. Каса його не пробивала. Усе, що в нас є, — шкільна база даних.</p>
-    ${CLUES.map((c, i) => `<div class="clue ${detDone.includes(i) ? 'ok' : ''}" data-i="${i}"><b><i>${detDone.includes(i) ? '✓' : i + 1}</i>${c.t}</b><p>${c.p}</p><div class="hint" data-h="${i}">Підказка</div></div>`).join('')}
-    <div class="verdict"><input id="culprit" placeholder="Ім'я та прізвище винного" autocomplete="off"><button class="btn primary sm" id="accuse">Звинуватити</button></div>
-    <div id="detOut">${solved ? solvedHTML() : ''}</div>`;
-  $$('.hint', app).forEach(h => h.onclick = () => {
-    const i = +h.dataset.h; detCon.set(CLUES[i].h);
-    if (!detDone.includes(i)) { detDone.push(i); localStorage.setItem('dl_det', JSON.stringify(detDone)); }
-    if (innerWidth <= 1000) $('#detective .seg button[data-tab=db]').click();
-    detRender();
-  });
-  $$('.clue', app).forEach(c => c.addEventListener('dblclick', () => { const i = +c.dataset.i; if (!detDone.includes(i)) { detDone.push(i); localStorage.setItem('dl_det', JSON.stringify(detDone)); detRender(); } }));
+  const d = prog('det').d, got = Object.keys(EV).filter(k => d.includes(k)), solved = d.includes('who');
+  $('#caseApp').innerHTML = `<div class="tag">Справа №1 · їдальня</div><h4>Зниклий пиріжок</h4>
+    <p>Сьогодні о 10:44 з вітрини зник останній пиріжок з вишнею. Каса його не пробивала. Усе, що в нас є, — шкільна база даних.</p>
+    <div class="ev-h">Докази: ${got.length} з 4</div>
+    ${Object.keys(EV).map((k, i) => `<div class="clue ${d.includes(k) ? 'ok' : ''}"><b><i>${d.includes(k) ? '✓' : i + 1}</i>${d.includes(k) ? '' : 'Ще не знайдено'}</b>${d.includes(k) ? `<p>${EV[k]}</p>` : ''}</div>`).join('')}
+    ${solved ? '<div class="solved"><b>Справу розкрито: Тарас Мельник, 10-Б.</b> Був у їдальні о 10:42–10:45, у червоному худі, нічого не купував.</div>'
+      : `<div class="verdict"><input id="culprit" placeholder="Ім'я винного" aria-label="Ім'я винного" autocomplete="off"><button class="btn primary sm" id="accuse">Звинуватити</button></div><div class="wrong" id="detOut" aria-live="polite"></div>`}`;
+  if (solved) return;
   $('#accuse').onclick = () => {
-    const v = $('#culprit').value.trim().toLowerCase();
-    if (!v) return;
-    if (/тарас|мельник/.test(v)) { localStorage.setItem('dl_det_solved', '1'); markDone('detective'); $('#detOut').innerHTML = solvedHTML(); toast('Справу розкрито!'); }
-    else $('#detOut').innerHTML = `<div class="wrong">Алібі в цієї людини є. Перевір, хто з «червоних» нічого не купив.</div>`;
+    const v = $('#culprit').value.trim().toLowerCase(), out = $('#detOut');
+    if (!v) out.textContent = 'Спершу впиши ім\'я.';
+    else if (got.length < 4) out.textContent = `Звинувачення без доказів не приймають. Знайдено ${got.length} з 4.`;
+    else if (/мельник/.test(v)) { STRIP.det.solve('who'); toast('Справу розкрито!'); }
+    else out.textContent = 'Ця людина має алібі. Звір номер підозрюваного з таблицею students.';
   };
   $('#culprit').onkeydown = e => { if (e.key === 'Enter') $('#accuse').click(); };
 }
-function solvedHTML() {
-  return `<div class="solved"><b>Справу розкрито: Тарас Мельник, 10-Б.</b> Він був у їдальні о 10:42–10:45, у червоному худі й нічого не купував. А тепер спробуй знайти його <b>одним запитом</b>:
-  <code>SELECT name, class FROM students
-WHERE hoodie = 'червоний'
-  AND id IN (SELECT student_id FROM turnstile
-     WHERE place = 'їдальня'
-       AND time BETWEEN '10:35' AND '10:45')
-  AND id NOT IN (SELECT student_id FROM purchases);</code></div>`;
-}
 
 /* =====================================================================
-   05 Паролі
+   06 Паролі
    ===================================================================== */
 const COMMON = ['123456', 'password', '12345678', 'qwerty', '123456789', '12345', '1234', '111111', '1234567', '123123', 'abc123', 'football', 'monkey', 'letmein', 'shadow', 'master', '666666', 'qwertyuiop', '123321', '1234567890', 'superman', '1qaz2wsx', '7777777', '121212', '000000', 'qazwsx', '123qwe', 'zxcvbnm', 'asdfgh', 'sunshine', 'iloveyou', 'starwars', '112233', 'computer', 'princess', 'summer', 'love', 'matrix', 'minecraft', 'roblox', 'admin', 'qwerty123', 'password1', '1q2w3e4r', 'ukraine', 'kyiv', 'kotyk', 'sonechko', 'zaichik', 'fortnite', 'brawlstars', 'school', 'pass', 'dragon', 'batman', 'football1', 'messi', 'ronaldo', 'pokemon', 'naruto', 'qwe123', 'q1w2e3r4', 'asdf1234', 'privet', 'ukraina', 'slavaukraini', '11111111', '987654321', 'hello', 'welcome'];
-let pwMode = 'plain', pwCon = null, pwSalted = false;
+let pwMode = 'plain', pwCon = null, pwUsers = [], pwLeaks = {}, pwSeen = null;
 async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
 function pwDemo() { return [['olena_k', 'qwerty123'], ['max2010', 'minecraft'], ['sofiia.t', 'Kit_Na_Dahu!27'], ['nazar_s', '123456'], ['zlata', 'sonechko']].map(r => ({ login: r[0], password: r[1] })); }
-async function pwLoad(rows) {
-  db.run('DROP TABLE IF EXISTS users_plain'); db.run('DROP TABLE IF EXISTS users_hashed');
-  db.run('CREATE TABLE users_plain (id INTEGER PRIMARY KEY, login TEXT, password TEXT)');
-  db.run('CREATE TABLE users_hashed (id INTEGER PRIMARY KEY, login TEXT, salt TEXT, password_hash TEXT)');
-  const st = db.prepare('INSERT INTO users_plain (login, password) VALUES (?,?)');
-  rows.forEach(r => st.run([r.login, r.password])); st.free();
-  pwMode = 'plain';
+const PW_NAMES = { plain: 'Відкрито', hash: 'Хеш', salt: 'Хеш + сіль' };
+async function pwLoad(rows, student) {
+  pwUsers = [{ login: 'admin_olia', password: 'qwerty123' }, { login: 'admin_ihor', password: 'qwerty123' }, ...rows];
+  pwMode = 'plain'; pwLeaks = {}; pwSeen = null;
   await pwStore();
-  if (!pwCon) pwCon = SqlConsole($('#pwCon'), { tables: ['users_plain', 'users_hashed'], csvName: 'users_result', onRun: () => pwRender() });
-  pwCon.setTable('users_hashed'); pwCon.run();
-  pwRender();
+  if (!pwCon) pwCon = SqlConsole($('#pwCon'), { key: 'pw', tables: ['accounts'], csvName: 'accounts_result', onRun: () => pwRender(), reset: async () => { await pwStore(); pwCon.refresh(); pwCon.run(true); } });
+  pwCon.setTable('accounts'); pwCon.run(true);
+  pwRender(); if (student !== 'Демо') STRIP.pw.solve('file');
 }
+/* будова таблиці залежить від того, як сайт зберігає паролі */
 async function pwStore() {
-  db.run('DELETE FROM users_hashed');
-  const users = all('SELECT id, login, password FROM users_plain');
-  for (const u of users) {
-    const salt = pwMode === 'salt' ? [...crypto.getRandomValues(new Uint8Array(4))].map(x => x.toString(16).padStart(2, '0')).join('') : null;
-    const h = pwMode === 'plain' ? u.password : await sha((salt || '') + u.password);
-    db.run('INSERT INTO users_hashed (id, login, salt, password_hash) VALUES (?,?,?,?)', [u.id, u.login, salt, h]);
+  const rows = [];
+  for (const u of pwUsers) {
+    if (pwMode === 'plain') { rows.push([u.login, u.password]); continue; }
+    if (pwMode === 'hash') { rows.push([u.login, await sha(u.password)]); continue; }
+    const salt = [...crypto.getRandomValues(new Uint8Array(4))].map(x => x.toString(16).padStart(2, '0')).join('');
+    rows.push([u.login, salt, await sha(salt + u.password)]);
   }
+  const f = { plain: ['login', 'password'], hash: ['login', 'password_hash'], salt: ['login', 'salt', 'password_hash'] }[pwMode];
+  db.run('DROP TABLE IF EXISTS accounts');
+  db.run(`CREATE TABLE accounts (id INTEGER PRIMARY KEY, ${f.map(x => x + ' TEXT').join(', ')})`);
+  rows.forEach(r => db.run(`INSERT INTO accounts (${f.join(', ')}) VALUES (${f.map(() => '?').join(', ')})`, r));
 }
-let pwAttack = null;
+/* чесний підбір за словником популярних паролів, спроби рахуємо насправді */
+async function pwLeak() {
+  const found = {}; let tries = 0;
+  const users = all('SELECT * FROM accounts');
+  if (pwMode === 'plain') users.forEach(u => found[u.login] = u.password);
+  else if (pwMode === 'hash') { const dict = {}; for (const w of COMMON) { dict[await sha(w)] = w; tries++; } users.forEach(u => found[u.login] = dict[u.password_hash] ?? null); }
+  else for (const u of users) { found[u.login] = null; for (const w of COMMON) { tries++; if (await sha(u.salt + w) === u.password_hash) { found[u.login] = w; break; } } }
+  pwSeen = found; pwLeaks[pwMode] = { n: Object.values(found).filter(x => x !== null).length, all: users.length, tries };
+}
 function pwRender() {
   const app = $('#pwApp');
-  if (!db || !one("SELECT count(*) FROM sqlite_master WHERE name='users_hashed'")) {
+  if (!hasTable('accounts')) {
     app.innerHTML = emptyApp('pw', `<svg viewBox="0 0 24 24" fill="none" stroke="#172233" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`, 'Завантаж файл з вигаданими акаунтами');
     $('#pwSql').innerHTML = '<b>Застосунок чекає на дані</b>'; return;
   }
-  const q = 'SELECT login, salt, password_hash FROM users_hashed';
-  const users = all(q);
-  app.innerHTML = `<h4>ШкільнийЧат</h4><div class="sub">Як сайт зберігає ваші паролі?</div>
-    <div class="modes"><button data-m="plain" class="${pwMode === 'plain' ? 'on' : ''}">Відкрито</button><button data-m="hash" class="${pwMode === 'hash' ? 'on' : ''}">Хеш</button><button data-m="salt" class="${pwMode === 'salt' ? 'on' : ''}">Хеш + сіль</button></div>
-    <div class="pwcard" style="margin-top:10px"><h5>Що лежить у базі</h5>${users.map(u => `<div class="urow"><b>${esc(u.login)}</b><span>${esc(u.salt ? u.salt + ' · ' : '')}${esc(u.password_hash)}</span>${pwAttack ? (pwAttack[u.login] != null ? `<em class="bad">${esc(pwAttack[u.login])}</em>` : '<em class="good">захищено</em>') : ''}</div>`).join('')}</div>
-    <button class="attack" id="attackBtn">Хакер отримав копію бази</button>
-    <div class="pwcard hashdemo" style="margin-top:10px"><h5>Спробуй сам: SHA-256</h5><input id="hashIn" placeholder="введи будь-яке слово"><div class="h" id="hashOut">—</div></div>`;
-  $$('.modes button', app).forEach(b => b.onclick = async () => { pwMode = b.dataset.m; pwAttack = null; await pwStore(); pwCon && pwCon.refresh(); pwCon && pwCon.run(); pwRender(); });
+  const q = 'SELECT * FROM accounts', users = all(q);
+  app.innerHTML = `<h4>ШкільнийЧат</h4><div class="sub">Як сайт зберігає паролі?</div>
+    <div class="modes">${Object.keys(PW_NAMES).map(m => `<button data-m="${m}" class="${pwMode === m ? 'on' : ''}">${PW_NAMES[m]}</button>`).join('')}</div>
+    <div class="pwcard" style="margin-top:10px">${users.map(u => `<div class="urow"><b>${esc(u.login)}</b><span>${esc(u.salt ? u.salt + ' · ' : '')}${esc(u.password ?? u.password_hash)}</span>${pwSeen ? (pwSeen[u.login] != null ? `<em class="bad">${esc(pwSeen[u.login])}</em>` : '<em class="good">не підібрано</em>') : ''}</div>`).join('')}</div>
+    <button class="attack" id="attackBtn">Влаштувати витік бази</button>
+    ${Object.keys(pwLeaks).length ? `<div class="pwcard" style="margin-top:10px"><h5>Що дізнався хакер</h5>${Object.keys(PW_NAMES).map(m => `<div class="urow"><b>${PW_NAMES[m]}</b><span>${pwLeaks[m] ? `спроб: ${pwLeaks[m].tries}` : '—'}</span>${pwLeaks[m] ? `<em class="bad">${pwLeaks[m].n} з ${pwLeaks[m].all}</em>` : ''}</div>`).join('')}</div>` : ''}
+    <div class="pwcard hashdemo" style="margin-top:10px"><h5>Хеш будь-якого слова (SHA-256)</h5><input id="hashIn" aria-label="Слово для хешу" placeholder="Введи слово"><div class="h" id="hashOut"></div></div>`;
+  $$('.modes button', app).forEach(b => b.onclick = async () => { pwMode = b.dataset.m; pwSeen = null; await pwStore(); pwCon.refresh(); pwCon.run(true); pwRender(); });
   $('#attackBtn').onclick = async () => {
-    const t0 = performance.now(); const res = {};
-    const dict = {}; for (const w of COMMON) dict[await sha(w)] = w;
-    for (const u of users) {
-      if (pwMode === 'plain') res[u.login] = u.password_hash;
-      else if (pwMode === 'hash') res[u.login] = dict[u.password_hash] ?? null;
-      else res[u.login] = null;
-    }
-    pwAttack = res; pwRender(); markDone('passwords');
-    const n = Object.values(res).filter(v => v != null).length;
-    toast(`За ${(performance.now() - t0).toFixed(0)} мс зламано ${n} з ${users.length} паролів`);
+    $('#attackBtn').disabled = true; await pwLeak(); pwRender();
+    if (Object.keys(pwLeaks).length === 3) STRIP.pw.solve('leak'); else toast(`${PW_NAMES[pwMode]}: відкрито ${pwLeaks[pwMode].n} з ${pwLeaks[pwMode].all}`);
   };
-  $('#hashIn').oninput = async e => { $('#hashOut').textContent = e.target.value ? await sha(e.target.value) : '—'; };
-  $('#pwSql').innerHTML = `<b>Сайт зберігає:</b> ${pwMode === 'plain' ? 'пароль як є' : pwMode === 'hash' ? 'SHA-256(пароль)' : 'SHA-256(сіль + пароль)'}<br>${esc(q)};`;
+  $('#hashIn').oninput = async e => { const v = e.target.value; $('#hashOut').textContent = v ? await sha(v) : ''; };
+  $('#pwSql').innerHTML = `<b>Сайт зберігає:</b> ${{ plain: 'пароль як є', hash: 'SHA-256(пароль)', salt: 'сіль і SHA-256(сіль + пароль)' }[pwMode]}<br>${q};`;
 }
 FileStation('pw', {
   story: 'Ти адміністратор сайту «ШкільнийЧат». Завантаж базу вигаданих акаунтів і перевір, що побачить хакер після витоку.',
@@ -1182,8 +1580,64 @@ FileStation('pw', {
   example: [['olena_k', 'qwerty123'], ['sofiia.t', 'Kit_Na_Dahu!27']],
   minRows: 5,
   cols: { login: { type: 'login', required: true }, password: { type: 'text', required: true, max: 40 } },
-  demo: pwDemo, onLoad: rows => pwLoad(rows)
+  demo: pwDemo, onLoad: pwLoad
 });
+
+/* ---------- завдання банку, чарту, детектива й паролів ---------- */
+let bankX = 100, bankCat = 'Продукти';
+const fileTask = (what, done) => ({ id: 'file', kind: 'file', t: `Заповни CSV-файл ${what} і завантаж його на сайт.`, done });
+LESSONS.bank = [
+  fileTask('з витратами', 'Файл став таблицею transactions, а таблиця — застосунком. Клацни покупку на телефоні: підсвітиться її рядок.'),
+  { id: 'gt', t: () => `Знайди всі покупки, дорожчі за ${bankX} ₴.`, h1: 'Додай WHERE, обери стовпець amount і знак «більше».', h2: 'SELECT * FROM transactions\nWHERE amount > ___;',
+    check: c => ckRows(c, `SELECT * FROM transactions WHERE amount > ${bankX}`), done: 'Правильно. WHERE лишає тільки рядки, для яких умова справджується.' },
+  { id: 'max', t: 'Знайди найдорожчу покупку: один рядок, не більше.', h1: 'Впорядкуй за сумою від більшої до меншої і візьми перший рядок.', h2: 'SELECT * FROM transactions\nORDER BY amount ___\nLIMIT ___;',
+    check: c => ckTop(c, 'transactions', 'amount', 1), done: 'Є. ORDER BY … DESC разом з LIMIT — це будь-який «топ» на сайтах.' },
+  { id: 'sum', t: () => `Порахуй, скільки всього витрачено на категорію «${esc(bankCat)}».`, h1: 'Потрібна функція SUM зі стовпцем amount і умова на category.', h2: () => 'SELECT SUM(___) FROM transactions\nWHERE category = \'___\';',
+    check: c => ckNum(c, `SELECT SUM(amount) FROM transactions WHERE category = ${sqlStr(bankCat)}`, [NEED.sum]), done: 'Збігається зі смужкою на телефоні: застосунок рахує її тим самим SUM.' },
+  { id: 'ins', t: 'Додай покупку: магазин «Автомат», категорія «Кафе», 35 ₴.', h1: 'Перейди на «Свій SQL». Текст бери в одинарні лапки, число пиши без них.', h2: 'INSERT INTO transactions (date, shop, category, amount)\nVALUES (\'2026-12-22\', \'___\', \'___\', ___);',
+    check: c => !/^\s*INSERT/i.test(c.sql) ? 'Новий рядок додає команда INSERT.' : all('SELECT shop, amount FROM transactions').some(r => /^автомат$/i.test((r.shop || '').trim()) && near(r.amount, 35)) || 'Рядок додано, але магазин або сума не ті.', done: 'Покупка з\'явилася в застосунку, а баланс зменшився на 35 ₴.' },
+  { id: 'upd', t: 'Касир помилився: у покупці з <code>id = 1</code> має бути 100 ₴. Виправ.', h1: 'Команда UPDATE змінює рядки. Не забудь WHERE, інакше зміниться вся таблиця.', h2: 'UPDATE transactions\nSET amount = ___\nWHERE id = ___;',
+    check: c => !/^\s*UPDATE/i.test(c.sql) ? 'Змінити наявний рядок може команда UPDATE.' : c.changed > 1 ? `Ой! Змінилося рядків: ${c.changed}. Без точного WHERE команда зачіпає все. Натисни «Відновити дані» і спробуй ще.` : near(one('SELECT amount FROM transactions WHERE id = 1'), 100) || 'Сума покупки №1 поки не 100.', done: 'Виправлено рівно один рядок. Саме тому UPDATE завжди пишуть з WHERE.' },
+  { id: 'del', t: 'Банк скасував покупку з <code>id = 2</code>. Видали її.', h1: 'DELETE видаляє цілі рядки, тому стовпці не вказують, а WHERE обов\'язковий.', h2: 'DELETE FROM transactions\nWHERE ___;',
+    check: c => !/^\s*DELETE/i.test(c.sql) ? 'Видаляє рядки команда DELETE.' : c.changed > 1 ? `Зникло рядків: ${c.changed}! Натисни «Відновити дані» і додай точний WHERE.` : c.changed === 0 ? 'Жоден рядок не підійшов під умову.' : one('SELECT COUNT(*) FROM transactions WHERE id = 2') ? 'Видалено не ту покупку. Віднови дані.' : true, done: 'Гроші повернулися на баланс. Скасувати DELETE у справжній базі зазвичай не можна.' }
+];
+LESSONS.chart = [
+  fileTask('з піснями', 'Плейлист у базі. Можеш надіслати його в чарт класу кнопкою під телефоном.'),
+  { id: 'top', t: 'Склади топ-3 пісень за кількістю прослуховувань.', h1: 'Впорядкуй за plays від більшого і обмеж кількість рядків.', h2: 'SELECT * FROM songs\nORDER BY ___ DESC\nLIMIT ___;', check: c => ckTop(c, 'songs', 'plays', 3), done: 'Готово. Так само працює будь-який музичний топ.' },
+  { id: 'cnt', t: 'Скільки пісень у твоїй таблиці? Нехай порахує база.', h1: 'У конструкторі натисни «+ функція»: COUNT(*) рахує рядки.', h2: 'SELECT COUNT(___) FROM songs;', check: c => ckNum(c, 'SELECT COUNT(*) FROM songs', [NEED.count]), done: 'Вийшов один рядок з одним числом: функція згорнула всю таблицю.' },
+  { id: 'avg', t: 'Скільки разів у середньому ти слухаєш одну пісню?', h1: 'Середнє рахує функція AVG. Їй потрібен числовий стовпець.', h2: 'SELECT AVG(___) FROM songs;', check: c => ckNum(c, 'SELECT AVG(plays) FROM songs', [NEED.avg]), done: 'Правильно. SUM, AVG, MIN і MAX працюють за тим самим зразком.' },
+  { id: 'gen', t: 'Скільки пісень у кожному жанрі?', h1: 'GROUP BY ділить таблицю на групи, а COUNT рахує рядки в кожній.', h2: 'SELECT genre, COUNT(*)\nFROM songs\nGROUP BY ___;', check: c => ckPairs(c, 'SELECT genre, COUNT(*) FROM songs GROUP BY genre', [NEED.group, NEED.count]), done: 'Один жанр — один рядок результату. Це і є групування.' },
+  { id: 'art', t: 'Склади топ виконавців: сума прослуховувань, від більшої до меншої.', h1: 'Групуй за artist, додавай plays через SUM, а сортуй за самою сумою.', h2: 'SELECT artist, SUM(plays)\nFROM songs\nGROUP BY ___\nORDER BY ___ DESC;', check: c => ckPairs(c, 'SELECT artist, SUM(plays) FROM songs GROUP BY artist', [NEED.group, NEED.sum], true), done: 'Порівняй з «Топом виконавців» на телефоні: запит майже такий самий.' }
+];
+const EV = {
+  cam: 'О 10:44 хтось у червоному худі взяв останній пиріжок і пішов до виходу, повз касу.',
+  turn: 'Поруч були №3, №7, №11, №14 і №18.',
+  red: 'З них червоні худі мають №7, №14 і №18.',
+  pay: '№7 і №18 щось купили. №14 не купив нічого.'
+};
+LESSONS.det = [
+  { id: 'cam', t: 'Подивись, що бачили камери в зоні «їдальня».', h1: 'Таблиця camera, умова на стовпець zone.', h2: 'SELECT * FROM camera\nWHERE zone = \'___\';', check: c => ckRows(c, "SELECT * FROM camera WHERE zone = 'їдальня'"), done: EV.cam },
+  { id: 'turn', t: 'Хто заходив у їдальню між 10:35 і 10:45?', h1: 'Таблиця turnstile. Умови дві: місце і час, їх з\'єднує AND. Час — це текст, бери його в лапки.', h2: 'SELECT * FROM turnstile\nWHERE place = \'___\'\n  AND time BETWEEN \'___\' AND \'___\';',
+    check: c => ckRows(c, "SELECT * FROM turnstile WHERE place = 'їдальня' AND direction = 'вхід' AND time BETWEEN '10:35' AND '10:45'", "SELECT * FROM turnstile WHERE place = 'їдальня' AND time BETWEEN '10:35' AND '10:45'"), done: EV.turn },
+  { id: 'red', t: 'Знайди учнів у червоному худі.', h1: 'Таблиця students, стовпець hoodie. Потім звір номери з попереднім доказом.', h2: 'SELECT * FROM students\nWHERE hoodie = \'___\';', check: c => ckRows(c, "SELECT * FROM students WHERE hoodie = 'червоний'", "SELECT * FROM students WHERE hoodie = 'червоний' AND id IN (3,7,11,14,18)"), done: EV.red },
+  { id: 'pay', t: 'Перевір покупки трьох підозрюваних: №7, №14 і №18.', h1: 'Таблиця purchases. Кілька значень одразу перевіряє IN.', h2: 'SELECT * FROM purchases\nWHERE student_id IN (___);', check: c => ckRows(c, 'SELECT * FROM purchases WHERE student_id IN (7,14,18)', 'SELECT * FROM purchases WHERE student_id IN (5,7,14,18)'), done: EV.pay },
+  { id: 'who', kind: 'act', t: 'Докази зібрано. Впиши на телефоні ім\'я винного.', done: 'Справу розкрито: Тарас Мельник, 10-Б.' },
+  { id: 'one', t: 'Складне: знайди винного <b>одним</b> запитом, не вписуючи його імені чи номера.', h1: 'Учень у червоному худі, чий id є серед входів у їдальню і якого немає серед покупців. Допоможуть вкладені SELECT.', h2: 'SELECT name, class FROM students\nWHERE hoodie = \'червоний\'\n  AND id IN (SELECT student_id FROM ___\n     WHERE place = \'їдальня\'\n       AND time BETWEEN \'10:35\' AND \'10:45\')\n  AND id NOT IN (SELECT student_id FROM ___);',
+    check: c => /мельник|тарас|=\s*14\b|\(\s*14\s*\)/i.test(c.sql) ? 'Без імені й номера: нехай їх знайде база.' : !/\(\s*SELECT|\bJOIN\b/i.test(c.sql) ? 'Потрібні дані з кількох таблиць: вкладений SELECT або JOIN.' : c.r.values.length !== 1 ? `Має лишитися один учень, а рядків: ${c.r.values.length}.` : c.r.values[0].some(x => /Мельник/.test(x) || x === 14) || 'Це не той учень.', done: 'Блискуче: чотири кроки розслідування в одному запиті.' }
+];
+const needMode = (m, name, f) => c => pwMode !== m ? `Спершу обери на телефоні режим «${name}».` : f(c);
+const DUP = 'SELECT password_hash FROM accounts GROUP BY password_hash HAVING COUNT(*) > 1';
+LESSONS.pw = [
+  fileTask('з вигаданими акаунтами', 'Акаунти в базі. Двох адміністраторів сайт уже мав до тебе.'),
+  { id: 'open', t: 'Режим «Відкрито». Ти хакер: знайди всіх, у кого пароль <code>qwerty123</code>.', h1: 'Таблиця accounts, умова на стовпець password.', h2: 'SELECT * FROM accounts\nWHERE password = \'___\';', check: needMode('plain', 'Відкрито', c => ckRows(c, "SELECT * FROM accounts WHERE password = 'qwerty123'")), done: 'Один SELECT — і паролі в руках. Зламувати нічого не довелося.' },
+  { id: 'len', t: 'Покажи логіни й довжину кожного пароля. Довжину рахує <code>LENGTH</code>.', h1: 'Перейди на «Свій SQL». Функцію пишуть там, де зазвичай назва стовпця.', h2: 'SELECT login, LENGTH(___)\nFROM accounts;', check: needMode('plain', 'Відкрито', c => ckPairs(c, 'SELECT login, LENGTH(password) FROM accounts', [[/LENGTH\s*\(/i, 'Потрібна функція LENGTH.']])), done: 'Короткі паролі видно одразу. Саме з них починають підбір.' },
+  { id: 'dup', t: 'Режим «Хеш». Знайди хеші, які повторюються.', h1: 'Згрупуй за password_hash і залиш групи, де більше одного рядка. Умова на групу — HAVING.', h2: 'SELECT password_hash, COUNT(*)\nFROM accounts\nGROUP BY ___\nHAVING COUNT(*) > ___;', check: needMode('hash', 'Хеш', c => ckPairs(c, DUP, [NEED.group, NEED.having])), done: 'Однакові паролі дають однаковий хеш. Підібравши один, хакер відкриє всі такі акаунти.' },
+  { id: 'salt', t: 'Режим «Хеш + сіль». Виконай той самий запит ще раз. Що змінилося?', h1: 'Знову згрупуй за password_hash з HAVING. Порожній результат — теж результат.', h2: 'SELECT password_hash, COUNT(*)\nFROM accounts\nGROUP BY password_hash\nHAVING COUNT(*) > 1;', check: needMode('salt', 'Хеш + сіль', c => !NEED.group[0].test(c.sql) ? NEED.group[1] : !NEED.having[0].test(c.sql) ? NEED.having[1] : !/password_hash/i.test(c.sql) ? 'Групуй за password_hash.' : c.r.values.length === 0 || 'Має бути порожньо. Перевір умову в HAVING.'), done: 'Повторів немає: сіль у кожного своя, тому навіть однакові паролі мають різні хеші.' },
+  { id: 'leak', kind: 'act', t: 'Влаштуй витік у всіх трьох режимах і порівняй кількість спроб.', done: 'Сіль не робить слабкий пароль сильним: вона лише змушує ламати кожен акаунт окремо.' },
+  { id: 'q', kind: 'quiz', t: 'Сайт зберігає паролі з сіллю. Чи в безпеці людина з паролем <code>123456</code>?', right: 2, opts: ['Так, хеш неможливо зламати', 'Так, сіль секретна', 'Ні, такий пароль підберуть одним з перших'],
+    wrong: ['Хеш не розшифровують. Його підбирають: хешують популярні паролі й порівнюють.', 'Сіль лежить у тій самій базі, тож після витоку хакер її бачить.', ''], done: 'Так. Рятує лише довгий унікальний пароль. А сайти беруть повільні хеші, як-от bcrypt чи Argon2, щоб підбір тривав роками.' }
+];
+LESSONS.how = [{ id: 'game', t: 'Розділи дані: що сайт бачить сам, а що лише з твого дозволу' }];
 
 /* =====================================================================
    01 Що знає сервер?
@@ -1242,12 +1696,11 @@ function show(i) {
   cur = Math.max(0, Math.min(slides.length - 1, i));
   slides.forEach((s, k) => s.classList.toggle('on', k === cur));
   [...$('#dots').children].forEach((d, k) => d.classList.toggle('on', k === cur));
-  if (cur === slides.length - 1) markDone('how');
   $('#prev').style.visibility = cur ? 'visible' : 'hidden'; $('#next').style.visibility = cur < slides.length - 1 ? 'visible' : 'hidden';
 }
 $('#prev').onclick = () => show(cur - 1); $('#next').onclick = () => show(cur + 1);
 document.addEventListener('keydown', e => {
-  if (view !== 'how') return;
+  if (view !== 'how' || $('dialog[open]') || (e.key === ' ' && e.target.closest('button'))) return;
   if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(cur + 1); }
   if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(cur - 1);
 });
@@ -1259,32 +1712,79 @@ detect().then(d => {
   $('#meRec').innerHTML = rows.map(([k, v]) => `<div class="field on"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>`).join('');
 });
 
+/* ---------- гра на останньому слайді ---------- */
+const GAME = [['IP-адреса', 0, 'Без неї сервер не знав би, куди відповідати.'], ['Мова браузера', 0, 'Браузер надсилає її в кожному запиті.'], ['Твоє ім\'я', 1, 'Сайт знає його, лише якщо ти ввів.'],
+  ['Точне місце на карті', 1, 'Браузер спершу питає дозволу. Без нього видно хіба приблизне місто за IP.'], ['Система телефона', 0, 'Вона є в рядку User-Agent.'], ['Номер телефона', 1, 'Сам браузер його не передає.']];
+const gameOk = new Set();
+$('#game').innerHTML = GAME.map((g, i) => `<div class="g-row" data-g="${i}"><b>${g[0]}</b><span class="g-btn"><button data-v="0">Бачить сам</button><button data-v="1">Лише від мене</button></span><small aria-live="polite"></small></div>`).join('');
+$('#game').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const row = b.closest('.g-row'), i = +row.dataset.g, ok = +b.dataset.v === GAME[i][1];
+  $$('button', row).forEach(x => x.className = x === b ? (ok ? 'ok' : 'bad') : '');
+  $('small', row).textContent = ok ? GAME[i][2] : 'Подумай ще: чи передав би це браузер без тебе?';
+  ok ? gameOk.add(i) : gameOk.delete(i);
+  if (gameOk.size === GAME.length && !isDone('how')) { prog('how').d.push('game'); store.set('dl_prog', PROG); toast('Станцію пройдено. Далі — Банк «Кишеня»'); }
+});
+
 /* ---------- маршрут на головній ---------- */
 const STOPS = [
-  { go: 'how', t: 'Що знає сервер?', d: 'Що дізнається сайт, щойно ти його відкриваєш', i: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>' },
-  { go: 'bank', t: 'Банк «Кишеня»', d: 'Таблиця витрат стає банківським застосунком', i: '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>' },
-  { go: 'chart', t: 'Музичний чарт', d: 'Твій топ і чарт класу через GROUP BY', i: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>' },
-  { go: 'detective', t: 'SQL-детектив', d: 'Знайди, хто взяв пиріжок, запитами до бази', i: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>' },
-  { go: 'passwords', t: 'Паролі в базі', d: 'Хеш, сіль і що бачить хакер після витоку', i: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>' }
+  { key: 'how', go: 'how', t: 'Що знає сервер?', d: 'Запит, IP, перша таблиця', i: '<rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01"/>' },
+  { key: 'bank', go: 'bank', t: 'Банк «Кишеня»', d: 'WHERE, SUM, UPDATE', i: '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>' },
+  { key: 'chart', go: 'chart', t: 'Музичний чарт', d: 'COUNT, AVG, GROUP BY', i: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>' },
+  { key: 'social', go: 'social', t: 'Соцмережа', d: 'Ключі, JOIN, HAVING', i: '<path d="M12 20s-7-4.6-9-9a4.8 4.8 0 0 1 9-3.6A4.8 4.8 0 0 1 21 11c-2 4.4-9 9-9 9z"/>' },
+  { key: 'det', go: 'detective', t: 'SQL-детектив', d: 'IN, вкладені запити', i: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>' },
+  { key: 'pw', go: 'passwords', t: 'Паролі в базі', d: 'Хеш, сіль, витік', i: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>' }
 ];
-const isDone = k => { try { return localStorage.getItem('dl_done_' + k) === '1'; } catch (e) { return false; } };
-function markDone(k) { try { localStorage.setItem('dl_done_' + k, '1'); } catch (e) {} }
 function renderRoute() {
-  const check = '<path d="M5 12l5 5L20 7"/>';
-  $('#route').innerHTML = STOPS.map((st, i) => `<li class="stop ${isDone(st.go) ? 'passed' : ''}" style="animation-delay:${.15 + i * .12}s"><button data-go="${st.go}">
-    <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${isDone(st.go) ? check : st.i}</svg></span>
-    <span class="tx2"><small>${String(i + 1).padStart(2, '0')}</small><b>${st.t}</b><span>${st.d}</span></span>
-    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></li>`).join('') +
-    `<li class="stop soon" style="animation-delay:${.15 + STOPS.length * .12}s"><button tabindex="-1"><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="tx2"><small>06</small><b>Скоро</b><span>Нові станції в дорозі</span></span></button></li>`;
-  const next = STOPS.find(st => !isDone(st.go)) || STOPS[0];
-  $('#goNext').textContent = STOPS.every(st => isDone(st.go)) ? 'Пройти ще раз' : STOPS.some(st => isDone(st.go)) ? 'Продовжити маршрут' : 'Почати маршрут';
+  $('#route').innerHTML = STOPS.map((st, i) => {
+    const n = solvedIn(st.key), all = LESSONS[st.key].length, ok = n === all;
+    return `<li class="stop ${ok ? 'passed' : ''}" style="animation-delay:${.1 + i * .08}s"><button data-go="${st.go}">
+      <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ok ? '<path d="M5 12l5 5L20 7"/>' : st.i}</svg></span>
+      <span class="tx2"><b>${st.t}</b><span>${st.d}</span></span>
+      <span class="pr" role="img" aria-label="Виконано ${n} з ${all}"><i style="width:${n / all * 100}%"></i></span></button></li>`;
+  }).join('');
+  const next = STOPS.find(st => !isDone(st.key)) || STOPS[0], some = STOPS.some(st => solvedIn(st.key));
+  $('#goNext').textContent = STOPS.every(st => isDone(st.key)) ? 'Маршрут пройдено' : some ? 'Продовжити' : 'Почати маршрут';
   $('#goNext').onclick = () => { location.hash = next.go; };
 }
+
+/* ---------- звіт учня ---------- */
+const plain = t => { const d = document.createElement('div'); d.innerHTML = typeof t === 'function' ? t() : t; return d.textContent; };
+function openReport() {
+  $('#repName').value = store.get('dl_name', ''); $('#repErr').textContent = '';
+  const tot = STOPS.reduce((a, st) => a + LESSONS[st.key].length, 0), got = STOPS.reduce((a, st) => a + solvedIn(st.key), 0);
+  $('#repBody').innerHTML = `<table class="rep"><thead><tr><th>Станція</th><th>Виконано</th><th>Підказок</th></tr></thead><tbody>${STOPS.map(st => `<tr><td>${st.t}</td><td>${solvedIn(st.key)} з ${LESSONS[st.key].length}</td><td>${Object.values(prog(st.key).h).reduce((a, b) => a + b, 0)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Разом</td><td>${got} з ${tot}</td><td>${STOPS.reduce((a, st) => a + Object.values(prog(st.key).h).reduce((x, y) => x + y, 0), 0)}</td></tr></tfoot></table>`;
+  const b = $('#repReset'); b.textContent = 'Новий учень'; b.classList.remove('danger'); delete b.dataset.sure;
+  openMenu(false); $('#repDlg').showModal();
+}
+$('#repName').oninput = e => { store.set('dl_name', e.target.value); $('#repErr').textContent = ''; };
+$('#repSave').onclick = () => {
+  const n = $('#repName').value.trim(); if (!n) { $('#repErr').textContent = 'Впиши прізвище, щоб учитель знав, чий це звіт'; $('#repName').focus(); return; }
+  const q = v => /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  const rows = [['учень', 'станція', 'завдання', 'виконано', 'підказок']];
+  STOPS.forEach(st => LESSONS[st.key].forEach(t => rows.push([n, st.t, plain(t.t), prog(st.key).d.includes(t.id) ? 'так' : 'ні', String(prog(st.key).h[t.id] || 0)])));
+  downloadText(`zvit_${n.split(/\s+/)[0].replace(/[^\p{L}'-]/gu, '')}.csv`, rows.map(r => r.map(q).join(';')).join('\r\n') + '\r\n');
+};
+$('#repReset').onclick = e => {
+  const b = e.currentTarget;
+  if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Стерти прогрес і файли?'; b.classList.add('danger'); return; }
+  try { Object.keys(localStorage).filter(k => /^dl_(prog|name|data_|seen_|done_|det)/.test(k)).forEach(k => localStorage.removeItem(k)); } catch (err) {}
+  location.hash = ''; location.reload();
+};
+$$('dialog [data-x]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+$('#erBtn').onclick = () => $('#erDlg').showModal();
+function setBig(on) { document.documentElement.classList.toggle('big', on); $('#bigBtn').setAttribute('aria-checked', on); store.set('dl_big', on); }
+$('#bigBtn').onclick = () => setBig(!document.documentElement.classList.contains('big'));
+setBig(store.get('dl_big', false));
+
+TaskStrip('bank', { con: () => bankCon }); TaskStrip('chart', { con: () => chartCon }); TaskStrip('social', { con: () => socCon });
+TaskStrip('det', { con: () => detCon, onSolve: () => detRender() }); TaskStrip('pw', { con: () => pwCon });
+linkPick('bank', 'transactions'); linkPick('chart', 'songs'); linkPick('social', 'posts');
 
 /* =====================================================================
    Маршрути й панель
    ===================================================================== */
-const VIEWS = { home: '', how: '01 / <b>що знає сервер</b>', bank: '02 / <b>transactions</b>', chart: '03 / <b>songs</b>', chartboard: '03 / <b>class_chart</b>', detective: '04 / <b>справа №1</b>', passwords: '05 / <b>users</b>' };
+const VIEWS = { home: '', how: '01 / <b>що знає сервер</b>', bank: '02 / <b>transactions</b>', chart: '03 / <b>songs</b>', chartboard: '03 / <b>class_chart</b>', social: '04 / <b>posts, users, likes</b>', detective: '05 / <b>справа №1</b>', passwords: '06 / <b>accounts</b>' };
 let view = '';
 async function route() {
   let h = location.hash.slice(1) || 'home';
@@ -1294,15 +1794,17 @@ async function route() {
   $$('.view').forEach(v => v.classList.toggle('hidden', v.id !== h));
   $('#crumb').innerHTML = VIEWS[h];
   $$('.navitem').forEach(n => n.classList.toggle('cur', n.dataset.go === h));
+  document.body.classList.toggle('at-home', h === 'home');
   if (h === 'chartboard') { cbLoad(); if (!cbTimer) cbTimer = setInterval(cbLoad, 5000); } else if (cbTimer) { clearInterval(cbTimer); cbTimer = null; }
   if (h === 'how') show(0);
   if (h === 'home') renderRoute();
   if (prev !== h) window.scrollTo(0, 0);
   const firstKey = { bank: 'bank', chart: 'chart', passwords: 'pw' }[h];
-  if (firstKey) { let seen = false; try { seen = localStorage.getItem('dl_seen_' + firstKey) === '1'; localStorage.setItem('dl_seen_' + firstKey, '1'); } catch (e) {} if (!seen && TASKS[firstKey]) setTimeout(() => TASKS[firstKey](), 250); }
+  if (firstKey) { let seen = false; try { seen = localStorage.getItem('dl_seen_' + firstKey) === '1'; localStorage.setItem('dl_seen_' + firstKey, '1'); } catch (e) {} if (!seen && FILETASK[firstKey]) setTimeout(() => { if (view === h) FILETASK[firstKey](); }, 250); }
   await dbReady; if (!db) return;
-  if (h === 'bank') bankRender();
-  if (h === 'chart') chartRender();
+  if (h === 'bank') { const d = store.get('dl_data_bank', null); d && !hasTable('transactions') ? bankLoad(d.rows, d.student) : bankRender(); }
+  if (h === 'chart') { const d = store.get('dl_data_chart', null); d && !hasTable('songs') ? chartLoad(d.rows, d.student) : chartRender(); }
+  if (h === 'social' && !socCon) socSetup();
   if (h === 'detective') { detSetup(); detRender(); }
   if (h === 'passwords') pwRender();
 }
@@ -1311,6 +1813,7 @@ $('#menuBtn').onclick = () => openMenu(true);
 $('#closeBtn').onclick = $('#scrim').onclick = () => openMenu(false);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false); });
 document.addEventListener('click', e => {
+  if (e.target.closest('[data-report]')) return openReport();
   const b = e.target.closest('[data-go]'); if (!b) return;
   openMenu(false); location.hash = b.dataset.go === 'home' ? '' : b.dataset.go;
   if (b.dataset.go === 'home') route();
