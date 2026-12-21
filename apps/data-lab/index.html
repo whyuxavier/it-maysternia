@@ -15,7 +15,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101a16'/%3E%3Cellipse cx='32' cy='18' rx='18' ry='7' fill='%2334c38a'/%3E%3Cpath d='M14 18v28c0 4 8 7 18 7s18-3 18-7V18c0 4-8 7-18 7s-18-3-18-7z' fill='%231f9d6b'/%3E%3Cpath d='M14 32c0 4 8 7 18 7s18-3 18-7M14 39c0 4 8 7 18 7s18-3 18-7' fill='none' stroke='%23101a16' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
 <style>
 :root{
@@ -447,10 +446,10 @@ tr.new td{animation:flash 2.2s ease-out}
       <div class="htext">
         <div class="eyebrow">Бази даних і SQL · 9–12 клас</div>
         <h1>Лабораторія даних</h1>
-        <p>Маршрут з п'яти станцій: від QR-коду до SQL-розслідування.</p>
+        <p>Маршрут з п'яти станцій: від запиту до сервера до SQL-розслідування.</p>
         <div class="acts">
           <button class="btn primary" id="goNext">Почати маршрут</button>
-          <a class="btn ghost" href="#board">Табло для панелі</a>
+          <a class="btn ghost" href="#chartboard">Чарт класу</a>
         </div>
       </div>
       <ol class="route" id="route"></ol>
@@ -458,61 +457,10 @@ tr.new td{animation:flash 2.2s ease-out}
   </section>
 </main>
 
-<!-- ================= 01 СЕРВЕР: учень ================= -->
-<main id="scan" class="view hidden">
-  <div class="eyebrow">Новий запит до сервера</div>
-  <h1>Ось що сервер уже знає про тебе</h1>
-  <div class="record">
-    <div class="record-head"><span class="dot wait" id="recDot"></span><span id="recState">отримую дані…</span></div>
-    <div class="field" data-f><span class="k">ip</span><span class="v big" id="fIp">…</span></div>
-    <div class="field" data-f><span class="k">device</span><span class="v" id="fDevice">…</span></div>
-    <div class="field" data-f><span class="k">os</span><span class="v" id="fOs">…</span></div>
-    <div class="field" data-f><span class="k">browser</span><span class="v" id="fBrowser">…</span></div>
-    <div class="field" data-f><span class="k">screen</span><span class="v" id="fScreen">…</span></div>
-    <div class="field" data-f><span class="k">lang</span><span class="v" id="fLang">…</span></div>
-    <div class="field" data-f><span class="k">time</span><span class="v" id="fTime">…</span></div>
-  </div>
-  <div class="done hidden" id="savedNote"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg><span id="doneText">Рядок додано</span></div>
-  <div class="sqlbox hidden" id="sqlOut"></div>
-  <div id="nameBox" class="hidden">
-    <div class="inputwrap">
-      <input id="nameIn" maxlength="40" autocomplete="off" aria-label="Ім'я" placeholder="Твоє ім'я">
-      <button class="btn primary" id="saveBtn">Підписати рядок</button>
-    </div>
-    <div class="dlg-err" id="nameErr"></div>
-  </div>
-  <div class="sqlbox hidden" id="sqlUpd"></div>
-  <div id="scanActs" class="hidden" style="display:flex;gap:10px"><button class="btn primary" style="flex:1" data-go="how">Як це працює</button><button class="btn ghost" data-go="home">Станції</button></div>
-</main>
-
-<!-- ================= 01 СЕРВЕР: табло ================= -->
-<main id="board" class="view hidden">
-  <aside class="qrcard">
-    <h2>Скануй QR-код</h2>
-    <div id="qr"></div>
-    <div class="qrurl" id="qrUrl"></div>
-    <div class="stats">
-      <div class="stat"><b id="stRows">0</b><span>рядків</span></div>
-      <div class="stat"><b id="stIps">0</b><span>різних IP</span></div>
-    </div>
-    <button class="btn ghost" style="width:100%" data-go="how">Як це працює</button>
-  </aside>
-  <section class="tablecard">
-    <div class="tbar"><b>qr_scans</b><span class="live"><span class="dot" id="liveDot"></span><span id="liveText">наживо</span></span><button class="btn ghost sm" id="clearBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Очистити</button></div>
-    <div class="tscroll">
-      <table>
-        <thead><tr><th>id</th><th>created_at</th><th>name</th><th>ip</th><th>device</th><th>os</th><th>browser</th><th>screen</th></tr></thead>
-        <tbody id="tbody"></tbody>
-      </table>
-      <div class="empty" id="empty">Таблиця порожня. Чекаємо першого сканування…</div>
-    </div>
-  </section>
-</main>
-
 <!-- ================= 01 СЕРВЕР: слайди ================= -->
 <main id="how" class="view hidden">
   <div class="stage" id="stage">
-    <section class="slide"><div class="num">01</div><h2>Ти щойно відсканував QR-код. Що сталося?</h2><p>Телефон відкрив сайт, тобто надіслав <b>запит</b> на сервер. Разом із запитом поїхали дані про тебе, і ти навіть нічого не вводив.</p></section>
+    <section class="slide"><div class="num">01</div><h2>Що відбувається, коли ти відкриваєш сайт?</h2><p>Браузер надсилає <b>запит</b> на сервер. Разом із запитом їдуть дані про тебе, хоча ти нічого не вводив.</p></section>
     <section class="slide"><div class="num">02</div><h2>Шлях запиту</h2>
       <svg class="diag" viewBox="0 0 900 230" font-family="Inter,sans-serif">
         <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9d6b"/></marker></defs>
@@ -525,16 +473,16 @@ tr.new td{animation:flash 2.2s ease-out}
         <rect x="740" y="45" width="90" height="120" rx="10" fill="#fff" stroke="#16201c" stroke-width="3"/><ellipse cx="785" cy="78" rx="28" ry="9" fill="#34c38a"/><path d="M757 78v50c0 5 12 9 28 9s28-4 28-9V78c0 5-12 9-28 9s-28-4-28-9z" fill="#1f9d6b"/>
         <g font-size="19" font-weight="600" fill="#16201c" text-anchor="middle"><text x="105" y="200">Телефон</text><text x="322" y="200">Wi-Fi школи</text><text x="560" y="200">Інтернет</text><text x="785" y="200">Сервер і БД</text></g>
       </svg></section>
-    <section class="slide"><div class="num">03</div><h2>Що сервер бачить без жодного «дозволу»</h2><p><b>IP-адреса</b> — «зворотна адреса» на конверті, інакше відповідь не дійде.</p><p><b>User-Agent</b> — рядок, яким браузер представляється. Ось твій:</p><div class="ua" id="uaText"></div></section>
-    <section class="slide"><div class="num">04</div><h2>Чому в половини класу однакова IP?</h2><p>Усі телефони в шкільному Wi-Fi виходять в інтернет через <b>один роутер</b>. Для сервера ви всі приходите з однієї адреси. Це називається <b>NAT</b>.</p><p>Хто на мобільному інтернеті, той отримав адресу свого оператора.</p></section>
-    <section class="slide"><div class="num">05</div><h2>База даних — це таблиці</h2><p><b>Стовпець</b> — поле (що зберігаємо), <b>рядок</b> — запис (один об'єкт). У кожного запису є <b>id</b>, щоб його не сплутати з іншим.</p></section>
-    <section class="slide"><div class="num">06</div><h2>Мова баз даних — SQL</h2><p>Коли ти натиснув кнопку, сервер виконав приблизно таке:</p>
-      <div class="sqlbox"><span class="kw">INSERT INTO</span> qr_scans (name, ip, device)
-<span class="kw">VALUES</span> (<span class="s">'Максим'</span>, <span class="s">'91.203.10.7'</span>, <span class="s">'Samsung'</span>);
+    <section class="slide"><div class="num">03</div><h2>Що сервер бачить без жодного «дозволу»</h2><p><b>IP-адреса</b> — «зворотна адреса» на конверті, інакше відповідь не дійде.</p><p>А ще браузер сам розповідає про твій пристрій. Ось що він видав би й цьому сайту:</p><div class="record" id="meRec"></div></section>
+    <section class="slide"><div class="num">04</div><h2>Чому в усього класу однакова IP?</h2><p>Усі телефони в шкільному Wi-Fi виходять в інтернет через <b>один роутер</b>. Для сервера ви всі приходите з однієї адреси. Це називається <b>NAT</b>.</p><p>Хто на мобільному інтернеті, той отримав адресу свого оператора.</p></section>
+    <section class="slide"><div class="num">05</div><h2>Куди це записується? У базу даних</h2><p>База — це таблиці. <b>Стовпець</b> — поле (що зберігаємо), <b>рядок</b> — запис (один відвідувач). У кожного запису є <b>id</b>, щоб його не сплутати з іншим.</p></section>
+    <section class="slide"><div class="num">06</div><h2>Мова баз даних — SQL</h2><p>Сайт, що веде журнал відвідувань, на кожен запит виконує приблизно таке:</p>
+      <div class="sqlbox"><span class="kw">INSERT INTO</span> visits (ip, device, os)
+<span class="kw">VALUES</span> (<span class="s">'91.203.10.7'</span>, <span class="s">'Samsung SM-A546B'</span>, <span class="s">'Android 15'</span>);
 
-<span class="c">-- а табло на панелі щоразу питає:</span>
-<span class="kw">SELECT</span> * <span class="kw">FROM</span> qr_scans <span class="kw">ORDER BY</span> id <span class="kw">DESC</span>;</div></section>
-    <section class="slide"><div class="num">07</div><h2>Кожен сайт робить так само</h2><p>Ігри, соцмережі, магазини записують у свої бази, звідки й з чого ти зайшов. Часто ще більше: що ти клікав і скільки часу дивився.</p><p>Тому перш ніж сканувати незнайомий QR-код, подумай, <b>куди</b> він тебе веде.</p></section>
+<span class="c">-- а адміністратор сайту потім питає:</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> visits <span class="kw">ORDER BY</span> id <span class="kw">DESC</span>;</div></section>
+    <section class="slide"><div class="num">07</div><h2>Кожен сайт робить так само</h2><p>Ігри, соцмережі, магазини записують у свої бази, звідки й з чого ти зайшов. Часто ще більше: що ти клікав і скільки часу дивився.</p><p>Тому перш ніж відкрити незнайоме посилання чи QR-код, подумай, <b>куди</b> він тебе веде.</p></section>
   </div>
   <div class="nav">
     <button class="iconbtn" id="prev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -614,7 +562,7 @@ tr.new td{animation:flash 2.2s ease-out}
   <div class="dbody">
     <div class="dsec">
       <button class="navitem" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Станції</button>
-      <button class="navitem" data-go="board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>Табло «Що знає сервер?»</button>
+      <button class="navitem" data-go="how"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Що знає сервер?</button>
       <button class="navitem" data-go="chartboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Табло «Чарт класу»</button>
     </div>
     <div class="dsec">
@@ -633,7 +581,7 @@ tr.new td{animation:flash 2.2s ease-out}
     </div>
     <div class="dsec">
       <h3>Дані</h3>
-      <p>Банк, детектив і паролі працюють лише у твоєму браузері. На сервер ідуть тільки запис «Що знає сервер?» і чарт класу. Їх щодня автоматично видаляє база через 7 днів, а вчитель може очистити табло кнопкою «Очистити».</p>
+      <p>Банк, детектив і паролі працюють лише у твоєму браузері. На сервер іде тільки чарт класу: база щодня видаляє записи, старші за 7 днів, а вчитель може очистити табло кнопкою «Очистити».</p>
     </div>
     <div class="dsec">
       <a class="gh" href="https://github.com/whyuxavier/it-maysternia" target="_blank" rel="noopener">
@@ -647,7 +595,7 @@ tr.new td{animation:flash 2.2s ease-out}
 <dialog id="clearDlg" class="dlg">
   <h3>Очистити таблицю?</h3>
   <p id="clearTxt">Усі записи буде видалено назавжди.</p>
-  <div class="sqlbox"><span class="kw">DELETE FROM</span> <span id="clearSql">qr_scans</span>;</div>
+  <div class="sqlbox"><span class="kw">DELETE FROM</span> <span id="clearSql">chart_entries</span>;</div>
   <div class="inputwrap"><input id="tcode" type="password" autocomplete="off" placeholder="Код учителя" aria-label="Код учителя"></div>
   <div class="dlg-err" id="tcodeErr"></div>
   <div class="dlg-act"><button class="btn ghost" id="clearNo">Скасувати</button><button class="btn danger" id="clearYes">Видалити все</button></div>
@@ -1262,77 +1210,14 @@ async function detect() {
   device = withBrand(device) || (mobile ? 'Android-пристрій' : "Комп'ютер");
   return { device, os: os || 'невідомо', browser: (browser || 'невідомо').trim(), screen: `${screen.width}×${screen.height}`, lang: navigator.language || '—' };
 }
-let info = null, scanInited = false, myRow = null;
-const escSql = s => esc(String(s).replace(/'/g, "''"));
-async function initScan() {
-  info = await detect();
-  const set = (id, v) => { $(id).textContent = v; };
-  set('#fDevice', info.device); set('#fOs', info.os); set('#fBrowser', info.browser); set('#fScreen', info.screen); set('#fLang', info.lang);
-  set('#fTime', new Date().toLocaleTimeString('uk-UA'));
-  $$('[data-f]').forEach((f, i) => setTimeout(() => f.classList.add('on'), 120 + i * 140));
-  $('#recState').textContent = 'записую в базу…';
-  /* щоб оновлення сторінки не додавало новий рядок: пам'ятаємо свій рядок 3 години */
-  try { const m = JSON.parse(sessionStorage.getItem('dl_scan') || 'null'); if (m && Date.now() - m.t < 3 * 3600e3) myRow = m; } catch (e) {}
-  try {
-    if (!myRow) { const r = await api('save', info); myRow = { id: r.id, token: r.token, ip: r.ip, t: Date.now() }; try { sessionStorage.setItem('dl_scan', JSON.stringify(myRow)); } catch (e) {} }
-    set('#fIp', myRow.ip); $('#recDot').classList.remove('wait'); $('#recState').textContent = `рядок №${myRow.id} у таблиці qr_scans`;
-    $('#doneText').textContent = `Сервер сам записав рядок №${myRow.id}`; markDone('board');
-    $('#sqlOut').innerHTML = `<span class="kw">INSERT INTO</span> qr_scans\n  (ip, device, os, browser)\n<span class="kw">VALUES</span>\n  (<span class="s">'${escSql(myRow.ip)}'</span>,\n   <span class="s">'${escSql(info.device)}'</span>,\n   <span class="s">'${escSql(info.os)}'</span>,\n   <span class="s">'${escSql(info.browser)}'</span>);\n<span class="c">-- id = ${myRow.id}, name = NULL</span>`;
-    ['#savedNote', '#sqlOut', '#nameBox', '#scanActs'].forEach(x => $(x).classList.remove('hidden'));
-    if (myRow.name) showRenamed(myRow.name);
-  } catch (e) { set('#fIp', 'немає зв\'язку'); $('#recState').textContent = 'сервер не відповідає'; }
-}
-function showRenamed(name) {
-  $('#nameBox').classList.add('hidden'); $('#sqlUpd').classList.remove('hidden');
-  $('#sqlUpd').innerHTML = `<span class="kw">UPDATE</span> qr_scans\n<span class="kw">SET</span> name = <span class="s">'${escSql(name)}'</span>\n<span class="kw">WHERE</span> id = ${myRow.id};`;
-}
-$('#nameIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('#saveBtn').click(); });
-$('#nameIn').addEventListener('input', () => { $('#nameErr').textContent = ''; });
-$('#saveBtn').addEventListener('click', async () => {
-  const name = $('#nameIn').value.trim(); if (!name) { $('#nameErr').textContent = 'Спершу введи ім\'я'; $('#nameIn').focus(); return; }
-  if (!myRow) return;
-  const b = $('#saveBtn'); b.disabled = true; b.textContent = 'Записую…';
-  try {
-    await api('name', { id: myRow.id, token: myRow.token, name });
-    myRow.name = name; try { sessionStorage.setItem('dl_scan', JSON.stringify(myRow)); } catch (e) {}
-    showRenamed(name);
-  } catch (e) { $('#nameErr').textContent = 'Не вдалося підписати рядок, спробуй ще раз'; }
-  finally { b.disabled = false; b.textContent = 'Підписати рядок'; }
-});
-let boardTimer = null, known = new Set(), first = true;
-function initBoard() {
-  const url = location.origin + location.pathname + '#scan';
-  $('#qrUrl').textContent = url.replace(/^https?:\/\//, '');
-  if (window.qrcode) { const q = qrcode(0, 'M'); q.addData(url); q.make(); $('#qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
-  loadRows(); if (!boardTimer) boardTimer = setInterval(loadRows, 3000);
-}
-async function loadRows() {
-  try {
-    const { rows } = await api('list');
-    $('#liveDot').classList.remove('wait'); $('#liveText').textContent = 'наживо';
-    const tb = $('#tbody'); tb.textContent = '';
-    rows.forEach(r => {
-      const tr = document.createElement('tr'); if (!first && !known.has(r.id)) tr.className = 'new'; known.add(r.id);
-      [['', r.id], ['', new Date(r.created_at).toLocaleTimeString('uk-UA')], ['name', r.name], ['', r.ip], ['', r.device], ['', r.os], ['', r.browser], ['', r.screen]].forEach(([c, v]) => {
-        const td = document.createElement('td'); if (v == null || v === '') { td.className = 'null'; td.textContent = 'NULL'; } else { if (c) td.className = c; td.textContent = v; } tr.appendChild(td);
-      });
-      tb.appendChild(tr);
-    });
-    first = false;
-    $('#empty').classList.toggle('hidden', rows.length > 0);
-    $('#stRows').textContent = rows.length; $('#stIps').textContent = new Set(rows.map(r => r.ip)).size;
-  } catch (e) { $('#liveDot').classList.add('wait'); $('#liveText').textContent = 'немає зв\'язку'; }
-}
-/* очищення табло кодом учителя */
-let clearTable = 'qr_scans';
+let clearTable = 'chart_entries';
 function openClear(t) {
   clearTable = t; $('#clearSql').textContent = t;
-  $('#clearTxt').textContent = t === 'qr_scans' ? 'Усі записи сканувань буде видалено назавжди.' : 'Усі пісні в чарті класу буде видалено назавжди.';
+  $('#clearTxt').textContent = 'Усі пісні в чарті класу буде видалено назавжди.';
   let saved = ''; try { saved = localStorage.getItem('dl_tcode') || ''; } catch (e) {}
   $('#tcode').value = saved; $('#tcodeErr').textContent = '';
   $('#clearDlg').showModal(); if (!saved) $('#tcode').focus();
 }
-$('#clearBtn').onclick = () => openClear('qr_scans');
 $('#cbClearBtn').onclick = () => openClear('chart_entries');
 $('#clearNo').onclick = () => $('#clearDlg').close();
 $('#tcode').onkeydown = e => { if (e.key === 'Enter') $('#clearYes').click(); };
@@ -1346,7 +1231,7 @@ $('#clearYes').onclick = async () => {
     const d = await r.json();
     try { localStorage.setItem('dl_tcode', code); } catch (e) {}
     $('#clearDlg').close();
-    if (clearTable === 'qr_scans') { known = new Set(); first = true; await loadRows(); } else { cbSig = 'x'; await cbLoad(); }
+    cbSig = 'x'; await cbLoad();
     toast(`Видалено рядків: ${d.deleted}`);
   } catch (e) { $('#tcodeErr').textContent = 'Немає зв\'язку з сервером'; }
   finally { b.disabled = false; b.textContent = 'Видалити все'; }
@@ -1357,6 +1242,7 @@ function show(i) {
   cur = Math.max(0, Math.min(slides.length - 1, i));
   slides.forEach((s, k) => s.classList.toggle('on', k === cur));
   [...$('#dots').children].forEach((d, k) => d.classList.toggle('on', k === cur));
+  if (cur === slides.length - 1) markDone('how');
   $('#prev').style.visibility = cur ? 'visible' : 'hidden'; $('#next').style.visibility = cur < slides.length - 1 ? 'visible' : 'hidden';
 }
 $('#prev').onclick = () => show(cur - 1); $('#next').onclick = () => show(cur + 1);
@@ -1368,11 +1254,14 @@ document.addEventListener('keydown', e => {
 let tx = null;
 $('#stage').addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
 $('#stage').addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
-$('#uaText').textContent = navigator.userAgent;
+detect().then(d => {
+  const rows = [['device', d.device], ['os', d.os], ['browser', d.browser], ['screen', d.screen], ['lang', d.lang]];
+  $('#meRec').innerHTML = rows.map(([k, v]) => `<div class="field on"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>`).join('');
+});
 
 /* ---------- маршрут на головній ---------- */
 const STOPS = [
-  { go: 'board', t: 'Що знає сервер?', d: 'Скануй QR-код і подивись, що записав сервер', i: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>' },
+  { go: 'how', t: 'Що знає сервер?', d: 'Що дізнається сайт, щойно ти його відкриваєш', i: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>' },
   { go: 'bank', t: 'Банк «Кишеня»', d: 'Таблиця витрат стає банківським застосунком', i: '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>' },
   { go: 'chart', t: 'Музичний чарт', d: 'Твій топ і чарт класу через GROUP BY', i: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>' },
   { go: 'detective', t: 'SQL-детектив', d: 'Знайди, хто взяв пиріжок, запитами до бази', i: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>' },
@@ -1395,7 +1284,7 @@ function renderRoute() {
 /* =====================================================================
    Маршрути й панель
    ===================================================================== */
-const VIEWS = { home: '', scan: '01 / <b>що знає сервер</b>', board: '01 / <b>qr_scans</b>', how: '01 / <b>як це працює</b>', bank: '02 / <b>transactions</b>', chart: '03 / <b>songs</b>', chartboard: '03 / <b>class_chart</b>', detective: '04 / <b>справа №1</b>', passwords: '05 / <b>users</b>' };
+const VIEWS = { home: '', how: '01 / <b>що знає сервер</b>', bank: '02 / <b>transactions</b>', chart: '03 / <b>songs</b>', chartboard: '03 / <b>class_chart</b>', detective: '04 / <b>справа №1</b>', passwords: '05 / <b>users</b>' };
 let view = '';
 async function route() {
   let h = location.hash.slice(1) || 'home';
@@ -1405,8 +1294,6 @@ async function route() {
   $$('.view').forEach(v => v.classList.toggle('hidden', v.id !== h));
   $('#crumb').innerHTML = VIEWS[h];
   $$('.navitem').forEach(n => n.classList.toggle('cur', n.dataset.go === h));
-  if (h === 'scan' && !scanInited) { scanInited = true; initScan(); }
-  if (h === 'board') initBoard(); else if (boardTimer) { clearInterval(boardTimer); boardTimer = null; }
   if (h === 'chartboard') { cbLoad(); if (!cbTimer) cbTimer = setInterval(cbLoad, 5000); } else if (cbTimer) { clearInterval(cbTimer); cbTimer = null; }
   if (h === 'how') show(0);
   if (h === 'home') renderRoute();
