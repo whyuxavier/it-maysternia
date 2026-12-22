@@ -423,7 +423,21 @@ body.bg-field{background:var(--grass) var(--vg-f) 0 0/120px 360px repeat;image-r
 .home-track .runner{margin-left:0;transition:none}
 .home-track .lane{padding-left:0}
 .home-track .lane + .lane{border-top:4px solid transparent}
-.home-track .road{background-image:linear-gradient(90deg,rgba(255,255,255,.8) 50%,transparent 50%),linear-gradient(90deg,rgba(255,255,255,.8) 50%,transparent 50%);background-size:48px 4px,48px 4px;background-repeat:repeat-x;background-position:var(--off,0) 60px,var(--off,0) 116px}
+/* шари, що їдуть: ширші за екран рівно на довжину петлі; рух — у home.js */
+.hv{position:relative;height:30px;overflow:hidden}
+.hv i,.h-dash,.home-field i{position:absolute;left:0;will-change:transform;image-rendering:pixelated}
+.hv-t{top:0;bottom:0;width:calc(100% + 480px);background:0 0/480px 30px repeat-x}
+.hv-c{height:5px;width:calc(100% + 484px);background:repeating-linear-gradient(90deg,#e8574f 0 14px,#fbfbfa 14px 28px)}
+.hv.top .hv-c{bottom:0}.hv.bot .hv-c{top:0}
+.h-dash{top:-4px;height:4px;width:calc(100% + 480px);background:linear-gradient(90deg,rgba(255,255,255,.8) 50%,transparent 50%) 0 0/48px 4px repeat-x}
+.home-track .runner{width:100%;flex:none}
+.home-field{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.home-field i{top:0;bottom:0;width:calc(100% + 120px);background:var(--grass) var(--vg-f) 0 0/120px 360px repeat}
+body:has(>.home-field){position:relative}
+[data-theme="dark"] .home-field i{background-color:#93cf6f}
+[data-theme="dark"] .home-field::after,[data-theme="dark"] .hv::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28)}
+[data-theme="dark"] body:has(>.home-field)::after{display:none}
+@media (max-width:640px){.hv{height:24px}.hv-t{background-size:384px 24px}.hv-c{height:4px;background:repeating-linear-gradient(90deg,#e8574f 0 11px,#fbfbfa 11px 22px)}}
 .bg-field .hero-road .hero-panel{box-shadow:0 5px 0 rgba(40,70,40,.2),0 0 0 1px var(--line)}
 .bg-field .section-head h2,.bg-field .section>h2{display:inline-block;background:color-mix(in srgb,var(--surface) 92%,transparent);padding:.3rem .9rem;border-radius:14px}
 @media (max-width:640px){.hero.hero-road{justify-content:center;gap:1.4rem}}

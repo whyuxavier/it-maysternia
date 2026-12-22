@@ -2,7 +2,7 @@
 import { store } from '../core/store.js';
 import { icon, plural } from '../core/ui.js';
 import { CARS, carDataURL, carEl } from '../core/cars.js';
-import { tile, vergeHTML, mountScenery, resetField } from '../core/scenery.js';
+import { tile } from '../core/scenery.js';
 import { COURSES } from '../content/lessons.js';
 import { lessonsDone, totalStars, raceStars } from '../core/stats.js';
 
@@ -90,35 +90,39 @@ export function render(el) {
   return mountHomeTrack(el);
 }
 
-/* траса під панеллю: дорога й узбіччя їдуть назад, машинки змагаються на місці — видно швидкість */
+/* Траса під панеллю: дорога, узбіччя й поле їдуть назад, машинки змагаються на місці.
+   Рухаються лише transform-и через Web Animations: такі анімації веде відеокарта окремо від сторінки,
+   тож вони не завмирають, поки сторінку прокручують. */
+const SPEED = 288; // px за секунду
 function mountHomeTrack(el) {
   const hero = el.querySelector('.hero-road');
-  const racers = [[myCarId(), store.data.race.color, 'Ти'], ['mini', '#74c0fc', 'Бублик'], ['sport', '#7048e8', 'Ракета']];
-  hero.insertAdjacentHTML('beforeend', `<div class="track home-track" aria-hidden="true">${vergeHTML('top')}<div class="road">${racers.map(() => '<div class="lane"><div class="runner"></div></div>').join('')}</div>${vergeHTML('bot')}</div>`);
-  const track = hero.querySelector('.home-track'), road = track.querySelector('.road');
+  const racers = [[myCarId(), store.data.race.color], ['mini', '#74c0fc'], ['sport', '#7048e8']];
+  const verge = side => `<div class="hv ${side}"><i class="hv-t" style="background-image:url(${tile(side)})"></i><i class="hv-c"></i></div>`;
+  hero.insertAdjacentHTML('beforeend', `<div class="track home-track" aria-hidden="true">${verge('top')}<div class="road">${racers.map((_, i) => `<div class="lane">${i ? '<i class="h-dash"></i>' : ''}<div class="runner"></div></div>`).join('')}</div>${verge('bot')}</div>`);
+  const track = hero.querySelector('.home-track');
+  const field = document.createElement('div');
+  field.className = 'home-field'; field.setAttribute('aria-hidden', 'true');
+  field.innerHTML = '<i></i>';
+  document.body.prepend(field);
   const runs = [...track.querySelectorAll('.runner')];
-  runs.forEach((r, i) => r.appendChild(carEl(racers[i][0], racers[i][1], 3)));
+  runs.forEach((r, i) => { const c = carEl(racers[i][0], racers[i][1], 3); c.style.marginLeft = -(c.width / 2 + 6) + 'px'; r.appendChild(c); });
+
+  // місце машинки на дорозі: плавні хвилі, що за T секунд повертаються на початок
+  const T = 40, W = 2 * Math.PI / T, waves = [2, 3, 4].sort(() => Math.random() - .5);
+  const ph = racers.map((_, i) => ({ a: Math.random() * 6.28, k: waves[i], base: i === 0 ? .5 : .38 + i * .08 }));
+  const at = (p, t) => `translateX(${((p.base + Math.sin(W * p.k * t + p.a) * .1 + Math.sin(W * t + p.a * 2) * .06) * 100).toFixed(2)}%)`;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches || store.data.settings.motion === 'reduce';
-  const scen = mountScenery(track, false);
-  const ph = racers.map((_, i) => ({ a: Math.random() * 6.28, s: .35 + Math.random() * .25, base: i === 0 ? .5 : .38 + i * .08 }));
-  const place = t => {
-    const W = road.clientWidth;
-    runs.forEach((r, i) => { const p = ph[i], f = p.base + Math.sin(t * p.s + p.a) * .1 + Math.sin(t * p.s * .37 + p.a * 2) * .06; r.style.transform = `translateX(${Math.round(W * f - r.offsetWidth / 2 - 6)}px)`; });
-  };
-  if (still) { place(0); return null; }
-  let raf = 0, dist = 0, last = performance.now(), t0 = last;
-  const tick = now => {
-    const dt = Math.min(50, now - last); last = now;
-    if (!document.hidden) {
-      dist += dt * .032;              // «символи» пройденого шляху
-      scen.jump(dist);
-      road.style.setProperty('--off', (-dist * 9 % 48).toFixed(1) + 'px');
-      place((now - t0) / 1000);
-    }
-    raf = requestAnimationFrame(tick);
-  };
-  raf = requestAnimationFrame(tick);
-  return () => { cancelAnimationFrame(raf); resetField(); };
+  if (still) runs.forEach((r, i) => { r.style.transform = at(ph[i], 0); });
+  else {
+    const loop = (node, dist) => node.animate([{ transform: 'translateX(0)' }, { transform: `translateX(-${dist}px)` }], { duration: dist / SPEED * 1000, iterations: Infinity });
+    const small = matchMedia('(max-width:640px)').matches;
+    loop(field.firstChild, 120);
+    track.querySelectorAll('.hv-t').forEach(n => loop(n, small ? 384 : 480));
+    track.querySelectorAll('.hv-c').forEach(n => loop(n, small ? 484 : 476));
+    track.querySelectorAll('.h-dash').forEach(n => loop(n, 480));
+    runs.forEach((r, i) => r.animate(Array.from({ length: 81 }, (_, n) => ({ transform: at(ph[i], n * T / 80) })), { duration: T * 1000, iterations: Infinity }));
+  }
+  return () => field.remove();
 }
 
 function card(href, ico, tone, title, text, go) {
