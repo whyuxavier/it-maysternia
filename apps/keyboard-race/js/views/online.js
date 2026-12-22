@@ -236,7 +236,7 @@ export function render(el, { parts, query }) {
     function go() {
       hostEl.innerHTML = '';
       block = createTypingBlock(hostEl, { text, lang, stopOnError: true, stats: false, startLabel: 'Натисни тут і друкуй',
-        onProgress: (p, len) => { frac = Math.min(p / len, .999); const st = block.stats(); cpm = st.cpm; acc = Math.round(st.acc); el.querySelector('[data-cpm]').textContent = cpm; el.querySelector('[data-acc]').textContent = acc; },
+        onProgress: (p, len) => { if (!block || fin) return; frac = Math.min(p / len, .999); const st = block.stats(); cpm = st.cpm; acc = Math.round(st.acc); el.querySelector('[data-cpm]').textContent = cpm; el.querySelector('[data-acc]').textContent = acc; },
         onFinish: st => {
           if (fin) return;
           acc = Math.round(st.acc); cpm = st.cpm; fin = true;
