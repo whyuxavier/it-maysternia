@@ -1948,7 +1948,7 @@ function updItem(it){
   const inner=`<div class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">${artSVG(a.art)}</svg></div>
         <div><h3>${esc(app?a.title:a.title)}</h3><p>${esc(it.n||a.desc)}</p><span class="ubadge" style="background:var(${kind[1]})">${kind[0]}</span>${tab?` <span class="ubadge" style="background:color-mix(in srgb,var(${tab.color}) 60%,transparent)">${tab.label}</span>`:''}</div>`;
   if(!app&&tab)return `<a class="uitem" href="#${tab.id}" style="--cbg:var(${a.bg})">${inner}</a>`;
-  return app?`<a class="uitem" href="${app.url||GH+app.repo+'/'}" target="_blank" rel="noopener" style="--cbg:var(${a.bg})">${inner}</a>`:`<div class="uitem umsg" style="--cbg:var(${a.bg})">${inner}</div>`}
+  return app?`<a class="uitem"${app.vars?` data-vars="${KEY(app).replace(/"/g,'&quot;')}"`:''} href="${app.url||GH+app.repo+'/'}" target="_blank" rel="noopener" style="--cbg:var(${a.bg})">${inner}</a>`:`<div class="uitem umsg" style="--cbg:var(${a.bg})">${inner}</div>`}
 const latest=()=>updDays()[0]?.date||'';
 function seenUpd(){try{return localStorage.getItem('itm-upd')||''}catch(e){return''}}
 function markNew(){const L=latest(),fresh=!!L&&seenUpd()<L;document.getElementById('newDot').hidden=!fresh;document.getElementById('newTag').hidden=!fresh}
@@ -2097,7 +2097,7 @@ function openVars(c){const a=appBy(c.dataset.vars);if(!a||!a.vars)return;
   document.getElementById('hlpBody').innerHTML=`<button class="x" type="button" data-x aria-label="Закрити">×</button><h2 id="hlpT">${a.title}</h2><p class="vsub">Обери свій клас</p>
   <div class="vlist">${a.vars.map(v=>`<a class="vopt" href="${v.url}" target="_blank"${relOf(v.url)} style="--vc:var(${v.bg})"><b>${v.n}</b><span><strong>${v.t}</strong><small>${v.d}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>`).join('')}</div>`;
   hlpDlg.showModal()}
-document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('a.card[data-vars]');if(!c||e.target.closest('.cpy,.hlp,.tag[data-go],.tag[data-cls]'))return;e.preventDefault();e.stopPropagation();openVars(c)},true);
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('a[data-vars]');if(!c||e.target.closest('.cpy,.hlp,.tag[data-go],.tag[data-cls]'))return;e.preventDefault();e.stopPropagation();openVars(c)},true);
 document.addEventListener('click',e=>{const v=e.target.closest&&e.target.closest('.vopt');if(!v)return;gcEv('open',v.href);setTimeout(()=>hlpDlg.close(),150)});
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.hlp');if(!b||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();e.stopPropagation();openHelp(b)},true);
 
