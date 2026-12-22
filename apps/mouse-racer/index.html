@@ -1436,7 +1436,7 @@ if(SEASON==='winter'){
 const Online={net:null,player:null,host:null,stopWait:null,phase:'',s:null,dur:60,step:'',over:false,key:'',tid:0,
   box:()=>$('onBox'),
   async open(code,err){
-    this.phase='';if(!this.net){this.box().innerHTML='<h2>Онлайн-заїзд</h2>';try{this.net=await import('../rooms/online.js');}catch(e){this.box().innerHTML='<h2>Онлайн-заїзд</h2><p class="onp">Немає зв’язку з інтернетом.</p>';return;}}
+    this.phase='';if(!this.net){this.box().innerHTML='<h2>Онлайн-заїзд</h2>';try{this.net=await import('../rooms/online.js?v=2');}catch(e){this.box().innerHTML='<h2>Онлайн-заїзд</h2><p class="onp">Немає зв’язку з інтернетом.</p>';return;}}
     if($('s-online').hidden)return;
     if(this.player)return;
     const c0=code||(location.hash.match(/^#online\/(\d{5,6})/)||[])[1]||'';
@@ -1454,7 +1454,7 @@ const Online={net:null,player:null,host:null,stopWait:null,phase:'',s:null,dur:6
     $('onNew').onsubmit=e=>{e.preventDefault();const v=name();if(!v)return;
       guard(e.target,async()=>{const q=await n.rpc('itm_race_create',{p_game:'mouse',p_cfg:n.mouseCfg(this.dur),p_class:null});n.hostKey(q.code,q.host);await this.join(q.code,v);});};
     this.bindDur();},
-  durs(){return this.net.MOUSE_DUR.map(([v,l])=>'<button type="button" class="btn'+(v===this.dur?' y':'')+'" data-dur="'+v+'" aria-pressed="'+(v===this.dur)+'">'+l+'</button>').join('');},
+  durs(){return this.net.RACE_DUR.map(([v,l])=>'<button type="button" class="btn'+(v===this.dur?' y':'')+'" data-dur="'+v+'" aria-pressed="'+(v===this.dur)+'">'+l+'</button>').join('');},
   bindDur(){document.querySelectorAll('#onBox [data-dur],#onRes [data-dur]').forEach(b=>b.onclick=()=>{this.dur=+b.dataset.dur;b.parentNode.querySelectorAll('[data-dur]').forEach(x=>{x.classList.toggle('y',x===b);x.setAttribute('aria-pressed',String(x===b));});});},
   wait(c){this.phase='class';const n=this.net;
     this.box().innerHTML='<h2></h2><p class="onp"></p><p class="onp" id="onOther"></p><button class="btn" id="onOut">Вийти з класу</button>';

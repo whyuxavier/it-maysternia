@@ -7,16 +7,15 @@ import { carEl, CARS } from '../core/cars.js';
 import { myCar, myColor, addFuel, fuelWord } from '../core/fuel.js';
 import { vergeHTML, mountScenery, resetField } from '../core/scenery.js';
 import { setLast } from '../core/nav.js';
-import * as net from '../../../rooms/online.js';
+import * as net from '../../../rooms/online.js?v=2';
 
 const reduced = () => store.data.settings.motion === 'reduce' || (store.data.settings.motion === 'system' && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const MAX_LANES = 6;
-const pct = p => Math.round(Math.min(1, p.p) * 100);
 
 export function render(el, { parts, query }) {
   setLast('Онлайн-заїзд');
   let player = null, host = null, stopWait = null, race = null, alive = true, phase = '', lastKey = '';
-  const opt = { lang: store.data.settings.typingLang, what: 'w1', len: 120 };
+  const opt = { lang: store.data.settings.typingLang, what: 'w1', dur: 60 };
   const code = (parts[0] || '').replace(/\D/g, '');
   start();
   return () => { alive = false; stopWait && stopWait(); race && race.stop(); if (player) player.stop(); field(false); };
@@ -80,11 +79,11 @@ export function render(el, { parts, query }) {
   }
   function segs() {
     const seg = (k, list, v, lbl) => `<div class="field"><span class="lbl">${lbl}</span><div class="seg" role="group" aria-label="${lbl}">${list.map(([a, b]) => `<button type="button" data-o="${k}" data-v="${a}" aria-pressed="${String(a) === String(v)}">${b}</button>`).join('')}</div></div>`;
-    return seg('lang', [['uk', 'Українська'], ['en', 'English']], opt.lang, 'Мова') + seg('what', net.KB_WHAT, opt.what, 'Що друкувати') + seg('len', net.KB_LEN, opt.len, 'Текст');
+    return seg('lang', [['uk', 'Українська'], ['en', 'English']], opt.lang, 'Мова') + seg('what', net.KB_WHAT, opt.what, 'Що друкувати') + seg('dur', net.RACE_DUR, opt.dur, 'Час');
   }
   function bindSegs(root) {
     root.querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => {
-      opt[b.dataset.o] = b.dataset.o === 'len' ? +b.dataset.v : b.dataset.v;
+      opt[b.dataset.o] = b.dataset.o === 'dur' ? +b.dataset.v : b.dataset.v;
       root.querySelectorAll(`[data-o="${b.dataset.o}"]`).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     }));
   }
@@ -165,15 +164,15 @@ export function render(el, { parts, query }) {
   function car(p, z) { return carEl(CARS.some(c => c.id === p.c) ? p.c : 'sedan', p.k, z); }
 
   function startRace(s0) {
-    const text = s0.cfg.text, lang = s0.cfg.lang === 'en' ? 'en' : 'uk', round = s0.round;
-    let block = null, raf = 0, on = true, frac = 0, done = null, acc = 100, cpm = 0, cur = s0, shown = '', step = '', fin = false, gx = 0;
+    const text = s0.cfg.text, lang = s0.cfg.lang === 'en' ? 'en' : 'uk', round = s0.round, dur = s0.cfg.dur * 1000;
+    let block = null, raf = 0, on = true, frac = 0, done = null, acc = 100, cpm = 0, cur = s0, shown = '', step = '', fin = false, gx = 0, left = '';
     const view = new Map(); // id → {pos, el, lane}
     field(true);
     el.innerHTML = `<div class="page race-page">
       <div class="race-head"><h1>Онлайн-заїзд</h1><button class="btn ghost small" type="button" data-out>Вийти</button>
         <span class="race-stats"><span class="pl-chip" title="Місце"><b data-pl>1</b>/<span data-of></span></span><span><b data-cpm>0</b> зн/хв</span><span><b data-acc>100</b>%</span></span></div>
-      <div class="track onl-track${reduced() ? ' still' : ''}">${vergeHTML('top')}<div class="road"><div data-lanes></div><div class="finish" aria-hidden="true"></div></div>${vergeHTML('bot')}<div class="countdown" aria-live="assertive"></div></div>
-      <div data-typing><div class="tb-preview">${esc(text)}</div></div></div>`;
+      <div class="track onl-track${reduced() ? ' still' : ''}">${vergeHTML('top')}<div class="road"><div data-lanes></div></div>${vergeHTML('bot')}<div class="onl-time" role="timer" aria-label="Залишилось часу"><b data-left>${s0.cfg.dur}</b> с</div><div class="countdown" aria-live="assertive"></div></div>
+      <div data-typing><div class="tb-preview">${esc(text.slice(0, 150))}…</div></div></div>`;
     const page = el.querySelector('.race-page'), lanes = el.querySelector('[data-lanes]'), cd = el.querySelector('.countdown'), hostEl = el.querySelector('[data-typing]');
     const scen = mountScenery(el.querySelector('.track'), reduced());
     const setGx = () => { gx = Math.max(0, Math.round((innerWidth - page.clientWidth) / 2)); page.style.setProperty('--gx', gx + 'px'); };
@@ -201,6 +200,19 @@ export function render(el, { parts, query }) {
       if (pe) { pe.textContent = pl; pe.parentElement.classList.toggle('lead', pl === 1); el.querySelector('[data-of]').textContent = r.length; }
       r.forEach((p, i) => { const v = view.get(p.id); if (v && v.lane && p.d != null) { v.lane.classList.add('fin'); v.lane.dataset.place = i + 1; } });
     }
+    // Місце на дорозі: перші знаки везуть далеко, далі — щораз менше, тож за край ніхто не виїде.
+    // Коли час вийшов, лідер доїжджає до краю, решта — відповідно до набраного.
+    function where(p) {
+      const x = p.id === cur.me ? Math.max(frac, p.p) : p.p;
+      if (cur.status === 'end') return x / Math.max(.0001, ...cur.players.filter(q => q.in).map(q => q.id === cur.me ? Math.max(frac, q.p) : q.p));
+      return 1 - Math.exp(-x * text.length / (dur / 1000 * 2.6));
+    }
+    function timeUp() {
+      fin = true; done = dur; cpm = Math.round(frac * text.length / dur * 60000);
+      block.destroy(); block = null; markDone(); activity(); sound('finish');
+      hostEl.innerHTML = '<div class="card onl-done"><h2>Час вийшов!</h2></div>';
+      player.once().catch(() => {});
+    }
     function loop() {
       if (!on) return;
       const t = player ? player.elapsed() : 0;
@@ -209,11 +221,13 @@ export function render(el, { parts, query }) {
         if (txt !== step) { step = txt; cd.textContent = txt; cd.classList.toggle('small', n > 3 && t < 0); cd.classList.remove('pop'); void cd.offsetWidth; cd.classList.add('pop'); if (n <= 3) sound(t >= 0 ? 'success' : 'key'); }
         if (t >= 0) { setTimeout(() => { if (on) cd.textContent = ''; }, 500); go(); }
       }
+      const sec = String(Math.max(0, Math.ceil((dur - Math.max(0, t)) / 1000)));
+      if (sec !== left && cur.status !== 'end') { left = sec; const e = el.querySelector('[data-left]'); if (e) { e.textContent = sec; e.parentElement.classList.toggle('hot', +sec <= 10); } }
+      if (block && !fin && t >= dur) timeUp();
       cur.players.forEach(p => {
         const v = view.get(p.id); if (!v || !v.el.isConnected) return;
-        const target = p.id === cur.me ? frac : p.d != null ? 1 : p.p;
-        v.pos = p.id === cur.me ? target : v.pos + (target - v.pos) * .06;
-        const w = v.lane.clientWidth - v.el.offsetLeft - v.el.offsetWidth - 48 - gx;
+        v.pos += (where(p) - v.pos) * (p.id === cur.me && !fin ? .2 : .06);
+        const w = v.lane.clientWidth - v.el.offsetLeft - v.el.offsetWidth - 58 - gx;
         v.el.style.transform = `translateX(${Math.max(0, v.pos) * Math.max(0, w)}px)`;
       });
       scen.set(frac * text.length); scen.tick();
@@ -235,7 +249,7 @@ export function render(el, { parts, query }) {
     function end(s) {
       fin = true; if (block) block.destroy(); block = null; cd.textContent = '';
       const r = net.ranking(s.players.slice(), 'keyboard'), pl = r.findIndex(p => p.id === s.me) + 1;
-      if (done != null && acc >= 90 && r.length > 1) { const f = pl === 1 ? 3 : pl <= 3 ? 2 : 1; addFuel(f); toast(`+${f} ${fuelWord(f)} бензину за заїзд`, { icon: 'fuel' }); }
+      if (done != null && frac > 0 && acc >= 90 && r.length > 1) { const f = pl === 1 ? 3 : pl <= 3 ? 2 : 1; addFuel(f); toast(`+${f} ${fuelWord(f)} бензину за заїзд`, { icon: 'fuel' }); }
       if (pl === 1) sound('finish');
       hostEl.innerHTML = `<div class="result card"><h2 tabindex="-1">${pl === 1 ? 'Перше місце!' : pl + ' місце'}</h2><ol class="onl-table" data-tab></ol>
         ${host ? `<div class="onl-again">${segs()}</div>` : ''}
@@ -247,7 +261,7 @@ export function render(el, { parts, query }) {
     }
     function results(s) {
       const t = hostEl.querySelector('[data-tab]'); if (!t) return;
-      t.innerHTML = net.ranking(s.players.slice(), 'keyboard').map((p, i) => `<li class="${p.id === s.me ? 'you' : ''}"><b>${i + 1}</b><span>${esc(p.n)}</span><em>${p.d != null ? (p.d / 1000).toFixed(1).replace('.', ',') + ' с' : pct(p) + '%'}</em><small>${p.s.c ? p.s.c + ' зн/хв · ' + p.s.a + '%' : ''}</small></li>`).join('');
+      t.innerHTML = net.ranking(s.players.slice(), 'keyboard').map((p, i) => `<li class="${p.id === s.me ? 'you' : ''}"><b>${i + 1}</b><span>${esc(p.n)}</span><em>${net.chars(p, s.cfg)} зн</em><small>${p.s.c ? p.s.c + ' зн/хв · ' + p.s.a + '%' : ''}</small></li>`).join('');
     }
     state(s0); raf = requestAnimationFrame(loop);
     return { round, state, end, results, stop() { on = false; if (player) player.mine = () => ({}); cancelAnimationFrame(raf); removeEventListener('resize', setGx); block && block.destroy(); } };

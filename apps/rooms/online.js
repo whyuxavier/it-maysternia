@@ -38,10 +38,10 @@ export function savedName() {
 export const saveName = n => { try { localStorage.setItem('itm-online-name', n); } catch (e) { /* */ } };
 const mem = (k, v) => { try { if (v === undefined) return JSON.parse(sessionStorage.getItem(k) || 'null'); v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
 
-// Місця: спершу ті, хто фінішував (за часом), далі — хто проїхав більше.
+// Місця: хто за цей час набрав більше. Хто встиг увесь текст — за часом.
 export function ranking(players, game) {
   const l = players.filter(p => p.in);
-  return l.sort((a, b) => game === 'keyboard' ? (a.d == null) - (b.d == null) || (a.d ?? 0) - (b.d ?? 0) || b.p - a.p : b.p - a.p);
+  return l.sort((a, b) => game === 'keyboard' ? b.p - a.p || (a.d ?? 1e9) - (b.d ?? 1e9) : b.p - a.p);
 }
 
 // Опитування стану з єдиним годинником сервера.
@@ -118,13 +118,14 @@ export function waitClass(token, game, onRace, onInfo, onLost) {
   return () => { alive = false; clearTimeout(t); };
 }
 
-// Налаштування заїзду для друку: спільний текст для всіх.
+// Заїзд друку на час: спільний текст для всіх, довший, ніж хтось устигне набрати.
 export const KB_WHAT = [['w1', 'Легкі слова'], ['w2', 'Складніші слова'], ['s', 'Речення']];
-export const KB_LEN = [[60, 'Короткий'], [120, 'Середній'], [220, 'Довгий']];
-export const MOUSE_DUR = [[60, '1 хв'], [90, '1,5 хв'], [120, '2 хв']];
-export async function keyboardCfg({ lang, what, len }) {
+export const RACE_DUR = [[60, '1 хв'], [90, '1,5 хв'], [120, '2 хв']];
+export async function keyboardCfg({ lang, what, dur }) {
   const { generate } = await import('../keyboard-race/js/core/generate.js');
-  const text = generate({ lang, mode: what === 's' ? 'sentences' : 'words', level: what === 'w2' ? 'intermediate' : 'beginner', caps: what === 's', punct: what === 's', numbers: false, order: 'random', custom: '' }, len).trim();
-  return { lang, what, len, text, dur: Math.max(120, Math.round(text.length * 1.5)) };
+  const text = generate({ lang, mode: what === 's' ? 'sentences' : 'words', level: what === 'w2' ? 'intermediate' : 'beginner', caps: what === 's', punct: what === 's', numbers: false, order: 'random', custom: '' }, dur * 11).trim();
+  return { lang, what, text, dur };
 }
+// Скільки знаків набрав гравець (p.p — частка спільного тексту).
+export const chars = (p, cfg) => Math.round(Math.min(1, p.p) * cfg.text.length);
 export const mouseCfg = dur => ({ dur });

@@ -406,8 +406,8 @@ async function route(){if(!USER){view('vLogin');return}const m=location.hash.mat
   if(nw&&TITLE[nw]){$('nTest').value=nw;history.replaceState(null,'',location.pathname+'#tests');$('newErr').textContent='';$('newDlg').showModal()}}
 
 /* ---- класи ---- */
-let TAB='cls',CLASS=null,CT=null,LIVE=null,LS=null,GAME='keyboard',LKEY='';const OPT={lang:'uk',what:'w1',len:120,dur:60};
-const NET=import('./online.js');NET.catch(()=>{});
+let TAB='cls',CLASS=null,CT=null,LIVE=null,LS=null,GAME='keyboard',LKEY='';const OPT={lang:'uk',what:'w1',dur:60};
+const NET=import('./online.js?v=2');NET.catch(()=>{});
 const auth=async()=>{const {data}=await sb.auth.getSession();return data.session&&data.session.access_token};
 function setTab(t){TAB=t;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===t)));$('classes').classList.toggle('hid',t!=='cls');$('rooms').classList.toggle('hid',t!=='tests');$('newClsBtn').classList.toggle('hid',t!=='cls');$('newBtn').classList.toggle('hid',t!=='tests')}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{const h=b.dataset.tab==='tests'?'#tests':'#';if(location.hash===h||(h==='#'&&!location.hash))return;location.hash=h});
@@ -435,14 +435,14 @@ $('cDel').onclick=async function(){if(!this.dataset.armed){this.dataset.armed=1;
 
 /* ---- заїзд класу ---- */
 const segs=(k,l,v)=>`<div class="segs" role="group">${l.map(([a,b])=>`<button type="button" data-o="${k}" data-v="${a}" aria-pressed="${String(a)===String(v)}">${b}</button>`).join('')}</div>`;
-async function optHTML(net){return GAME==='keyboard'?`<div><span class="fl">Мова</span>${segs('lang',[['uk','Українська'],['en','English']],OPT.lang)}</div><div><span class="fl">Що друкувати</span>${segs('what',net.KB_WHAT,OPT.what)}</div><div><span class="fl">Текст</span>${segs('len',net.KB_LEN,OPT.len)}</div>`:`<div><span class="fl">Тривалість</span>${segs('dur',net.MOUSE_DUR,OPT.dur)}</div>`}
+async function optHTML(net){return (GAME==='keyboard'?`<div><span class="fl">Мова</span>${segs('lang',[['uk','Українська'],['en','English']],OPT.lang)}</div><div><span class="fl">Що друкувати</span>${segs('what',net.KB_WHAT,OPT.what)}</div>`:'')+`<div><span class="fl">Час</span>${segs('dur',net.RACE_DUR,OPT.dur)}</div>`}
 const makeCfg=net=>GAME==='keyboard'?net.keyboardCfg(OPT):net.mouseCfg(OPT.dur);
 async function setup(){let net;try{net=await NET}catch(e){$('racePanel').innerHTML='<p class="desc">Немає зв’язку. Оновіть сторінку.</p>';return}if(LIVE||!CLASS)return;
   $('racePanel').innerHTML=`<h3 class="ph">Новий заїзд</h3><div class="opts"><div><span class="fl">Гра</span>${segs('game',[['keyboard','Клавіатурні перегони'],['mouse','Мишкові перегони']],GAME)}</div>${await optHTML(net)}</div>
    <div class="tools"><button class="btn main" id="rOpen">Відкрити заїзд</button><button class="btn" id="rLinkBtn"><svg class="i"><use href="#ic-copy"/></svg>Посилання для учнів</button></div>`;
   $('rOpen').onclick=async function(){this.disabled=true;try{const j=await net.rpc('itm_race_create',{p_game:GAME,p_cfg:await makeCfg(net),p_class:CLASS.id},await auth());live(j.code)}catch(e){this.disabled=false;toast(net.errText(e))}};
   $('rLinkBtn').onclick=async()=>{const u=net.gameURL(GAME,CLASS.code);try{await navigator.clipboard.writeText(u);toast('Посилання скопійовано')}catch(e){prompt('Посилання',u)}}}
-$('racePanel').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const k=b.dataset.o,v=b.dataset.v;if(k==='game'){GAME=v;setup();return}OPT[k]=k==='len'||k==='dur'?+v:v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+$('racePanel').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const k=b.dataset.o,v=b.dataset.v;if(k==='game'){GAME=v;setup();return}OPT[k]=k==='dur'?+v:v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
 async function live(code){const net=await NET;if(LIVE)LIVE.stop();LKEY='';
   LIVE=new net.Host({code,auth,onState:s=>{LS=s;renderLive(net,s)},onLost:()=>{LIVE=null;setup()}});LIVE.run()}
 const act=async(a,cfg,pl)=>{const net=await NET;try{await LIVE.act(a,cfg,pl);if(a==='close'){LIVE.stop();LIVE=null;setup();return}await LIVE.once()}catch(e){if(LIVE)toast(net.errText(e))}};
@@ -452,11 +452,11 @@ async function renderLive(net,s){if(!CLASS)return;const k=s.status+s.round,P=$('
      <div class="tools">${s.status==='lobby'?'<button class="btn main" id="lGo">На старт!</button>':s.status==='run'?'<button class="btn" id="lEnd">Завершити зараз</button>':'<button class="btn main" id="lAgain">Ще раз</button>'}<button class="btn" id="lClose">${s.status==='end'?'Інша гра':'Скасувати'}</button></div>`;
     if($('lGo'))$('lGo').onclick=()=>act('start');if($('lEnd'))$('lEnd').onclick=()=>act('end');if($('lAgain'))$('lAgain').onclick=async function(){this.disabled=true;act('again',await makeCfg(net))};$('lClose').onclick=()=>act('close')}
   const on=s.players.filter(p=>p.on).length,el=LIVE?LIVE.elapsed():0;
-  $('lc').textContent=s.status==='lobby'?on+' готові':s.status==='end'?'Фініш':el<0?'Старт…':s.game==='mouse'?Math.max(0,Math.ceil(s.cfg.dur-el/1000))+' с':Math.floor(el/1000)+' с';
+  $('lc').textContent=s.status==='lobby'?on+' готові':s.status==='end'?'Фініш':el<0?'Старт…':Math.max(0,Math.ceil(s.cfg.dur-el/1000))+' с';
   if($('lGo'))$('lGo').disabled=!on;
   if($('lrows').querySelector('.sure'))return;
-  const r=s.status==='lobby'?s.players:net.ranking(s.players.slice(),s.game),mx=Math.max(1,...r.map(p=>p.p));
-  $('lrows').innerHTML=r.length?r.map((p,i)=>`<div class="lrow${p.on||p.d!=null?'':' off'}${p.d!=null?' fin':''}"><b>${s.status==='lobby'?'':i+1}</b><span class="n">${esc(p.n)}</span><em>${s.status==='lobby'?(p.on?'готовий':'немає'):s.game==='mouse'?Math.round(p.p):p.d!=null?(p.d/1000).toFixed(1).replace('.',',')+' с':Math.round(p.p*100)+'%'}</em><button class="mini" data-kick="${p.id}" aria-label="Прибрати: ${esc(p.n)}"><svg class="i"><use href="#ic-x"/></svg></button>${s.status==='lobby'?'':`<span class="tr"><i style="width:${s.game==='mouse'?p.p/mx*100:p.d!=null?100:p.p*100}%"></i></span>`}</div>`).join(''):'<p class="desc">Чекаємо на учнів. Хто ввів код класу, з’явиться тут сам.</p>'}
+  const r=s.status==='lobby'?s.players:net.ranking(s.players.slice(),s.game),mx=Math.max(s.game==='mouse'?1:.0001,...r.map(p=>p.p));
+  $('lrows').innerHTML=r.length?r.map((p,i)=>`<div class="lrow${p.on||p.d!=null?'':' off'}${p.d!=null?' fin':''}"><b>${s.status==='lobby'?'':i+1}</b><span class="n">${esc(p.n)}</span><em>${s.status==='lobby'?(p.on?'готовий':'немає'):s.game==='mouse'?Math.round(p.p):net.chars(p,s.cfg)+' зн'}</em><button class="mini" data-kick="${p.id}" aria-label="Прибрати: ${esc(p.n)}"><svg class="i"><use href="#ic-x"/></svg></button>${s.status==='lobby'?'':`<span class="tr"><i style="width:${p.p/mx*100}%"></i></span>`}</div>`).join(''):'<p class="desc">Чекаємо на учнів. Хто ввів код класу, з’явиться тут сам.</p>'}
 $('racePanel').addEventListener('click',e=>{const b=e.target.closest('[data-kick]');if(b&&sure(b)){b.classList.remove('sure');act('kick',null,b.dataset.kick)}});
 addEventListener('hashchange',route);
 sb.auth.getSession().then(({data})=>{if(!data.session){view('vLogin');$('who').textContent='';$('mWho').textContent='не виконано вхід';$('mOutRow').classList.add('hid');$('mPwRow').classList.add('hid')}});
