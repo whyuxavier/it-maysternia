@@ -81,6 +81,7 @@ export function render(el) {
         ${card('#/race', 'flag', 'coral', 'Перегони', 'Від літер до речень', stars ? `${stars} ${plural(stars, 'зірочка', 'зірочки', 'зірочок')}` : 'Рушити')}
         ${card('#/academy', 'hands', 'sky', 'Уроки друку', 'Друк усіма пальцями', `${lessonsDone(lang)} з ${COURSES[lang].length} уроків`)}
         ${card('#/explorer', 'keyboard', 'butter', 'Знайомство з клавіатурою', 'Що робить кожна клавіша', `Вивчено клавіш: ${d.keys.length}`)}
+        ${card('#/online', 'car', 'peach', 'Онлайн-заїзд', 'З другом або з класом', 'Змагатися')}
         ${card('#/speed', 'gauge', 'mint', 'Швидкість друку', 'Заїзд на хвилину', best ? `Найкраще в перегонах: ${best} зн/хв` : 'Перевірити')}
         ${card('#/race/garage', 'car', 'lilac', 'Гараж', 'Машинки й кольори', `${icon('star')} ${stars}`)}
       </div>

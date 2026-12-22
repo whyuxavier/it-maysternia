@@ -711,6 +711,7 @@ dialog{border-radius:16px}
       <button type="button" class="mwho" id="whoBtn" style="--dot:var(--mint)"><span class="av" id="whoAv"></span><span class="nm" id="whoNm">Увійти</span></button><hr class="mhr">
       <div class="side mside" id="mside"></div><hr class="mhr">
       <a href="#updates" id="mUpd" style="--dot:var(--mint)"><span class="dot"></span>Оновлення<span class="newtag" id="newTag" hidden>нове</span></a>
+      <a href="apps/rooms/" style="--dot:var(--peach)"><span class="dot"></span>Кабінет учителя й батьків</a>
       <a href="usi-resursy/" style="--dot:var(--sky)"><span class="dot"></span>Усі ресурси списком</a>
       <button type="button" id="mSet" style="--dot:var(--butter)"><span class="dot"></span>Налаштування</button>
       <button type="button" id="mAbout" style="--dot:var(--lilac)"><span class="dot"></span>Про сайт</button>
@@ -1846,7 +1847,7 @@ function tgroup(items,noPic,cid){const a=items[0];
   <h3>${STACK_NAME[a.t]||(TOPICS.find(t=>t.id===a.t)||{}).label||'Тести'}<span class="tag">${grades(a)}</span>${cid?`<button type="button" class="tcol" data-col="${cid}">Згорнути<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>`:''}</h3>
   <ul class="tlist">${items.map((x,i)=>{const u=x.url||GH+x.repo+'/',sl=appSlug(x);return `<li class="trow"><a class="tgo" href="${u}" target="_blank"${relOf(u)}><span class="tn">${i+1}</span><span class="tt"><b>${tShort(x)}</b><small>${x.desc}</small></span></a>
     <span class="tb cpy" role="button" tabindex="0" title="Скопіювати посилання" aria-label="Скопіювати посилання: ${x.title.replace(/"/g,'&quot;')}" data-url="${u}">${IC_LINK}</span>${sl?`<a class="tb" href="${ROOMS_URL}?new=${sl}" target="_blank" rel="noopener" title="Кімната для класу: учні проходять за посиланням, ви бачите прогрес" aria-label="Створити кімнату: ${x.title.replace(/"/g,'&quot;')}">${IC_ROOM}</a>`:''}</li>`}).join('')}</ul></div></div>`}
-const examHead=n=>`<h2 class="sech" style="--dot:var(--lilac)"><span class="ic"><svg viewBox="0 0 24 24">${ICX.LCheck||''}</svg></span>Тести<span class="n">${n}</span><a class="rlink" href="${ROOMS_URL}" target="_blank" rel="noopener" title="Учні проходять тест за посиланням, а ви бачите прогрес">${IC_ROOM}<span>Кімнати для класу</span></a></h2>`;
+const examHead=n=>`<h2 class="sech" style="--dot:var(--lilac)"><span class="ic"><svg viewBox="0 0 24 24">${ICX.LCheck||''}</svg></span>Тести<span class="n">${n}</span><a class="rlink" href="${ROOMS_URL}#tests" target="_blank" rel="noopener" title="Учні проходять тест за посиланням, а ви бачите прогрес">${IC_ROOM}<span>Кімнати для класу</span></a></h2>`;
 function stackCard(list,gid){const a=list[0],n=list.length,w=n%10===1&&n%100!==11?'тест':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'тести':'тестів';
   return `<button type="button" class="card stack" aria-expanded="false" aria-controls="${gid}" style="--cbg:var(--lilac);--tone:var(${TONE_OF.iot})">
     <div class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">${artSVG(a.art)}</svg></div>

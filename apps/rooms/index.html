@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Кімнати для класу — ІТ-Майстерня</title>
-<meta name="description" content="Кімнати тестів ІТ-Майстерні: учні проходять тест за посиланням, а вчитель бачить прогрес, оцінки й виходи зі сторінки наживо.">
+<title>Кабінет учителя й батьків — ІТ-Майстерня</title>
+<meta name="description" content="Кабінет ІТ-Майстерні: класи з кодом, онлайн-заїзди для учнів і тести з прогресом наживо.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='8' width='52' height='46' rx='10' fill='%23d5c7f1'/%3E%3Crect x='6' y='8' width='52' height='11' rx='5' fill='%23a48fe0'/%3E%3Ccircle cx='17' cy='30' r='4' fill='%23eba497'/%3E%3Crect x='25' y='27' width='26' height='6' rx='3' fill='%23fbfbfa'/%3E%3Crect x='25' y='27' width='18' height='6' rx='3' fill='%236cc395'/%3E%3Ccircle cx='17' cy='43' r='4' fill='%23bddcf3'/%3E%3Crect x='25' y='40' width='26' height='6' rx='3' fill='%23fbfbfa'/%3E%3Crect x='25' y='40' width='10' height='6' rx='3' fill='%23e9c35b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
@@ -56,6 +56,26 @@ main{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
 .art .f2{animation-delay:.15s}.art .f3{animation-delay:.3s}.art .f4{animation-delay:.45s}
 @keyframes fill{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.art .fill{animation:none}*{transition:none!important}}
+.auth{max-width:440px;display:flex;flex-direction:column;gap:14px}
+.auth form{display:grid;gap:12px}.auth .links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.auth .links button{border:0;background:none;padding:4px 0;font:800 15px Nunito;color:#6a55ad;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.auth .note{margin:0;min-height:0}.auth .note:empty{display:none}
+.segs{display:inline-flex;gap:4px;padding:4px;border-radius:16px;background:#ece8f3;align-self:flex-start;flex-wrap:wrap}
+.segs button{border:0;background:none;padding:9px 16px;border-radius:12px;font:800 15px Nunito;color:var(--muted);cursor:pointer}
+.segs button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 2px 0 var(--shadow)}
+.ccols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-top:18px;align-items:start}
+.ph{font-size:20px;margin-bottom:12px}.ph span{color:var(--muted)}
+.studs{list-style:none;margin:0;padding:0;max-height:60vh;overflow:auto}
+.studs li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-weight:800;overflow-wrap:anywhere}.studs li:first-child{border-top:0}
+.studs li span{flex:1}.studs i{width:10px;height:10px;border-radius:50%;background:#d8d3e2;flex:none}.studs i.on{background:#6cc395}
+.mini{width:32px;height:32px;border-radius:10px;border:0;background:#f1edf7;color:var(--muted);display:grid;place-items:center;cursor:pointer;flex:none}.mini svg{width:16px;height:16px}.mini.sure{background:#f5c9c0;color:var(--bad)}
+.opts{display:grid;gap:14px;justify-items:start;margin-bottom:18px}.opts .fl{margin:0 0 6px}
+.lrow{display:grid;grid-template-columns:32px minmax(0,1fr) 92px 32px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.lrow b{font:800 18px Rubik;text-align:center}.lrow .n{font-weight:800;overflow-wrap:anywhere}.lrow.off{opacity:.45}
+.lrow .tr{grid-column:2/-1;height:14px;border-radius:8px;background:#ece8f3;overflow:hidden}.lrow .tr i{display:block;height:100%;border-radius:8px;background:var(--acc);transition:width .7s linear}.lrow.fin .tr i{background:#6cc395}
+.lrow em{font:800 15px Nunito;text-align:right}
+.lhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}.lhead h3{font-size:22px;flex:1 1 200px}
+.lcount{font:800 30px Rubik;color:#6a55ad}
 /* картки */
 .panel{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 5px 0 var(--shadow),0 0 0 1px var(--line)}
 .head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
@@ -123,7 +143,7 @@ select.inp{appearance:auto}
 .gh{display:inline-flex;align-items:center;gap:8px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:100;background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font:800 15px Nunito;transition:.25s;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
-@media (max-width:820px){.hero{grid-template-columns:1fr;gap:22px;padding-top:10px}.rtop{grid-template-columns:1fr}.bigcode{font-size:36px}.stats{grid-template-columns:repeat(2,1fr)}.who{display:none}}
+@media (max-width:820px){.hero{grid-template-columns:1fr;gap:22px;padding-top:10px}.rtop{grid-template-columns:1fr}.bigcode{font-size:36px}.stats{grid-template-columns:repeat(2,1fr)}.ccols{grid-template-columns:minmax(0,1fr)}.lrow{grid-template-columns:24px minmax(0,1fr) 78px 32px;gap:8px}.lrow .tr{grid-column:2/-1;grid-row:2}.who{display:none}}
 </style>
 </head>
 <body>
@@ -142,7 +162,7 @@ select.inp{appearance:auto}
 </svg>
 
 <header><div class="bar">
- <a class="logo" href="../../" title="ІТ-Майстерня"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='8' width='52' height='46' rx='10' fill='%23d5c7f1'/%3E%3Crect x='6' y='8' width='52' height='11' rx='5' fill='%23a48fe0'/%3E%3Ccircle cx='17' cy='30' r='4' fill='%23eba497'/%3E%3Crect x='25' y='27' width='26' height='6' rx='3' fill='%23fbfbfa'/%3E%3Crect x='25' y='27' width='18' height='6' rx='3' fill='%236cc395'/%3E%3Ccircle cx='17' cy='43' r='4' fill='%23bddcf3'/%3E%3Crect x='25' y='40' width='26' height='6' rx='3' fill='%23fbfbfa'/%3E%3Crect x='25' y='40' width='10' height='6' rx='3' fill='%23e9c35b'/%3E%3C/svg%3E">Кімнати для класу</a>
+ <a class="logo" href="../../" title="ІТ-Майстерня"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='8' width='52' height='46' rx='10' fill='%23d5c7f1'/%3E%3Crect x='6' y='8' width='52' height='11' rx='5' fill='%23a48fe0'/%3E%3Ccircle cx='17' cy='30' r='4' fill='%23eba497'/%3E%3Crect x='25' y='27' width='26' height='6' rx='3' fill='%23fbfbfa'/%3E%3Crect x='25' y='27' width='18' height='6' rx='3' fill='%236cc395'/%3E%3Ccircle cx='17' cy='43' r='4' fill='%23bddcf3'/%3E%3Crect x='25' y='40' width='26' height='6' rx='3' fill='%23fbfbfa'/%3E%3Crect x='25' y='40' width='10' height='6' rx='3' fill='%23e9c35b'/%3E%3C/svg%3E">Кабінет</a>
  <span class="sp"></span><span class="who" id="who"></span>
  <button class="rb" id="menuBtn" title="Меню" aria-label="Меню"><svg class="i"><use href="#ic-menu"/></svg></button>
 </div></header>
@@ -151,10 +171,15 @@ select.inp{appearance:auto}
  <!-- вхід -->
  <section id="vLogin" class="hero hid">
   <div>
-   <h1>Тест за посиланням — прогрес на вашому екрані</h1>
-   <p class="lead">Створіть кімнату для класу, надішліть учням посилання й дивіться, хто на якому питанні, які оцінки й хто виходив зі сторінки.</p>
-   <form class="login" id="loginForm"><input class="inp" id="email" type="email" required placeholder="Ваша пошта" autocomplete="email"><button class="btn main" id="sendBtn"><svg class="i"><use href="#ic-mail"/></svg>Увійти</button></form>
-   <p class="note" id="loginNote">Пароль не потрібен — на пошту прийде посилання для входу.</p>
+   <h1>Кабінет учителя й батьків</h1>
+   <p class="lead">Створіть клас, дайте дітям код — і влаштуйте онлайн-заїзд або тест.</p>
+   <div class="panel auth">
+    <div class="segs" role="group" aria-label="Вхід або реєстрація"><button type="button" data-am="in" aria-pressed="true">Вхід</button><button type="button" data-am="up" aria-pressed="false">Реєстрація</button></div>
+    <button class="btn hid" id="googleBtn" type="button"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.3-9H4.4v5.7C8 41.100 15.400 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.300c-.4-1.300-.7-2.700-.7-4.300s.3-3 .7-4.300V14H4.400C2.900 17 2 20.400 2 24s.9 7 2.400 10z"/><path fill="#EA4335" d="M24 10.700c3.200 0 6.100 1.100 8.400 3.300l6.300-6.300C34.900 4.200 29.900 2 24 2 15.400 2 8 6.900 4.400 14l7.300 5.700c1.800-5.200 6.600-9 12.300-9z"/></svg>Увійти через Google</button>
+    <form id="loginForm"><input class="inp" id="email" type="email" required placeholder="Пошта" aria-label="Пошта" autocomplete="username"><input class="inp" id="pass" type="password" required minlength="8" placeholder="Пароль" aria-label="Пароль" autocomplete="current-password"><button class="btn main" id="sendBtn">Увійти</button></form>
+    <div class="links"><button type="button" id="forgotBtn">Забули пароль?</button><button type="button" id="magicBtn">Увійти за листом</button></div>
+    <p class="note" id="loginNote" role="status"></p>
+   </div>
   </div>
   <div class="art" aria-hidden="true">
    <svg viewBox="0 0 520 380">
@@ -172,15 +197,30 @@ select.inp{appearance:auto}
   </div>
  </section>
 
- <!-- список кімнат -->
+ <!-- кабінет -->
  <section id="vList" class="hid">
-  <div class="head"><h2>Мої кімнати</h2><span class="sp"></span><button class="btn main" id="newBtn"><svg class="i"><use href="#ic-plus"/></svg>Нова кімната</button></div>
-  <div class="rooms" id="rooms"></div>
+  <div class="head"><div class="segs" role="group" aria-label="Розділ"><button type="button" data-tab="cls" aria-pressed="true">Класи</button><button type="button" data-tab="tests" aria-pressed="false">Тести</button></div><span class="sp"></span><button class="btn main" id="newClsBtn"><svg class="i"><use href="#ic-plus"/></svg>Новий клас</button><button class="btn main hid" id="newBtn"><svg class="i"><use href="#ic-plus"/></svg>Нова кімната</button></div>
+  <div class="rooms" id="classes"></div>
+  <div class="rooms hid" id="rooms"></div>
+ </section>
+
+ <!-- клас -->
+ <section id="vClass" class="hid">
+  <button class="back" id="cBack"><svg class="i"><use href="#ic-back"/></svg>Усі класи</button>
+  <div class="panel rtop">
+   <div><h2 id="cName"></h2><p class="t" id="cHow">Учні відкривають гру, тиснуть «Онлайн» і вводять код.</p>
+    <div class="tools"><button class="sw" id="cOpen" role="switch" aria-checked="true"><i></i>Приймати учнів</button><button class="btn sm danger" id="cDel"><svg class="i"><use href="#ic-trash"/></svg><span>Видалити клас</span></button></div></div>
+   <div class="bigcode"><small>Код класу</small><span id="cCode"></span></div>
+  </div>
+  <div class="ccols">
+   <div class="panel" id="racePanel"></div>
+   <div class="panel"><h3 class="ph">Учні <span id="stN"></span></h3><ul class="studs" id="studs"></ul></div>
+  </div>
  </section>
 
  <!-- кімната -->
  <section id="vRoom" class="hid">
-  <button class="back" id="backBtn"><svg class="i"><use href="#ic-back"/></svg>Усі кімнати</button>
+  <button class="back" id="backBtn"><svg class="i"><use href="#ic-back"/></svg>Усі тести</button>
   <div class="panel">
    <div class="rtop">
     <div><h2 id="rTitle"></h2><div class="t" id="rSub"></div>
@@ -206,6 +246,18 @@ select.inp{appearance:auto}
  </section>
 </main>
 
+<dialog id="clsDlg"><form class="dl" id="clsForm" method="dialog">
+ <div class="dh"><h2>Новий клас</h2><button type="button" class="x" data-close aria-label="Закрити"><svg class="i"><use href="#ic-x"/></svg></button></div>
+ <label class="fl" for="clsName">Назва</label><input class="inp" id="clsName" maxlength="60" required placeholder="7-А або «Наша родина»">
+ <div style="margin-top:20px"><button class="btn main" style="width:100%"><svg class="i"><use href="#ic-plus"/></svg>Створити</button></div>
+ <p class="note err" id="clsErr"></p>
+</form></dialog>
+<dialog id="pwDlg"><form class="dl" id="pwForm" method="dialog">
+ <div class="dh"><h2>Новий пароль</h2><button type="button" class="x" data-close aria-label="Закрити"><svg class="i"><use href="#ic-x"/></svg></button></div>
+ <input class="inp" id="pwNew" type="password" minlength="8" required aria-label="Новий пароль" placeholder="Щонайменше 8 символів" autocomplete="new-password">
+ <div style="margin-top:16px"><button class="btn main" style="width:100%">Зберегти</button></div>
+ <p class="note" id="pwNote" role="status"></p>
+</form></dialog>
 <!-- нова кімната -->
 <dialog id="newDlg"><form class="dl" id="newForm" method="dialog">
  <div class="dh"><h2>Нова кімната</h2><button type="button" class="x" data-close aria-label="Закрити"><svg class="i"><use href="#ic-x"/></svg></button></div>
@@ -224,11 +276,12 @@ select.inp{appearance:auto}
 
 <!-- меню -->
 <dialog id="menuDlg"><div class="dl">
- <div class="dh"><h2>Кімнати для класу</h2><button type="button" class="x" data-close aria-label="Закрити"><svg class="i"><use href="#ic-x"/></svg></button></div>
- <p class="desc">Тести ІТ-Майстерні з живим прогресом: учні проходять тест за посиланням, а ви бачите результати на своєму екрані.</p>
- <div class="grp"><ol class="steps"><li>Створіть кімнату й оберіть тест.</li><li>Надішліть учням посилання або код.</li><li>Учень вводить ім'я та клас і проходить тест.</li><li>Прогрес, оцінки й виходи зі сторінки — тут, наживо.</li></ol></div>
+ <div class="dh"><h2>Кабінет</h2><button type="button" class="x" data-close aria-label="Закрити"><svg class="i"><use href="#ic-x"/></svg></button></div>
+ <p class="desc">Класи, онлайн-заїзди й тести ІТ-Майстерні. Для вчителів і батьків.</p>
+ <div class="grp"><ol class="steps"><li>Створіть клас і дайте дітям код.</li><li>Дитина вводить код у Клавіатурних чи Мишкових перегонах.</li><li>Відкрийте заїзд, дочекайтеся всіх і дайте старт.</li><li>Для тесту створіть кімнату в розділі «Тести».</li></ol></div>
  <div class="grp">
   <div class="row"><span class="l">Акаунт</span><span id="mWho" style="color:var(--muted);font-size:14px">—</span></div>
+  <div class="row" id="mPwRow"><span class="l">Пароль</span><button class="btn sm" id="pwBtn">Змінити</button></div>
   <div class="row" id="mOutRow"><span class="l">Вийти з акаунта</span><button class="btn sm" id="outBtn"><svg class="i"><use href="#ic-out"/></svg>Вийти</button></div>
  </div>
  <a class="btn sm gh" href="https://github.com/whyuxavier/it-maysternia" target="_blank" rel="noopener"><svg class="i"><use href="#ic-star"/></svg>GitHub</a>
@@ -250,21 +303,34 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let USER=null,ROOMS=[],ROOM=null,PL=[],chan=null,tick=null;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
-function view(v){['vLogin','vList','vRoom'].forEach(x=>$(x).classList.toggle('hid',x!==v));scrollTo(0,0)}
+function view(v){['vLogin','vList','vRoom','vClass'].forEach(x=>$(x).classList.toggle('hid',x!==v));scrollTo(0,0)}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 $('nTest').innerHTML='<option value="">— оберіть тест —</option>'+TESTS.map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(([s,t])=>`<option value="${s}">${esc(t)}</option>`).join('')}</optgroup>`).join('');
 
 /* ---- вхід ---- */
-$('loginForm').onsubmit=async e=>{e.preventDefault();const email=$('email').value.trim();if(!email)return;const n=$('loginNote'),b=$('sendBtn');b.disabled=true;n.className='note';n.textContent='Надсилаємо…';
-  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});b.disabled=false;
-  if(error){n.className='note err';n.textContent=/rate|limit|seconds/i.test(error.message)?'Забагато спроб. Зачекайте трохи й спробуйте ще раз.':'Не вдалося надіслати лист: '+error.message}
-  else{n.className='note ok';n.textContent='Готово! Відкрийте лист на '+email+' і натисніть посилання для входу.'}};
+const HERE=location.origin+location.pathname;let AM='in';
+const say=(t,c='')=>{$('loginNote').className='note '+c;$('loginNote').textContent=t};
+const authErr=e=>{const m=(e&&e.message)||'';return /invalid login/i.test(m)?'Неправильна пошта або пароль.':/not confirmed/i.test(m)?'Спершу підтвердьте пошту: відкрийте лист від ІТ-Майстерні.':/already registered/i.test(m)?'Така пошта вже зареєстрована. Увійдіть.':/rate|seconds/i.test(m)?'Забагато спроб. Зачекайте кілька хвилин.':/not authorized|sending/i.test(m)?'Лист не надіслано. Спробуйте вхід через Google або напишіть нам.':/password/i.test(m)?'Пароль надто простий. Придумайте довший.':'Не вдалося: '+m};
+function setAM(m){AM=m;document.querySelectorAll('[data-am]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.am===m)));$('sendBtn').textContent=m==='in'?'Увійти':'Зареєструватися';$('pass').autocomplete=m==='in'?'current-password':'new-password';$('pass').placeholder=m==='in'?'Пароль':'Пароль, щонайменше 8 символів';document.querySelector('.auth .links').classList.toggle('hid',m!=='in');say('')}
+document.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>setAM(b.dataset.am));
+$('loginForm').onsubmit=async e=>{e.preventDefault();const email=$('email').value.trim(),password=$('pass').value,b=$('sendBtn');b.disabled=true;say('Хвилинку…');
+  const {data,error}=AM==='in'?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password,options:{emailRedirectTo:HERE}});b.disabled=false;
+  if(error)return say(authErr(error),'err');$('pass').value='';
+  if(AM==='up'&&!data.session)return say(data.user&&data.user.identities&&!data.user.identities.length?'Така пошта вже зареєстрована. Увійдіть.':'Готово! Відкрийте лист на '+email+' і підтвердьте пошту.',data.user&&data.user.identities&&!data.user.identities.length?'err':'ok');say('')};
+const needMail=()=>{const e=$('email');if(!e.value.trim()||!e.checkValidity()){say('Спершу впишіть свою пошту.','err');e.focus();return null}return e.value.trim()};
+$('forgotBtn').onclick=async()=>{const m=needMail();if(!m)return;const {error}=await sb.auth.resetPasswordForEmail(m,{redirectTo:HERE});error?say(authErr(error),'err'):say('Лист для зміни пароля надіслано на '+m+'.','ok')};
+$('magicBtn').onclick=async()=>{const m=needMail();if(!m)return;const {error}=await sb.auth.signInWithOtp({email:m,options:{emailRedirectTo:HERE}});error?say(authErr(error),'err'):say('Лист із посиланням для входу надіслано на '+m+'.','ok')};
+$('googleBtn').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:HERE}});if(error)say(authErr(error),'err')};
+// кнопка Google з'являється сама, щойно вхід через Google увімкнено в Supabase
+fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}}).then(r=>r.json()).then(j=>$('googleBtn').classList.toggle('hid',!(j.external&&j.external.google))).catch(()=>{});
+$('pwBtn').onclick=()=>{$('menuDlg').close();$('pwNote').textContent='';$('pwNew').value='';$('pwDlg').showModal()};
+$('pwForm').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:$('pwNew').value});if(error){$('pwNote').className='note err';$('pwNote').textContent=/different/i.test(error.message)?'Це той самий пароль.':authErr(error);return}$('pwDlg').close();toast('Пароль змінено')};
 $('outBtn').onclick=async()=>{await sb.auth.signOut();$('menuDlg').close()};
 $('menuBtn').onclick=()=>$('menuDlg').showModal();
-sb.auth.onAuthStateChange((ev,session)=>{const u=session?session.user:null;if((u&&u.id)===(USER&&USER.id))return;USER=u;
-  $('who').textContent=u?u.email:'';$('mWho').textContent=u?u.email:'не виконано вхід';$('mOutRow').classList.toggle('hid',!u);
-  if(u)route();else{leaveRoom();view('vLogin')}});
+sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(()=>$('pwBtn').click(),300);const u=session?session.user:null;if((u&&u.id)===(USER&&USER.id))return;USER=u;
+  $('who').textContent=u?u.email:'';$('mWho').textContent=u?u.email:'не виконано вхід';$('mOutRow').classList.toggle('hid',!u);$('mPwRow').classList.toggle('hid',!u);
+  if(u)setTimeout(route,0);else{leaveRoom();leaveClassView();view('vLogin')}});
 
 /* ---- кімнати ---- */
 async function loadRooms(){const {data,error}=await sb.from('itm_rooms').select('id,code,app,app_title,title,is_open,created_at').order('created_at',{ascending:false});if(error){toast('Помилка завантаження кімнат');return}ROOMS=data;
@@ -285,7 +351,7 @@ $('newForm').onsubmit=async e=>{e.preventDefault();const app=$('nTest').value;if
 function leaveRoom(){if(chan){sb.removeChannel(chan);chan=null}clearInterval(tick);ROOM=null}
 async function openRoom(id){leaveRoom();let r=ROOMS.find(x=>x.id===id);
   if(!r){const {data}=await sb.from('itm_rooms').select('*').eq('id',id).maybeSingle();r=data}
-  if(!r){toast('Кімнату не знайдено');go('');return}
+  if(!r){toast('Кімнату не знайдено');go('tests');return}
   ROOM=r;view('vRoom');const link=APPS_BASE+r.app+'/?room='+r.code;
   $('rTitle').textContent=r.title||r.app_title;$('rSub').textContent=(r.title?r.app_title+' · ':'')+'створено '+new Date(r.created_at).toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
   $('rCode').textContent=r.code;$('rLink').value=link;$('openBtn').href=link;$('openSw').setAttribute('aria-checked',String(r.is_open));
@@ -316,8 +382,8 @@ $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('rLink'
 $('openSw').onclick=async function(){if(!ROOM)return;const v=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',String(v));
   const {error}=await sb.from('itm_rooms').update({is_open:v}).eq('id',ROOM.id);if(error){this.setAttribute('aria-checked',String(!v));toast('Не вдалося змінити');return}ROOM.is_open=v;toast(v?'Кімната приймає учнів':'Нові учні не зможуть приєднатися')};
 $('delBtn').onclick=async function(){if(!this.dataset.armed){this.dataset.armed=1;this.lastChild.textContent='Точно видалити?';setTimeout(()=>{this.dataset.armed='';this.lastChild.textContent='Видалити'},3500);return}
-  const {error}=await sb.from('itm_rooms').delete().eq('id',ROOM.id);if(error){toast('Не вдалося видалити');return}toast('Кімнату видалено');go('')};
-$('backBtn').onclick=()=>go('');
+  const {error}=await sb.from('itm_rooms').delete().eq('id',ROOM.id);if(error){toast('Не вдалося видалити');return}toast('Кімнату видалено');go('tests')};
+$('backBtn').onclick=()=>go('tests');
 $('xlsBtn').onclick=async()=>{if(!PL.length){toast('Поки немає учнів');return}
   if(!window.XLSX){toast('Готуємо файл…');await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)}).catch(()=>{})}
   if(!window.XLSX){toast('Не вдалося завантажити Excel');return}
@@ -330,12 +396,69 @@ $('xlsBtn').onclick=async()=>{if(!PL.length){toast('Поки немає учні
 
 /* ---- маршрути: #room=id ---- */
 function go(h){location.hash=h}
-async function route(){if(!USER){view('vLogin');return}const m=location.hash.match(/room=([0-9a-f-]{36})/);
+async function route(){if(!USER){view('vLogin');return}const m=location.hash.match(/room=([0-9a-f-]{36})/),c=location.hash.match(/class=([0-9a-f-]{36})/);
+  if(!c)leaveClassView();
   if(m){if(!ROOMS.length)await loadRooms();openRoom(m[1]);return}
-  leaveRoom();view('vList');await loadRooms();
-  const nw=new URLSearchParams(location.search).get('new');if(nw&&TITLE[nw]){$('nTest').value=nw;history.replaceState(null,'',location.pathname+location.hash);$('newErr').textContent='';$('newDlg').showModal()}}
+  leaveRoom();if(c)return openClass(c[1]);
+  const nw=new URLSearchParams(location.search).get('new');setTab(nw||location.hash==='#tests'?'tests':'cls');view('vList');
+  if(TAB==='cls')return loadClasses();await loadRooms();
+  if(nw&&TITLE[nw]){$('nTest').value=nw;history.replaceState(null,'',location.pathname+'#tests');$('newErr').textContent='';$('newDlg').showModal()}}
+
+/* ---- класи ---- */
+let TAB='cls',CLASS=null,CT=null,LIVE=null,LS=null,GAME='keyboard',LKEY='';const OPT={lang:'uk',what:'w1',len:120,dur:60};
+const NET=import('./online.js');NET.catch(()=>{});
+const auth=async()=>{const {data}=await sb.auth.getSession();return data.session&&data.session.access_token};
+function setTab(t){TAB=t;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===t)));$('classes').classList.toggle('hid',t!=='cls');$('rooms').classList.toggle('hid',t!=='tests');$('newClsBtn').classList.toggle('hid',t!=='cls');$('newBtn').classList.toggle('hid',t!=='tests')}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{const h=b.dataset.tab==='tests'?'#tests':'#';if(location.hash===h||(h==='#'&&!location.hash))return;location.hash=h});
+async function loadClasses(){const {data,error}=await sb.from('itm_classes').select('id,code,name,is_open,itm_class_students(count)').order('created_at');if(error){toast('Помилка завантаження класів');return}
+  $('classes').innerHTML=data.length?data.map(c=>`<button class="room" data-id="${c.id}"><h3>${esc(c.name)}</h3><span class="meta"><span class="chip code">${c.code}</span><span class="chip">${c.itm_class_students[0]?.count||0} учн.</span>${c.is_open?'':'<span class="chip shut">Закритий</span>'}</span></button>`).join(''):'<div class="panel empty" style="grid-column:1/-1">Класів ще немає. Натисніть «Новий клас» — і отримаєте код для дітей.</div>'}
+$('classes').onclick=e=>{const b=e.target.closest('.room');if(b)go('class='+b.dataset.id)};
+$('newClsBtn').onclick=()=>{$('clsErr').textContent='';$('clsName').value='';$('clsDlg').showModal()};
+$('clsForm').onsubmit=async e=>{e.preventDefault();const name=$('clsName').value.trim();if(!name)return;let q;
+  for(let i=0;i<5;i++){const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%1e6).padStart(6,'0');q=await sb.from('itm_classes').insert({code,name}).select('id').single();if(!q.error||q.error.code!=='23505')break}
+  if(q.error){$('clsErr').textContent='Не вдалося створити клас.';return}$('clsDlg').close();go('class='+q.data.id)};
+$('cBack').onclick=()=>go('');
+function leaveClassView(){clearInterval(CT);CT=null;if(LIVE){LIVE.stop();LIVE=null}LS=null;CLASS=null}
+async function openClass(id){leaveClassView();const {data}=await sb.from('itm_classes').select('id,code,name,is_open').eq('id',id).maybeSingle();if(!data){toast('Клас не знайдено');go('');return}
+  CLASS=data;view('vClass');$('cName').textContent=data.name;$('cCode').textContent=data.code;$('cOpen').setAttribute('aria-checked',String(data.is_open));$('cDel').dataset.armed='';$('cDel').lastElementChild.textContent='Видалити клас';
+  loadStuds();CT=setInterval(loadStuds,5000);setup();
+  try{const net=await NET,l=await net.rpc('itm_class_races',{p_class:id},await auth());if(CLASS&&CLASS.id===id&&l.length){const x=l.find(x=>x.status!=='end')||l[0];GAME=x.game;live(x.code)}}catch(e){}}
+async function loadStuds(){if(!CLASS||document.hidden)return;const id=CLASS.id,{data}=await sb.from('itm_class_students').select('id,name,seen_at').eq('class_id',id).order('name');if(!data||!CLASS||CLASS.id!==id)return;
+  if($('studs').querySelector('.sure'))return;$('stN').textContent=data.length||'';
+  $('studs').innerHTML=data.length?data.map(p=>`<li><i class="${Date.now()-new Date(p.seen_at)<20000||(LS&&LIVE&&LS.players.some(x=>x.on&&x.n===p.name))?'on':''}"></i><span>${esc(p.name)}</span><button class="mini" data-id="${p.id}" aria-label="Прибрати: ${esc(p.name)}"><svg class="i"><use href="#ic-x"/></svg></button></li>`).join(''):'<li style="color:var(--muted)">Поки нікого.</li>'}
+const sure=b=>{if(b.classList.contains('sure'))return true;b.classList.add('sure');b.title='Натисніть ще раз';setTimeout(()=>b.classList.remove('sure'),2500);return false};
+$('studs').onclick=async e=>{const b=e.target.closest('.mini');if(!b||!sure(b))return;b.classList.remove('sure');await sb.from('itm_class_students').delete().eq('id',b.dataset.id);loadStuds()};
+$('cOpen').onclick=async function(){const v=this.getAttribute('aria-checked')!=='true',{error}=await sb.from('itm_classes').update({is_open:v}).eq('id',CLASS.id);if(error)return toast('Не вдалося змінити');this.setAttribute('aria-checked',String(v))};
+$('cDel').onclick=async function(){if(!this.dataset.armed){this.dataset.armed=1;this.lastElementChild.textContent='Точно видалити?';setTimeout(()=>{this.dataset.armed='';this.lastElementChild.textContent='Видалити клас'},3500);return}
+  const {error}=await sb.from('itm_classes').delete().eq('id',CLASS.id);if(error)return toast('Не вдалося видалити');toast('Клас видалено');go('')};
+
+/* ---- заїзд класу ---- */
+const segs=(k,l,v)=>`<div class="segs" role="group">${l.map(([a,b])=>`<button type="button" data-o="${k}" data-v="${a}" aria-pressed="${String(a)===String(v)}">${b}</button>`).join('')}</div>`;
+async function optHTML(net){return GAME==='keyboard'?`<div><span class="fl">Мова</span>${segs('lang',[['uk','Українська'],['en','English']],OPT.lang)}</div><div><span class="fl">Що друкувати</span>${segs('what',net.KB_WHAT,OPT.what)}</div><div><span class="fl">Текст</span>${segs('len',net.KB_LEN,OPT.len)}</div>`:`<div><span class="fl">Тривалість</span>${segs('dur',net.MOUSE_DUR,OPT.dur)}</div>`}
+const makeCfg=net=>GAME==='keyboard'?net.keyboardCfg(OPT):net.mouseCfg(OPT.dur);
+async function setup(){let net;try{net=await NET}catch(e){$('racePanel').innerHTML='<p class="desc">Немає зв’язку. Оновіть сторінку.</p>';return}if(LIVE||!CLASS)return;
+  $('racePanel').innerHTML=`<h3 class="ph">Новий заїзд</h3><div class="opts"><div><span class="fl">Гра</span>${segs('game',[['keyboard','Клавіатурні перегони'],['mouse','Мишкові перегони']],GAME)}</div>${await optHTML(net)}</div>
+   <div class="tools"><button class="btn main" id="rOpen">Відкрити заїзд</button><button class="btn" id="rLinkBtn"><svg class="i"><use href="#ic-copy"/></svg>Посилання для учнів</button></div>`;
+  $('rOpen').onclick=async function(){this.disabled=true;try{const j=await net.rpc('itm_race_create',{p_game:GAME,p_cfg:await makeCfg(net),p_class:CLASS.id},await auth());live(j.code)}catch(e){this.disabled=false;toast(net.errText(e))}};
+  $('rLinkBtn').onclick=async()=>{const u=net.gameURL(GAME,CLASS.code);try{await navigator.clipboard.writeText(u);toast('Посилання скопійовано')}catch(e){prompt('Посилання',u)}}}
+$('racePanel').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const k=b.dataset.o,v=b.dataset.v;if(k==='game'){GAME=v;setup();return}OPT[k]=k==='len'||k==='dur'?+v:v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+async function live(code){const net=await NET;if(LIVE)LIVE.stop();LKEY='';
+  LIVE=new net.Host({code,auth,onState:s=>{LS=s;renderLive(net,s)},onLost:()=>{LIVE=null;setup()}});LIVE.run()}
+const act=async(a,cfg,pl)=>{const net=await NET;try{await LIVE.act(a,cfg,pl);if(a==='close'){LIVE.stop();LIVE=null;setup();return}await LIVE.once()}catch(e){if(LIVE)toast(net.errText(e))}};
+async function renderLive(net,s){if(!CLASS)return;const k=s.status+s.round,P=$('racePanel');
+  if(k!==LKEY){LKEY=k;GAME=s.game;const o=s.status==='end'?await optHTML(net):'';
+    P.innerHTML=`<div class="lhead"><h3>${net.GAME_NAMES[s.game]}</h3><span class="lcount" id="lc"></span></div><div id="lrows"></div>${o?`<div class="opts" style="margin-top:18px">${o}</div>`:''}
+     <div class="tools">${s.status==='lobby'?'<button class="btn main" id="lGo">На старт!</button>':s.status==='run'?'<button class="btn" id="lEnd">Завершити зараз</button>':'<button class="btn main" id="lAgain">Ще раз</button>'}<button class="btn" id="lClose">${s.status==='end'?'Інша гра':'Скасувати'}</button></div>`;
+    if($('lGo'))$('lGo').onclick=()=>act('start');if($('lEnd'))$('lEnd').onclick=()=>act('end');if($('lAgain'))$('lAgain').onclick=async function(){this.disabled=true;act('again',await makeCfg(net))};$('lClose').onclick=()=>act('close')}
+  const on=s.players.filter(p=>p.on).length,el=LIVE?LIVE.elapsed():0;
+  $('lc').textContent=s.status==='lobby'?on+' готові':s.status==='end'?'Фініш':el<0?'Старт…':s.game==='mouse'?Math.max(0,Math.ceil(s.cfg.dur-el/1000))+' с':Math.floor(el/1000)+' с';
+  if($('lGo'))$('lGo').disabled=!on;
+  if($('lrows').querySelector('.sure'))return;
+  const r=s.status==='lobby'?s.players:net.ranking(s.players.slice(),s.game),mx=Math.max(1,...r.map(p=>p.p));
+  $('lrows').innerHTML=r.length?r.map((p,i)=>`<div class="lrow${p.on||p.d!=null?'':' off'}${p.d!=null?' fin':''}"><b>${s.status==='lobby'?'':i+1}</b><span class="n">${esc(p.n)}</span><em>${s.status==='lobby'?(p.on?'готовий':'немає'):s.game==='mouse'?Math.round(p.p):p.d!=null?(p.d/1000).toFixed(1).replace('.',',')+' с':Math.round(p.p*100)+'%'}</em><button class="mini" data-kick="${p.id}" aria-label="Прибрати: ${esc(p.n)}"><svg class="i"><use href="#ic-x"/></svg></button>${s.status==='lobby'?'':`<span class="tr"><i style="width:${s.game==='mouse'?p.p/mx*100:p.d!=null?100:p.p*100}%"></i></span>`}</div>`).join(''):'<p class="desc">Чекаємо на учнів. Хто ввів код класу, з’явиться тут сам.</p>'}
+$('racePanel').addEventListener('click',e=>{const b=e.target.closest('[data-kick]');if(b&&sure(b)){b.classList.remove('sure');act('kick',null,b.dataset.kick)}});
 addEventListener('hashchange',route);
-sb.auth.getSession().then(({data})=>{if(!data.session){view('vLogin');$('who').textContent='';$('mWho').textContent='не виконано вхід';$('mOutRow').classList.add('hid')}});
+sb.auth.getSession().then(({data})=>{if(!data.session){view('vLogin');$('who').textContent='';$('mWho').textContent='не виконано вхід';$('mOutRow').classList.add('hid');$('mPwRow').classList.add('hid')}});
 </script>
 </body>
 </html>

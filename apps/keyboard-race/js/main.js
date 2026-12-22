@@ -12,13 +12,14 @@ import * as speed from './views/speed.js';
 import * as shortcuts from './views/shortcuts.js';
 import * as explorer from './views/explorer.js';
 import * as race from './views/race.js';
+import * as online from './views/online.js';
 import * as free from './views/free.js';
 import * as daily from './views/daily.js';
 import * as achievements from './views/achievements.js';
 import * as settings from './views/settings.js';
 import * as help from './views/help.js';
 
-const ROUTES = { home, race, academy, speed, shortcuts, explorer, free, daily, achievements, settings, help };
+const ROUTES = { home, race, online, academy, speed, shortcuts, explorer, free, daily, achievements, settings, help };
 
 store.load();
 mountPageVerges();

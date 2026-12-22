@@ -47,6 +47,10 @@ function renderList(el) {
       <div><h2>${icon('gauge')} Заїзд на час</h2><p>Скільки встигнеш за хвилину?</p></div>
       <a class="btn primary" href="#/speed">${icon('flag')} Поїхали</a>
     </section>
+    <section class="speed-banner onl-banner">
+      <div><h2>${icon('car')} Онлайн-заїзд</h2><p>Змагайся з другом або всім класом.</p></div>
+      <a class="btn primary" href="#/online">${icon('flag')} Змагатися</a>
+    </section>
     ${GROUPS.map(g => `<h2 class="group-title">${esc(g.name)}</h2>
     <div class="track-grid">
       ${g.tracks.map(t => {
