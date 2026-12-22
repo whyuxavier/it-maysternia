@@ -28,7 +28,7 @@ window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorag
 <meta property="og:url" content="https://whyuxavier.github.io/it-maysternia/apps/kosmoport/">
 <meta name="description" content="Гра для 8 класу: диспетчер космопорту обчислює логічні вирази Python з and, or, not і вирішує, кого пропустити на рейс.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23f4f5fa'/%3E%3Crect x='7' y='1' width='2' height='2' fill='%236f8ad6'/%3E%3Crect x='6' y='3' width='4' height='8' fill='%23ffffff' stroke='%23c9cfe6' stroke-width='.3'/%3E%3Crect x='7' y='5' width='2' height='2' fill='%238fd1bd'/%3E%3Crect x='4' y='9' width='2' height='3' fill='%236f8ad6'/%3E%3Crect x='10' y='9' width='2' height='3' fill='%236f8ad6'/%3E%3Crect x='7' y='11' width='2' height='2' fill='%23f0c75e'/%3E%3Crect x='7' y='13' width='2' height='2' fill='%23d9aa3c'/%3E%3C/svg%3E">
-<link href="https://fonts.cdnfonts.com/css/fixel-display" rel="stylesheet">
+<link href="../../fonts/fixel.css" rel="stylesheet">
 <style>
 :root{--bg:#f4f5fa;--bg2:#ecf1f8;--sf:#fcfcfe;--sf2:#fbfcff;--text:#23242e;--mut:#676a7d;--bd:rgba(60,64,100,.13);
   --ac:#6f8ad6;--yel:#d9aa3c;--gold:#f0c75e;--mint:#8fd1bd;--gr:#4fae93;--rd:#d0566a;--cn:#f7f8fc;--sh:0 4px 18px rgba(60,64,110,.08);
@@ -190,11 +190,12 @@ main{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
 .pspeech{display:none}
 .intro .card{width:min(460px,100%)}
 .intro details{margin:0 0 14px}.intro summary{cursor:pointer;color:var(--ac);font-weight:600;margin-bottom:10px}
-.pform{display:grid;grid-template-columns:1fr 96px;gap:10px;margin-bottom:10px}
+.intro{grid-template-columns:minmax(0,1fr)}
+.pform{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;margin-bottom:10px}
 .pform label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
-.pform input{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--cn);color:var(--text)}
+.pform input{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--cn);color:var(--text)}
 .pform input:focus{outline:2px solid var(--ac);outline-offset:1px}
-.pcode{font-family:var(--mono);font-size:14px;background:var(--cn);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin:0 0 14px;line-height:1.6}
+.pcode{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono);font-size:14px;background:var(--cn);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin:0 0 14px;line-height:1.6}
 .intro .btn:disabled{opacity:.45}
 .who{display:flex;align-items:center;justify-content:center;gap:8px;font-size:20px}.who .ic{color:var(--ac)}
 .cls{padding:2px 10px;border-radius:999px;background:var(--cn);border:1px solid var(--bd);font-size:15px;font-weight:700}
