@@ -4495,10 +4495,14 @@ function renderMap(focus){
 }
 function openDistrict(m,did){
   const d=DIST.find(x=>x.id===did),c=CATS.pc.find(x=>x.id===d.c);const idx=d.l.slice();
-  $('#dCard').innerHTML=`<button class="dx" id="dX" aria-label="Закрити">✕</button><h2>${d.t}</h2><p>${tx(c.title)}</p>
+  $('#dCard').innerHTML=`<button class="dx" id="dX" aria-label="Закрити">✕</button><h2>${d.t}</h2><p>Обери рівень</p>
    <div class="dpath">${idx.map((i,k)=>{const l=c.levels[i],u=unlocked('pc',c.id,i),st=starsOf('pc',c.id,i);return `<button class="lvb${u?'':' locked'}${st?' done':''}${st&&st<3?' part':''}" data-m="pc" data-c="${c.id}" data-i="${i}" ${u?'':'disabled'} title="${tx(l.name)}"><span class="n">${u?k+1:LOCK}</span><span class="st">${[0,1,2].map(q=>starMini(q<st)).join('')}</span></button>`}).join('')}</div>`;
   $('#dSheet').classList.add('show');$('#dX').onclick=closeDistrict;
 }
+/* перший раз у вправі (ще жодної зірочки) — одразу перший рівень, інакше вікно вибору */
+const freshDistrict=d=>d.l.every(i=>!starsOf('pc',d.c,i));
+function enterDistrict(m,did){if(S.screen!=='map')return;const d=DIST.find(x=>x.id===did);if(freshDistrict(d))startLevel('pc',d.c,d.l[0]);else openDistrict(m,did);}
+function backToDistrict(d){if(!d||freshDistrict(d))return;zoomTo(d.id,true);openDistrict('pc',d.id);}
 function zoomTo(cid,on){const z=$('#mapZoom');if(!z)return;const b=z.querySelector(`.mpt[data-dc="${cid}"]`);
   z.querySelectorAll('.mpt').forEach(x=>x.classList.toggle('cur',on&&x===b));
   if(on&&b){z.style.transformOrigin=`${b.style.left} ${b.style.top}`;z.style.transform='scale(1.9)';z.classList.add('in');}
@@ -4506,7 +4510,7 @@ function zoomTo(cid,on){const z=$('#mapZoom');if(!z)return;const b=z.querySelect
 function closeDistrict(){$('#dSheet').classList.remove('show');zoomTo(null,false);}
 $('#dSheet').addEventListener('click',e=>{if(e.target.id==='dSheet')closeDistrict();if(e.target.closest('.lvb'))closeDistrict();});
 $('#mapBox').addEventListener('click',e=>{const b=e.target.closest('.mpt');if(!b||$('#mapZoom').classList.contains('in'))return;sfx.click();
-  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;zoomTo(b.dataset.dc,true);setTimeout(()=>openDistrict(b.dataset.dm,b.dataset.dc),rm?0:500);});
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;zoomTo(b.dataset.dc,true);setTimeout(()=>enterDistrict(b.dataset.dm,b.dataset.dc),rm?0:500);});
 /* ================= catalog ================= */
 const MV='Рух мишки';
 const CATS={
@@ -4620,7 +4624,7 @@ function win(st,extra){
     say(hasNext?'Ура! Рівень пройдено!':'Ура! Ти пройшов усі рівні!',true);
     $('#ovWin').classList.add('show');
     $('#bAgain').onclick=()=>{sfx.click();startLevel(m,cid,i)};
-    $('#bMenu').onclick=()=>{sfx.click();showScreen('map');const dd=distOf(cid,i);if(dd){zoomTo(dd.id,true);openDistrict('pc',dd.id)}};
+    $('#bMenu').onclick=()=>{sfx.click();showScreen('map');backToDistrict(distOf(cid,i));};
     if(hasNext)$('#bNext').onclick=()=>{sfx.click();startLevel(m,nx[0],nx[1])};
     if(nextCat)$('#bNextCat').onclick=()=>{sfx.click();startLevel(m,nextCat.id,0)};
     if(breakDue())setTimeout(()=>{if(tok===S.token&&$('#ovWin').classList.contains('show'))startBreak();},1800);
@@ -4714,7 +4718,7 @@ addEventListener('resize',fit);
 stage.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('dragstart',e=>e.preventDefault());
 
-$('#bBack').onclick=()=>{sfx.click();if(S.screen==='game'){const c=S.cur;showScreen('map');const dd=distOf(c.cid,c.i);if(dd){zoomTo(dd.id,true);openDistrict('pc',dd.id);}}else showScreen('map');};
+$('#bBack').onclick=()=>{sfx.click();if(S.screen==='game'){const c=S.cur;showScreen('map');backToDistrict(distOf(c.cid,c.i));}else showScreen('map');};
 $('#brandBtn').onclick=()=>{sfx.click();showScreen('map');};
 $('#bPause').onclick=()=>{
   if(S.screen!=='game'||$('#ovWin').classList.contains('show'))return;
