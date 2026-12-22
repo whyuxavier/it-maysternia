@@ -133,7 +133,7 @@ export function showInfo() {
         <li><b>Клавіатура:</b> друкуй літери; підсвічена клавіша й колір показують, яким пальцем натискати.</li>
         <li><kbd class="kc">Esc</kbd> — вийти з поля друку.</li>
       </ul>
-      <p style="margin-top:1rem"><a class="gh-link" href="${REPO_URL}" target="_blank" rel="noopener">${icon('github')} Репозиторій на GitHub <span class="star">${icon('star')}</span></a></p>`,
+      <p style="margin-top:1rem"><a class="gh-link" href="../../" target="_top" style="margin:0 8px 8px 0"><img src="../../favicon.svg" alt="" width="20" height="20" style="flex:none">ІТ-Майстерня</a><a class="gh-link" href="${REPO_URL}" target="_blank" rel="noopener">${icon('github')} Репозиторій на GitHub <span class="star">${icon('star')}</span></a></p>`,
   });
   const b = dlg.body;
   b.querySelector('[data-snd]').addEventListener('click', e => {

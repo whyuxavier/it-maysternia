@@ -347,7 +347,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
     <li>Лоток гортається пальцем, коліщатком миші або перетягуванням уздовж нього.</li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-swap"/></svg> — почати спочатку, лампочка — підказка, мініатюра — зразок на дошці, <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-volu"/></svg> вмикає і вимикає звук.</li>
   </ul>
-  <p><span class="star" aria-hidden="true">★</span> <a href="https://github.com/whyuxavier" target="_blank" rel="noopener">Наш GitHub</a></p>
+  <p><a href="../../" target="_top" style="margin-right:14px;font-weight:800">ІТ-Майстерня</a><span class="star" aria-hidden="true">★</span> <a href="https://github.com/whyuxavier" target="_blank" rel="noopener">Наш GitHub</a></p>
   <div class="dlg-actions"><button class="btn" value="close" form=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-close"/></svg>Закрити</button></div>
 </dialog>
 
@@ -1248,7 +1248,7 @@ function build(){
 }
 function foldBlocks(box){
   if(!document.getElementById('ktp-fold-css')){var st=document.createElement('style');st.id='ktp-fold-css';st.textContent='.ktp-fold{border-top:1px solid rgba(127,127,127,.25);margin:4px 0}.ktp-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;font-weight:800;font-size:1.05em;color:inherit}.ktp-fold>summary::-webkit-details-marker{display:none}.ktp-fold>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px 0}.ktp-fold[open]>summary::after{transform:rotate(-135deg);margin:4px 0 0 0}.ktp-fold>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}';document.head.appendChild(st)}
-  var stop=function(n,l){return n.nodeType===1&&((/^H[1-6]$/.test(n.tagName)&&+n.tagName[1]<=l)||n.matches('hr,.ktp-grp,.ktp-fold,a[href*="github.com"]')||!!n.querySelector('a[href*="github.com"]'))};
+  var stop=function(n,l){return n.nodeType===1&&((/^H[1-6]$/.test(n.tagName)&&+n.tagName[1]<=l)||n.matches('hr,.ktp-grp,.ktp-fold,a[href="../../"],a[href*="github.com"]')||!!n.querySelector('a[href*="github.com"]'))};
   [].slice.call(box.querySelectorAll('h3,h4')).forEach(function(h){
     var t=h.textContent.trim(),lvl=+h.tagName[1];
     if(h.closest('.ktp-fold')||!/^(Правила|Керування|Як це працює|Як складати програму|Команди|Блоки → Python)$/.test(t))return;

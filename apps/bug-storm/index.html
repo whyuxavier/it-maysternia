@@ -502,6 +502,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
       <li>Клік або дотик по вікну — скопіювати рядок · <kbd>⇥</kbd> відступ</li>
     </ul>
     <div class="links">
+      <a class="btn sec" href="../../" target="_top"><img src="../../favicon.svg" alt="" width="20" height="20" style="flex:none">ІТ-Майстерня</a>
       <a class="btn sec" href="https://github.com/whyuxavier/it-maysternia/tree/main/apps/bug-storm" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>GitHub</a>
     </div>
   </div>
@@ -1279,7 +1280,7 @@ function build(){
 }
 function foldBlocks(box){
   if(!document.getElementById('ktp-fold-css')){var st=document.createElement('style');st.id='ktp-fold-css';st.textContent='.ktp-fold{border-top:1px solid rgba(127,127,127,.25);margin:4px 0}.ktp-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;font-weight:800;font-size:1.05em;color:inherit}.ktp-fold>summary::-webkit-details-marker{display:none}.ktp-fold>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px 0}.ktp-fold[open]>summary::after{transform:rotate(-135deg);margin:4px 0 0 0}.ktp-fold>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}';document.head.appendChild(st)}
-  var stop=function(n,l){return n.nodeType===1&&((/^H[1-6]$/.test(n.tagName)&&+n.tagName[1]<=l)||n.matches('hr,.ktp-grp,.ktp-fold,a[href*="github.com"]')||!!n.querySelector('a[href*="github.com"]'))};
+  var stop=function(n,l){return n.nodeType===1&&((/^H[1-6]$/.test(n.tagName)&&+n.tagName[1]<=l)||n.matches('hr,.ktp-grp,.ktp-fold,a[href="../../"],a[href*="github.com"]')||!!n.querySelector('a[href*="github.com"]'))};
   [].slice.call(box.querySelectorAll('h3,h4')).forEach(function(h){
     var t=h.textContent.trim(),lvl=+h.tagName[1];
     if(h.closest('.ktp-fold')||!/^(Правила|Керування|Як це працює|Як складати програму|Команди|Блоки → Python)$/.test(t))return;

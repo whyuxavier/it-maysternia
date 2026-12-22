@@ -1147,6 +1147,7 @@ function renderShift(body) {
    <h3>Прогрес</h3>
    <p>${S.active ? `Перевірено ${shownCases().filter(c => c.st.res).length} з ${S.cases.length}, ${S.score} балів.` : ''} ${best ? `Рекорд: ${best} балів.` : ''}</p>
    <div class="dfoot" style="margin-top:4px"><button class="btn sm" data-fc="new" type="button">${icon('i-reload')}Почати нову зміну</button><button class="btn sm" type="button" data-fc="guide">${icon('i-book')}Підручник</button></div>
+   <a class="gh" href="../../" target="_top" style="margin-right:8px"><img src="../../favicon.svg" alt="" width="20" height="20" style="flex:none">ІТ-Майстерня</a>
    <a class="gh" href="https://github.com/whyuxavier/it-maysternia" target="_blank" rel="noopener">${icon('i-gh').replace('<svg', '<svg style="color:var(--ink)"')}GitHub${icon('i-star')}</a>
   </div>`;
   body.querySelector('[data-fc="new"]').onclick = () => newShift();

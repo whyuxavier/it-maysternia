@@ -390,6 +390,13 @@ body.home .hero-grid{width:100%}
 
 .agebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 22px}
 .agebar[hidden]{display:none}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:0 0 22px}.ctl .agebar{margin:0}
+.srch{position:relative;flex:0 1 260px;margin-left:auto;color:var(--ink)}
+.srch svg{position:absolute;left:13px;top:50%;width:18px;height:18px;margin-top:-9px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;pointer-events:none}
+.srch input{width:100%;height:40px;box-sizing:border-box;padding:0 12px 0 40px;border:0;border-radius:12px;background:var(--card);color:inherit;font:700 16px Nunito,sans-serif;box-shadow:0 0 0 1px var(--line)}
+.srch input::placeholder{color:var(--muted);opacity:1}
+.srch input:focus{outline:2px solid var(--ink);outline-offset:1px}
+@media (max-width:640px){.srch{flex:1 1 100%;order:-1;margin:0}}
 .agebar .al{font:800 15px Rubik,sans-serif;margin-right:4px}
 .agebar button{border:0;cursor:pointer;padding:8px 15px;border-radius:13px;background:var(--card);color:var(--ink);font:800 15px Rubik,sans-serif;box-shadow:0 3px 0 var(--shadow),0 0 0 1px var(--line)}
 .agebar button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
@@ -937,12 +944,12 @@ dialog{border-radius:16px}
 const GH = 'https://whyuxavier.github.io/';
 const APPS = [
   /* — Цифрова грамотність: спершу основи, далі ігри, наприкінці творчість — */
-  {t:'first',g:[1,4],      title:'Мишка й клавіатура', desc:'Клікай, перетягуй і друкуй разом із Фіфі', type:'Тренажер',    art:'pctrainer', bg:'--peach',  repo:'pc-trainer', url:GH+'it-maysternia/apps/fificlick/'},
-  {t:'first',g:[1,4],      title:'Частини комп’ютера',         desc:'Вправи з Фіфі: частини комп’ютера, мишка й клавіатура у Windows', type:'Тренажер', art:'firstpc', bg:'--lilac', repo:'it-maysternia', url:GH+'it-maysternia/apps/fifipc/'},
-  {t:'first',g:[1,4],      title:'Віртуальний ПК',                 desc:'Безпечний робочий стіл: папки, вікна й програми', type:'Тренажер', art:'sandos',  bg:'--peach',  repo:'it-maysternia', url:GH+'it-maysternia/apps/virtual-pc/'},
+  {t:'first',g:[1,4],      title:'Фіфіклік', desc:'Мишка й клавіатура: клікай, перетягуй і друкуй', type:'Тренажер',    art:'pctrainer', bg:'--peach',  repo:'pc-trainer', url:GH+'it-maysternia/apps/fificlick/'},
+  {t:'first',g:[1,4],      title:'ФіфіПК',         desc:'Частини комп’ютера, мишка й клавіатура у Windows', type:'Тренажер', art:'firstpc', bg:'--lilac', repo:'it-maysternia', url:GH+'it-maysternia/apps/fifipc/'},
+  {t:'first',g:[1,4],      title:'Мій перший ПК',                 desc:'Віртуальний комп’ютер: папки, вікна й програми', type:'Тренажер', art:'sandos',  bg:'--peach',  repo:'it-maysternia', url:GH+'it-maysternia/apps/virtual-pc/'},
   {t:'first',g:[1,4],      title:'Клавіатурний пазл',            desc:'Збери клавіатуру з розсипаних клавіш',            type:'Гра',         art:'keys',      bg:'--sky',    repo:'key-puzzle', url:GH+'it-maysternia/apps/key-puzzle/'},
   {t:'first',g:[1,4],      title:'Сортувальня',                  desc:'Розклади предмети по кошиках, порахуй і склади',  type:'Тренажер',    art:'sorting',   bg:'--sky',  repo:'sortuvalnia', url:GH+'it-maysternia/apps/sortuvalnia/'},
-  {t:'first',g:[1,12],     title:'Мишкові перегони',             desc:'Аркадні перегони де мишка - це твоє кермо',      type:'Гра',         art:'racer',     bg:'--mint',  repo:'mouse-racer', url:GH+'it-maysternia/apps/mouse-racer/'},
+  {t:'first',g:[1,12],     title:'MOUSE RACER',             desc:'Аркадні перегони, де мишка — твоє кермо',      type:'Гра',         art:'racer',     bg:'--mint',  repo:'mouse-racer', url:GH+'it-maysternia/apps/mouse-racer/'},
   {t:'first',g:[2,12],     title:'Клавіатурні перегони',         desc:'Друкуй без помилок — і машинка мчить до фінішу', type:'Тренажер',    art:'keyrace',   bg:'--butter', repo:'it-maysternia', url:GH+'it-maysternia/apps/keyboard-race/'},
   {t:'first',g:[7,12],     title:'Встановлення Windows',      desc:'Симулятор: флешка, UEFI і встановлення системи', type:'Тренажер', art:'wininstall', bg:'--sky', repo:'it-maysternia', url:GH+'it-maysternia/apps/windows-install/'},
   {t:'first',g:[1,4],      title:'Пазл зі свого фото',            desc:'Завантаж своє фото і склади його по шматочках',  type:'Гра',         art:'photopuzzle', bg:'--butter', repo:'photo-puzzle', url:GH+'it-maysternia/apps/photo-puzzle/'},
@@ -992,7 +999,7 @@ const APPS = [
   {fun:1,g:[1,12], title:'Танграм',                      desc:'Склади фігуру з семи частинок',                  type:'Гра',         art:'tangram',   bg:'--butter', repo:'tangram', url:GH+'it-maysternia/apps/tangram/'},
   {fun:1,g:[1,12], title:'Намалюй коло',                 desc:'Намалюй фігуру одним рухом',                     type:'Гра',         art:'circle',    bg:'--peach',  repo:'draw-circle', url:GH+'it-maysternia/apps/draw-circle/'},
   {fun:1,g:[1,12], title:'Block Puzzle',                 desc:'Склади блоки в ряди, як у Майнкрафті',           type:'Гра',         art:'blocks',    bg:'--sky',    repo:'block-puzzle', url:GH+'it-maysternia/apps/block-puzzle/'},
-  {fun:1,g:[5,12], title:'Сапер',                        desc:'Знайди всі міни й не підірвись',                 type:'Гра',         art:'mines',     bg:'--sky',    repo:'minesweeper', url:GH+'it-maysternia/apps/minesweeper/'},
+  {fun:1,g:[5,12], title:'Сапер',                        desc:'Логічна гра: числа підказують, куди ходити',                 type:'Гра',         art:'mines',     bg:'--sky',    repo:'minesweeper', url:GH+'it-maysternia/apps/minesweeper/'},
   {fun:1,g:[5,12], title:'WordShaker',                   desc:'Знайди якомога більше слів за 3 хвилини',        type:'Гра',         art:'wordshaker',bg:'--sky',    repo:'wordshaker', url:GH+'it-maysternia/apps/wordshaker/'},
   {fun:1,g:[5,12], title:'Привид',                       desc:'Додавай по літері й не закінчуй слово',         type:'Гра',         art:'pryvyd',    bg:'--lilac',  repo:'pryvyd', url:GH+'it-maysternia/apps/ghost-words/'},
   {fun:1,g:[5,12], title:'Нижче нуля',                   desc:'Що рідкісніша відповідь, то глибше падає ліфт',  type:'Гра',         art:'lift',      bg:'--mint',   tone:'--mint', repo:'it-maysternia', url:GH+'it-maysternia/apps/below-zero/'},
@@ -1526,12 +1533,12 @@ const KIND_TAB=Object.fromEntries(Object.entries(KINDS).map(([k,v])=>[v,k]));
 const TIPS={
 'Roblox Studio: від блоків до гри':['Створення ігор з блоків і простих скриптів: світ, деталі, код.','Вивчення нового 25–30 хв, далі практика в тому ж уроці.','Пари за одним комп’ютером або кожен за своїм.','Гравець рухається, двері відкриваються, монета збирається.'],
  'HTML Майстерня':['Сторінка з HTML, CSS і JavaScript у конструкторі й редакторі коду.','Вивчення нового 15–20 хв, потім самостійний проєкт.','Учні створюють сторінку з шаблону «Мій сайт» і міняють текст, кольори та картинки.','Сторінка відкривається в браузері, кольори змінюються.'],
- 'Частини комп’ютера':['Будова комп’ютера, мишка й клавіатура у Windows: вікна, папки, файли, Кошик, гарячі клавіші.','Вивчення нового 15–20 хв, або окремий набір вправ на закріплення.','Розділ «З чого складається комп’ютер» — спершу; далі мишка, потім клавіатура. Попроси учнів працювати парами: один виконує, другий підказує.','Учень сам відкриває папку, створює файл, переносить його в Кошик і повертає назад.'],
- 'Віртуальний ПК':['Робота в операційній системі: вікна, файли й папки, кошик, програми; частини комп\'ютера — у «Вправах ФіфіПК».','Вивчення нового й закріплення, 15–25 хв.','Завдання від Фіфі біля годинника; посилання на розділ: …/sand-os/#fifi=files. У Налаштуваннях → «Урок» можна вимкнути зайві розділи.','Дитина сама створює, перейменовує, видаляє й відновлює файл; зірочки й звіт — у «Налаштування» → «Урок».'],
- 'Мишка й клавіатура':['Клік, подвійний клік, перетягування, перші літери на клавіатурі.','Розминка 5–10 хв на початку уроку в 1–2 класі.','Індивідуально, по одному рівню за урок. Звук краще вимкнути або дати навушники.','Впевнено перетягує предмети й не губить курсор.'],
+ 'ФіфіПК':['Будова комп’ютера, мишка й клавіатура у Windows: вікна, папки, файли, Кошик, гарячі клавіші.','Вивчення нового 15–20 хв, або окремий набір вправ на закріплення.','Розділ «З чого складається комп’ютер» — спершу; далі мишка, потім клавіатура. Попроси учнів працювати парами: один виконує, другий підказує.','Учень сам відкриває папку, створює файл, переносить його в Кошик і повертає назад.'],
+ 'Мій перший ПК':['Робота в операційній системі: вікна, файли й папки, кошик, програми; частини комп\'ютера — у «Вправах ФіфіПК».','Вивчення нового й закріплення, 15–25 хв.','Завдання від Фіфі біля годинника; посилання на розділ: …/sand-os/#fifi=files. У Налаштуваннях → «Урок» можна вимкнути зайві розділи.','Дитина сама створює, перейменовує, видаляє й відновлює файл; зірочки й звіт — у «Налаштування» → «Урок».'],
+ 'Фіфіклік':['Клік, подвійний клік, перетягування, перші літери на клавіатурі.','Розминка 5–10 хв на початку уроку в 1–2 класі.','Індивідуально, по одному рівню за урок. Звук краще вимкнути або дати навушники.','Впевнено перетягує предмети й не губить курсор.'],
  'Клавіатурний пазл':['Розташування клавіш і рядів, українська й англійська розкладки.','Закріплення після знайомства з клавіатурою, 10 хв.','Змагання в парах на час; другий раунд — інша розкладка.','Скільки часу треба, щоб зібрати ряд без підказок.'],
  'Клавіатурні перегони':['Друк наосліп через гру: перегони з ботами й «привидом» власного рекорду.','По 5–7 хв на початку уроку: одна-дві траси.','Зірочки за фініш, точність і перше місце відкривають машинки в гаражі.','Є уроки сліпого друку, знайомство з клавіатурою й вільний друк.'],
- 'Мишкові перегони':['Точність і швидкість керування мишею.','Нагорода наприкінці уроку або хвилинка відпочинку, 5 хв.','Лише миша. Добре заходить як «спершу справа — потім гонка».','Ігрова, без оцінювання.'],
+ 'MOUSE RACER':['Точність і швидкість керування мишею.','Нагорода наприкінці уроку або хвилинка відпочинку, 5 хв.','Лише миша. Добре заходить як «спершу справа — потім гонка».','Ігрова, без оцінювання.'],
  'Сортувальня':['Класифікація предметів за ознаками; лічба, додавання й віднімання в межах 20.','Практика 10–15 хв або розминка на інтерактивній панелі.','Перший рівень — усім класом на панелі, далі кожен сам; кульки — для тих, хто впорався швидше.','Зірочки за рівень: три — майже без помилок.'],
  'Пазл зі свого фото':['Робота з файлами: знайти й відкрити зображення, перетягування.','Практика в 1–4 класі, 10 хв.','Учні обирають малюнок у папці або фотографують свій.','Дитина сама знаходить і відкриває потрібний файл.'],
  'Пікселька':['Растрова графіка: піксель, координати, палітра; для старших — кодування зображень.','Практична робота 15–20 хв.','Завдання за зразком (наприклад, смайлик 16×16), збереження PNG і здача файлом.','Розмір і зразок дотримано, файл збережено правильно.'],
@@ -1573,12 +1580,12 @@ const PYC=['Обери свій клас, а тоді урок у списку �
 const HELP={
 'Roblox Studio: від блоків до гри':['На уроці: покажи класу на панелі перший урок, разом створіть перший світ.','Учні працюють у своїх Roblox Studio за посиланнями на уроки; уроки 1–5 відкриті, далі потрібен код доступу.','Наприкінці кожен показує свій світ сусіду по парті.'],
  'HTML Майстерня':['На уроці: на панелі покажи, як змінюється сторінка, коли міняєш колір у CSS.','Учні створюють проєкт: обери «Новий файл» або шаблон «Мій сайт».','Наприкінці кожен налаштовує свій сайт і показує його сусіду.'],
- 'Мишка й клавіатура':['Увійди або натисни «Пропустити», щоб грати як гість.','Обери рівень і слухай підказки котика Фіфі.','Виконуй завдання мишкою чи клавішами й збирай нагороди.'],
- 'Частини комп’ютера':['Обери розділ: «З чого складається комп’ютер», «Мишка у Windows» або «Клавіатура у Windows».','Виконуй завдання по порядку: котик Фіфі підкаже, що робити.','Збирай зірочки, а наступне завдання відкривається після попереднього.'],
- 'Віртуальний ПК':['Натисни кнопку живлення, щоб увімкнути комп\'ютер.','Відкрий завдання від Фіфі біля годинника.','Працюй з вікнами, файлами й папками, як на справжньому ПК.'],
+ 'Фіфіклік':['Увійди або натисни «Пропустити», щоб грати як гість.','Обери рівень і слухай підказки котика Фіфі.','Виконуй завдання мишкою чи клавішами й збирай нагороди.'],
+ 'ФіфіПК':['Обери розділ: «З чого складається комп’ютер», «Мишка у Windows» або «Клавіатура у Windows».','Виконуй завдання по порядку: котик Фіфі підкаже, що робити.','Збирай зірочки, а наступне завдання відкривається після попереднього.'],
+ 'Мій перший ПК':['Натисни кнопку живлення, щоб увімкнути комп\'ютер.','Відкрий завдання від Фіфі біля годинника.','Працюй з вікнами, файлами й папками, як на справжньому ПК.'],
  'Клавіатурний пазл':['Обери розкладку: українську чи англійську.','Перетягуй розсипані клавіші на їхні місця.','Збери всю клавіатуру якнайшвидше, а потім — «Грати ще раз».'],
  'Сортувальня':['Обери гру на головному екрані.','Розкладай предмети по кошиках або рахуй, додавай і віднімай.','Натисни галочку, щоб перевірити, і збирай зірочки.'],
- 'Мишкові перегони':['Увійди або грай як гість.','Миша чи палець — це твоє кермо: перестроюйся між смугами.','Збирай монети, тисни нітро й фінішуй першим.'],
+ 'MOUSE RACER':['Увійди або грай як гість.','Миша чи палець — це твоє кермо: перестроюйся між смугами.','Збирай монети, тисни нітро й фінішуй першим.'],
  'Клавіатурні перегони':['Обери трасу — почни з «Домашньої вулиці».','Друкуй текст під трасою: кожна правильна літера штовхає машинку.','Збирай зірочки й відкривай нові машинки в гаражі.'],
  'Пазл зі свого фото':['Обери фото на комп\'ютері або сфотографуй щось.','Обери кількість шматочків і натисни «Почати».','Перетягуй шматочки на місця, поки картинка не складеться.'],
  'Пікселька':['Обери розмір полотна, наприклад 16×16.','Обери колір і клацай по клітинках, щоб малювати.','Збережи малюнок як картинку PNG.'],
@@ -1805,7 +1812,21 @@ function course(a){return `<a class="ccard" href="${a.url||GH+a.repo+'/'}" targe
     <span class="go">Почати</span></a>`}
 function section(title,ic,color,list,sub){if(!list.length)return'';return `<div class="sec"><h2 class="sech" style="--dot:var(${color})"><span class="ic"><svg viewBox="0 0 24 24">${ICX[ic]||''}</svg></span>${title}<span class="n">${list.length}</span></h2>${sub?`<p class="secsub">${sub}</p>`:''}<div class="grid">${list.map(a=>card(a,color)).join('')}</div></div>`}
 const mcur=document.createElement('h2');mcur.id='mcur';mcur.className='mcur';gridEl.parentNode.insertBefore(mcur,gridEl);
-const ageBar=document.createElement('div');ageBar.className='agebar';gridEl.parentNode.insertBefore(ageBar,gridEl);
+const ageBar=document.createElement('div');ageBar.className='agebar';
+/* пошук по всіх ресурсах (незалежно від розділу й класу) */
+const ctl=document.createElement('div');ctl.className='ctl';
+ctl.innerHTML='<label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="srch" placeholder="Пошук" aria-label="Пошук ресурсу" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>';
+ctl.prepend(ageBar);gridEl.parentNode.insertBefore(ctl,gridEl);
+const srchEl=ctl.querySelector('input');
+/* інші слова, за якими шукають ресурс: 'Назва картки':'слова' */
+const FIND={'Фіфіклік':'миша мишка клавіатура друк','ФіфіПК':'будова компютера віндовс','Мій перший ПК':'віртуальний компютер операційна система віндовс','MOUSE RACER':'мишкові перегони машинки гонки миша','Клавіатурні перегони':'друк набір тексту гонки','Таблична лабораторія':'excel ексель електронні таблиці формули','Турнір з Excel':'ексель електронні таблиці формули','Python з нуля':'пайтон програмування 7 8 9 клас','Python Майстерня':'пайтон програмування','Робот-кур\'єр':'алгоритми scratch скретч','Робот-кур\'єр 2.0':'пайтон алгоритми','Блок-схеми':'алгоритми','HTML, CSS і JavaScript':'веб сайт програмування','Ghost in HTML':'веб сайт css привид','Баг-шторм':'html css python веб','Block Puzzle':'блок пазл майнкрафт minecraft','Roblox Studio: від блоків до гри':'роблокс','Лабораторія даних':'база бази даних бд sql','Колесо уроку':'таймер рандомайзер команди','Пікселька':'малювання піксель арт','Фішинг-детектор':'безпека в інтернеті','Фактчекер':'безпека в інтернеті медіаграмотність','Встановлення Windows':'віндовс'};
+const nrm=t=>t.toLowerCase().replace(/['’ʼ`"«»]/g,'');
+/* у довгих слів відкидаємо закінчення: «таблиця» знайде «таблиці» */
+const findApps=q=>{const w=nrm(q).split(/[\s,.:]+/).filter(Boolean).map(x=>x.length>5?x.slice(0,-2):x.length>4?x.slice(0,-1):x);
+  const hit=(a,t)=>w.every(x=>t.includes(x));
+  return APPS.map(a=>{const n=nrm(a.title),t=nrm([a.title,a.desc,a.type,a.g?grades(a):'',FIND[KEY(a)]||''].join(' '));return[a,hit(a,n)?0:hit(a,t)?1:2]}).filter(x=>x[1]<2).sort((x,y)=>x[1]-y[1]).map(x=>x[0])};
+let srchT;srchEl.addEventListener('input',()=>{clearTimeout(srchT);srchT=setTimeout(renderGrid,120)});
+srchEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();srchEl.blur()}});
 function renderAge(show){ageBar.hidden=!show;ageBar.innerHTML='<span class="al">Клас:</span>'+[['all','Усі'],['1-4','1–4'],['5-9','5–9'],['10-12','10–12']].map(([k,l])=>`<button type="button" data-age="${k}" aria-pressed="${AGE===k}">${l}</button>`).join('')+'<button type="button" class="fltico" data-flt aria-label="Фільтри" title="Фільтри"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>'}
 ageBar.addEventListener('click',e=>{const f=e.target.closest('[data-flt]');if(f){setMenu(false);syncFlt();fltDlg.showModal();return}const b=e.target.closest('[data-age]');if(!b)return;AGE=AGE===b.dataset.age&&b.dataset.age!=='all'?'all':b.dataset.age;try{localStorage.setItem('itm-age',AGE)}catch(e){}renderGrid();renderSide()});
 const TEACHERS=()=>APPS.filter(a=>a.teacher).sort((a,b)=>(b.pin||0)-(a.pin||0)||(a.o||0)-(b.o||0));
@@ -1842,8 +1863,9 @@ function EXAMS(){const list=examList();if(!list.length)return'';
   const one=parts.length+(rest.length?1:0)<2,G=l=>`<div class="grid">${examGroups(l).map(g=>tgroup(g.items)).join('')}</div>`;
   return `<div class="sec">${examHead(list.length)}${one?G(list):parts.map(([t,l])=>`<h3 class="subh" style="--dot:var(${t.color})">${t.label}</h3>${G(l)}`).join('')+(rest.length?`<h3 class="subh" style="--dot:var(--lilac)">Інше</h3>${G(rest)}`:'')}</div>`}
 function renderGrid(){
-  const id=current;let html='';
-  if(id==='exams'){renderAge(true);html=EXAMS()}
+  const id=current,q=srchEl.value.trim();let html='';
+  if(q){renderAge(false);const l=findApps(q);html=l.length?section('Знайдено','LGrid','--sky',l):'<p class="empty">Нічого не знайдено — спробуй інше слово.</p>'}
+  else if(id==='exams'){renderAge(true);html=EXAMS()}
   else if(id==='games'){renderAge(true);html=section('Ігри для перерви','LGame','--coral',APPS.filter(a=>a.fun&&fitA(a)))}
   else if(KINDS[id]){renderAge(true);const [kl,ki,kc]=KLAB[id];html=section(kl,ki,kc,APPS.filter(a=>a.type===KINDS[id]&&fitA(a)))}
   else if(id==='teacher'){renderAge(false);html=section('Для вчителя','LCap','--butter',TEACHERS())+(TEACH?resultsHTML():'')}
@@ -1872,7 +1894,7 @@ gridEl.addEventListener('click',e=>{const cb=e.target.closest('.tcol');
 let foldT;addEventListener('resize',()=>{clearTimeout(foldT);foldT=setTimeout(fold,150)});
 function navCount(n){if(n.id==='exams')return APPS.filter(a=>a.exam&&fitA(a)).length;if(n.id==='games')return APPS.filter(a=>a.fun&&fitA(a)).length;if(n.id==='teacher')return APPS.filter(a=>a.teacher).length;if(n.id==='all')return APPS.filter(a=>a.teacher||fitA(a)).length;return APPS.filter(a=>a.t===n.id&&!a.exam&&fitA(a)).length}
 function renderSide(){const mc=document.getElementById('mcur');if(mc){const t=NAV.find(x=>x.id===current);mc.textContent=t?t.label:'';mc.hidden=current!=='all'}document.getElementById('mside').innerHTML=sideEl.innerHTML=NAV.map(t=>`<a href="#${t.id}" style="--dot:var(${t.color})"${t.id===current?' aria-current="true"':''}><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICX[t.ic]||''}</svg></span><span class="lb">${t.label}</span><span class="n">${navCount(t)}</span></a>`).join('')};
-function setTab(id){current=id;renderGrid();renderSide()}
+function setTab(id){current=id;srchEl.value='';renderGrid();renderSide()}
 /* старі посилання #1-4, #5-7, #8-11, #5-8, #9-12 → «Усе одразу» з потрібним класом */
 const OLD={'1-4':'1-4','5-7':'5-9','8-11':'10-12','5-8':'5-9','9-12':'10-12','5-9':'5-9','10-12':'10-12'};
 function oldHash(){const h=location.hash.slice(1);if(h==='courses'){history.replaceState(null,'','#algo');return true}if(OLD[h]){AGE=OLD[h];try{localStorage.setItem('itm-age',AGE)}catch(e){}history.replaceState(null,'','#all');return true}return false}
