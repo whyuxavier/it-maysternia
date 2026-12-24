@@ -122,8 +122,8 @@ ITMW.mount('#acc','a.gh','row');
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1d1b33;--muted:#5f5c7c;--card:#fff;--soft:#e9eaf3;--line:rgba(40,36,84,.16);--hi:rgba(40,36,84,.34);--ac:#f0b232;--ac2:#ffc654;--act:#855600;--acs:rgba(240,178,50,.2);--on:#1b1729;--space:#25244a;--red:#b3372b;--foe:#d2574a;--top:58px;--bar:#fff;--press:#fff;--inp:#fff;--bg:#f1f2f8;--tk:#5a55a0;--tx:rgba(40,36,84,.16);--fr0:#b9b7d2}
-[data-theme=dark]{--ink:#edecf8;--muted:#a3a0c2;--card:#1c1b31;--soft:#161527;--line:rgba(190,186,255,.16);--hi:rgba(190,186,255,.38);--act:#f6c255;--acs:rgba(244,185,66,.13);--red:#ff9486;--foe:#e8705f;--bar:#171628;--press:#312f54;--inp:#131222;--bg:#121120;--tk:#8f8ad6;--tx:rgba(190,186,255,.18);--fr0:#3c3a63;color-scheme:dark}
+:root{--ink:#1d1b33;--muted:#5f5c7c;--card:#fff;--soft:#e9eaf3;--line:rgba(40,36,84,.16);--hi:rgba(40,36,84,.34);--ac:#f0b232;--ac2:#ffc654;--act:#855600;--acs:rgba(240,178,50,.22);--acs2:rgba(240,178,50,.36);--on:#1b1729;--space:#25244a;--red:#b3372b;--foe:#d2574a;--top:58px;--bar:#fff;--press:#fff;--inp:#fff;--bg:#f1f2f8;--tk:#5a55a0;--tx:rgba(40,36,84,.16);--fr0:#b9b7d2}
+[data-theme=dark]{--ink:#edecf8;--muted:#a3a0c2;--card:#1c1b31;--soft:#161527;--line:rgba(190,186,255,.16);--hi:rgba(190,186,255,.38);--act:#f6c255;--acs:rgba(244,185,66,.15);--acs2:rgba(244,185,66,.25);--red:#ff9486;--foe:#e8705f;--bar:#171628;--press:#312f54;--inp:#131222;--bg:#121120;--tk:#8f8ad6;--tx:rgba(190,186,255,.18);--fr0:#3c3a63;color-scheme:dark}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100dvh;font:500 16px/1.4 'Exo 2',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-tap-highlight-color:transparent;overflow-x:hidden}
 [hidden]{display:none!important}
@@ -136,14 +136,14 @@ canvas.px{image-rendering:pixelated;display:block}
 /* шапка */
 .top{position:sticky;top:0;z-index:20;height:var(--top);display:flex;align-items:center;gap:8px;padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));background:var(--bar);box-shadow:0 1px 0 var(--line)}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 18px 'Exo 2',sans-serif;color:inherit;text-decoration:none;min-width:0;white-space:nowrap}.brand img{width:34px;height:34px}
-.rb{width:42px;height:42px;display:grid;place-items:center;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line);transition:background .15s,box-shadow .15s}.rb:hover{background:var(--soft);box-shadow:inset 0 0 0 1px var(--hi)}
+.rb{width:44px;height:44px;display:grid;place-items:center;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line);transition:background .15s,box-shadow .15s}.rb:hover{background:var(--soft);box-shadow:inset 0 0 0 1px var(--hi)}
 .rb:active{background:var(--press)}
 .gem{display:inline-flex;align-items:center;gap:6px;font:700 16px 'Exo 2',sans-serif;font-variant-numeric:tabular-nums}.gem i{width:16px;height:16px;flex:none;background:var(--gem) center/100% 100%;image-rendering:pixelated}
-.chip{height:42px;padding:0 13px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line)}
+.chip{height:44px;padding:0 13px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line)}
 /* кнопки */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 20px;border-radius:8px;font:600 16px 'Exo 2',sans-serif;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:background .15s,box-shadow .15s;text-decoration:none;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:14px 28px;line-height:22px;border-radius:8px;font:600 16px 'Exo 2',sans-serif;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:background .15s,box-shadow .15s;text-decoration:none;color:var(--ink)}
 .btn:hover{background:var(--press);box-shadow:inset 0 0 0 1px var(--hi)}.btn:active{filter:brightness(.92)}
-.btn.go,.btn.play,.btn.mint,.buy .btn:not(:disabled){background:var(--ac);color:var(--on);box-shadow:none;font-weight:700}.btn.go:hover,.btn.play:hover,.btn.mint:hover,.buy .btn:not(:disabled):hover{background:var(--ac2)}.btn.sq{width:54px;padding:0;flex:none}.btn:disabled{opacity:.5;pointer-events:none}
+.btn.go,.btn.play,.btn.mint,.buy .btn:not(:disabled){background:var(--ac);color:var(--on);box-shadow:none;font-weight:700}.btn.go:hover,.btn.play:hover,.btn.mint:hover,.buy .btn:not(:disabled):hover{background:var(--ac2)}.btn.sec{background:var(--acs);color:var(--act);box-shadow:none}.btn.sec:hover{background:var(--acs2)}.btn.txt{background:none;color:var(--act);box-shadow:none}.btn.txt:hover{background:var(--acs)}.btn.wide{width:100%}.btn.sq{width:50px;padding:0;flex:none}.btn:disabled{opacity:.5;pointer-events:none}
 .card{background:var(--card);border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);padding:20px}
 main{position:relative;display:block}
 .page{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
@@ -165,9 +165,9 @@ main{position:relative;display:block}
 body.fight{overflow:hidden;overscroll-behavior:none}
 .arena{height:calc(100dvh - var(--top));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px 10px max(10px,env(safe-area-inset-bottom));overflow:hidden}
 .bar{display:flex;align-items:center;gap:10px;width:100%;max-width:1100px;min-height:46px}
-.turn{margin:0 auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:190px;height:46px;padding:0 18px;border-radius:8px;font:700 17px 'Exo 2',sans-serif;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s}
-.turn.me{background:var(--acs);color:var(--act);box-shadow:inset 0 0 0 1px var(--ac)}.turn svg{width:20px;height:20px}
-.addr{min-width:54px;height:42px;padding:0 8px;display:grid;place-items:center;border-radius:8px;font:700 18px 'Exo 2',sans-serif;box-shadow:inset 0 0 0 1px var(--line)}.addr:empty{visibility:hidden}
+.turn{margin:0 auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:190px;height:46px;padding:0 18px;border-radius:8px;font:700 17px 'Exo 2',sans-serif;color:var(--muted);transition:color .2s}
+.turn.me{color:var(--act)}.turn svg{width:20px;height:20px}
+.addr{min-width:54px;height:42px;padding:0 8px;display:grid;place-items:center;border-radius:8px;font:700 18px 'Exo 2',sans-serif;background:var(--soft)}.addr:empty{visibility:hidden}
 .boards{display:flex;align-items:flex-start;justify-content:center;gap:clamp(14px,3vw,44px)}
 .side{display:flex;flex-direction:column;gap:8px}.who{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px;font:700 16px 'Exo 2',sans-serif}
 .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:9em}
@@ -184,7 +184,7 @@ body.fight{overflow:hidden;overscroll-behavior:none}
 /* розстановка */
 .deck{display:flex;gap:28px;align-items:center;justify-content:center}.ctl{display:flex;flex-direction:column;gap:14px;width:300px}
 .narrow .deck{flex-direction:column;gap:14px}.narrow .ctl{width:min(420px,100%)}
-.ctl .row{display:flex;gap:10px}.ctl .row .go{flex:1}
+.ctl .row{display:flex;gap:10px}.ctl .row .sec:not(.sq){flex:1}
 .seg{--p:4px;display:flex;gap:2px;padding:var(--p);border-radius:10px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}.seg button{flex:1;display:grid;justify-items:center;gap:3px;padding:8px 4px;border-radius:calc(10px - var(--p));font-size:14px;font-weight:600;color:var(--muted)}.seg button[aria-pressed=true]{background:var(--press);color:var(--act);box-shadow:inset 0 0 0 1px var(--line)}
 .seg svg{height:16px;width:42px}
 .board.place canvas{cursor:grab}.board.lock canvas{cursor:default}
@@ -201,17 +201,17 @@ body.fight{overflow:hidden;overscroll-behavior:none}
 @media(max-width:640px){.two{grid-template-columns:1fr}.pic{display:none}}
 /* ангар */
 .hang{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:18px;align-items:start}
-.dock{--p:10px;padding:var(--p);border-radius:12px;background:#25244a;background-size:512px 512px;image-rendering:pixelated;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;position:sticky;top:calc(var(--top) + 12px)}
+.lft{display:grid;gap:12px;position:sticky;top:calc(var(--top) + 12px)}.dock{--p:10px;--u:68px;padding:var(--p);border-radius:12px;background:#25244a;background-size:512px 512px;image-rendering:pixelated;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
 .dock button.s{padding:8px 4px;border-radius:calc(12px - var(--p) + 4px);border:2px solid transparent}.dock button.s[aria-pressed=true]{border-color:var(--ac);background:rgba(255,255,255,.07)}
-.dock canvas{height:auto;width:calc(var(--l)*clamp(56px,17.5vw,80px))}
-.dock .all{width:52px;height:52px;border-radius:8px;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center}
+.dock canvas{height:auto;width:calc(var(--l)*var(--u))}
 .cats{display:flex;gap:4px;margin-bottom:14px}.cats button{flex:1;min-height:50px;place-items:center}.cats button svg{width:26px;height:26px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
 .tile{--p:4px;position:relative;padding:var(--p);border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:5px;justify-items:center}
 .tile .v{width:100%;height:64px;border-radius:calc(10px - var(--p));background:var(--space);display:grid;place-items:center}.tile .v canvas{width:88px}
 .tile[aria-pressed=true]{box-shadow:0 0 0 2px var(--ac)}.tile .gem{font-size:14px;height:20px}.tile .gem i{width:13px;height:13px}.tile .gem svg{width:18px;height:18px;color:var(--act);stroke-width:2.8}
-.buy{position:sticky;bottom:12px;margin-top:16px;display:flex;justify-content:center}.buy .btn{min-width:210px}
-@media(max-width:820px){.hang{grid-template-columns:minmax(0,1fr);gap:14px}.dock{position:static;gap:2px 6px}.dock button.s{padding:4px}.grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}}
+.cn{font-size:17px;margin:0 0 10px;color:var(--muted);font-weight:600}
+.buy{position:sticky;bottom:0;margin-top:12px;padding:10px 0 max(10px,env(safe-area-inset-bottom));background:var(--bg)}.buy .btn{width:100%}
+@media(max-width:820px){.hang{grid-template-columns:minmax(0,1fr);gap:14px}.lft{display:contents}.dock{--u:min(15.6vw,80px);--p:6px;position:sticky;top:calc(var(--top) + 6px);z-index:5;gap:0 4px;box-shadow:0 0 0 6px var(--bg)}.dock button.s{padding:4px 2px}.grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}}
 .tro{display:flex;flex-wrap:wrap;gap:12px}.tro div{padding:14px;border-radius:8px;background:var(--space)}.tro canvas{width:calc(var(--l)*48px)}
 .empty{display:grid;justify-items:center;gap:16px;padding:44px 16px;text-align:center}.empty svg{width:64px;height:64px;color:var(--muted)}
 /* вікна */
@@ -229,7 +229,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .rp{display:flex;align-items:center;gap:10px;flex:1;max-width:560px;margin:0 auto}.rp input{flex:1;min-width:0;accent-color:var(--ac);height:32px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:8px;background:#25233f;color:#fff;font-weight:600;text-align:center;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
 @media(max-width:400px){.turn{min-width:150px;padding:0 12px;font-size:16px}.brand{font-size:16px}.brand img{width:30px;height:30px}}
-@media(max-height:480px){:root{--top:48px}.rb,.chip{height:38px}.rb{width:38px}.arena{gap:4px;padding:4px 10px}.bar{min-height:38px}.turn{height:36px}.who{min-height:20px;font-size:13px}.side{gap:3px}.deck{gap:18px}.ctl{gap:8px}}
+@media(max-height:480px){:root{--top:52px}.arena{gap:4px;padding:4px 10px}.bar{min-height:38px}.turn{height:36px}.who{min-height:20px;font-size:13px}.side{gap:3px}.deck{gap:18px}.ctl{gap:8px}}
 .buy .btn:disabled{opacity:1;background:var(--soft);color:var(--muted)}
 .itmw-row{height:auto!important;min-height:46px;white-space:normal!important;border-radius:8px!important;text-align:left}.itmw-row span{display:inline!important}
 .board .rl b{font-size:11px;letter-spacing:-.04em}.side.foe .who,body:not(.narrow) .side.me .who{padding-left:18px}
@@ -249,6 +249,19 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 @media(max-height:480px){#qr canvas{width:calc(100dvh - 64px)}.code,.row .qrb{min-height:48px}.code{font-size:26px}}
 .ach-pop .ai{background:rgba(244,185,66,.16);color:#f6c255}.gem{letter-spacing:.01em}
 .itm-vol{height:4px;background:linear-gradient(90deg,var(--ac) var(--v,80%),var(--hi) var(--v,80%))}.itm-vol::-webkit-slider-thumb{width:18px;height:18px}.itm-vol::-moz-range-thumb{width:18px;height:18px}
+.res .acts .btn{flex:1;padding-inline:14px;white-space:nowrap}.foot .btn{padding:12px 14px}
+.nw{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:6px;text-align:left}.nw li{display:flex;align-items:center;gap:10px}.nw .ai{width:34px;height:34px;background:var(--acs);color:var(--act)}.nw .ai svg.i{width:20px;height:20px}.nw .mr{color:var(--muted);font-size:14px;padding-left:44px}
+.cats button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ac)}
+/* телефон горизонтально: вороже поле на всю висоту, решта — збоку */
+body.land .top{display:none}body.land{--top:0px}
+.land .arena{display:grid;grid-template:auto 1fr/auto 216px;gap:4px 16px;justify-content:center;align-items:center;padding:4px 10px}
+.land .boards{display:contents}.land .foe{grid-area:1/1/3/2;position:relative}.land .foe>.who{position:absolute;right:-232px;bottom:0;width:216px;padding:0}
+.land .bar{grid-area:1/2;min-height:44px;gap:4px}.land .turn{min-width:0;flex:1;padding:0 4px;height:40px;font-size:15px;white-space:nowrap}.land .turn svg{display:none}.land .addr{min-width:44px;padding:0 4px}
+.land .side.me{grid-area:2/2;align-self:start;gap:4px}.land .side.me .who{padding:0}.land .rp{gap:6px}
+.addr i{font-style:normal;color:var(--act);margin-right:3px}
+.land .who{flex-direction:column;align-items:flex-start;gap:4px}.land .side.me{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}.land .side.me .who{order:2}.land .fleet{justify-content:flex-start}.land .side.foe>.who{flex-direction:row;align-items:center}.land .side.foe .fleet{flex-wrap:nowrap;gap:4px}.land .side.foe .fleet i::before{width:calc(var(--l)*5px)}
+@media(max-height:480px){.pic,.nw{display:none}.dl.res{gap:10px;padding:14px 20px}.res h2{font-size:26px}.res .got{padding:8px}.res .got canvas{width:calc(var(--l)*26px)}
+.hang{grid-template-columns:minmax(230px,290px) minmax(0,1fr)}.lft{display:grid;gap:8px;position:sticky;top:calc(var(--top) + 8px)}.dock{--u:46px;position:static;box-shadow:none}}
 </style>
 <!-- BEGIN PLERDY CODE -->
 <script data-plerdy_code='1'>
@@ -290,7 +303,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
   </div>
   <div id="acc"><a hidden class="gh"></a></div>
   <details class="grp"><summary>Для вчителя</summary><div class="rowx"><span>Відкрити всі деталі</span><button class="sw" id="allSw" role="switch" aria-label="Відкрити всі деталі"></button></div><button class="danger" id="reset">Скинути прогрес</button></details>
-  <div class="foot"><a class="btn" href="../../"><svg class="i"><use href="#ic-home"/></svg>ІТ-Майстерня</a><a class="btn" href="https://github.com/whyuxavier/it-maysternia/tree/main/apps/star-battle" target="_blank" rel="noopener"><svg class="i"><use href="#ic-star"/></svg>GitHub</a></div>
+  <div class="foot"><a class="btn sec" href="../../"><svg class="i"><use href="#ic-home"/></svg>ІТ-Майстерня</a><a class="btn txt" href="https://github.com/whyuxavier/it-maysternia/tree/main/apps/star-battle" target="_blank" rel="noopener"><svg class="i"><use href="#ic-star"/></svg>GitHub</a></div>
 </div></dialog>
 <dialog id="qr" aria-label="QR-код для друга"><canvas></canvas><b></b><button class="rb" aria-label="Закрити"><svg class="i"><use href="#ic-x"/></svg></button></dialog>
 <dialog id="dlg"><div class="dl" id="dlgIn"></div></dialog>
@@ -323,7 +336,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 <symbol id="ic-fire" viewBox="0 0 24 24"><path d="M12 3c.5 4 5.5 5.5 5.5 11a5.5 5.5 0 01-11 0c0-2.2 1-3.5 2.2-4.5.3 1.5 1 2.2 1.8 2.5C10 8.5 10.5 5.5 12 3z"/></symbol>
 <symbol id="ic-mark" viewBox="0 0 24 24"><path d="M5 21V4h13l-3 4.5 3 4.5H5"/></symbol>
 <symbol id="ic-drop" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c4 4.8 6 8 6 11a6 6 0 01-12 0c0-3 2-6.2 6-11z"/></symbol>
-<symbol id="ic-drop2" viewBox="0 0 24 24"><path d="M12 3c4 4.8 6 8 6 11a6 6 0 01-12 0c0-3 2-6.2 6-11z"/><path fill="currentColor" d="M12 20a6 6 0 006-6H6a6 6 0 006 6z"/></symbol>
+<symbol id="ic-drop2" viewBox="0 0 24 24"><path fill="currentColor" d="M9 3.5c3 3.7 4.6 6.2 4.6 8.6a4.6 4.6 0 01-9.2 0c0-2.4 1.6-4.900 4.6-8.6zM17.5 12c1.8 2.2 2.8 3.700 2.8 5.2a2.8 2.8 0 01-5.6 0c0-1.5 1-3 2.8-5.2z"/></symbol>
 <symbol id="ic-many" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
 <symbol id="ic-q" viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 117 0c0 2.5-3.5 2.8-3.5 5.5M12 18.5h.01"/></symbol>
 <symbol id="ic-crown" viewBox="0 0 24 24"><path d="M4 18V7.5l4.5 4L12 5l3.5 6.5 4.5-4V18z"/></symbol>
@@ -334,6 +347,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 <symbol id="ic-cat" viewBox="0 0 24 24"><path d="M4.5 4l4 3.5h7l4-3.5v10a7.5 7 0 01-15 0zM9.5 12.5h.01M14.5 12.5h.01M10.5 16.5h3"/></symbol>
 <symbol id="ic-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.5"/><path d="M14 14h2.5v2.5M20.5 14v2.5M14 20.5h2.5M20.5 20.5h.01"/></symbol>
 <symbol id="ic-mix" viewBox="0 0 24 24"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.8 0 3-1.3 4-2.9M13.5 9.9c1-1.6 2.200-2.9 4-2.9H21M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+<symbol id="ic-undo" viewBox="0 0 24 24"><path d="M8.5 5L4 9.5 8.5 14M4 9.5h10a5.5 5.5 0 010 11h-4"/></symbol>
 <symbol id="ic-r1" viewBox="0 0 42 16"><path d="M16 10.5l5-5 5 5"/></symbol>
 <symbol id="ic-r2" viewBox="0 0 42 16"><path d="M9.5 10.5l5-5 5 5M22.5 10.5l5-5 5 5"/></symbol>
 <symbol id="ic-r3" viewBox="0 0 42 16"><path d="M3 10.5l5-5 5 5M16 10.5l5-5 5 5M29 10.5l5-5 5 5"/></symbol>
@@ -349,6 +363,8 @@ const ic=n=>`<svg class="i" aria-hidden="true"><use href="#ic-${n}"/></svg>`;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)],wait=ms=>new Promise(r=>setTimeout(r,ms));
 const addr=c=>COLS[c%10]+(Math.floor(c/10)+1);
+// літеру виділено кольором, щоб «З6» не читалося як «36»
+const addrH=c=>c<0?'':`<span><i>${COLS[c%10]}</i>${Math.floor(c/10)+1}</span>`;
 const say=t=>{$('#live').textContent=t};
 function toast(t){$('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;(document.querySelector('dialog[open]')||document.body).append(d);setTimeout(()=>d.remove(),2600)}
 
@@ -436,8 +452,8 @@ const ACH=[
 ['afk','clock','Відійшов по чай','Думай над пострілом цілу хвилину',0,1],['speed','bolt','Спідран','Виграй швидше ніж за 2 хвилини',0,1],['slow','clock','Слоупок','Бій довший за 15 хвилин',0,1],['skill','fire','Skill issue','3 поразки поспіль',0,1],['dmg','bolt','Emotional damage','Програй на «Легко»',0,1],['ez','ok','GG EZ','3 перемоги поспіль на «Легко»',0,1],['lag','pals','Та це лаги!','Програй другові',0,1],['zero','drop','Навіть не поцілив','Програй, не знищивши жодного корабля',0,1],
 ['armor','hull','Сюжетна броня','Суперник схибив 8 разів поспіль',0,1],['huston','ship','Х’юстоне, у нас проблема','Втрать найбільший корабель першим',0,1],['stonks','gem','Stonks','Май 500 кристалів',0,1],['broke','gem','Not stonks','Залишся з нулем кристалів',0,1],['mix','dice','Рандом вирішує','Перемішай флот 20 разів',0,1],['cat','cat','Котоармада','Вийди в бій із котом на кожному кораблі',0,1],['sus','user','Підозріло червоний','Вийди в бій на повністю вишневому флоті',0,1],['ua','mark','Наші в космосі','Вийди в бій із прапором на кожному кораблі',0,1],
 ['eyes','bolt','Мої очі!','Увімкни світлу тему',0,1],['dj','snd','Діджей','Поклацай звуком 10 разів',0,1],['logo','aim','Не клікай сюди','Клікни на логотип 10 разів',0,1],['read','gear','Хтось це читає','Відкрий правила в налаштуваннях',0,1],['night','moon','Ще один бій — і спати','Зіграй після 23:00',0,1],['ny','star','Новорічний десант','Зіграй із 24 грудня до 7 січня',0,1],['plat','crown','Платина','Отримай усі інші досягнення',0,1]];
-const popQ=[];let popOn=false;
-function pop(){if(popOn||!popQ.length)return;popOn=true;const a=popQ.shift(),d=document.createElement('div');d.className='ach-pop';d.setAttribute('role','status');d.innerHTML=`<span class="ai">${ic(a[1])}</span><b>${a[2]}</b><span class="gem"><i></i>+${a[5]?15:10}</span>`;document.body.append(d);if(d.showPopover){d.popover='manual';d.showPopover()}tone(784,.1,'square',.04);tone(1175,.18,'square',.04,0,.1);setTimeout(()=>{d.remove();popOn=false;pop()},2400)}
+const popQ=[];let popOn=false,hold=false;
+function pop(){if(popOn||hold||!popQ.length)return;popOn=true;const a=popQ.shift(),d=document.createElement('div');d.className='ach-pop';d.setAttribute('role','status');d.innerHTML=`<span class="ai">${ic(a[1])}</span><b>${a[2]}</b><span class="gem"><i></i>+${a[5]?15:10}</span>`;document.body.append(d);if(d.showPopover){d.popover='manual';d.showPopover()}tone(784,.1,'square',.04);tone(1175,.18,'square',.04,0,.1);setTimeout(()=>{d.remove();popOn=false;pop()},2400)}
 function ach(id){if(S.ach[id])return;const a=ACH.find(x=>x[0]===id);S.ach[id]=Date.now();S.gems+=a[5]?15:10;popQ.push(a);save();pop();check()}
 function check(){T.max=Math.max(T.max,S.gems);if(S.gems===67)ach('67');if(S.gems>=500)ach('stonks');ACH.forEach(a=>{if(a[4]&&!S.ach[a[0]]){const [v,g]=a[4]();if(v>=g)ach(a[0])}});if(!S.ach.plat&&Object.keys(S.ach).length>=ACH.length-1)ach('plat')}
 const tail=(l,f)=>{let n=0;for(let i=l.length-1;i>=0&&f(l[i],i);i--)n++;return n};
@@ -550,14 +566,17 @@ const mem=v=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem('itm
 
 /* ===== екрани ===== */
 let leave=null,relayout=null;
-function screen(cls,html){closeDlg();if(leave){const f=leave;leave=null;f()}relayout=null;document.body.className=cls;app.innerHTML=html;scrollTo(0,0)}
+/* поки триває бій, «Назад» у браузері питає, а не викидає */
+let guard=null,guardURL='';
+addEventListener('popstate',()=>{if(guard){history.pushState(null,'',guardURL);guard()}});
+function screen(cls,html){guard=null;hold=false;closeDlg();if(leave){const f=leave;leave=null;f()}relayout=null;document.body.className=cls;app.innerHTML=html;scrollTo(0,0)}
 addEventListener('resize',()=>relayout&&relayout());
 const dlg=$('#dlg');let dlgCancel=null;
 function openDlg(html,cls='',cancel=null){const i=$('#dlgIn');i.className='dl '+cls;i.innerHTML=html;dlgCancel=cancel;if(!dlg.open)dlg.showModal();const p=$('.ach-pop');if(p&&p.hidePopover){p.hidePopover();p.showPopover()}return i}
 function closeDlg(){if($('#qr').open)$('#qr').close();dlgCancel=null;if(dlg.open)dlg.close()}
 dlg.addEventListener('cancel',e=>{e.preventDefault();if(dlgCancel)dlgCancel()});
 function go(h){if(location.hash===h||(!h&&!location.hash))route();else location.hash=h}
-function route(){const h=location.hash.slice(1),[a,b]=h.split('/');if($('#set').open)$('#set').close();if(a==='play')return place(null);if(a==='online')return online((b||'').replace(/\D/g,''));if(a==='hangar')return hangar();if(a==='trophies')return trophies();home()}
+function route(){if(guard)return;const h=location.hash.slice(1),[a,b]=h.split('/');if($('#set').open)$('#set').close();if(a==='play')return place(null);if(a==='online')return online((b||'').replace(/\D/g,''));if(a==='hangar')return hangar();if(a==='trophies')return trophies();home()}
 addEventListener('hashchange',route);
 
 function home(){
@@ -566,7 +585,7 @@ function home(){
   <nav class="modes">${[['#online','pals','З другом'],['#hangar','ship','Ангар'],['#trophies','cup','Трофеї']].map(m=>`<a class="mode" href="${m[0]}">${ic(m[1])}${m[2]}</a>`).join('')}</nav></div></section>`);
   $('[data-go]').onclick=()=>go('#play');
   const sky=$('.sky'),st=$('.sky i');st.style.backgroundImage=`url(${skyURL})`;
-  const small=innerWidth<700,z=small?3:5,bl=botLook(1),bl2=botLook(2);
+  const small=innerWidth<700||innerHeight<480,z=small?3:5,bl=botLook(1),bl2=botLook(2);
   const list=small?[[4,S.fleet[3],80,.5],[2,bl[1],90,.24],[1,S.fleet[0],91,.84]]:[[4,S.fleet[3],86,.42],[3,bl[2],16,.12],[2,S.fleet[1],88,.78],[1,S.fleet[0],60,.88],[3,bl2[2],64,.11],[2,bl2[1],20,.88]];
   list.forEach(([l,d,y,x],i)=>{const b=document.createElement('b');b.style.top=y+'%';b.style.width='100%';const c=shipEl(l,d);c.style.width=l*16*z+'px';b.append(c);sky.append(b);
     const at=t=>`translate(${((x+(still?0:Math.sin(t*6.283+i*2)*.025+Math.sin(t*12.566+i)*.015))*100).toFixed(2)}%,${still?0:(Math.sin(t*12.566+i*1.7)*10).toFixed(1)}px)`;b.style.transform=at(0);
@@ -580,13 +599,13 @@ let myShips=null;
 function place(N0){ // N0 — онлайн-бій або null
   const online=!!N0;myShips=myShips||randomFleet();let ships=myShips.map(s=>({...s})),lock=false;
   screen('fight',`<div class="arena"><div class="deck"><div class="board place"></div><div class="ctl">
-   ${online?`<div class="row"><button class="code" title="Скопіювати посилання" aria-label="Код ${N0.code}, скопіювати посилання">${N0.code}${ic('link')}</button><button class="btn sq qrb" title="QR-код на весь екран" aria-label="QR-код на весь екран">${ic('qr')}</button></div><div class="pal" role="status"></div>`
+   ${online?`<div class="row"><button class="code" title="Скопіювати посилання" aria-label="Код ${N0.code}, скопіювати посилання">${N0.code}${ic('link')}</button><button class="btn sq sec qrb" title="QR-код на весь екран" aria-label="QR-код на весь екран">${ic('qr')}</button></div><div class="pal" role="status"></div>`
      :`<div class="seg" role="group" aria-label="Складність">${['Легко','Нормально','Складно'].map((t,i)=>`<button aria-pressed="${S.diff===i}">${`<svg class="i"><use href="#ic-r${i+1}"/></svg>`}${t}</button>`).join('')}</div>`}
-   <button class="btn mix" data-mix>${ic('mix')}Перемішати</button>
-   <div class="row"><button class="btn sq" data-exit title="Вийти" aria-label="Вийти">${ic(online?'exit':'back')}</button><button class="btn go" data-start></button></div></div></div></div>`);
+   <div class="row"><button class="btn sq txt" data-exit title="Вийти" aria-label="Вийти">${ic(online?'exit':'back')}</button><button class="btn sec" data-mix>${ic('mix')}Перемішати</button></div>
+   <button class="btn go" data-start></button></div></div></div>`);
   const b=new Board($('.board'),0,'Твоє поле. Тягни кораблі, торкнись, щоб повернути'),st=$('[data-start]');
   const draw=()=>{b.ships=ships.map(s=>({...s,look:lookOf(S.fleet,s.l)}));b.paint()};
-  const startUI=()=>{st.innerHTML=!online?ic('play')+'У бій':lock?ic('turn')+'Змінити':ic('ok')+'Готово';b.el.classList.toggle('lock',lock);$('[data-mix]').disabled=lock};startUI();
+  const startUI=()=>{st.innerHTML=!online?ic('play')+'У бій':lock?ic('turn')+'Змінити':ic('ok')+'Готово';b.el.classList.toggle('lock',lock);st.classList.toggle('go',!lock);st.classList.toggle('sec',lock);$('[data-mix]').disabled=lock};startUI();
   relayout=()=>{const W=innerWidth,H=$('.arena').clientHeight,wide=W>=760||W>H*1.25;document.body.classList.toggle('narrow',!wide);
     const c=wide?Math.min(56,(H-34)/10.7,(W-28-Math.min(300,W*.42)-50)/10.5):Math.min(52,(W-26)/10.6,(H-$('.ctl').offsetHeight-40)/10.6);b.size(Math.floor(c));if(wide)$('.ctl').style.width=Math.min(300,W*.42)+'px';else $('.ctl').style.width=''};
   draw();relayout();
@@ -625,22 +644,30 @@ function arena(G,opt){
   <div class="boards"><section class="side foe"><div class="who"><span>${esc(G.name)}</span><div class="fleet"></div></div><div class="board aim"></div></section>
   <section class="side me"><div class="who"><span>Ти</span><div class="fleet"></div></div><div class="board"></div></section></div></div>`);
   const F=new Board($('.foe .board'),0,'Поле суперника: стрілки й Enter, щоб стріляти'),M=new Board($('.me .board'),1,'Твоє поле'),tn=$('.turn'),ad=$('.addr'),bar=$('.bar');
-  let fire=null,alive=true,over=false,tea=0;G.t0=Date.now();const fl=$$('.fleet');F.cv.tabIndex=0;F.cv.setAttribute('role','application');
+  let fire=null,alive=true,over=false,tea=0,big=true;G.t0=Date.now();hold=true;
+  const quit=()=>{guard=null;opt.exit()},ask=()=>{if(over||!G.shots.length)return quit();openDlg(`<h2>Вийти з бою?</h2><button class="btn go wide" data-n>${ic('play')}Грати далі</button><button class="btn txt wide" data-y>Вийти</button>`,'res',closeDlg);$('[data-n]').onclick=closeDlg;$('[data-y]').onclick=()=>{closeDlg();quit()}};
+  guardURL=location.href;history.pushState(null,'',guardURL);guard=ask;const fl=$$('.fleet');F.cv.tabIndex=0;F.cv.setAttribute('role','application');
   const tracker=(el,sunk)=>{const left=sunk.map(s=>s.l);el.innerHTML=FLEET.map(l=>{const i=left.indexOf(l);if(i>=0)left.splice(i,1);return `<i style="--l:${l}"${i>=0?' class="x"':''}></i>`}).join('');el.setAttribute('aria-label','Лишилось кораблів: '+(10-sunk.length));el.setAttribute('role','img')};
   const sync=(k=G.shots.length,mode='hide')=>{tracker(fl[0],setBoard(F,G.shots,k,G.me,G.foe,G.look,mode));tracker(fl[1],setBoard(M,G.shots,k,1-G.me,G.mine,G.myLook,'show'))};
-  relayout=()=>{const W=innerWidth,H=$('.arena').clientHeight,barH=bar.offsetHeight,wide=W>=760||W>H*1.25;document.body.classList.toggle('narrow',!wide);$('.me').classList.toggle('mini',!wide);
-    if(wide){const c=Math.floor(Math.min(56,(H-barH-($('.who').offsetHeight||30)-60)/10.2,(W-76)/21.1));F.size(c);M.size(c)}
-    else{const c=Math.floor(Math.min((W-36)/10.5,(H-barH-90)/10.2*.66,54)),m=Math.floor(Math.max(9,Math.min(c*.62,(H-barH-c*10-18-30-56)/10,(W-130)/10)));F.size(c);M.size(m)}};
+  relayout=()=>{const W=innerWidth,land=innerHeight<480&&W>innerHeight,cl=document.body.classList;cl.toggle('land',land);
+    const H=$('.arena').clientHeight,barH=bar.offsetHeight,wide=!land&&(W>=760||W>H*1.25);cl.toggle('narrow',!wide&&!land);$('.me').classList.toggle('mini',!wide);let c,m;
+    if(land){c=Math.floor(Math.min((H-34)/10,(W-300)/10.4));m=Math.floor(Math.min((H-barH-70)/10,17))}
+    else if(wide)c=m=Math.floor(Math.min(56,(H-barH-($('.who').offsetHeight||30)-60)/10.2,(W-76)/21.1));
+    else{c=Math.floor(Math.min((W-32)/10.4,(H-barH-90)/10.2*.68,54));m=Math.floor(Math.max(9,Math.min(c*.62,(H-barH-c*10-18-30-56)/10,(W-130)/10)))}
+    F.size(c);M.size(m);big=c>=44};
   sync();relayout();F.cv.focus({preventScroll:true});
-  const aim=c=>{F.setAim(c);ad.textContent=c>=0?addr(c):''};
-  const shoot=c=>{if(!fire||c<0)return;if(F.shots.has(c))return sfx.bad();const f=fire;fire=null;F.el.classList.remove('hot');f(c)};
+  const aim=c=>{F.setAim(c);ad.innerHTML=addrH(c)};let armed=-1;
+  const arm=c=>{armed=c>=0&&!F.shots.has(c)?c:-1;aim(c);if(fire&&armed>=0){tn.className='turn me';tn.innerHTML=ic('aim')+(document.body.classList.contains('land')?'Ще дотик':'Ще дотик — вогонь')}else if(fire)api.turn()};
+  const shoot=c=>{if(!fire||c<0)return;if(F.shots.has(c))return sfx.bad();const f=fire;fire=null;F.el.classList.remove('hot');armed=-1;f(c)};
   let down=false;const cv=F.cv;
-  cv.onpointerdown=e=>{if(over)return;down=true;cv.setPointerCapture(e.pointerId);aim(F.cellAt(e))};
-  cv.onpointermove=e=>{if(!over&&(down||e.pointerType==='mouse'))aim(F.cellAt(e))};
-  cv.onpointerup=e=>{if(!down)return;down=false;const c=F.cellAt(e);if(e.pointerType!=='mouse')setTimeout(()=>alive&&!down&&aim(-1),250);shoot(c)};
-  cv.onpointercancel=()=>{down=false;aim(-1)};cv.onpointerleave=()=>{if(!down)aim(-1)};
+  let same=false;
+  cv.onpointerdown=e=>{if(over)return;down=true;cv.setPointerCapture(e.pointerId);const c=F.cellAt(e);same=c>=0&&c===armed;aim(c)};
+  cv.onpointermove=e=>{if(over||!(down||e.pointerType==='mouse'))return;const c=F.cellAt(e);if(c!==armed)same=false;aim(c)};
+  cv.onpointerup=e=>{if(!down)return;down=false;const c=F.cellAt(e);if(e.pointerType==='mouse')return shoot(c);
+    if(!big&&!same)return arm(c);if(!fire)return;armed=-1;F.setAim(-1);shoot(c)};
+  cv.onpointercancel=()=>{down=false;armed=-1;aim(-1)};cv.onpointerleave=e=>{if(!down&&e.pointerType==='mouse')aim(-1)};
   cv.onkeydown=e=>{if(over)return;const c=F.aim<0?44:F.aim,x=c%10,y=c/10|0,k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){e.preventDefault();const q=F.aim<0?c:Math.max(0,Math.min(9,y+k[1]))*10+Math.max(0,Math.min(9,x+k[0]));aim(q);say(addr(q))}else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(F.aim>=0)shoot(F.aim)}};
-  $('[data-exit]').onclick=()=>{if(over||!G.shots.length)return opt.exit();openDlg(`<h2>Вийти з бою?</h2><div class="acts"><button class="btn" data-n>${ic('back')}Ні</button><button class="btn go" data-y>${ic('exit')}Вийти</button></div>`,'res',closeDlg);$('[data-n]').onclick=closeDlg;$('[data-y]').onclick=()=>{closeDlg();opt.exit()}};
+  $('[data-exit]').onclick=ask;
   async function anim(s,k,mode,fast){ // постріл s стає k-м
     const mine=s[0]===G.me,b=mine?F:M;if(!fast){b.beam(s[1],!mine);sfx.zap();await wait(still?80:180);if(!alive)return}
     sync(k,mode);b.boom(s[1],s[2]);
@@ -649,21 +676,23 @@ function arena(G,opt){
     if(!fast)await wait(still?200:s[2]===2?620:s[2]?380:300)}
   let last='';
   const api={G,
-    turn(){const m=G.turn===G.me;tn.className='turn '+(m?'me':'foe');tn.innerHTML=ic(m?'aim':'turn')+(m?'Твій хід':'Чужий хід');M.el.classList.toggle('warn',!m);if(m&&last!=='m')sfx.turn();last=m?'m':'f'},
+    turn(){const m=G.turn===G.me;tn.className='turn '+(m?'me':'foe');tn.innerHTML=ic(m?'aim':'turn')+(m?'Твій хід':'Чужий хід');M.el.classList.toggle('warn',!m);if(m&&last!=='m')sfx.turn();last=m?'m':'f';if(m&&armed>=0&&F.shots.has(armed)){armed=-1;aim(-1)}},
     note(t){tn.className='turn';tn.innerHTML=esc(t)},
     free(f){fire=f;F.el.classList.add('hot');clearTimeout(tea);tea=setTimeout(()=>alive&&fire&&ach('afk'),60000)},
-    async play(s){fire=null;clearTimeout(tea);F.el.classList.remove('hot');G.shots.push(s);say(`${s[0]===G.me?'Ти':'Суперник'}: ${addr(s[1])}, ${['повз','влучання','корабель знищено'][s[2]]}`);if(s[0]!==G.me)ad.textContent=addr(s[1]);else ad.textContent=addr(s[1]);await anim(s,G.shots.length,'hide');if(alive)onShot(G)},
+    async play(s){fire=null;clearTimeout(tea);F.el.classList.remove('hot');G.shots.push(s);say(`${s[0]===G.me?'Ти':'Суперник'}: ${addr(s[1])}, ${['повз','влучання','корабель знищено'][s[2]]}`);ad.innerHTML=addrH(s[1]);await anim(s,G.shots.length,'hide');if(alive)onShot(G)},
     async finish(win,gone,paid){over=true;fire=null;aim(-1);F.el.classList.remove('hot','aim');M.el.classList.remove('warn');sync(undefined,'ghost');win?sfx.win():sfx.lose();api.note(win?'Перемога!':'Поразка');
       const mineSh=G.shots.filter(s=>s[0]===G.me).length,sunk=F.ships.filter(s=>s.sunk),fair=!gone||mineSh>=10;let plus=(fair&&win?(G.lv==null?50:[20,35,60][G.lv]):0)+sunk.length*2;if(paid)plus=0;
       const got=[];sunk.forEach(s=>{const k=s.l+'|'+s.look;if(!got.some(g=>g.k===k))got.push({k,l:s.l,d:s.look,fresh:!S.cups.includes(k)})});got.forEach(g=>{if(g.fresh)S.cups.unshift(g.k)});S.cups=S.cups.slice(0,200);S.gems+=plus;save();if(!paid)onEnd(G,win,gone);
       await wait(still?300:1100);if(!alive)return;
+      const news=popQ.splice(0);hold=false;guard=quit;
       const show=()=>{const i=openDlg(`<h2>${win?'Перемога!':'Поразка'}</h2>${gone?'<p>Друг вийшов із бою</p>':''}${plus?`<span class="gem plus"><i></i>+${plus}</span>`:''}${got.length?`<div class="got" aria-label="Трофеї"></div>`:''}
-        <div class="acts"><button class="btn sq" data-h title="На головну" aria-label="На головну">${ic('home')}</button><button class="btn sq" data-r title="Повтор бою" aria-label="Повтор бою">${ic('film')}</button><button class="btn go" data-a>${ic('turn')}Ще раз</button></div>`,'res',()=>replay());
+${news.length?`<ul class="nw">${news.slice(0,3).map(a=>`<li><span class="ai">${ic(a[1])}</span><b>${a[2]}</b></li>`).join('')}${news.length>3?`<li class="mr">і ще ${news.length-3}</li>`:''}</ul>`:''}
+        <button class="btn go wide" data-a>${ic('turn')}Ще раз</button><div class="acts"><button class="btn sec" data-r>${ic('film')}Повтор</button><button class="btn txt" data-h>На головну</button></div>`,'res',()=>replay());
         const gt=$('.got',i);if(gt)got.sort((a,b)=>b.l-a.l).forEach(g=>{const s=document.createElement('span');if(g.fresh)s.className='new';s.append(shipEl(g.l,g.d));gt.append(s)});
-        $('[data-h]',i).onclick=()=>opt.exit();$('[data-a]',i).onclick=()=>{closeDlg();opt.again()};$('[data-r]',i).onclick=replay;$('[data-a]',i).focus();api.wish&&api.invite(api.wish)};
+        $('[data-h]',i).onclick=quit;$('[data-a]',i).onclick=()=>{closeDlg();opt.again()};$('[data-r]',i).onclick=replay;$('[data-a]',i).focus();api.wish&&api.invite(api.wish)};
       let run=0;
       async function replay(){closeDlg();const T=G.shots.length;let k=0,playing=true;const id=++run;
-        bar.innerHTML=`<button class="rb" data-e title="Закрити" aria-label="Закрити повтор">${ic('back')}</button><div class="rp"><button class="rb li" data-p></button><input type="range" min="0" max="${T}" value="0" aria-label="Постріл"></div><button class="btn go" data-a2 style="min-height:42px;padding:6px 14px" aria-label="Ще раз" title="Ще раз">${ic('turn')}</button>`;
+        bar.innerHTML=`<button class="rb" data-e title="Закрити" aria-label="Закрити повтор">${ic('back')}</button><div class="rp"><button class="rb li" data-p></button><input type="range" min="0" max="${T}" value="0" aria-label="Постріл"></div><button class="btn go sq" data-a2 aria-label="Ще раз" title="Ще раз">${ic('turn')}</button>`;
         const p=$('[data-p]'),r=$('.rp input'),ui=()=>{p.innerHTML=ic(playing?'pause':'play');p.setAttribute('aria-label',playing?'Пауза':'Відтворити');r.value=k};
         $('[data-e]').onclick=()=>{run++;sync(T,'ghost');show()};$('[data-a2]').onclick=()=>{run++;opt.again()};
         p.onclick=()=>{if(k>=T)k=0;playing=!playing;ui()};r.oninput=()=>{playing=false;k=+r.value;sync(k,'ghost');ui()};
@@ -671,7 +700,7 @@ function arena(G,opt){
         while(alive&&id===run){if(!playing){await wait(80);continue}if(k>=T){playing=false;ui();ach('rp');continue}k++;r.value=k;await anim(G.shots[k-1],k,'ghost',true);await wait(Math.max(110,Math.min(330,16000/T)))}}
       show()},
     invite(n){api.wish=n;const a=$('#dlg [data-a]')||$('[data-a2]');if(a&&!a.dataset.w){a.dataset.w=1;a.classList.add('mint');sfx.turn();toast(n+' хоче ще раз')}},
-    stop(){alive=false;clearTimeout(tea)}};
+    stop(){alive=false;guard=null;clearTimeout(tea)}};
   return api}
 
 /* ----- онлайн ----- */
@@ -680,7 +709,7 @@ function online(code){
   screen('',`<div class="page"><div class="ph"><button class="rb" data-back aria-label="На головну" title="На головну">${ic('back')}</button><h1>З другом</h1></div>
    <div class="nm"><label for="nm" title="Твоє ім’я">${ic('user')}</label><input class="inp" id="nm" maxlength="30" autocomplete="off" placeholder="Твоє ім’я" aria-label="Твоє ім’я"></div>
    <div class="two${code.length===5?' one':''}"><div class="card" data-mk ${code.length===5?'hidden':''}><div class="pic" data-pic></div><button class="btn go" data-new>${ic('plus')}Створити бій</button></div>
-   <form class="card"><input class="inp cd" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="00000" aria-label="Код бою" value="${esc(code.slice(0,5))}"><button class="btn mint">${ic('play')}Увійти</button></form></div><p class="err" role="alert"></p></div>`);
+   <form class="card"><input class="inp cd" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="00000" aria-label="Код бою" value="${esc(code.slice(0,5))}"><button class="btn ${code.length===5?'go':'sec'}">${ic('play')}Увійти</button></form></div><p class="err" role="alert"></p></div>`);
   $('[data-pic]').append(shipEl(3,S.fleet[2]));$('[data-pic] canvas').style.width='168px';
   $('[data-back]').onclick=()=>go('');const nm=$('#nm'),cd=$('.cd'),er=$('.err');let live=true;leave=()=>{live=false};
   net().then(n=>{if(live&&!nm.value)nm.value=n.savedName();if(live&&code.length===5&&!nm.value)nm.focus()}).catch(()=>{});
@@ -695,7 +724,7 @@ function connect(m){
   screen('fight',`<div class="arena"><div class="pal"><span class="dots">Заходимо</span></div></div>`);
   const RANK={place:0,run:1,end:2};let on=true,timer=0,A=null,mode='',round=0,working=false,firing=false,fails=0;
   const X={code:m.code,token:m.token,s:null,ui:null,
-    exit(){on=false;clearTimeout(timer);mem(null);rpc('leave',{p_token:m.token}).catch(()=>{});go('')},
+    exit(){guard=null;on=false;clearTimeout(timer);mem(null);rpc('leave',{p_token:m.token}).catch(()=>{});go('')},
     take(s){if(!on)return;const o=X.s;if(o&&(s.round<o.round||s.round===o.round&&(RANK[s.status]<RANK[o.status]||s.shots.length<o.shots.length)))return;X.s=s;step()}};
   const stopMine=()=>{on=false;clearTimeout(timer);A&&A.stop()};
   const keep=f=>{leave=null;f();leave=stopMine};
@@ -724,19 +753,21 @@ function connect(m){
 const owned=(k,i)=>S.all||!PRICE[k==='a'||k==='b'?'c':k][i]||S.own.includes((k==='a'||k==='b'?'c':k)+i);
 let hSize=4,hCat=0;
 function hangar(){
-  screen('',`<div class="page"><div class="ph"><button class="rb" data-back aria-label="На головну" title="На головну">${ic('back')}</button><h1>Ангар</h1></div><div class="hang"><div class="dock"></div>
-  <div><div class="seg cats" role="group" aria-label="Деталі">${CATS.map(c=>`<button title="${c[2]}" aria-label="${c[2]}">${ic(c[1])}</button>`).join('')}</div><div class="grid"></div><div class="buy" hidden><button class="btn"></button></div></div></div></div>`);
-  $('[data-back]').onclick=()=>go('');let tryOn=null;const dock=$('.dock'),grid=$('.grid'),buy=$('.buy');dock.style.backgroundImage=`url(${skyURL})`;
+  screen('',`<div class="page"><div class="ph"><button class="rb" data-back aria-label="На головну" title="На головну">${ic('back')}</button><h1>Ангар</h1></div><div class="hang"><div class="lft"><div class="dock"></div><button class="btn sec wide" data-all></button></div>
+  <div><div class="seg cats" role="group" aria-label="Деталі">${CATS.map(c=>`<button title="${c[2]}" aria-label="${c[2]}">${ic(c[1])}</button>`).join('')}</div><h2 class="cn"></h2><div class="grid"></div><div class="buy" hidden><button class="btn"></button></div></div></div></div>`);
+  $('[data-back]').onclick=()=>go('');let tryOn=null,undo=null;const dock=$('.dock'),grid=$('.grid'),buy=$('.buy');dock.style.backgroundImage=`url(${skyURL})`;
   const slot=()=>hCat,cur=()=>parse(S.fleet[hSize-1]),withPart=(d,i)=>{const p=d.slice();p[slot()]=i;return p.join('.')};
   function draw(){
-    dock.innerHTML='';[4,3,1,2].forEach(l=>{const b=document.createElement('button');b.className='s';b.setAttribute('aria-pressed',l===hSize);b.setAttribute('aria-label','Корабель на '+l+' клітинки');b.append(shipEl(l,l===hSize&&tryOn!=null?withPart(cur(),tryOn):S.fleet[l-1]));b.onclick=()=>{hSize=l;tryOn=null;sfx.tap();draw()};dock.append(b)});
-    const all=document.createElement('button');all.className='all';all.title='Так для всіх кораблів';all.setAttribute('aria-label',all.title);all.innerHTML=ic('many');all.onclick=()=>{const d=S.fleet[hSize-1];S.fleet=[d,d,d,d];save();sfx.buy();onHangar();draw()};dock.append(all);
-    $$('.cats button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===hCat);b.onclick=()=>{hCat=i;tryOn=null;sfx.tap();draw()}});
+    dock.innerHTML='';[4,1,3,2].forEach(l=>{const b=document.createElement('button');b.className='s';b.setAttribute('aria-pressed',l===hSize);b.setAttribute('aria-label','Корабель на '+l+' клітинки');b.append(shipEl(l,l===hSize&&tryOn!=null?withPart(cur(),tryOn):S.fleet[l-1]));b.onclick=()=>{hSize=l;tryOn=null;sfx.tap();draw()};dock.append(b)});
+    const all=$('[data-all]'),d=S.fleet[hSize-1];all.disabled=!undo&&S.fleet.every(x=>x===d);all.innerHTML=undo?ic('undo')+'Скасувати':ic('many')+'Так для всього флоту';
+    all.onclick=()=>{if(undo){S.fleet=undo;undo=null;sfx.tap()}else{undo=S.fleet;S.fleet=[d,d,d,d];sfx.buy();onHangar()}tryOn=null;save();draw()};
+    $('.cn').textContent=CATS[hCat][2];
+    $$('.cats button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===hCat);if(i>3)b.style.color=COLORS[cur()[i]];b.onclick=()=>{hCat=i;tryOn=null;sfx.tap();draw()}});
     const k=CATS[hCat][0],col=k==='a'||k==='b',pr=PRICE[col?'c':k],on=cur()[slot()];grid.innerHTML='';
     pr.forEach((p,i)=>{const t=document.createElement('button'),own=owned(k,i),nm=col?CNAMES[i]:NAMES[k][i];t.className='tile';t.setAttribute('aria-pressed',(tryOn??on)===i);t.setAttribute('aria-label',nm+(own?i===on?', вибрано':'':', '+p+' кристалів'));t.title=nm;
       t.innerHTML=`<span class="v"></span><span class="gem">${own?i===on?ic('ok'):'':`<i></i>${p}`}</span>`;$('.v',t).append(shipEl(2,withPart(cur(),i)));
-      t.onclick=()=>{if(own){const q=cur();q[slot()]=i;S.fleet[hSize-1]=q.join('.');tryOn=null;save();onHangar()}else tryOn=i;sfx.tap();draw();const n=$$('.tile')[i];n&&n.focus({preventScroll:true})};grid.append(t)});
-    buy.hidden=tryOn==null;if(tryOn!=null){const p=pr[tryOn],b=$('.btn',buy);b.disabled=S.gems<p;b.innerHTML=`${b.disabled?'Бракує':'Купити'} <span class="gem"><i></i>${b.disabled?p-S.gems:p}</span>`;b.onclick=()=>{if(S.gems<p)return;S.gems-=p;S.own.push((col?'c':k)+tryOn);const q=cur();q[slot()]=tryOn;S.fleet[hSize-1]=q.join('.');tryOn=null;T.buy++;save();sfx.buy();if(!S.gems)ach('broke');onHangar();draw()}}}
+      t.onclick=()=>{if(own){undo=null;const q=cur();q[slot()]=i;S.fleet[hSize-1]=q.join('.');tryOn=null;save();onHangar()}else tryOn=i;sfx.tap();draw();const n=$$('.tile')[i];n&&n.focus({preventScroll:true})};grid.append(t)});
+    buy.hidden=tryOn==null;if(tryOn!=null){const p=pr[tryOn],b=$('.btn',buy);b.disabled=S.gems<p;b.innerHTML=`${b.disabled?'Бракує':'Купити'} <span class="gem"><i></i>${b.disabled?p-S.gems:p}</span>`;b.onclick=()=>{if(S.gems<p)return;undo=null;S.gems-=p;S.own.push((col?'c':k)+tryOn);const q=cur();q[slot()]=tryOn;S.fleet[hSize-1]=q.join('.');tryOn=null;T.buy++;save();sfx.buy();if(!S.gems)ach('broke');onHangar();draw()}}}
   draw()}
 let tTab=0;
 function trophies(){
