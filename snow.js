@@ -7,7 +7,7 @@ export function winterSeason(d = new Date()) {
 }
 
 export function mount(el, opt = {}) {
-  const alpha = opt.alpha ?? 0.75;
+  const alpha = opt.alpha ?? 0.75, density = opt.density ?? 1;
   const colors = opt.colors || ['255,255,255', '255,255,255', '214,200,255']; // білий і лавандовий
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
@@ -36,7 +36,7 @@ export function mount(el, opt = {}) {
     W = el.clientWidth; H = el.clientHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round((W * H) / (weak ? 9000 : 5500));
+    const n = Math.round((W * H) / (weak ? 9000 : 5500) * density);
     while (flakes.length < n) flakes.push(make());
     flakes.length = n;
     if (!running) draw(0);

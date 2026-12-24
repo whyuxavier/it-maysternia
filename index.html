@@ -2071,13 +2071,13 @@ teachHash();setTeach(TEACH);syncWho();oldHash();markNew();route();loadUpdates();
 
 /* ===== Сніг: лише на головній і лише взимку; у темній темі білий, у світлій пастельно-блакитний (snow.js вантажиться тільки тоді) ===== */
 (()=>{const el=document.getElementById('snow');let snow=null,loading=false,snowT='';
-  const LIGHT=['190,220,243','164,203,236','208,231,247'];
+  const LIGHT=['174,211,241','146,192,232','192,222,245'];
   const winter=()=>{if(/[?&]season=winter/.test(location.search))return true;const d=new Date(),m=d.getMonth();return m===11||m===0||m===1||(m===10&&d.getDate()>=25)};
   function check(){
     const on=document.body.classList.contains('home')&&winter(),th=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
     if(snow&&snowT!==th){snow.destroy();snow=null}
     if(on){el.hidden=false;if(snow){snow.wake();return}if(loading)return;loading=true;
-      import('./snow.js').then(m=>{loading=false;snowT=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';snow=m.mount(el,snowT==='dark'?{alpha:.75}:{alpha:.95,colors:LIGHT});check()}).catch(()=>{loading=false;el.hidden=true})}
+      import('./snow.js?v=2').then(m=>{loading=false;snowT=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';snow=m.mount(el,snowT==='dark'?{alpha:.75}:{alpha:1,colors:LIGHT,density:1.35});check()}).catch(()=>{loading=false;el.hidden=true})}
     else if(snow){snow.destroy();snow=null;el.hidden=true}else el.hidden=true}
   new MutationObserver(check).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   new MutationObserver(check).observe(document.body,{attributes:true,attributeFilter:['class']});
