@@ -280,6 +280,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
   <header><h2 id="setT">Налаштування</h2><button class="rb" data-x aria-label="Закрити"><svg class="i"><use href="#ic-x"/></svg></button></header>
   <div class="grp"><div class="rowx"><span>Звук</span><button class="sw" id="sndSw" role="switch" aria-label="Звук"></button></div>
   <div class="rowx"><span>Гучність</span><input type="range" class="itm-vol" id="vol" min="0" max="100" step="5" aria-label="Гучність"></div>
+  <div class="rowx" id="vibRow"><span>Вібрація</span><button class="sw" id="vibSw" role="switch" aria-label="Вібрація"></button></div>
   <div class="rowx"><span>Темна тема</span><button class="sw" id="dark" role="switch" aria-label="Темна тема"></button></div></div>
   <div class="grp">
     <p><svg class="i"><use href="#ic-hand"/></svg>Тягни корабель, торкнись — повернеться. Кораблі не торкаються один одного.</p>
@@ -354,10 +355,13 @@ function toast(t){$('.toast')?.remove();const d=document.createElement('div');d.
 /* ===== збереження ===== */
 const KEY='star-battle-v1';
 const START=['0.0.0.0.0.1','1.0.1.0.0.1','0.1.0.0.0.1','1.0.0.0.0.1'];
-let S={gems:40,own:[],fleet:START.slice(),cups:[],snd:true,all:false,diff:1,theme:'dark',st:null,ach:null};
+let S={gems:40,own:[],fleet:START.slice(),cups:[],snd:true,all:false,diff:1,theme:'dark',vib:true,st:null,ach:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}$('#gems').textContent=S.gems};
 
+/* ===== вібрація (телефони; Safari на iPhone її не підтримує) ===== */
+const canVib='vibrate' in navigator&&matchMedia('(pointer:coarse)').matches;
+const buzz=p=>{if(canVib&&S.vib)try{navigator.vibrate(p)}catch(e){}};
 /* ===== звук ===== */
 let ac=null;
 function tone(f,d,type='square',v=.06,to=0,at=0){if(!S.snd)return;try{ac=ac||new (window.AudioContext||webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
@@ -640,6 +644,7 @@ function arena(G,opt){
   async function anim(s,k,mode,fast){ // постріл s стає k-м
     const mine=s[0]===G.me,b=mine?F:M;if(!fast){b.beam(s[1],!mine);sfx.zap();await wait(still?80:180);if(!alive)return}
     sync(k,mode);b.boom(s[1],s[2]);
+    if(!fast&&s[2])buzz(s[2]===2?[70,50,160]:55);
     if(!s[2])sfx.miss();else if(s[2]===1)sfx.hit();else{mine?sfx.sunk():sfx.ouch();b.el.classList.remove('shake');void b.el.offsetWidth;b.el.classList.add('shake')}
     if(!fast)await wait(still?200:s[2]===2?620:s[2]?380:300)}
   let last='';
@@ -753,12 +758,13 @@ $('[data-x]',set).onclick=()=>set.close();set.onclick=e=>{if(e.target===set)set.
 $('#qr').onclick=()=>$('#qr').close();
 $('#snd').onclick=$('#sndSw').onclick=sndToggle;
 $('#vol').oninput=e=>{window.itmSetVolume&&itmSetVolume(e.target.value/100);e.target.style.setProperty('--v',e.target.value+'%')};$('#vol').onchange=e=>window.itmSetVolume&&itmSetVolume(e.target.value/100,S.snd);
+$('#vibRow').hidden=!canVib;$('#vibSw').setAttribute('aria-checked',S.vib);$('#vibSw').onclick=()=>{S.vib=!S.vib;save();$('#vibSw').setAttribute('aria-checked',S.vib);buzz(55)};
 $('#allSw').onclick=()=>{S.all=!S.all;save();$('#allSw').setAttribute('aria-checked',S.all);if(location.hash==='#hangar')hangar()};
 function theme(){document.documentElement.dataset.theme=S.theme==='light'?'light':'dark';$('meta[name=theme-color]').content=S.theme==='light'?'#ffffff':'#171628';$('#dark').setAttribute('aria-checked',S.theme!=='light')}
 $('#dark').onclick=()=>{S.theme=S.theme==='light'?'dark':'light';save();theme();sfx.tap();if(S.theme==='light')ach('eyes')};
 $('.brand').addEventListener('click',()=>{if(++T.logo>=10)ach('logo');save()});
 let armed=false;function arm(v){armed=v;$('#reset').textContent=v?'Точно скинути?':'Скинути прогрес'}
-$('#reset').onclick=()=>{if(!armed)return arm(true);S={gems:40,own:[],fleet:START.slice(),cups:[],snd:S.snd,all:false,diff:S.diff,theme:S.theme,st:null,ach:{}};save();location.hash='';location.reload()};
+$('#reset').onclick=()=>{if(!armed)return arm(true);S={gems:40,own:[],fleet:START.slice(),cups:[],snd:S.snd,all:false,diff:S.diff,theme:S.theme,vib:S.vib,st:null,ach:{}};save();location.hash='';location.reload()};
 if(!Array.isArray(S.fleet)||S.fleet.length!==4)S.fleet=START.slice();S.fleet=S.fleet.map(d=>parse(d).join('.'));
 save();theme();sndUI();route();check();
 </script>
