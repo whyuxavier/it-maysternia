@@ -1,45 +1,45 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "top": [
   {
    "p": "mouse-racer",
-   "n": 105
+   "n": 102
   },
   {
    "p": "keyboard-race",
-   "n": 81
+   "n": 85
   },
   {
    "p": "fificlick",
-   "n": 76
+   "n": 60
   },
   {
    "p": "pixelka",
-   "n": 55
-  },
-  {
-   "p": "robot-courier",
-   "n": 42
+   "n": 52
   },
   {
    "p": "key-puzzle",
-   "n": 41
+   "n": 35
   },
   {
    "p": "block-puzzle",
-   "n": 40
-  },
-  {
-   "p": "fifipc",
-   "n": 36
-  },
-  {
-   "p": "photo-puzzle",
-   "n": 36
+   "n": 34
   },
   {
    "p": "draw-circle",
-   "n": 36
+   "n": 30
+  },
+  {
+   "p": "fifipc",
+   "n": 27
+  },
+  {
+   "p": "virtual-pc",
+   "n": 27
+  },
+  {
+   "p": "photo-puzzle",
+   "n": 27
   }
  ]
 }
