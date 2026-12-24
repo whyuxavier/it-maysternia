@@ -35,8 +35,8 @@ function heroArt() {
     <pattern id="hCurb" width="28" height="5" patternUnits="userSpaceOnUse"><rect width="14" height="5" fill="#e8574f"/><rect x="14" width="14" height="5" fill="#fbfbfa"/></pattern>
     <rect x="20" y="28" width="480" height="196" rx="22" fill="#93cf6f" filter="url(#hs)"/>
     <g clip-path="url(#hTrack)">
-      <image href="${tile('top')}" x="20" y="28" width="480" height="30" preserveAspectRatio="none" style="image-rendering:pixelated"/>
-      <image href="${tile('bot')}" x="20" y="194" width="480" height="30" preserveAspectRatio="none" style="image-rendering:pixelated"/>
+      <svg x="20" y="28" width="480" height="30" viewBox="0 0 160 10"><image href="${tile('top')}" width="640" height="10" style="image-rendering:pixelated"/></svg>
+      <svg x="20" y="194" width="480" height="30" viewBox="0 0 160 10"><image href="${tile('bot')}" width="640" height="10" style="image-rendering:pixelated"/></svg>
       <rect x="20" y="58" width="480" height="136" fill="#b9bdcc"/>
       <rect x="20" y="53" width="480" height="5" fill="url(#hCurb)"/>
       <rect x="20" y="194" width="480" height="5" fill="url(#hCurb)"/>
@@ -116,8 +116,8 @@ function mountHomeTrack(el) {
   else {
     const loop = (node, dist) => node.animate([{ transform: 'translateX(0)' }, { transform: `translateX(-${dist}px)` }], { duration: dist / SPEED * 1000, iterations: Infinity });
     const small = matchMedia('(max-width:640px)').matches;
-    loop(field.firstChild, 120);
-    track.querySelectorAll('.hv-t').forEach(n => loop(n, small ? 384 : 480));
+    loop(field.firstChild, 1440);
+    track.querySelectorAll('.hv-t').forEach(n => loop(n, small ? 1536 : 1920));
     track.querySelectorAll('.hv-c').forEach(n => loop(n, small ? 484 : 476));
     track.querySelectorAll('.h-dash').forEach(n => loop(n, 480));
     runs.forEach((r, i) => r.animate(Array.from({ length: 81 }, (_, n) => ({ transform: at(ph[i], n * T / 80) })), { duration: T * 1000, iterations: Infinity }));

@@ -102,13 +102,13 @@ import { SHORTCUTS, CATEGORIES } from '../content/shortcuts.js';
 // Усі зірочки: перегони + уроки.
 // Зірочки лише з перегонів — ними відкриваються машинки й фарби в гаражі.
 export function raceStars() {
-  let n = 0;
+  let n = store.data.race.online || 0; // за призові місця в онлайн-заїздах
   for (const t of Object.values(store.data.race.tracks)) n += t.stars || 0;
   return n;
 }
 export function totalStars() {
   const d = store.data;
-  let n = 0;
+  let n = d.race.online || 0;
   for (const t of Object.values(d.race.tracks)) n += t.stars || 0;
   for (const l of Object.values(d.lessons)) n += l.stars || 0;
   return n;

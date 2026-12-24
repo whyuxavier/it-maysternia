@@ -1,42 +1,65 @@
 // Оточення траси: узбіччя з травою, деревами, кущами й ліхтарями (вигляд згори, піксель-арт).
 // Узбіччя прокручується назад, коли твоя машинка їде, — так видно швидкість.
-const TW = 160, TH = 10;
 const cache = {};
 
 function rng(seed) { return () => { seed = (seed * 1103515245 + 12345) >>> 0; return (seed >>> 8) / 16777216; }; }
 function disc(g, cx, cy, r, col) { g.fillStyle = col; for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r + r * 0.6) g.fillRect(cx + x, cy + y, 1, 1); }
 
-// side: 'top' — дорога знизу тайла, 'bot' — дорога зверху.
+/* ---------- чанки: поле складається з різних квадратиків, а не з одного повторюваного малюнка ---------- */
+const px = (g, x, y, col, w = 1, h = 1) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+const DRAW = {
+  tree(g, x, y, R = 4) {
+    disc(g, x + 1, y + 1, R, 'rgba(40,70,40,.35)');
+    disc(g, x, y, R, '#3d8b45'); disc(g, x - 1, y - 1, R - 2, '#58ad5a'); px(g, x - 2, y - 2, '#7cc876');
+  },
+  bush(g, x, y) { disc(g, x, y, 2, '#4a9e50'); disc(g, x + 3, y, 2, '#4a9e50'); px(g, x - 1, y - 1, '#6cbf66'); px(g, x + 2, y - 1, '#6cbf66'); },
+  shrub(g, x, y) { disc(g, x, y, 2, '#4a9e50'); px(g, x - 1, y - 1, '#6cbf66'); },
+  flow(g, x, y, r) { const cols = ['#fff', '#ffd43b', '#ff8fab']; const n = r() * 3 | 0; for (let k = 0; k < 4; k++) px(g, x + (k * 3) % 7 - 3, y + (k % 2) * 2 - 1, cols[(k + n) % 3]); },
+  tuft(g, x, y) { px(g, x - 1, y, '#6fb04f', 1, 2); px(g, x, y - 1, '#6fb04f', 1, 3); px(g, x + 1, y, '#6fb04f', 1, 2); },
+  stone(g, x, y) { px(g, x - 1, y + 1, 'rgba(40,70,40,.3)', 4, 1); px(g, x - 1, y - 1, '#a9b0b8', 3, 2); px(g, x - 1, y - 1, '#ced3d9', 2, 1); },
+};
+// Що може бути в чанку: [назва, як часто, [предмет, x, y, розмір]…]; x та y — частки чанка.
+const FIELD = [
+  ['grass', 9], ['tuft', 5, ['tuft', .3, .4], ['tuft', .7, .65]], ['flow', 2, ['flow', .5, .5]], ['flow2', 1, ['flow', .3, .3], ['flow', .65, .7], ['tuft', .7, .3]],
+  ['shrub', 2, ['shrub', .5, .5]], ['bush', 2, ['bush', .45, .5], ['tuft', .75, .8]], ['tree', 3, ['tree', .5, .5]], ['small', 2, ['tree', .5, .5, 3], ['flow', .7, .82]],
+  ['grove', 1, ['tree', .3, .35], ['tree', .7, .66, 3], ['shrub', .25, .8]], ['big', 1, ['tree', .5, .5, 5]], ['stone', 1, ['stone', .5, .55], ['tuft', .7, .4]],
+];
+// Узбіччя траси — вузька смужка: по одному предмету на чанк.
+const VERGE = [['grass', 4], ['tuft', 3, ['tuft', .5, .5]], ['flow', 2, ['flow', .5, .5]], ['shrub', 2, ['shrub', .5, .5]], ['bush', 2, ['bush', .4, .5]], ['tree', 4, ['tree', .5, .45]], ['small', 2, ['tree', .5, .5, 3]], ['stone', 1, ['stone', .5, .5]]];
+
+// Малює мапу cols×rows чанків. Однакові предмети не стоять поруч, навіть на стику повтору.
+function chunks(g, kinds, cols, rows, cw, ch, r) {
+  const W = cols * cw, H = rows * ch, map = [];
+  px(g, 0, 0, '#93cf6f', W, H);
+  for (let i = W * H / 18; i > 0; i--) px(g, r() * W | 0, r() * H | 0, r() < .5 ? '#7fbf5e' : '#a6da84', 1 + (r() * 2 | 0), 1);
+  const total = kinds.reduce((a, k) => a + k[1], 0);
+  const roll = () => { let n = r() * total; return kinds.find(k => (n -= k[1]) < 0) || kinds[0]; };
+  const at = (x, y) => map[((y + rows) % rows) * cols + (x + cols) % cols];
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    let k, n = 0;
+    do k = roll(); while (n++ < 12 && k[0] !== 'grass' && [at(x - 1, y), at(x, y - 1), at(x + 1, y), at(x, y + 1)].includes(k));
+    map[y * cols + x] = k;
+    const flip = r() < .5, jx = (r() - .5) * cw * .55, jy = (r() - .5) * (ch > 10 ? ch * .55 : 2);
+    const fit = (v, len) => (len > 12 ? Math.max(6, Math.min(len - 7, v)) : v); // предмет не вилазить за свій чанк
+    for (const [what, fx, fy, size] of k.slice(2)) DRAW[what](g, Math.round(x * cw + fit((flip ? 1 - fx : fx) * cw + jx, cw)), Math.round(y * ch + fit(fy * ch + jy, ch)), size || (what === 'flow' ? r : undefined));
+  }
+}
+function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+
+// Узбіччя траси. side: 'top' — дорога знизу тайла, 'bot' — дорога зверху.
+export const VERGE_W = 640, VERGE_H = 10; // у пікселях малюнка; на екрані ×3
 export function tile(side) {
   if (cache[side]) return cache[side];
-  const c = document.createElement('canvas'); c.width = TW; c.height = TH;
-  const g = c.getContext('2d'), r = rng(side === 'top' ? 7 : 42);
-  g.fillStyle = '#93cf6f'; g.fillRect(0, 0, TW, TH);
-  for (let i = 0; i < 90; i++) { g.fillStyle = r() < .5 ? '#7fbf5e' : '#a6da84'; g.fillRect(r() * TW | 0, r() * TH | 0, 1 + (r() * 2 | 0), 1); }
-  const roadY = side === 'top' ? TH - 1 : 0, farY = side === 'top' ? 3 : TH - 4;
-  // ліхтарі біля дороги
-  for (const x of [22, 102]) {
-    g.fillStyle = '#6c7380'; g.fillRect(x, farY - 1, 2, 2);
-    const dir = side === 'top' ? 1 : -1;
-    for (let k = 1; k <= 4; k++) g.fillRect(x + 1, farY + dir * k, 1, 1);
-    g.fillStyle = '#ffe066'; g.fillRect(x, farY + dir * 5, 3, 1);
+  const c = canvas(VERGE_W, VERGE_H), g = c.getContext('2d'), top = side === 'top';
+  chunks(g, VERGE, VERGE_W / 20, 1, 20, VERGE_H, rng(top ? 7 : 42));
+  // ліхтарі біля дороги — рівним кроком, на межі чанків
+  const farY = top ? 3 : VERGE_H - 4, dir = top ? 1 : -1;
+  for (let x = 79; x < VERGE_W; x += 80) {
+    px(g, x, farY - 1, '#6c7380', 2, 2);
+    for (let k = 1; k <= 4; k++) px(g, x + 1, farY + dir * k, '#6c7380');
+    px(g, x, farY + dir * 5, '#ffe066', 3, 1);
   }
-  // дерева, кущі, квіти — повторюються з кроком тайла, тому ставимо подалі від країв
-  const items = side === 'top'
-    ? [['tree', 8, 4], ['bush', 36, 6], ['tree', 55, 3], ['flow', 70, 6], ['tree', 82, 4], ['bush', 120, 5], ['tree', 138, 3], ['flow', 150, 7]]
-    : [['bush', 10, 4], ['tree', 34, 5], ['flow', 46, 3], ['tree', 64, 6], ['bush', 88, 5], ['tree', 118, 5], ['flow', 130, 4], ['tree', 148, 6]];
-  for (const [kind, x, y] of items) {
-    if (kind === 'tree') {
-      disc(g, x + 1, y + 1, 4, 'rgba(40,70,40,.35)');
-      disc(g, x, y, 4, '#3d8b45'); disc(g, x - 1, y - 1, 2, '#58ad5a'); g.fillStyle = '#7cc876'; g.fillRect(x - 2, y - 2, 1, 1);
-    } else if (kind === 'bush') {
-      disc(g, x, y, 2, '#4a9e50'); disc(g, x + 3, y, 2, '#4a9e50'); g.fillStyle = '#6cbf66'; g.fillRect(x - 1, y - 1, 1, 1); g.fillRect(x + 2, y - 1, 1, 1);
-    } else {
-      const cols = ['#fff', '#ffd43b', '#ff8fab'];
-      for (let k = 0; k < 4; k++) { g.fillStyle = cols[k % 3]; g.fillRect(x + (k * 3) % 7, y + (k % 2) * 2 - 1, 1, 1); }
-    }
-  }
-  g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(0, roadY, TW, 1);
+  px(g, 0, top ? VERGE_H - 1 : 0, 'rgba(0,0,0,.12)', VERGE_W, 1);
   return (cache[side] = c.toDataURL());
 }
 
@@ -67,44 +90,25 @@ export function mountScenery(trackEl, still = false) {
   };
 }
 
-// Вертикальне узбіччя для фону всього сайту: сторінка — це траса, а по краях трава з деревами.
-// side: 'l' — дорога праворуч від тайла, 'r' — ліворуч. dark — приглушені кольори для темної теми.
-export const PAGE_TW = 40, PAGE_TH = 120;
+// Фон сайту. side: 'l' і 'r' — вертикальні узбіччя (дорога праворуч / ліворуч), 'f' — поле навколо траси.
+// dark — приглушені кольори для темної теми. Розміри на екрані (×3) — у css/kids.css.
 export function pageTile(side, dark = false) {
   const key = 'p' + side + (dark ? 'd' : '');
   if (cache[key]) return cache[key];
-  const W = PAGE_TW, H = PAGE_TH;
-  const c = document.createElement('canvas'); c.width = W; c.height = H;
-  const g = c.getContext('2d'), r = rng(side === 'l' ? 11 : 29);
-  g.fillStyle = '#93cf6f'; g.fillRect(0, 0, W, H);
-  for (let i = 0; i < 260; i++) { g.fillStyle = r() < .5 ? '#7fbf5e' : '#a6da84'; g.fillRect(r() * W | 0, r() * H | 0, 1, 1 + (r() * 2 | 0)); }
-  const near = x => side === 'l' ? W - 1 - x : x; // відстань від дороги → координата
-  // ліхтарі біля дороги (на полі — без них)
-  if (side !== 'f') for (const y of [18, 78]) {
-    const bx = near(3), dir = side === 'l' ? 1 : -1;
-    g.fillStyle = '#6c7380'; g.fillRect(bx - 1, y, 2, 2);
-    for (let k = 1; k <= 4; k++) g.fillRect(bx + dir * k, y + 1, 1, 1);
-    g.fillStyle = '#ffe066'; g.fillRect(bx + dir * 5, y, 1, 3);
-  }
-  const items = side === 'f'
-    ? [['tree', 6, 10], ['flow', 30, 18], ['bush', 20, 40], ['tree', 33, 58], ['flow', 8, 74], ['tree', 16, 96], ['bush', 34, 110]]
-    : side === 'l'
-    ? [['tree', 10, 6], ['bush', 18, 34], ['tree', 24, 52], ['flow', 9, 64], ['tree', 12, 92], ['bush', 26, 104], ['flow', 30, 20], ['tree', 33, 76]]
-    : [['bush', 12, 8], ['tree', 22, 26], ['flow', 9, 44], ['tree', 14, 60], ['tree', 30, 88], ['bush', 16, 108], ['flow', 28, 6], ['tree', 34, 44]];
-  for (const [kind, d, y] of items) {
-    const x = near(d);
-    if (kind === 'tree') {
-      disc(g, x + 1, y + 1, 4, 'rgba(40,70,40,.35)');
-      disc(g, x, y, 4, '#3d8b45'); disc(g, x - 1, y - 1, 2, '#58ad5a'); g.fillStyle = '#7cc876'; g.fillRect(x - 2, y - 2, 1, 1);
-    } else if (kind === 'bush') {
-      disc(g, x, y, 2, '#4a9e50'); disc(g, x, y + 3, 2, '#4a9e50'); g.fillStyle = '#6cbf66'; g.fillRect(x - 1, y - 1, 1, 1); g.fillRect(x - 1, y + 2, 1, 1);
-    } else {
-      const cols = ['#fff', '#ffd43b', '#ff8fab'];
-      for (let k = 0; k < 4; k++) { g.fillStyle = cols[k % 3]; g.fillRect(x + (k % 2) * 2 - 1, y + (k * 3) % 7, 1, 1); }
+  const field = side === 'f', W = field ? 480 : 40, H = field ? 288 : 480;
+  const c = canvas(W, H), g = c.getContext('2d');
+  if (field) chunks(g, FIELD, 20, 12, 24, 24, rng(5));
+  else {
+    chunks(g, FIELD, 2, 24, 20, 20, rng(side === 'l' ? 11 : 29));
+    const near = x => side === 'l' ? W - 1 - x : x, dir = side === 'l' ? 1 : -1; // відстань від дороги → координата
+    for (let y = 19; y < H; y += 60) {
+      px(g, near(3) - 1, y, '#6c7380', 2, 2);
+      for (let k = 1; k <= 4; k++) px(g, near(3) + dir * k, y + 1, '#6c7380');
+      px(g, near(3) + dir * 5, y, '#ffe066', 1, 3);
     }
+    px(g, near(0), 0, 'rgba(0,0,0,.12)', 1, H);
   }
-  if (side !== 'f') { g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(near(0), 0, 1, H); }
-  if (dark) { g.globalCompositeOperation = 'multiply'; g.fillStyle = '#8f8aa3'; g.fillRect(0, 0, W, H); }
+  if (dark) { g.globalCompositeOperation = 'multiply'; px(g, 0, 0, '#8f8aa3', W, H); }
   return (cache[key] = c.toDataURL());
 }
 

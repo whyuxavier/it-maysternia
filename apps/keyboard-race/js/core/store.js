@@ -33,7 +33,7 @@ export function defaultData() {
     records: {},          // { uk: {wpm, cpm, acc, at}, en: ... }
     chars: { uk: {}, en: {} }, // статистика символів { "ж": {h: спроби, e: помилки} }
     shortcuts: {},        // { copy: {ok: n, at} }
-    race: { tracks: {}, ghosts: {}, records: {}, car: 'sedan', color: '#e03131', rival: 'normal', wins: 0, races: 0, owned: [], paints: [] },
+    race: { tracks: {}, ghosts: {}, records: {}, car: 'sedan', color: '#e03131', rival: 'normal', wins: 0, races: 0, online: 0, owned: [], paints: [] },
     fuel: 0,              // каністри бензину (валюта гаража)
     fuelEarned: 0,        // усього зароблено
     starFuel: 0,          // скільки каністр уже видано за зірочки (1 за кожні 3)
@@ -89,7 +89,7 @@ export function sanitize(raw) {
     if (typeof r.car === 'string') dr.car = r.car.slice(0, 20);
     if (typeof r.color === 'string' && /^#[0-9a-f]{6}$/i.test(r.color)) dr.color = r.color;
     if (['calm', 'normal', 'fast'].includes(r.rival)) dr.rival = r.rival;
-    dr.wins = num(r.wins); dr.races = num(r.races);
+    dr.wins = num(r.wins); dr.races = num(r.races); dr.online = Math.max(0, Math.floor(num(r.online)));
     if (Array.isArray(r.owned)) dr.owned = [...new Set(r.owned.filter(x => typeof x === 'string' && x.length < 20))];
     if (Array.isArray(r.paints)) dr.paints = [...new Set(r.paints.filter(x => typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x)))];
   }

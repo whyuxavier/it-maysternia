@@ -2,12 +2,13 @@
 import { store } from '../core/store.js';
 import { icon, esc, sound, announce, toast } from '../core/ui.js';
 import { createTypingBlock } from '../core/typing.js';
-import { markDone, activity } from '../core/stats.js';
-import { carEl, CARS } from '../core/cars.js';
-import { myCar, myColor, addFuel, fuelWord } from '../core/fuel.js';
+import { markDone, activity, raceStars, checkAchievements } from '../core/stats.js';
+import { carEl, CARS, STAR_COLORS } from '../core/cars.js';
+import { myCar, myColor, addFuel, fuelWord, syncStarFuel } from '../core/fuel.js';
 import { vergeHTML, mountScenery, resetField } from '../core/scenery.js';
 import { setLast } from '../core/nav.js';
-import * as net from '../../../rooms/online.js?v=2';
+import { openGarage, closeGarage } from './garage.js';
+import * as net from '../../../rooms/online.js?v=3';
 
 const reduced = () => store.data.settings.motion === 'reduce' || (store.data.settings.motion === 'system' && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const MAX_LANES = 6;
@@ -18,7 +19,7 @@ export function render(el, { parts, query }) {
   const opt = { lang: store.data.settings.typingLang, what: 'w1', dur: 60 };
   const code = (parts[0] || '').replace(/\D/g, '');
   start();
-  return () => { alive = false; stopWait && stopWait(); race && race.stop(); if (player) player.stop(); field(false); };
+  return () => { alive = false; closeGarage(); stopWait && stopWait(); race && race.stop(); if (player) player.stop(); field(false); };
 
   function field(on) { document.body.classList.toggle('bg-field', on); if (!on) resetField(); }
 
@@ -33,9 +34,15 @@ export function render(el, { parts, query }) {
     showEntry(code);
   }
 
+  /* ---------- гараж, поки чекаємо ---------- */
+  function garageBtn() { return `<button class="btn" type="button" data-garage>${icon('car')} Гараж</button>`; }
+  function bindGarage(root) { root.querySelector('[data-garage]')?.addEventListener('click', () => openGarage(() => { showMyCar(); sendCar(); })); }
+  function showMyCar() { el.querySelector('[data-car]')?.replaceChildren(carEl(myCar().id, myColor(), 4)); }
+  function sendCar() { player && player.setCar(myCar().id, myColor()).catch(e => { if (alive && !net.isGone(e)) toast(net.errText(e), { icon: 'warn' }); }); }
+
   /* ---------- вхід ---------- */
   function showEntry(pre = '', err = '') {
-    phase = 'entry'; field(false);
+    phase = 'entry'; field(false); closeGarage();
     el.innerHTML = `<div class="page">
       <div class="page-head"><h1>Онлайн-заїзд</h1></div>
       <div class="field onl-name"><label for="onName">Твоє ім’я</label><input type="text" id="onName" maxlength="30" autocomplete="off" value="${esc(net.savedName())}"></div>
@@ -93,9 +100,9 @@ export function render(el, { parts, query }) {
     phase = 'class'; field(false);
     el.innerHTML = `<div class="page"><div class="card onl-wait">
       <span data-car></span><h1>${esc(c.cls)}</h1><p><b>${esc(c.name)}</b>, ти в класі. Заїзд почне вчитель.</p><p class="muted" data-other></p>
-      <div class="btn-row"><a class="btn" href="#/race">${icon('flag')} Потренуватися</a><button class="btn ghost" type="button" data-out>Вийти з класу</button></div>
+      <div class="btn-row">${garageBtn()}<a class="btn" href="#/race">${icon('flag')} Потренуватися</a><button class="btn ghost" type="button" data-out>Вийти з класу</button></div>
     </div></div>`;
-    el.querySelector('[data-car]').appendChild(carEl(myCar().id, myColor(), 4));
+    showMyCar(); bindGarage(el);
     el.querySelector('[data-out]').addEventListener('click', () => { stopWait && stopWait(); net.leaveClass(); showEntry(); });
     stopWait && stopWait();
     stopWait = net.waitClass(c.token, 'keyboard',
@@ -107,8 +114,10 @@ export function render(el, { parts, query }) {
   /* ---------- заїзд ---------- */
   async function joinRace(c, name) {
     const p = make();
-    await p.join(c, name, myCar().id, myColor());
+    const id = myCar().id, col = myColor();
+    await p.join(c, name, id, col);
     player = p; begin();
+    if (id !== myCar().id || col !== myColor()) sendCar(); // змінив машинку, поки входив
   }
   function attach(m) { player = make(); player.attach(m); begin(); }
   function make() { return new net.Player({ game: 'keyboard', onState: s => alive && onState(s), onLost: () => { if (!alive) return; race && race.stop(); race = null; player = null; const c = net.myClass(); if (c) waitTeacher(c); else showEntry('', 'Заїзд завершено.'); } }); }
@@ -129,7 +138,7 @@ export function render(el, { parts, query }) {
 
   function onState(s) {
     const me = s.players.find(p => p.id === s.me);
-    if (s.status === 'run' && me && me.in && !(race && race.round === s.round)) { race && race.stop(); race = startRace(s); phase = 'race'; }
+    if (s.status === 'run' && me && me.in && !(race && race.round === s.round)) { closeGarage(); race && race.stop(); race = startRace(s); phase = 'race'; }
     if (race && race.round === s.round && s.status !== 'lobby') { race.state(s); if (s.status === 'end' && phase !== 'res') { phase = 'res'; race.end(s); } else if (phase === 'res') race.results(s); return; }
     if (race) { race.stop(); race = null; }
     lobby(s, me);
@@ -144,16 +153,17 @@ export function render(el, { parts, query }) {
           ${s.cls ? '' : `<div class="onl-share"><div class="onl-big" aria-label="Код заїзду">${s.code}</div><button class="btn small" type="button" data-copy>${icon('upload')} Копіювати посилання</button></div>`}
           <p class="onl-msg" data-msg role="status"></p>
           <ul class="onl-list" data-list></ul>
-          ${host ? `<div class="btn-row"><button class="btn primary" type="button" data-go>${icon('flag')} На старт!</button></div>` : ''}
+          <div class="btn-row">${host ? `<button class="btn primary" type="button" data-go>${icon('flag')} На старт!</button>` : ''}${garageBtn()}</div>
         </div></div>`;
       el.querySelector('[data-out]').addEventListener('click', leave);
       el.querySelector('[data-copy]')?.addEventListener('click', async () => { const u = net.gameURL('keyboard', s.code); try { await navigator.clipboard.writeText(u); toast('Посилання скопійовано'); } catch (e) { toast(u, { duration: 9000 }); } });
+      bindGarage(el);
       el.querySelector('[data-go]')?.addEventListener('click', () => hostDo('start'));
     }
     const n = s.players.filter(p => p.on).length;
     el.querySelector('[data-msg]').textContent = late ? 'Заїзд уже йде. Поїдеш у наступному.' : host ? (n < 2 ? 'Надішли код другові й чекай на нього тут.' : 'Усі готові? Тисни «На старт!»') : s.cls ? 'Чекаємо на старт від учителя.' : 'Чекаємо, поки друг дасть старт.';
     const go = el.querySelector('[data-go]'); if (go) go.disabled = n < 2 || late;
-    const key = s.players.map(p => p.id + p.on).join();
+    const key = s.players.map(p => p.id + p.on + p.c + p.k).join();
     if (key !== lastKey) {
       if (lastKey && s.players.length > lastKey.split(',').length) sound('success');
       lastKey = key;
@@ -190,11 +200,12 @@ export function render(el, { parts, query }) {
         const d = document.createElement('div'); d.className = 'lane' + (p.id === s.me ? ' you' : '');
         d.innerHTML = `<span class="lane-name">${esc(p.id === s.me ? 'Ти' : p.n)}</span><div class="runner"></div>`;
         d.querySelector('.runner').appendChild(car(p, 3)); lanes.appendChild(d);
-        const v = view.get(p.id) || { pos: 0 }; v.lane = d; v.el = d.querySelector('.runner'); view.set(p.id, v);
+        const v = view.get(p.id) || { pos: 0 }; v.lane = d; v.el = d.querySelector('.runner'); v.look = p.c + p.k; view.set(p.id, v);
       });
     }
     function state(s) {
       cur = s; pickLanes(s);
+      s.players.forEach(p => { const v = view.get(p.id); if (v && v.look !== p.c + p.k) { v.look = p.c + p.k; v.el.replaceChildren(car(p, 3)); } });
       const r = net.ranking(s.players.map(p => p.id === s.me ? { ...p, p: Math.max(p.p, frac), d: p.d ?? done } : p), 'keyboard');
       const pl = r.findIndex(p => p.id === s.me) + 1, pe = el.querySelector('[data-pl]');
       if (pe) { pe.textContent = pl; pe.parentElement.classList.toggle('lead', pl === 1); el.querySelector('[data-of]').textContent = r.length; }
@@ -250,11 +261,22 @@ export function render(el, { parts, query }) {
       fin = true; if (block) block.destroy(); block = null; cd.textContent = '';
       const r = net.ranking(s.players.slice(), 'keyboard'), pl = r.findIndex(p => p.id === s.me) + 1;
       if (done != null && frac > 0 && acc >= 90 && r.length > 1) { const f = pl === 1 ? 3 : pl <= 3 ? 2 : 1; addFuel(f); toast(`+${f} ${fuelWord(f)} бензину за заїзд`, { icon: 'fuel' }); }
+      // Призове місце — одна зірочка за заїзд: нею відкриваються машинки й кольори.
+      let prize = '';
+      if (pl <= 3 && frac > 0 && r.length > 1) {
+        const was = raceStars(); store.data.race.online++; store.save(); syncStarFuel(); checkAchievements();
+        const now = raceStars(), fresh = x => x.stars > was && x.stars <= now;
+        const got = CARS.filter(x => !x.price && fresh(x)), paints = STAR_COLORS.filter(fresh);
+        prize = `<p class="res-note unlock">${icon('star')} +1 зірочка за ${pl} місце</p>`
+          + (got.length ? `<p class="res-note unlock">${icon('car')} У гаражі нова машинка: ${got.map(x => esc(x.name)).join(', ')}!</p>` : '')
+          + (paints.length ? `<p class="res-note unlock">${paints.map(x => `<span class="sw-dot" style="background:${x.c}"></span>`).join('')} Новий колір: ${paints.map(x => esc(x.name.toLowerCase())).join(', ')}!</p>` : '');
+      }
       if (pl === 1) sound('finish');
-      hostEl.innerHTML = `<div class="result card"><h2 tabindex="-1">${pl === 1 ? 'Перше місце!' : pl + ' місце'}</h2><ol class="onl-table" data-tab></ol>
+      hostEl.innerHTML = `<div class="result card"><h2 tabindex="-1">${pl === 1 ? 'Перше місце!' : pl + ' місце'}</h2>${prize}<ol class="onl-table" data-tab></ol>
         ${host ? `<div class="onl-again">${segs()}</div>` : ''}
-        <div class="btn-row">${host ? `<button class="btn primary" type="button" data-again>${icon('repeat')} Ще раз</button>` : `<span class="muted">${s.cls ? 'Чекаємо, що далі скаже вчитель.' : 'Чекаємо, чи буде ще заїзд.'}</span>`}<button class="btn" type="button" data-out2>Вийти</button></div></div>`;
+        <div class="btn-row">${host ? `<button class="btn primary" type="button" data-again>${icon('repeat')} Ще раз</button>` : `<span class="muted">${s.cls ? 'Чекаємо, що далі скаже вчитель.' : 'Чекаємо, чи буде ще заїзд.'}</span>`}${garageBtn()}<button class="btn" type="button" data-out2>Вийти</button></div></div>`;
       if (host) { bindSegs(hostEl); hostEl.querySelector('[data-again]').addEventListener('click', async e => { e.currentTarget.disabled = true; hostDo('again', await net.keyboardCfg(opt)); }); }
+      bindGarage(hostEl);
       hostEl.querySelector('[data-out2]').addEventListener('click', leave);
       results(s); hostEl.querySelector('h2').focus({ preventScroll: true });
       announce(`${pl} місце з ${r.length}`);

@@ -175,7 +175,7 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 .track{position:relative;border-radius:22px;background:#9da2b3;box-shadow:0 5px 0 var(--shadow-c);margin-bottom:1rem;overflow:hidden}
 .road{position:relative;padding:8px 0;background:#b9bdcc}
 [data-theme="dark"] .road{background:#4a4559}
-.verge{height:30px;background-repeat:repeat-x;background-size:28px 5px,480px 30px;image-rendering:pixelated;image-rendering:crisp-edges}
+.verge{height:30px;background-repeat:repeat-x;background-size:28px 5px,1920px 30px;image-rendering:pixelated;image-rendering:crisp-edges}
 [data-theme="dark"] .verge{filter:brightness(.72) saturate(.85)}
 [data-theme="dark"] .track{background:#3f3a4f}
 .lane{position:relative;height:52px;display:flex;align-items:center;padding-left:6px}
@@ -228,7 +228,7 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
   .race-stats{margin-left:0}
   .lane{height:44px}
   .runner{margin-left:58px}
-  .verge{height:24px;background-size:22px 4px,384px 24px}
+  .verge{height:24px;background-size:22px 4px,1536px 24px}
   .tb-preview,.race-page .tb-text{font-size:1.2rem}
 }
 .result h2:focus{outline:none}
@@ -290,7 +290,7 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 .track.compact .lane{height:38px}
 .track.compact .lane-name{font-size:.72rem}
 .track.compact .road{padding:4px 0}
-.track.compact .verge{height:20px;background-size:19px 3px,320px 20px}
+.track.compact .verge{height:20px;background-size:19px 3px,1280px 20px}
 /* вогник у шапці */
 .flame-chip{position:relative;display:inline-flex;align-items:center;gap:.3rem;height:44px;padding:0 .8rem 0 .6rem;border-radius:14px;background:var(--surface);color:var(--text);text-decoration:none;box-shadow:0 3px 0 var(--shadow-c),0 0 0 1px var(--line);font-family:var(--head);font-weight:800;font-size:1.15rem}
 .flame-chip:hover{transform:translateY(-1px)}
@@ -316,7 +316,7 @@ body{background-color:var(--road);background-image:
   linear-gradient(90deg,var(--grass) var(--vg),transparent var(--vg),transparent calc(100% - var(--vg)),var(--grass) calc(100% - var(--vg))),
   repeating-linear-gradient(180deg,var(--road-dash) 0 22px,transparent 22px 48px),
   repeating-linear-gradient(180deg,var(--road-dash) 0 22px,transparent 22px 48px);
-  background-size:5px 28px,5px 28px,120px 360px,120px 360px,100% 100%,4px 48px,4px 48px;
+  background-size:5px 28px,5px 28px,120px 1440px,120px 1440px,100% 100%,4px 48px,4px 48px;
   background-position:calc(var(--vg) - 5px) 0,calc(100% - var(--vg) + 5px) 0,calc(var(--vg) - 120px) 0,calc(100% - var(--vg) + 120px) 0,0 0,calc(33.3% - 2px) 0,calc(66.7% - 2px) 0;
   background-repeat:repeat-y,repeat-y,repeat-y,repeat-y,no-repeat,repeat-y,repeat-y;
   image-rendering:auto}
@@ -386,6 +386,13 @@ html{overflow-x:clip}
 .gar-own{margin:0}
 @media (max-width:760px){.gar{grid-template-columns:1fr}.gar-side{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center}.gar-road{width:150px}}
 
+/* гараж у вікні онлайн-заїзду */
+.garage-dlg .gar{grid-template-columns:180px minmax(0,1fr)}
+.garage-dlg .gar-side{top:0}
+.garage-dlg [data-say]{margin-bottom:.9rem}
+.garage-dlg [data-say][hidden]{display:none}
+@media (max-width:640px){.garage-dlg .gar{grid-template-columns:1fr}.garage-dlg .gar-side{gap:.5rem .9rem}.garage-dlg .gar-road{width:96px}.garage-dlg .gar-road canvas{zoom:.62}}
+
 /* повзунок гучності */
 .vol{-webkit-appearance:none;appearance:none;width:min(220px,100%);height:10px;border-radius:99px;background:linear-gradient(90deg,var(--coral) var(--v,80%),var(--line) var(--v,80%));outline:none;cursor:pointer}
 .vol::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fbfbfa;box-shadow:0 2px 0 rgba(0,0,0,.2),0 0 0 2px #3b3450}
@@ -407,8 +414,8 @@ html{overflow-x:clip}
 .gar-main .sw,.gar-main .sw-wrap{width:40px}.gar-main .sw{height:40px}
 
 /* ===== заїзд: замість сірого асфальту — поле з травою, траса проходить через нього ===== */
-body.bg-field{background:var(--grass) var(--vg-f) 0 0/120px 360px repeat;image-rendering:pixelated}
-[data-theme="dark"] body.bg-field{background:#93cf6f var(--vg-f) 0 0/120px 360px repeat}
+body.bg-field{background:var(--grass) var(--vg-f) 0 0/1440px 864px repeat;image-rendering:pixelated}
+[data-theme="dark"] body.bg-field{background:#93cf6f var(--vg-f) 0 0/1440px 864px repeat}
 [data-theme="dark"] body.bg-field::after{content:"";display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;-webkit-backdrop-filter:brightness(.72) saturate(.85);backdrop-filter:brightness(.72) saturate(.85)}
 .bg-field .race-page .track{box-shadow:none}
 .bg-field .race-head{--r:20px;--p:10px;background:color-mix(in srgb,var(--surface) 94%,transparent);border-radius:var(--r);padding:var(--p) 14px;box-shadow:0 4px 0 rgba(40,70,40,.18)}
@@ -426,18 +433,18 @@ body.bg-field{background:var(--grass) var(--vg-f) 0 0/120px 360px repeat;image-r
 /* шари, що їдуть: ширші за екран рівно на довжину петлі; рух — у home.js */
 .hv{position:relative;height:30px;overflow:hidden}
 .hv i,.h-dash,.home-field i{position:absolute;left:0;will-change:transform;image-rendering:pixelated}
-.hv-t{top:0;bottom:0;width:calc(100% + 480px);background:0 0/480px 30px repeat-x}
+.hv-t{top:0;bottom:0;width:calc(100% + 1920px);background:0 0/1920px 30px repeat-x}
 .hv-c{height:5px;width:calc(100% + 484px);background:repeating-linear-gradient(90deg,#e8574f 0 14px,#fbfbfa 14px 28px)}
 .hv.top .hv-c{bottom:0}.hv.bot .hv-c{top:0}
 .h-dash{top:-4px;height:4px;width:calc(100% + 480px);background:linear-gradient(90deg,rgba(255,255,255,.8) 50%,transparent 50%) 0 0/48px 4px repeat-x}
 .home-track .runner{width:100%;flex:none}
 .home-field{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.home-field i{top:0;bottom:0;width:calc(100% + 120px);background:var(--grass) var(--vg-f) 0 0/120px 360px repeat}
+.home-field i{top:0;bottom:0;width:calc(100% + 1440px);background:var(--grass) var(--vg-f) 0 0/1440px 864px repeat}
 body:has(>.home-field){position:relative}
 [data-theme="dark"] .home-field i{background-color:#93cf6f}
 [data-theme="dark"] .home-field::after,[data-theme="dark"] .hv::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28)}
 [data-theme="dark"] body:has(>.home-field)::after{display:none}
-@media (max-width:640px){.hv{height:24px}.hv-t{background-size:384px 24px}.hv-c{height:4px;background:repeating-linear-gradient(90deg,#e8574f 0 11px,#fbfbfa 11px 22px)}}
+@media (max-width:640px){.hv{height:24px}.hv-t{background-size:1536px 24px}.hv-c{height:4px;background:repeating-linear-gradient(90deg,#e8574f 0 11px,#fbfbfa 11px 22px)}}
 .bg-field .hero-road .hero-panel{box-shadow:0 5px 0 rgba(40,70,40,.2),0 0 0 1px var(--line)}
 .bg-field .section-head h2,.bg-field .section>h2{display:inline-block;background:color-mix(in srgb,var(--surface) 92%,transparent);padding:.3rem .9rem;border-radius:14px}
 @media (max-width:640px){.hero.hero-road{justify-content:center;gap:1.4rem}}

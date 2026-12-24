@@ -92,6 +92,16 @@ export class Player extends Poller {
   static async resume(game, code) { const m = mem('itm-race-' + game); return m && m.code === code ? m : null; }
   attach(m) { this.token = m.t; this.id = m.id; this.code = m.code; this.run(); }
   ask(known) { const m = this.mine() || {}; return rpc('itm_race_tick', { p_token: this.token, p_round: this.round || 0, p_pos: m.pos || 0, p_st: m.st || {}, p_done: m.done == null ? null : Math.round(m.done), p_known: known }); }
+  // Нова машинка: запити йдуть по черзі, відправляється лише останній вибір.
+  setCar(car, color) {
+    this.look = [car, color];
+    this.sending = this.sending || (async () => {
+      try { while (this.look) { const [c, k] = this.look; this.look = null; await rpc('itm_race_car', { p_token: this.token, p_car: c, p_color: k }); } }
+      finally { this.sending = null; }
+      if (this.alive) await this.once();
+    })();
+    return this.sending;
+  }
   leave() { this.stop(); mem('itm-race-' + this.game, null); return rpc('itm_race_leave', { p_token: this.token }).catch(() => {}); }
 }
 // Ведучий: друг, що створив заїзд (ключ), або вчитель (сеанс входу).

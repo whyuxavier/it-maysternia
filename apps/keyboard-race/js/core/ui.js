@@ -137,6 +137,7 @@ export function modal({ title, body, actions = [], onClose, wide = false, dismis
   openDialog = api;
   return api;
 }
+export function closeModal() { if (openDialog) openDialog.close(); }
 export function confirmDialog(title, text, okLabel = 'Так', danger = false) {
   return new Promise(res => {
     let result = false;

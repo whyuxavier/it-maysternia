@@ -1,13 +1,14 @@
 // Перегони: вибір траси, заїзд із ботами й «привидом» рекорду, гараж.
 import { store } from '../core/store.js';
-import { icon, esc, sound, announce, toast, confirmDialog } from '../core/ui.js';
+import { icon, esc, sound, announce, toast } from '../core/ui.js';
 import { createTypingBlock } from '../core/typing.js';
 import { checkAchievements, totalStars, raceStars, activity, markDone } from '../core/stats.js';
 import { TRACKS, GROUPS, RIVALS, BOTS } from '../content/tracks.js';
-import { CARS, COLORS, STAR_COLORS, EXCL_COLORS, COLOR_PRICE, carEl } from '../core/cars.js';
-import { fuel, hasCar, hasColor, myCar, myColor, buyCar, buyColor, fuelWord, grantLegacy, syncStarFuel } from '../core/fuel.js';
+import { CARS, STAR_COLORS, carEl } from '../core/cars.js';
+import { fuel, myCar, myColor, fuelWord, syncStarFuel } from '../core/fuel.js';
 import { vergeHTML, mountScenery } from '../core/scenery.js';
 import { setLast } from '../core/nav.js';
+import { renderGarage } from './garage.js';
 
 const R = () => store.data.race;
 const lang = () => store.data.settings.typingLang;
@@ -67,69 +68,6 @@ function renderList(el) {
   el.querySelector('[data-car]').appendChild(carEl(myCar().id, myColor(), 3));
   el.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { store.data.settings.typingLang = b.dataset.lang; store.save(); dispatchEvent(new Event('ka:lang')); renderList(el); }));
   el.querySelectorAll('[data-rival]').forEach(b => b.addEventListener('click', () => { R().rival = b.dataset.rival; store.save(); renderList(el); }));
-}
-
-/* ---------- гараж ---------- */
-function renderGarage(el) {
-  setLast('Гараж');
-  grantLegacy();
-  const stars = raceStars();
-  const cur = myCar(), col = myColor();
-  const fl = fuel();
-  const regular = CARS.filter(c => !c.price), excl = CARS.filter(c => c.price);
-  const card = c => {
-    const open = hasCar(c);
-    const cls = `car-card${c.price ? ' excl' : ''}${c.id === cur.id ? ' sel' : ''}${open ? '' : ' locked'}${!open && c.price && fl < c.price ? ' cant' : ''}`;
-    const lock = open ? '' : c.price ? `<span class="cc-price">${icon('fuel')} ${c.price}</span>` : `<span class="cc-lock">${icon('star')} ${c.stars}</span>`;
-    const label = open ? esc(c.name) : c.price ? `${esc(c.name)}: купити за ${c.price} ${fuelWord(c.price)}` : `${esc(c.name)}: потрібно ${c.stars} зірочок`;
-    return `<button type="button" class="${cls}" data-car="${c.id}" ${open || c.price ? '' : 'disabled'} aria-pressed="${c.id === cur.id}" aria-label="${label}">
-      <span class="cc-art"></span><span class="cc-name">${esc(c.name)}</span>${lock}</button>`;
-  };
-  const swatch = (x, excl) => {
-    const own = hasColor(x.c);
-    const price = own ? '' : excl ? `<span class="sw-price">${icon('fuel')} ${COLOR_PRICE}</span>` : `<span class="sw-price">${icon('star')} ${x.stars}</span>`;
-    return `<span class="sw-wrap"><button type="button" class="sw${x.c === col ? ' sel' : ''}${own ? '' : ' locked'}" data-color="${x.c}" ${!own && !excl ? 'disabled' : ''} ${excl && !own ? 'data-excl="1"' : ''} style="background:${x.c}" aria-label="${esc(x.name)}${own ? '' : excl ? `: ${COLOR_PRICE} каністр` : `: ${x.stars} зірочок`}" aria-pressed="${x.c === col}" title="${esc(x.name)}"></button>${price}</span>`;
-  };
-  const NAMES = { '#e03131': 'Червоний', '#2f9e44': 'Зелений', '#1c7ed6': 'Синій' };
-  el.innerHTML = `<div class="page garage-page">
-    <a class="back" href="#/race">${icon('left')} Перегони</a>
-    <h1>Гараж</h1>
-    <div class="gar">
-      <aside class="gar-side">
-        <div class="gar-road"><div data-preview></div></div>
-        <b class="gar-name">${esc(cur.name)}</b>
-        <div class="balance"><span class="pill amber" title="Зірочки">${icon('star')} ${stars}</span><span class="fuel-pill" title="Каністри бензину">${icon('fuel')} ${fl}</span></div>
-      </aside>
-      <div class="gar-main">
-        <div class="car-grid">${regular.concat(excl).map(card).join('')}</div>
-        ${cur.paintable ? `<div class="swatches">${COLORS.map(c => ({ c, name: NAMES[c] })).concat(STAR_COLORS).map(x => swatch(x, false)).join('')}${EXCL_COLORS.map(x => swatch(x, true)).join('')}</div>`
-          : `<p class="muted gar-own">Фірмовий колір</p>`}
-      </div>
-    </div>
-  </div>`;
-  el.querySelector('[data-preview]').appendChild(carEl(cur.id, col, 6));
-  el.querySelectorAll('.car-card').forEach(b => { const c = CARS.find(x => x.id === b.dataset.car); b.querySelector('.cc-art').appendChild(carEl(b.dataset.car, col, c && c.h > 30 ? 2 : 3)); });
-  const need = n => toast(`Не вистачає ${n} ${fuelWord(n)}. Заробляй їх у «Швидкості друку» та щоденному тренуванні.`, { icon: 'fuel' });
-  el.querySelectorAll('.car-card:not([disabled])').forEach(b => b.addEventListener('click', async () => {
-    const c = CARS.find(x => x.id === b.dataset.car);
-    if (!hasCar(c)) {
-      if (fuel() < c.price) return need(c.price - fuel());
-      if (!(await confirmDialog(`Купити «${c.name}»?`, `Це коштує ${c.price} ${fuelWord(c.price)}. У тебе ${fuel()}.`, 'Купити'))) return;
-      buyCar(c); sound('finish'); toast(`«${c.name}» тепер у твоєму гаражі!`, { icon: 'car' });
-      checkAchievements();
-    } else { R().car = c.id; store.save(); sound('key'); }
-    renderGarage(el);
-  }));
-  el.querySelectorAll('[data-color]:not([disabled])').forEach(b => b.addEventListener('click', async () => {
-    const c = b.dataset.color;
-    if (b.dataset.excl) {
-      const name = EXCL_COLORS.find(x => x.c === c).name;
-      if (fuel() < COLOR_PRICE) return need(COLOR_PRICE - fuel());
-      if (!(await confirmDialog(`Купити ${name.toLowerCase()} колір?`, `Це коштує ${COLOR_PRICE} каністр. У тебе ${fuel()}.`, 'Купити'))) return;
-      buyColor(c); sound('finish');
-    } else { R().color = c; store.save(); sound('key'); }
-    renderGarage(el);
-  }));
 }
 
 /* ---------- заїзд ---------- */

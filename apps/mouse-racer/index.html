@@ -260,6 +260,8 @@ h2{font-size:clamp(28px,6vw,44px);font-weight:700;line-height:1;margin-bottom:22
 .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:12px;max-width:460px;margin-bottom:20px}
 .sw{aspect-ratio:1;border:4px solid var(--k);box-shadow:4px 4px 0 var(--k)}
 .sw.on{outline:4px solid var(--k);outline-offset:4px;transform:translate(-2px,-2px)}
+#m-garage .box.wide{max-width:820px;overflow-x:hidden}#m-garage .garage{grid-template-columns:auto minmax(0,1fr)}#garX{z-index:2}#m-garage .cars{padding:0 4px 8px 0}
+@media (max-width:600px){#m-garage .garage{grid-template-columns:minmax(0,1fr);gap:14px}#m-garage .gpv{flex-direction:row;flex-wrap:wrap;gap:14px}#m-garage .gpv canvas{width:110px;height:110px}}
 .hint{margin-top:18px;font-size:16px;max-width:420px}
 @media (max-width:600px){.garage{grid-template-columns:1fr;justify-items:start}}
 
@@ -471,7 +473,7 @@ h2{font-size:clamp(28px,6vw,44px);font-weight:700;line-height:1;margin-bottom:22
 <!-- MY CAR -->
 <section class="screen" id="s-car" hidden>
   <button class="btn back" data-go="menu" data-t="back"></button>
-  <div class="wrap">
+  <div class="wrap" id="garWrap">
     <h2 data-t="car"></h2>
     <p class="gstars" id="garStars"></p>
     <div class="garage">
@@ -573,6 +575,9 @@ h2{font-size:clamp(28px,6vw,44px);font-weight:700;line-height:1;margin-bottom:22
 <!-- GAME OVER -->
 <div class="modal" id="m-online" hidden>
   <div class="box" id="onRes"><h2 id="onPl"></h2><ol id="onTab"></ol><div class="col" id="onFoot"></div></div>
+</div>
+<div class="modal" id="m-garage" hidden>
+  <div class="box wide"><button class="ib x" id="garX" type="button" aria-label="Закрити">✕</button></div>
 </div>
 <div class="modal" id="m-over" hidden>
   <div class="box">
@@ -1347,9 +1352,9 @@ function syncSound(){$('bSound').classList.toggle('off',!save.sound);$('pSound')
 function toggleSound(){save.sound=!save.sound;persist();syncSound();Sound.unlock();Sound.click();}
 function renderModes(){document.querySelectorAll('.mode').forEach(b=>b.querySelector('small').textContent=t('best')+': '+(save.best[b.dataset.mode]||0));}
 const PALETTE=['#ff3b3b','#3a86ff','#38d16a','#ffd60a','#ff8c2b','#9b5de5','#ff5c8a','#16161d','#ffffff','#22d3ee','#0ca678','#8d5524','#adb5bd','#b5179e'];
-function setColor(c){save.color=c;persist();refreshPlayer();document.documentElement.style.setProperty('--car',c);renderCar();}
+function setColor(c){save.color=c;persist();refreshPlayer();document.documentElement.style.setProperty('--car',c);renderCar();Online.sendCar();}
 let viewId=null;
-function setCar(id){const d=GARAGE.find(x=>x.id===id);if(!d||!save.owned.includes(id))return;save.car=id;viewId=null;persist();refreshPlayer();renderCar();}
+function setCar(id){const d=GARAGE.find(x=>x.id===id);if(!d||!save.owned.includes(id))return;save.car=id;viewId=null;persist();refreshPlayer();renderCar();Online.sendCar();}
 function buyCar(id){const d=GARAGE.find(x=>x.id===id);if(!d||save.owned.includes(id)||save.coins<d.price)return;save.coins-=d.price;save.owned.push(id);persist();setCar(id);}
 const thumbs=new Map();
 function carURL(d,c,box){const k=d.id+'|'+c+'|'+box;if(!thumbs.has(k)){const sc=Math.max(1,Math.floor(box/Math.max(d.w,d.h)));thumbs.set(k,mk(d.w*sc,d.h*sc,g=>{g.imageSmoothingEnabled=false;g.drawImage(vehSprite(d,c),0,0,d.w*sc,d.h*sc);}).toDataURL());}return thumbs.get(k);}
@@ -1436,14 +1441,14 @@ if(SEASON==='winter'){
 const Online={net:null,player:null,host:null,stopWait:null,phase:'',s:null,dur:60,step:'',over:false,key:'',tid:0,
   box:()=>$('onBox'),
   async open(code,err){
-    this.phase='';if(!this.net){this.box().innerHTML='<h2>Онлайн-заїзд</h2>';try{this.net=await import('../rooms/online.js?v=2');}catch(e){this.box().innerHTML='<h2>Онлайн-заїзд</h2><p class="onp">Немає зв’язку з інтернетом.</p>';return;}}
+    this.phase='';if(!this.net){this.box().innerHTML='<h2>Онлайн-заїзд</h2>';try{this.net=await import('../rooms/online.js?v=3');}catch(e){this.box().innerHTML='<h2>Онлайн-заїзд</h2><p class="onp">Немає зв’язку з інтернетом.</p>';return;}}
     if($('s-online').hidden)return;
     if(this.player)return;
     const c0=code||(location.hash.match(/^#online\/(\d{5,6})/)||[])[1]||'';
     if(c0){const m=await this.net.Player.resume('mouse',c0);if(m)return this.attach(m);}
     const c=this.net.myClass();if(c&&!c0)return this.wait(c);
     this.entry(c0,err);},
-  entry(code,err){this.phase='entry';const n=this.net;
+  entry(code,err){this.phase='entry';this.garageOff();const n=this.net;
     this.box().innerHTML='<h2>Онлайн-заїзд</h2><label class="onl">Твоє ім’я<input id="onName" maxlength="30" autocomplete="off"></label><div class="onc"><form class="onb" id="onJoin"><h3>Маю код</h3><p>Код заїзду від друга або код класу від учителя.</p><input id="onCode" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Код" placeholder="00000"><button class="btn y" type="submit">Увійти</button></form><form class="onb" id="onNew"><h3>Новий заїзд</h3><p>Хто за цей час набере більше очок?</p><div class="ons">'+this.durs()+'</div><button class="btn g" type="submit">Створити</button></form></div><p class="one" id="onErr" role="alert"></p>';
     $('onName').value=n.savedName();$('onCode').value=code||'';$('onErr').textContent=err||'';
     const C=$('onCode');C.oninput=()=>{C.value=C.value.replace(/\D/g,'');};
@@ -1457,21 +1462,27 @@ const Online={net:null,player:null,host:null,stopWait:null,phase:'',s:null,dur:6
   durs(){return this.net.RACE_DUR.map(([v,l])=>'<button type="button" class="btn'+(v===this.dur?' y':'')+'" data-dur="'+v+'" aria-pressed="'+(v===this.dur)+'">'+l+'</button>').join('');},
   bindDur(){document.querySelectorAll('#onBox [data-dur],#onRes [data-dur]').forEach(b=>b.onclick=()=>{this.dur=+b.dataset.dur;b.parentNode.querySelectorAll('[data-dur]').forEach(x=>{x.classList.toggle('y',x===b);x.setAttribute('aria-pressed',String(x===b));});});},
   wait(c){this.phase='class';const n=this.net;
-    this.box().innerHTML='<h2></h2><p class="onp"></p><p class="onp" id="onOther"></p><button class="btn" id="onOut">Вийти з класу</button>';
+    this.box().innerHTML='<h2></h2><p class="onp"></p><p class="onp" id="onOther"></p><button class="btn y" id="onGar" type="button">Гараж</button><button class="btn" id="onOut">Вийти з класу</button>';
     this.box().querySelector('h2').textContent=c.cls;this.box().querySelector('p').textContent=c.name+', ти в класі. Заїзд почне вчитель.';
+    $('onGar').onclick=()=>this.garage();
     $('onOut').onclick=()=>{this.stopW();n.leaveClass();this.entry();};
     this.stopW();
     this.stopWait=n.waitClass(c.token,'mouse',(code,nm)=>this.join(code,nm).catch(()=>{setTimeout(()=>{if(this.phase==='class')this.wait(c);},3000);}),
       (j,o)=>{const el=$('onOther');if(!el)return;el.innerHTML=o?'Учитель запустив іншу гру: <a href="'+n.gameURL(o.game)+'">'+n.GAME_NAMES[o.game]+'</a>':'';},()=>this.entry('','Тебе прибрали з класу. Увійди ще раз.'));},
+  // гараж поверх лобі: той самий, що в меню, лише перенесений у вікно
+  look(){const c=carColor(gDef(save.car));return [save.car,/^#[0-9a-f]{6}$/i.test(c)?c:'#ff3b3b'];},
+  sendCar(){if(this.player)this.player.setCar(...this.look()).catch(()=>{});},
+  garage(){viewId=null;$('m-garage').firstElementChild.appendChild($('garWrap'));renderCar();$('m-garage').hidden=false;$('garX').focus();},
+  garageOff(){if($('m-garage').hidden)return;$('m-garage').hidden=true;$('s-car').appendChild($('garWrap'));viewId=null;},
   stopW(){if(this.stopWait){this.stopWait();this.stopWait=null;}},
   mk(){return new this.net.Player({game:'mouse',onState:s=>this.state(s),onLost:()=>this.lost()});},
-  async join(code,name){const p=this.mk();await p.join(code,name,save.car,/^#[0-9a-f]{6}$/i.test(carColor(gDef(save.car)))?carColor(gDef(save.car)):'#ff3b3b');this.player=p;this.begin();},
+  async join(code,name){const p=this.mk();const l=this.look();await p.join(code,name,...l);this.player=p;this.begin();if(this.look().join()!==l.join())this.sendCar();},
   attach(m){this.player=this.mk();this.player.attach(m);this.begin();},
   begin(){this.phase='';this.key='';const k=this.net.hostKey(this.player.code);this.host=k?new this.net.Host({code:this.player.code,key:k}):null;history.replaceState(null,'','#online/'+this.player.code);},
   toScreen(){this.halt();state='menu';closeModals();show('online');},
   halt(){clearInterval(this.tid);document.body.classList.remove('onl');$('onHud').hidden=true;$('m-online').hidden=true;stopLoop();if(run&&run.mode==='online'){if(!run.ended)endRun('quit');run=null;}},
-  lost(){this.player=null;this.halt();state='menu';closeModals();show('online');},
-  async leave(){const p=this.player;this.player=null;this.stopW();if(p)p.leave();this.net&&this.net.leaveClass();history.replaceState(null,'',location.pathname);this.halt();state='menu';closeModals();show('menu');},
+  lost(){this.player=null;this.garageOff();this.halt();state='menu';closeModals();show('online');},
+  async leave(){const p=this.player;this.player=null;this.garageOff();this.stopW();if(p)p.leave();this.net&&this.net.leaveClass();history.replaceState(null,'',location.pathname);this.halt();state='menu';closeModals();show('menu');},
   act(a,cfg){return this.host.act(a,cfg).then(()=>this.player&&this.player.once()).catch(()=>{});},
   state(s){if(!this.player)return;this.s=s;const me=s.players.find(p=>p.id===s.me);
     if(s.status==='run'&&me&&me.in&&this.phase!=='race'+s.round){this.start(s);return;}
@@ -1481,15 +1492,16 @@ const Online={net:null,player:null,host:null,stopWait:null,phase:'',s:null,dur:6
   lobby(s){const late=s.status!=='lobby',h=!!this.host;
     if(this.phase!=='lobby'){if(run&&run.mode==='online'||$('s-online').hidden){this.phase='x';this.toScreen();}
       this.phase='lobby';this.key='';
-      this.box().innerHTML='<h2>Онлайн-заїзд</h2>'+(s.cls?'':'<div class="onbig">'+s.code+'</div><button class="btn" id="onCopy" type="button">Копіювати посилання</button>')+'<p class="onp" id="onMsg"></p>'+(tutDone()?'':'<p class="onp">'+(matchMedia('(pointer:coarse)').matches?'Торкайся лівої чи правої половини екрана, щоб змінити смугу.':'Ліва кнопка миші — ліворуч, права — праворуч.')+'</p>')+'<ul class="onu" id="onList"></ul>'+(h?'<button class="btn g big" id="onGo" type="button">На старт!</button>':'');
+      this.box().innerHTML='<h2>Онлайн-заїзд</h2>'+(s.cls?'':'<div class="onbig">'+s.code+'</div><button class="btn" id="onCopy" type="button">Копіювати посилання</button>')+'<p class="onp" id="onMsg"></p>'+(tutDone()?'':'<p class="onp">'+(matchMedia('(pointer:coarse)').matches?'Торкайся лівої чи правої половини екрана, щоб змінити смугу.':'Ліва кнопка миші — ліворуч, права — праворуч.')+'</p>')+'<ul class="onu" id="onList"></ul><div class="ons">'+(h?'<button class="btn g" id="onGo" type="button">На старт!</button>':'')+'<button class="btn y" id="onGar" type="button">Гараж</button></div>';
+      $('onGar').onclick=()=>this.garage();
       if($('onCopy'))$('onCopy').onclick=async()=>{const u=this.net.gameURL('mouse',s.code);try{await navigator.clipboard.writeText(u);$('onCopy').textContent='Скопійовано';}catch(e){prompt('Посилання',u);}};
       if(h)$('onGo').onclick=()=>this.act('start');}
     const n=s.players.filter(p=>p.on).length;
     $('onMsg').textContent=late?'Заїзд уже йде. Поїдеш у наступному.':h?(n<2?'Надішли код другові й чекай на нього тут.':'Усі готові? Тисни «На старт!»'):s.cls?'Чекаємо на старт від учителя.':'Чекаємо, поки друг дасть старт.';
     if(h)$('onGo').disabled=n<2||late;
-    const k=s.players.map(p=>p.id+p.on).join();if(k===this.key)return;this.key=k;const ul=$('onList');ul.innerHTML='';
+    const k=s.players.map(p=>p.id+p.on+p.c+p.k).join();if(k===this.key)return;this.key=k;const ul=$('onList');ul.innerHTML='';
     s.players.forEach(p=>{const li=document.createElement('li'),d=GARAGE.find(x=>x.id===p.c)||GARAGE[0];li.className=(p.on?'':'off')+(p.id===s.me?' you':'');li.innerHTML='<img class="pi" alt="">';li.firstChild.src=carURL(d,d.paintable?p.k:carColor(d),44);li.appendChild(document.createTextNode(p.n));ul.appendChild(li);});},
-  start(s){demoStop();stopLoop();for(const k in hc)delete hc[k];refreshPlayer();newRun('online');this.phase='race'+s.round;this.over=false;this.step='';
+  start(s){this.garageOff();demoStop();stopLoop();for(const k in hc)delete hc[k];refreshPlayer();newRun('online');this.phase='race'+s.round;this.over=false;this.step='';
     const pl=this.player;pl.mine=()=>run&&run.mode==='online'?{pos:run.score,st:{l:run.level,h:run.hits},done:this.over?s.cfg.dur*1000:null}:{};
     show(null);closeModals();document.body.classList.add('onl');$('onHud').hidden=false;$('onQuit').textContent='Вийти';this.arm=0;state='play';Input.reset();render();hud();this.board();startLoop();
     clearInterval(this.tid);this.tid=setInterval(()=>{if(document.hidden)this.frame();},500);},
@@ -1503,12 +1515,14 @@ const Online={net:null,player:null,host:null,stopWait:null,phase:'',s:null,dur:6
     const ol=$('onTop');ol.innerHTML='';l.forEach(p=>{const li=document.createElement('li');if(p.id===s.me)li.className='you';li.innerHTML='<b>'+(r.indexOf(p)+1)+'</b><span></span><em>'+Math.round(p.p)+'</em>';li.children[1].textContent=p.id===s.me?'Ти':p.n;ol.appendChild(li);});},
   finish(){const s=this.s;this.phase='res'+s.round;this.over=true;if(run&&!run.ended)endRun('online');stopLoop();state='over';render();$('onHud').hidden=true;
     const r=this.net.ranking(s.players.slice(),'mouse'),i=r.findIndex(p=>p.id===s.me)+1;$('onPl').textContent=i===1?'ПЕРШЕ МІСЦЕ!':i+' МІСЦЕ';
-    const f=$('onFoot');f.innerHTML=(this.host?'<div class="ons">'+this.durs()+'</div><button class="btn g" id="onAgain" type="button">Ще раз</button>':'<p class="onp">'+(s.cls?'Чекаємо, що далі скаже вчитель.':'Чекаємо, чи буде ще заїзд.')+'</p>')+'<button class="btn" id="onExit" type="button">Вийти</button>';
+    const f=$('onFoot');f.innerHTML=(this.host?'<div class="ons">'+this.durs()+'</div><button class="btn g" id="onAgain" type="button">Ще раз</button>':'<p class="onp">'+(s.cls?'Чекаємо, що далі скаже вчитель.':'Чекаємо, чи буде ще заїзд.')+'</p>')+'<button class="btn y" id="onGar2" type="button">Гараж</button><button class="btn" id="onExit" type="button">Вийти</button>';
     if(this.host){this.bindDur();$('onAgain').onclick=()=>{$('onAgain').disabled=true;this.act('again',this.net.mouseCfg(this.dur));};}
-    $('onExit').onclick=()=>this.leave();this.table();$('m-online').hidden=false;},
+    $('onGar2').onclick=()=>this.garage();$('onExit').onclick=()=>this.leave();this.table();$('m-online').hidden=false;},
   table(){const s=this.s,ol=$('onTab');ol.innerHTML='';this.net.ranking(s.players.slice(),'mouse').forEach((p,i)=>{const li=document.createElement('li');if(p.id===s.me)li.className='you';li.innerHTML='<b>'+(i+1)+'</b><span></span><em>'+Math.round(p.p)+'</em>';li.children[1].textContent=p.n;ol.appendChild(li);});}
 };
 function hudTime(ms){setTxt('hTime',Math.max(0,Math.ceil(ms/1000))+' с');}
+$('garX').onclick=()=>Online.garageOff();$('m-garage').addEventListener('click',e=>{if(e.target.id==='m-garage')Online.garageOff();});
+addEventListener('keydown',e=>{if(e.key==='Escape')Online.garageOff();});
 $('onBack').onclick=()=>{if(Online.player||Online.phase==='class')Online.leave();else show(Online.fromSet?'set':'menu');};
 $('setOnline').addEventListener('click',()=>{Online.fromSet=true;});
 $('onQuit').onclick=()=>{if(Online.arm&&Date.now()-Online.arm<3000)return Online.leave();Online.arm=Date.now();$('onQuit').textContent='Точно вийти?';setTimeout(()=>{$('onQuit').textContent='Вийти';},3000);};

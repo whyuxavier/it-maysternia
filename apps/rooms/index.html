@@ -407,7 +407,7 @@ async function route(){if(!USER){view('vLogin');return}const m=location.hash.mat
 
 /* ---- класи ---- */
 let TAB='cls',CLASS=null,CT=null,LIVE=null,LS=null,GAME='keyboard',LKEY='';const OPT={lang:'uk',what:'w1',dur:60};
-const NET=import('./online.js?v=2');NET.catch(()=>{});
+const NET=import('./online.js?v=3');NET.catch(()=>{});
 const auth=async()=>{const {data}=await sb.auth.getSession();return data.session&&data.session.access_token};
 function setTab(t){TAB=t;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===t)));$('classes').classList.toggle('hid',t!=='cls');$('rooms').classList.toggle('hid',t!=='tests');$('newClsBtn').classList.toggle('hid',t!=='cls');$('newBtn').classList.toggle('hid',t!=='tests')}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{const h=b.dataset.tab==='tests'?'#tests':'#';if(location.hash===h||(h==='#'&&!location.hash))return;location.hash=h});
