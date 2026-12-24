@@ -1,10 +1,10 @@
 // Головна сторінка.
 import { store } from '../core/store.js';
-import { icon, plural } from '../core/ui.js';
+import { icon } from '../core/ui.js';
 import { CARS, carDataURL, carEl } from '../core/cars.js';
 import { tile } from '../core/scenery.js';
 import { COURSES } from '../content/lessons.js';
-import { lessonsDone, totalStars, raceStars } from '../core/stats.js';
+import { raceStars } from '../core/stats.js';
 
 export function nextLessonIndex(lang) {
   const c = COURSES[lang];
@@ -57,33 +57,19 @@ function heroArt() {
 const myCarId = () => { const c = CARS.find(x => x.id === store.data.race.car); return c && (c.price ? store.data.race.owned.includes(c.id) : raceStars() >= c.stars) ? c.id : 'sedan'; };
 
 export function render(el) {
-  const d = store.data;
-  const lang = d.settings.typingLang;
-  const next = nextLessonIndex(lang);
-  const stars = totalStars();
-  const best = Math.max(0, ...Object.values(d.race.tracks).map(t => t.bestCpm || 0));
-
   el.innerHTML = `<div class="page">
     <section class="hero hero-road" aria-labelledby="hero-title">
       <div class="hero-panel">
         <h1 id="hero-title">Клавіатурні перегони</h1>
         <p class="hero-lead">Друкуй без помилок — і машинка мчить до фінішу.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#/race">${icon('flag')} Почати перегони</a>
-          <a class="btn" href="#/academy/${lang}/${next}">${icon('hands')} Уроки друку</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="mod-title">
-      <h2 id="mod-title">Обери режим</h2>
-      <div class="grid mods">
-        ${card('#/race', 'flag', 'coral', 'Перегони', 'Від літер до речень', stars ? `${stars} ${plural(stars, 'зірочка', 'зірочки', 'зірочок')}` : 'Рушити')}
-        ${card('#/academy', 'hands', 'sky', 'Уроки друку', 'Друк усіма пальцями', `${lessonsDone(lang)} з ${COURSES[lang].length} уроків`)}
-        ${card('#/explorer', 'keyboard', 'butter', 'Знайомство з клавіатурою', 'Що робить кожна клавіша', `Вивчено клавіш: ${d.keys.length}`)}
-        ${card('#/online', 'car', 'peach', 'Онлайн-заїзд', 'З другом або з класом', 'Змагатися')}
-        ${card('#/speed', 'gauge', 'mint', 'Швидкість друку', 'Заїзд на хвилину', best ? `Найкраще в перегонах: ${best} зн/хв` : 'Перевірити')}
-        ${card('#/race/garage', 'car', 'lilac', 'Гараж', 'Машинки й кольори', `${icon('star')} ${stars}`)}
+        <a class="play" href="#/race">${icon('flag')} Почати перегони</a>
+        <nav class="modes" aria-label="Інші режими">
+          ${mode('#/online', 'users', 'peach', 'Онлайн')}
+          ${mode('#/academy', 'hands', 'sky', 'Уроки')}
+          ${mode('#/speed', 'gauge', 'mint', 'Швидкість')}
+          ${mode('#/explorer', 'keyboard', 'butter', 'Клавіатура')}
+          ${mode('#/race/garage', 'car', 'lilac', 'Гараж')}
+        </nav>
       </div>
     </section>
   </div>`;
@@ -125,10 +111,6 @@ function mountHomeTrack(el) {
   return () => field.remove();
 }
 
-function card(href, ico, tone, title, text, go) {
-  return `<a class="card module-card" href="${href}">
-    <span class="m-ico mi-${tone}">${icon(ico)}</span>
-    <h3>${title}</h3><p>${text}</p>
-    <span class="go">${go} ${icon('right')}</span>
-  </a>`;
+function mode(href, ico, tone, title) {
+  return `<a class="mode" href="${href}"><span class="mode-i mi-${tone}">${icon(ico)}</span>${title}</a>`;
 }

@@ -10,6 +10,7 @@ export function esc(s) {
 
 const ICONS = {
   flag: '<path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/>',
+  users: '<circle cx="8.5" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M2.5 19c0-3.4 2.6-5.5 6-5.5s6 2.1 6 5.5"/><path d="M16.5 14.2c3-.2 5 1.600 5 4.800"/>',
   car: '<path d="M3 15.5V12l2.5-5h11L19 12h1.5a1.5 1.5 0 011.5 1.5v2"/><path d="M3 15.5h18"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/><path d="M6 12h12"/>',
   pencil: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',

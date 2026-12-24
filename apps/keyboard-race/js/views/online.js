@@ -54,7 +54,7 @@ export function render(el, { parts, query }) {
           <button class="btn primary" type="submit">Увійти</button>
         </form>
         <form class="card" data-new>
-          <h2>${icon('car')} Новий заїзд</h2>
+          <h2>${icon('users')} Новий заїзд</h2>
           ${segs()}
           <button class="btn primary" type="submit">Створити</button>
         </form>
