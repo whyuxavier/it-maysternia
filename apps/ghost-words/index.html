@@ -24,9 +24,9 @@ window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorag
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Привид — гра в слова">
-<meta property="og:description" content="Гра «Привид»: гравці по черзі додають літери до слова. Проти комп'ютера або вдвох.">
+<meta property="og:description" content="Гра «Привид»: гравці по черзі додають літери до слова. Проти комп'ютера або вдвох. Режим «Перетворення»: зміни слово на інше по одній літері.">
 <meta property="og:url" content="https://whyuxavier.github.io/it-maysternia/apps/ghost-words/">
-<meta name="description" content="Гра «Привид»: гравці по черзі додають літери до слова. Проти комп'ютера або вдвох.">
+<meta name="description" content="Гра «Привид»: гравці по черзі додають літери до слова. Проти комп'ютера або вдвох. Режим «Перетворення»: зміни слово на інше по одній літері.">
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,7 +107,7 @@ svg.px{shape-rendering:crispEdges}
 @media (max-width:620px){.cards{grid-template-columns:1fr}}
 
 /* game */
-#game{max-width:1240px;margin:0 auto;padding:12px 14px 14px;display:flex;flex-direction:column;gap:12px;
+:is(#game,#morph){max-width:1240px;margin:0 auto;padding:12px 14px 14px;display:flex;flex-direction:column;gap:12px;
  min-height:calc(100dvh - 72px);position:relative}
 .gtop{display:flex;gap:12px;align-items:stretch}
 .players{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -151,6 +151,51 @@ svg.px{shape-rendering:crispEdges}
 .key.bk{background:var(--coral);max-width:88px}
 .key.bk .ico{width:26px;height:26px}
 .kb.off .key{opacity:.45;pointer-events:none}
+
+/* morph mode */
+.start.wide{grid-column:1/-1}
+.start p{margin:0;font-size:16px;color:var(--muted)}
+.duoN{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duoN label,.duoN input{min-width:0;width:100%}
+.start .two{display:flex;gap:14px;margin-top:auto}
+.start .two .btn{flex:1;min-width:0;margin:0}
+.chain{position:relative;max-width:100%;overflow-x:auto;white-space:nowrap;font-size:16px;font-weight:600;color:var(--muted);scrollbar-width:none;min-height:24px}
+.chain::-webkit-scrollbar{display:none}
+.mw{--t:clamp(50px,min(17vw,9.5vh),104px);position:relative;display:grid;gap:12px;justify-items:center}
+.mw .r{display:flex;gap:12px}
+.mw .cap{font-size:15px;font-weight:600;color:var(--muted);margin-top:2px}
+.mw .tile{position:relative;padding:calc(var(--t)*.06) 0 0;cursor:default}
+.mw .cur .tile{cursor:pointer;touch-action:manipulation}
+.mw .cur .tile:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+.mw .goal .tile{background:#463b78;color:var(--ink)}
+.mw .tile.hit,.mw .goal .tile.hit{background:var(--mint);color:var(--paperInk)}
+.mw .tile.hit .ico{position:absolute;right:3px;top:3px;width:calc(var(--t)*.2);height:calc(var(--t)*.2)}
+.mw .tile.sel{background:var(--paper);outline:4px dashed var(--yellow);outline-offset:3px}
+.mw .tile.sel.chg{background:var(--yellow)}
+.status.bad{color:var(--coral)}
+#morph .pl{justify-content:center;min-height:48px}
+#morph .pl .h{font-size:14px;color:var(--muted)}
+.stars{display:flex;gap:8px;color:var(--yellow)}
+.stars .ico{width:44px;height:44px}.stars .ico.no{color:#5d5385}
+.card .path{font-size:16px;line-height:1.6;font-weight:600;color:var(--mint);overflow-wrap:anywhere}
+.card .path.alt{color:var(--lilac)}
+#mres{position:fixed;z-index:30;overflow:auto}
+@media (max-width:560px){
+ .start .two{flex-direction:column}
+ .chain{font-size:14px}.mw,.mw .r{gap:9px}
+ #morph .pl .nm{font-size:14px}#morph .pl .h{font-size:12px}
+ #morph .actions{width:100%}
+ #morph .actions .btn{flex:1 1 40%;min-width:0}#morph #mOk{flex-basis:100%}
+}
+@media (max-width:560px) and (max-height:740px){
+ #morph .board{gap:9px}.mw{--t:46px}
+ #morph .actions{flex-wrap:nowrap;gap:8px}#morph .actions .btn,#morph #mOk{flex:1 1 0;padding:10px 4px;font-size:15px}
+ #morph .actions .ico{display:none}
+}
+@media (max-height:520px) and (orientation:landscape){
+ .mw{--t:38px;grid-auto-flow:column;align-items:center;gap:16px}.mw .cap{margin:0}
+ #morph .pl{min-height:0}
+}
 
 /* result card */
 .result{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(13,10,23,.55);padding:16px}
@@ -205,7 +250,7 @@ label.f input:focus{outline:3px solid var(--yellow)}
 @media (max-width:560px){
  .top{padding:8px 12px}
  .brand{font-size:13px}
- #game{padding:8px 8px 10px;gap:8px}
+ :is(#game,#morph){padding:8px 8px 10px;gap:8px}
  .gtop{gap:8px}.players{gap:8px}
  .pl{padding:6px 7px}.pl .nm{font-size:14px}
  .gh{gap:3px}.gh span{font-size:8px;border-width:2px}
@@ -223,9 +268,9 @@ label.f input:focus{outline:3px solid var(--yellow)}
  .top{padding:4px 12px;position:static}.ib{width:38px;height:38px;box-shadow:3px 3px 0 var(--k)}.brand svg{width:26px;height:26px}
  .pl{flex-direction:row;align-items:center;justify-content:space-between;padding:3px 8px}.pl .nm{font-size:14px}
  .gh span{width:20px;max-width:20px;font-size:8px;border-width:2px}.status{font-size:15px;min-height:0}
- #game{min-height:calc(100dvh - 50px);padding-top:6px}
+ :is(#game,#morph){min-height:calc(100dvh - 50px);padding-top:6px}
  .btn{min-height:44px;padding:6px 14px}
- #game{gap:6px}
+ :is(#game,#morph){gap:6px}
 }
 </style>
 <script data-goatcounter="https://whyuxavier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -270,6 +315,14 @@ label.f input:focus{outline:3px solid var(--yellow)}
     <label class="f">Гравець 2<input id="sN1" maxlength="16" placeholder="Гравець 2"></label>
     <button class="btn alt" type="submit" id="goDuo"></button>
    </form>
+   <form class="start wide" id="fMorph" autocomplete="off">
+    <h2>Перетворення</h2>
+    <p>Зміни одну літеру, щоб вийшло нове слово. Так крок за кроком дійди до цілі.</p>
+    <div class="set"><span>Складність</span><div class="seg" id="mLvl"><button type="button" data-v="0">Легко</button><button type="button" data-v="1">Середньо</button><button type="button" data-v="2">Складно</button></div></div>
+    <div class="set"><span>Хто грає</span><div class="seg" id="mWho"><button type="button" data-v="0">Сам</button><button type="button" data-v="1">Удвох по черзі</button></div></div>
+    <div class="duoN hidden" id="mNames"><label class="f">Гравець 1<input id="mN0" maxlength="16" placeholder="Гравець 1"></label><label class="f">Гравець 2<input id="mN1" maxlength="16" placeholder="Гравець 2"></label></div>
+    <div class="two"><button class="btn" type="button" id="mDaily"></button><button class="btn primary" type="submit" id="mGo"></button></div>
+   </form>
   </div>
   <button class="btn warn" id="rulesBtn" type="button"></button>
  </div>
@@ -291,6 +344,24 @@ label.f input:focus{outline:3px solid var(--yellow)}
  <div class="kb" id="kb"></div>
  <div class="result hidden" id="result"><div class="card" id="rcard"></div></div>
 </section>
+
+<section id="morph" class="hidden">
+ <div class="gtop">
+  <button class="ib" id="mHome" aria-label="На головну"></button>
+  <div class="players">
+   <div class="pl p0" id="mp0"></div>
+   <div class="pl p1" id="mp1"></div>
+  </div>
+ </div>
+ <div class="board">
+  <div class="chain" id="mChain"></div>
+  <div class="status" id="mStatus" aria-live="polite"></div>
+  <div class="mw" id="mw"></div>
+  <div class="actions" id="mAct"></div>
+ </div>
+ <div class="kb" id="mkb"></div>
+ <div class="result hidden" id="mres"><div class="card" id="mcard"></div></div>
+</section>
 </main>
 
 <dialog id="panel">
@@ -301,6 +372,7 @@ label.f input:focus{outline:3px solid var(--yellow)}
     <div class="set"><span>Звук</span><button class="tog" id="sndTog" aria-label="Звук"></button></div>
     <div class="set"><span>Слово закінчується від</span><div class="seg" id="lenSeg"><button data-l="3">3</button><button data-l="4">4</button><button data-l="5">5</button></div></div>
     <div class="set"><span>Найдовше слово</span><span id="rec" class="mut">—</span></div>
+    <div class="set"><span>Зірки в «Перетворенні»</span><span id="mStars" class="mut">0</span></div>
    </div>
   </section>
   <a class="btn warn gitl" href="../../" target="_top" style="margin-right:8px"><img src="../../favicon.svg" alt="" width="20" height="20" style="flex:none">ІТ-Майстерня</a>
@@ -318,6 +390,12 @@ label.f input:focus{outline:3px solid var(--yellow)}
    <li>Хто поставив останню літеру слова (від <span class="lmin">4</span> літер), яке далі вже не продовжити, — програв раунд.</li>
    <li>Не віриш, що суперник має слово? Тисни «Перевірка!». Якщо він не назве слово — раунд програє він, якщо назве — ти.</li>
    <li>За програний раунд гравець отримує літеру слова ПРИВИД. Хто збере всі шість — вибуває.</li>
+  </ol></section>
+  <section><h3>Перетворення</h3><ol>
+   <li>За хід можна змінити лише одну літеру: мука → рука.</li>
+   <li>Щоразу має виходити справжнє слово. Підходить будь-яка форма.</li>
+   <li>Сам: що коротший шлях, то більше зірок. Підказка забирає одну зірку.</li>
+   <li>Удвох: ходите по черзі, слова не повторюються. Виграє той, хто складе слово-ціль.</li>
   </ol></section>
   <section><h3>Керування</h3><ul>
    <li>Сенсор і миша: торкнись літери на екранній клавіатурі, потім «Поставити».</li>
@@ -409,6 +487,7 @@ $('starIco').innerHTML=icon('star');
 function syncPanel(){$('sndTog').classList.toggle('on',ST.sound);
  document.querySelectorAll('#lenSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.l===ST.L));
  document.querySelectorAll('.lmin').forEach(e=>e.textContent=ST.L);
+ $('mStars').textContent=morphStars();
  $('rec').textContent=ST.rec?ST.rec.toUpperCase()+' ('+ST.rec.length+')':'—';}
 $('menuBtn').onclick=()=>{syncPanel();$('panel').showModal();};
 $('panelClose').onclick=()=>$('panel').close();
@@ -431,12 +510,12 @@ $('rulesClose').onclick=()=>$('rules').close();
 
 /* ===== GAME ===== */
 const GLET=['П','Р','И','В','И','Д'];
-let G=null,aiTimer=0;
+let G=null,M=null,aiTimer=0;
 function startGame(mode,names){clearTimeout(aiTimer);
  G={mode,names,diff:ST.diff,L:ST.L,ghosts:[0,0],starter:0,frag:'',own:[],pending:'',turn:0,phase:'play',answer:'',answerer:-1,challenger:-1,trie:null,round:0};
  $('home').classList.add('hidden');$('game').classList.remove('hidden');scrollTo(0,0);
  newRound();}
-function goHome(){clearTimeout(aiTimer);G=null;$('game').classList.add('hidden');$('home').classList.remove('hidden');$('result').classList.add('hidden');}
+function goHome(){clearTimeout(aiTimer);G=null;M=null;$('morph').classList.add('hidden');$('mres').classList.add('hidden');syncMorph();$('game').classList.add('hidden');$('home').classList.remove('hidden');$('result').classList.add('hidden');}
 $('homeBtn').onclick=goHome;$('brand').onclick=goHome;
 const isAI=p=>G.mode==='pc'&&p===1;
 
@@ -489,9 +568,10 @@ function render(popLast){
 
 /* keyboard */
 const ROWS=['йцукенгшщзхї','фівапролджє',"ґячсмитьбю'"];
-(function(){$('kb').innerHTML=ROWS.map((r,i)=>`<div class="row">${r.split('').map(c=>`<button class="key" data-c="${c}">${c==="'"?'’':c}</button>`).join('')}${i===2?`<button class="key bk" data-c="bk" aria-label="Стерти">${icon('back')}</button>`:''}</div>`).join('');
- $('kb').addEventListener('pointerdown',e=>{const k=e.target.closest('.key');if(!k)return;e.preventDefault();k.classList.add('pressed');setTimeout(()=>k.classList.remove('pressed'),110);input(k.dataset.c);});
- $('kb').addEventListener('contextmenu',e=>e.preventDefault());})();
+function buildKb(id,cb){$(id).innerHTML=ROWS.map((r,i)=>`<div class="row">${r.split('').map(c=>`<button class="key" data-c="${c}">${c==="'"?'’':c}</button>`).join('')}${i===2?`<button class="key bk" data-c="bk" aria-label="Стерти">${icon('back')}</button>`:''}</div>`).join('');
+ $(id).addEventListener('pointerdown',e=>{const k=e.target.closest('.key');if(!k)return;e.preventDefault();k.classList.add('pressed');setTimeout(()=>k.classList.remove('pressed'),110);cb(k.dataset.c);});
+ $(id).addEventListener('contextmenu',e=>e.preventDefault());}
+buildKb('kb',c=>input(c));
 const CODE={KeyQ:'й',KeyW:'ц',KeyE:'у',KeyR:'к',KeyT:'е',KeyY:'н',KeyU:'г',KeyI:'ш',KeyO:'щ',KeyP:'з',BracketLeft:'х',BracketRight:'ї',
  KeyA:'ф',KeyS:'і',KeyD:'в',KeyF:'а',KeyG:'п',KeyH:'р',KeyJ:'о',KeyK:'л',KeyL:'д',Semicolon:'ж',Quote:'є',
  KeyZ:'я',KeyX:'ч',KeyC:'с',KeyV:'м',KeyB:'и',KeyN:'т',KeyM:'ь',Comma:'б',Period:'ю',Backquote:"'",Backslash:'ґ'};
@@ -593,6 +673,130 @@ function endRound(loser,reason,w){clearTimeout(aiTimer);G.phase='result';G.ghost
 
 addEventListener('resize',()=>{if(G&&!$('game').classList.contains('hidden'))render();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(aiTimer);else if(G)maybeAI();});
+/* ===== ПЕРЕТВОРЕННЯ: зі слова в слово по одній літері ===== */
+const PAIRS=[
+ 'жук-рак лев-лис крок-дрон ліс-сад дім-сад мак-сад рот-ніс лід-сік ніч-час ліс-дім мир-бій шар-дім дах-дім торт-борщ ваза-роза вода-вино нота-мова сміх-світ птах-краб гора-море грім-град міна-віра клен-крок слон-кран',
+ 'слон-краб рука-нога лиса-коза мама-тато море-поле миша-риба сова-риба рука-вухо сніг-плід лапа-нога сила-воля мова-роль душа-тіло вода-сіль вага-маса сова-коза лама-муха мапа-гора вата-мило роса-сіль доля-сила лава-діло дрон-план друг-брат кіт-лев рак-кіт дуб-ліс лоб-ніс син-дід дуб-сад бик-кіт млин-крок клас-урок',
+ 'муха-жаба кіт-мед зима-літо вода-лист кава-сіль сіно-поле кінь-миша кіно-роль вежа-хата сало-риба хата-село піна-море піца-каша кава-торт лиса-муха щур-кіт суп-сир сир-мед клас-друг небо-гора мука-слон'
+].map(l=>l.split(' ').map(p=>p.split('-')));
+/* слова, яких гра не радить у підказках і шляхах (ввести їх гравець може) */
+const NOTIP=new Set('аве ага айви айві алан алло аль амін ану ані ари арт арчі баб баз бала бара барб бард баре бару барі баси баст бату бач бей бек бен берд бері бета била били бич блуд боа бомж бон бонд боні босе боці буша буші біні біс біса бісу вав ван вас вау вбив вбий вдар вжив вин виє вмер вод воу врат втім вуду віза габ габі гав гад гада гади гарі гаси гей гель гени гера гері геть гея геї гнав гов гола голу гоп грей грек грея грн гру губ гуде гуді гуп гурт гуру гус гуті гір дам дамо даси деки дель демо дена депо дери джеб джек джин динь доза док дон дона доне доню дощі дуй дупа дупи дупу дупі дура дури дусі дюк дюка дюку дядю еге еее ель елю емм ему еру есе ест жага жагу жак жди жду жер жере жид жида жиде жиди жил жиру жопа жопу зеро зет злу злі йон йона йоту кав кайл кайф кар кара кари карт карі кас кат ката кая кет кип кис кита клав клац клич кляп кой ком коми кому комі копа копи крек круг кук куки куті кхм кіло кілі кім лав лаз лай лан лана лат лева лез лей лен лені лес лети лиза лизи лизу лий лин лина лих лиш лона лора лорд лори лорі лося луна луну луї люба люби люд люка люку ляхи май майя маку мам мар мара мари марі мас мат мах мачо мгм меду мем мені мер мера мере мері мет миг мис мкс млн ммм мод мол мона мора мочи мочу муді муже мук мур мура мури мух мім мін мір мірі нащо ник нила норм ніг нік нім ого оді окей оком олію омар орал орда осла ота оту оті оце оцю оця оці пак пака пал панд панк пап парі пас пат пах паче паша паші пені пер перл песо пива пиво пий пик пики пику пили поди поем попа пою пре преш прим проб пса псам пси псом псуй пфф пхав пхай пір піт піта раб раба раби рагу рад раду рас раса раси расу рбт рев реви рей рейх рекс реми ремі реп рею риб риз рик рим рита риту ричи роз рому ромі рою роя руль руля русі рута ріж саке сакс салі сан сану сек сем сема семи сему семі сер сера сере сет сети сеча сечі сил синя сич сичу сичі скот слиз слуг смс сни сноб сову соло сос соул софи софі соха спа спор спот срав стер сук сука суки суко суку сум сіл сір танк тара таро тару тат тек тень тер тета тети тилу тими типа тиси тиф томі тоне тони тонн тоня тоні тора тору торі тофу тощо тою тпру трах тре трек трос труп трус туп тупа тупе тупи тупо тупу тупі тур тура туре тури туше тхне тьфу тяга тій тіл тім убив убий угу узор ума умгу урна урну урод уст ууу ушу фаза фан фарс фей фол фрак фрі фуга фунт фіг фіга філ філа філі фін хай хала хали хам хаме хан хана хани хану хані хаха хех хмар хмм хоп худа хук хули хулі хух хіти цими чад чані чао чар чари чека чеки чеку чех чехи чилі чию чия чиє чиї чорт чув чуда чума чуми чуму чур чую чує чім чіп шану шарм шарп шах шахи шви шефа шефе шефу шик шин шир шлюх шоб шона шор шрам штат щез юга югу юда юна юнг юних юрі юта юту юті ява яви яву яга ярд ярл ярла іона'.split(' '));
+const RUDE=/^(жоп|дуп[аиіоу]|сук[аиоу]|сра[вклтнч]|курв|хул|ху[йєїя]|шлюх|жид|лайн|пизд|єба|бля)/;
+const ABC='абвгґдеєжзиіїйклмнопрстуфхцчшщьюя';
+let POOLS={};
+function pool(n){return POOLS[n]||(POOLS[n]=new Set(D_A.concat('карк').filter(w=>w.length===n&&!w.includes("'")&&!NOTIP.has(w)&&!RUDE.test(w))));}
+let FULL={};
+function full(n){return FULL[n]||(FULL[n]=new Set(WORDS.filter(w=>w.length===n&&!RUDE.test(w))));}
+function near(w,S){const r=[];for(let i=0;i<w.length;i++)for(const c of ABC)if(c!==w[i]){const v=w.slice(0,i)+c+w.slice(i+1);if(S.has(v))r.push(v);}return r;}
+/* відстані від цілі до всіх слів */
+function distMap(goal,S){const d=new Map([[goal,0]]),q=[goal];for(let i=0;i<q.length;i++)for(const v of near(q[i],S))if(!d.has(v)){d.set(v,d.get(q[i])+1);q.push(v);}return d;}
+function nextStep(w,d,S,used){let best='';for(const v of near(w,S))if(d.has(v)&&!(used&&used.includes(v))&&(!best||d.get(v)<d.get(best)))best=v;return best;}
+function shortest(a,b){const S=pool(a.length),d=distMap(b,S),r=[a];while(r[r.length-1]!==b){const n=nextStep(r[r.length-1],d,S);if(!n)return null;r.push(n);}return r;}
+
+const MKEY='pryvyd-morph-v1';
+const MS=(()=>{const d={lvl:0,who:0,stars:{},daily:''};try{const s=JSON.parse(localStorage.getItem(MKEY)||'{}');
+ if([0,1,2].includes(s.lvl))d.lvl=s.lvl;if(s.who===1)d.who=1;if(typeof s.daily==='string')d.daily=s.daily;
+ if(s.stars&&typeof s.stars==='object')for(const k in s.stars)if([1,2,3].includes(s.stars[k]))d.stars[k]=s.stars[k];}catch(e){}return d;})();
+function mSave(){try{localStorage.setItem(MKEY,JSON.stringify(MS))}catch(e){}}
+function morphStars(){return Object.values(MS.stars).reduce((a,b)=>a+b,0);}
+function today(){const n=new Date();return {id:n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate(),i:Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)};}
+function dailyPair(){const L=PAIRS[1].concat(PAIRS[2].slice(0,-2)).filter(p=>p[0].length===4);return L[today().i*11%L.length];}
+function wordsN(n){const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'слово':a>1&&a<5&&(b<12||b>14)?'слова':'слів');}
+
+/* картка на головній */
+function syncMorph(){$('mLvl').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===MS.lvl));
+ $('mWho').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===MS.who));
+ $('mNames').classList.toggle('hidden',!MS.who);$('mDaily').classList.toggle('hidden',!!MS.who);
+ $('mDaily').innerHTML=icon(MS.daily===today().id?'check':'star')+'Слово дня';}
+$('mGo').innerHTML=icon('play')+'Грати';$('mHome').innerHTML=icon('home');
+$('mN0').value=ST.names[0];$('mN1').value=ST.names[1];
+$('mLvl').onclick=e=>{const b=e.target.closest('button');if(!b)return;MS.lvl=+b.dataset.v;mSave();syncMorph();Sound.unlock();Sound.key();};
+$('mWho').onclick=e=>{const b=e.target.closest('button');if(!b)return;MS.who=+b.dataset.v;mSave();syncMorph();Sound.unlock();Sound.key();};
+$('fMorph').onsubmit=e=>{e.preventDefault();Sound.unlock();Sound.key();
+ if(MS.who){ST.names=[$('mN0').value.trim().slice(0,16),$('mN1').value.trim().slice(0,16)];persist();$('sN0').value=ST.names[0];$('sN1').value=ST.names[1];}
+ startMorph(pickPair());};
+$('mDaily').onclick=()=>{Sound.unlock();Sound.key();startMorph(dailyPair(),true);};
+$('mHome').onclick=()=>goHome();
+
+let lastPair='',starter=0;
+function pickPair(){const L=PAIRS[MS.lvl].filter(p=>p.join('-')!==lastPair);const fresh=MS.who?L:L.filter(p=>!MS.stars[p.join('-')]);
+ const P=fresh.length?fresh:L;return P[Math.floor(Math.random()*P.length)];}
+function startMorph(pair,daily){lastPair=pair.join('-');const best=shortest(pair[0],pair[1]);
+ M={from:pair[0],goal:pair[1],best,par:best.length-1,words:[pair[0]],sel:-1,ch:'',hints:0,left:[2,2],told:'',msg:'',turn:0,duo:!daily&&!!MS.who,daily:!!daily,over:false,
+  names:[ST.names[0]||'Гравець 1',ST.names[1]||'Гравець 2']};
+ if(M.duo){M.turn=starter;starter^=1;}
+ M.dist=distMap(M.goal,pool(M.goal.length));M.sel=firstDiff();
+ $('home').classList.add('hidden');$('morph').classList.remove('hidden');$('mres').classList.add('hidden');scrollTo(0,0);renderM();}
+const cur=()=>M.words[M.words.length-1];
+function firstDiff(){const w=cur();for(let i=0;i<w.length;i++)if(w[i]!==M.goal[i])return i;return 0;}
+
+function renderM(){const w=cur(),n=M.words.length-1;
+ if(M.duo)for(let p=0;p<2;p++){$('mp'+p).classList.toggle('on',M.turn===p&&!M.over);$('mp'+p).innerHTML=`<div class="nm"><span class="dot"></span><span class="n">${esc(M.names[p])}</span></div><div class="h">Підказок: ${M.left[p]}</div>`;}
+ else{$('mp0').classList.remove('on');$('mp1').classList.remove('on');
+  $('mp0').innerHTML=`<div class="nm">${wordsN(n)}</div>`;$('mp1').innerHTML=`<div class="nm">3 зірки: до ${M.par}</div>`;}
+ $('mChain').textContent=M.words.join(' → ');$('mChain').scrollLeft=1e5;
+ const st=$('mStatus');st.classList.toggle('bad',!!M.msg);
+ if(M.msg)st.textContent=M.msg;
+ else if(M.duo)st.innerHTML=`Хід: <b>${esc(M.names[M.turn])}</b>`;
+ else st.textContent=M.ch?'Є таке слово? Постав!':'Обери літеру й заміни її';
+ const row=(word,goal)=>[...word].map((c,i)=>{const sel=!goal&&i===M.sel,sh=sel&&M.ch?M.ch:c,hit=!sel&&w[i]===M.goal[i];
+  const cls=`tile${hit?' hit':''}${sel?' sel':''}${sel&&M.ch?' chg':''}`,mark=hit?icon('check'):'';
+  return goal?`<div class="${cls}">${sh}${mark}</div>`:`<button type="button" class="${cls}" data-i="${i}" aria-pressed="${sel}" aria-label="Літера ${i+1}: ${sh}${hit?', на місці':''}">${sh}${mark}</button>`;}).join('');
+ $('mw').innerHTML=`<div class="r cur">${row(w,false)}</div><div class="cap">Ціль</div><div class="r goal">${row(M.goal,true)}</div>`;
+ const noHint=M.duo&&!M.left[M.turn];
+ $('mAct').innerHTML=`<button class="btn" id="mGive">${icon('flag')}Здаюсь</button><button class="btn warn" id="mHint" ${noHint?'disabled':''}>${icon('star')}Підказка</button><button class="btn primary" id="mOk" ${M.ch?'':'disabled'}>${icon('check')}Поставити</button>`;
+ $('mGive').onclick=giveUp;$('mHint').onclick=hintM;$('mOk').onclick=placeM;}
+$('mw').addEventListener('click',e=>{const b=e.target.closest('.cur .tile');if(!b||!M||M.over)return;M.sel=+b.dataset.i;M.ch='';M.msg='';Sound.key();renderM();});
+
+function inputM(c){if(!M||M.over)return;
+ if(c==='bk'){if(M.ch){M.ch='';M.msg='';Sound.key();renderM();}return;}
+ M.ch=c===cur()[M.sel]?'':c;M.msg='';Sound.key();renderM();}
+buildKb('mkb',inputM);
+function placeM(){if(!M||M.over||!M.ch)return;const w=cur(),v=w.slice(0,M.sel)+M.ch+w.slice(M.sel+1);
+ const bad=RUDE.test(v)||!isWord(v)?`Слова «${v.toUpperCase()}» немає в словнику`:M.duo&&M.words.includes(v)?`«${v.toUpperCase()}» уже було`:'';
+ if(bad){Sound.err();M.ch='';M.msg=bad;renderM();return;}
+ M.words.push(v);M.ch='';M.msg='';M.told='';
+ if(v===M.goal){finishM('goal');return;}
+ Sound.place();if(M.duo)M.turn^=1;M.sel=firstDiff();
+ if(M.duo&&!near(v,full(v.length)).some(x=>!M.words.includes(x))){finishM('stuck');return;}
+ renderM();}
+function hintM(){if(!M||M.over||(M.duo&&!M.left[M.turn]))return;const w=cur(),used=M.duo?M.words:null;
+ let v=M.told;
+ if(!v){v=nextStep(w,M.dist,pool(w.length),used);
+  if(!v){const S=full(w.length);v=nextStep(w,distMap(M.goal,S),S,used);}
+  if(!v){M.msg='Звідси підказки немає';Sound.err();renderM();return;}
+  M.told=v;M.hints++;if(M.duo)M.left[M.turn]--;}
+ for(let i=0;i<w.length;i++)if(w[i]!==v[i]){M.sel=i;M.ch=v[i];}
+ M.msg='';Sound.check();renderM();}
+let giveT=0;
+function giveUp(){if(!M||M.over)return;const b=$('mGive');
+ if(!b.dataset.ask){b.dataset.ask='1';b.innerHTML=icon('flag')+'Точно?';clearTimeout(giveT);giveT=setTimeout(()=>{if(M&&!M.over&&b.isConnected){delete b.dataset.ask;b.innerHTML=icon('flag')+'Здаюсь';}},2500);return;}
+ finishM('give');}
+
+function finishM(why){M.over=true;renderM();const n=M.words.length-1,up=s=>esc(s).toUpperCase();
+ const mine=`<p class="path">${esc(M.words.join(' → '))}</p>`;
+ const best=(why!=='goal'||n>M.par)?`<p class="sm">Можна так, за ${wordsN(M.par)}:</p><p class="path alt">${esc(M.best.join(' → '))}</p>`:'';
+ let top;
+ if(M.duo){const win=why==='goal'?M.turn:M.turn^1;Sound.win();
+  top=`${ghostSvg(64)}<h2>Перемога: ${esc(M.names[win])}!</h2><p>${why==='goal'?`${up(M.from)} → ${up(M.goal)}: ${wordsN(n)} на двох`:why==='stuck'?`Після «${up(cur())}» ходів немає`:`${esc(M.names[M.turn])} здається`}</p>`;}
+ else if(why==='goal'){const s=Math.max(1,(n<=M.par?3:n<=M.par+3?2:1)-M.hints),k=M.from+'-'+M.goal;
+  const old=MS.stars[k]||0;if(s>old)MS.stars[k]=s;if(M.daily)MS.daily=today().id;mSave();Sound.win();
+  top=`<h2>${up(M.from)} → ${up(M.goal)}</h2><div class="stars" role="img" aria-label="Зірок: ${s} з 3">${[0,1,2].map(i=>icon('star','ico'+(i<s?'':' no'))).join('')}</div>
+   <p>Написано: <b>${wordsN(n)}</b></p>${n<M.par?'<p class="sm">Коротше, ніж знала гра!</p>':''}${M.hints?`<p class="sm">Підказок: ${M.hints}</p>`:''}`;}
+ else{Sound.lose();top=`<h2>${up(M.from)} → ${up(M.goal)}</h2><p>Написано: <b>${wordsN(n)}</b></p>`;}
+ $('mcard').innerHTML=top+(n?mine:'')+best+`<div class="row"><button class="btn" id="mMenu">${icon('home')}Меню</button><button class="btn primary" id="mNext">${icon('play')}Далі</button></div>`;
+ $('mres').classList.remove('hidden');$('mMenu').onclick=()=>goHome();$('mNext').onclick=()=>{Sound.key();startMorph(pickPair());};}
+
+addEventListener('keydown',e=>{if(!M||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(M.over){if(e.key==='Enter'){e.preventDefault();$('mNext').click();}return;}
+ if(e.key==='Enter'){if(M.ch){e.preventDefault();placeM();}return;}
+ if(e.key==='Backspace'){e.preventDefault();inputM('bk');return;}
+ const L=M.goal.length;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();M.sel=(M.sel+(e.key==='ArrowLeft'?L-1:1))%L;M.ch='';M.msg='';renderM();return;}
+ let c=(e.key||'').toLowerCase().replace(/[’ʼ`]/,"'");if(!UA.test(c))c=CODE[e.code]||'';
+ if(c){e.preventDefault();inputM(c);}});
+syncMorph();
+
 syncPanel();
 </script>
 <script data-itm-volrow>/* повзунок гучності під перемикачем «Звук» у панелі налаштувань */
