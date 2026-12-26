@@ -19,14 +19,14 @@ window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorag
 .ktp-vol::-webkit-slider-thumb,.itm-vol::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3)}
 .ktp-vol::-moz-range-thumb,.itm-vol::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 5px rgba(0,0,0,.3)}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Акваріум — ІТ-Майстерня</title>
-<meta name="description" content="Акваріум — гра для 1–4 класу: вчись керувати мишкою. Перетягуй рибок, лопай бульбашки, пірнай глибше й світи ліхтариком.">
+<title>Рибоклік — ІТ-Майстерня</title>
+<meta name="description" content="Рибоклік — гра для 1–4 класу: вчись керувати мишкою. Перетягуй рибок, лопай бульбашки, пірнай глибше й світи ліхтариком.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Акваріум — ІТ-Майстерня">
+<meta property="og:title" content="Рибоклік — ІТ-Майстерня">
 <meta property="og:description" content="Гра для 1–4 класу: перетягуй піксельних рибок в акваріум, лопай бульбашки й збери всю колекцію.">
-<meta property="og:url" content="https://whyuxavier.github.io/it-maysternia/apps/aquarium/">
-<link rel="canonical" href="https://whyuxavier.github.io/it-maysternia/apps/aquarium/">
+<meta property="og:url" content="https://whyuxavier.github.io/it-maysternia/apps/fishclick/">
+<link rel="canonical" href="https://whyuxavier.github.io/it-maysternia/apps/fishclick/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M1 2h14v12H1z' fill='%233b3450'/%3E%3Cpath d='M2 3h12v10H2z' fill='%23bddcf3'/%3E%3Cpath d='M2 11h12v2H2z' fill='%23f6e19c'/%3E%3Cpath d='M3 5h1v1h1v1h1V6h1V5h4v1h1v1h1v1h-1v1h-1v1H7V9H6V8H5v1H4v1H3z' fill='%23ee8f6b'/%3E%3Cpath d='M8 5h1v5H8z' fill='%23fff'/%3E%3Cpath d='M10 6h1v1h-1z' fill='%233b3450'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -202,10 +202,10 @@ details[open] summary::after{transform:rotate(-135deg)}
   <div class="row"><span>Відкрити всі рівні</span><button class="sw" id="allSw" role="switch" aria-label="Відкрити всі рівні"></button></div>
   <div class="row"><span>Прогрес і колекція</span><button class="btn sm danger" id="resetB">Скинути</button></div>
  </details>
- <p class="about">Лови потрібних рибок і збирай колекцію. 1–4 клас.</p>
+ <p class="about">Рибоклік: лови потрібних рибок і збирай колекцію. 1–4 клас.</p>
  <div class="links">
   <a class="btn sm" href="../../" target="_top"><img src="../../favicon.svg" alt="" width="20" height="20">ІТ-Майстерня</a>
-  <a class="btn sm" href="https://github.com/whyuxavier/it-maysternia/tree/main/apps/aquarium" target="_blank" rel="noopener"><svg class="i" style="color:#c98a12"><use href="#ic-star"/></svg>GitHub</a>
+  <a class="btn sm" href="https://github.com/whyuxavier/it-maysternia/tree/main/apps/fishclick" target="_blank" rel="noopener"><svg class="i" style="color:#c98a12"><use href="#ic-star"/></svg>GitHub</a>
  </div>
 </div></dialog>
 
@@ -328,7 +328,7 @@ function freeLevel(){const lost=shuffle(IDS.filter(i=>!S.got[i])),pool=shuffle(I
  return{need:shuffle(need),more:shuffle(IDS.filter(i=>!need.includes(i)&&FISH[i].r<3)).slice(0,4),deep:1+(Math.random()*3|0),dark:Math.random()<.350?1:0,bub:Math.random()*4|0,view:pickOf(['faint','gray','gray'])}}
 
 /* ========== ЗБЕРЕЖЕННЯ ========== */
-const KEY='aquarium';
+const KEY='aquarium'; /* стара назва гри: не міняти, щоб не зник прогрес */
 const S={sound:true,all:false,top:0,cur:0,got:{},know:{}};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object'){S.sound=o.sound!==false;S.all=o.all===true;S.top=clamp(o.top|0,0,N);S.cur=clamp(o.cur|0,0,S.all?N:S.top);for(const i of IDS)if(o.got&&o.got[i])S.got[i]=1;for(const k of['drag','click','wheel','right'])if(o.know&&o.know[k])S.know[k]=1}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
