@@ -136,7 +136,7 @@ details[open] summary::after{transform:rotate(-135deg)}
  .order{top:68px}.lvl{padding:0 16px}
  #done .in{padding:20px 14px 16px}#done .btn.main{width:100%}
  #done .fc{width:calc(33.33% - 8px);min-width:96px;font-size:14px}#done .fc canvas{width:78px;height:54px}
- #done .cards{gap:10px}.cards{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
+ #done .cards{gap:10px}.cards{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.fc canvas{width:84px;height:58px}.lgrid{grid-template-columns:repeat(5,1fr);gap:10px}.lv{height:54px;font-size:18px}.of{display:none}
  .in{padding:18px 16px 20px}.fc{padding-left:6px;padding-right:6px}
 }
 @media (max-height:480px){
@@ -239,7 +239,7 @@ function grid(w,h,out,fn){
 function paint(sp,f){const c=document.createElement('canvas');c.width=sp.w;c.height=sp.h;const x=c.getContext('2d');sp.px.forEach((v,i)=>{if(!v)return;x.fillStyle=f?f(v):v;x.fillRect(i%sp.w,i/sp.w|0,1,1)});return c}
 
 /* r: 0 звичайна, 1 рідкісна, 2 легендарна, 3 суперлегендарна; up — тримається вертикально; wave — де гнеться тіло */
-const RARE=['Звичайна','Рідкісна','Легендарна','Супер\u00ADлегендарна'],HE=new Set(['tang','seahorse','catfish','eel','ray','squid','hermit','octopus','crab','narwhal','dolphin','box']),rare=(id,got)=>got&&HE.has(id)?RARE[FISH[id].r].replace(/а$/,'ий'):RARE[FISH[id].r];
+const RARE=['Звичайна','Рідкісна','Легендарна','Супер\u00ADлегендарна'],HE=new Set(['tang','seahorse','catfish','eel','ray','squid','hermit','octopus','crab','narwhal','dolphin','box']),rare=(id,got)=>got&&(HE.has(id)||FISH[id].m)?RARE[FISH[id].r].replace(/а$/,'ий'):RARE[FISH[id].r];
 const FISH={
  clown:{n:'Рибка-клоун',r:0,s:grid(34,26,'#8a4634',d=>{d.p([[10,13],[2,6],[4,13],[2,20]],'#f0905f');d.p([[12,7],[16,2],[24,3],[25,8]],'#f0905f');d.p([[15,19],[17,24],[22,23],[22,18]],'#f0905f');d.e(19,13,12,8.500,'#f59b68');d.on((x,y)=>Math.abs(x-24+Math.abs(y-13)*.250)<2,'#fff6ee','#f59b68');d.on((x,y)=>Math.abs(x-15.500+Math.abs(y-13)*.200)<1.800,'#fff6ee','#f59b68');d.e(18,15,2.500,2,'#e07c4c');d.eye(26,9);})},
  tang:{n:'Синій хірург',r:0,s:grid(36,26,'#2f3a78',d=>{d.p([[10,13],[2,5],[5,13],[2,21]],'#f6d465');d.p([[9,8],[18,2],[27,4],[29,9]],'#4c6fc4');d.p([[10,18],[18,24],[25,22],[27,17]],'#4c6fc4');d.e(20,13,13,9,'#6f9be6');d.on((x,y)=>Math.abs(y-(8.500+((x-19)/7)**2*2.500))<1.500&&x>8&&x<27,'#3b4a93','#6f9be6');d.on((x,y)=>x<12&&Math.abs(y-13)<3,'#f6d465','#6f9be6');d.e(22,17,3,1.800,'#8fb4f0');d.eye(28,9);})},
@@ -272,15 +272,161 @@ const FISH={
  whale:{n:'Китова акула',r:2,s:grid(66,32,'#2c4a66',d=>{d.p([[11,16],[2,2],[8,16],[5,27]],'#5f8fb4');d.p([[24,8],[23,1],[32,8]],'#5f8fb4');d.p([[38,20],[32,31],[46,21]],'#5f8fb4');d.p([[8,15],[22,8],[46,6],[61,9],[64,15],[61,22],[44,25],[22,21],[8,18]],'#78a9cd');d.on((x,y)=>y>18.500,'#edf4f8','#78a9cd');for(let x=14;x<56;x+=4)for(let y=9;y<18;y+=4)d.on((a,b)=>(a|0)===x+(y%8?0:2)&&(b|0)===y,'#e8f5fb','#78a9cd');d.r(60,17,4,1,'#2c4a66');[48,50,52].forEach(x=>d.r(x,13,1,5,'#527f9f'));d.eye(56,11);})},
  angler:{n:'Риба-вудильник',r:3,s:grid(50,42,'#2e2347',d=>{d.p([[11,25],[2,16],[5,25],[2,35]],'#8a72bd');d.p([[13,18],[15,9],[24,14]],'#8a72bd');d.p([[16,34],[16,41],[25,37]],'#8a72bd');d.e(25,26,15.500,12.500,'#73609f');d.on((x,y)=>((x*3+y*5)|0)%17===0&&x<28,'#a48ed4','#73609f');d.p([[28,29],[41,20],[43,24],[41,35],[33,36]],'#3a2a55');for(let i=0;i<4;i++){d.p([[31+i*3,27.500-i*2],[33+i*3,33-i*2],[34+i*3,26-i*2]],'#fff8e2');d.p([[31+i*3,36],[33+i*2.600,30.500],[35+i*2.400,36-i*.500]],'#fff8e2')}[[25,13],[25,12],[26,11],[26,10],[27,9],[28,8],[29,7],[30,6],[31,5],[32,4],[33,4],[34,3],[35,3],[36,3],[37,3],[38,3],[39,4],[40,5],[41,6]].forEach(([x,y])=>{d.dot(x,y,'#8a72bd')});d.e(42.500,9.500,3.500,3.500,'#ffe37a');d.r(42,8,2,2,'#ffffff');d.e(20,28,3,2.500,'#8a72bd');d.eye(29,18,1);}),glow:[42.5,9.5]}
 };
-const IDS=Object.keys(FISH);
-for(const f of Object.values(FISH)){const s=f.s;f.w=s.w;f.h=s.h;f.img=paint(s);
- f.gray=paint(s,()=>'#8f8ba1');
- f.faint=paint(s,c=>mix(mix('#a9b4c6',c,.340),'#ffffff',.120));
+/* ---------- конструктор рибок: форма тіла + хвіст + плавці + візерунок ----------
+   b тіло (oval slim disc dia arch hat long drop box), L×H розмір, c колір, w живіт, f плавці, o контур,
+   t [хвіст, довжина, розмах, колір], d/a спинні й нижні плавці [вид, від, до, висота, колір] (0 хвіст … 1 ніс),
+   p візерунок, e [де око, висота, велике], x домалювати вручну; m чоловічий рід, lv з якого рівня трапляється */
+const PR={oval:t=>Math.sin(3.1416*t**.9)**.6,slim:t=>Math.sin(3.1416*t**1.2)**.55,disc:t=>Math.sqrt(1-(2*t-1)**2),dia:t=>(1-Math.abs(2*t-1))**.85,long:t=>Math.min(1,(t*5)**.5,((1-t)*6)**.5),drop:t=>t<.6?.25+.75*Math.sin(t/.6*1.5708):Math.sqrt(Math.max(0,1-((t-.6)/.4)**2)),box:t=>Math.min(1,.55+t*4,(1-t)*5)};
+function mk(n,r,o){
+ const L=o.L||22,H=o.H||13,b=o.b||'oval',[tk,tl=7,ts=H*.45,tc]=o.t||['fork'],hi=[...(o.d||[]),['',0,0,o.up||1]].reduce((m,q)=>Math.max(m,q[3]),0),lo=[...(o.a||[]),['',0,0,o.dn||1]].reduce((m,q)=>Math.max(m,q[3]),0),
+  need=Math.max(0,ts-H/2),up=Math.ceil(Math.max(hi,need)),dn=Math.ceil(Math.max(lo,need)),w=tl+L+(o.sn||0)+4,h=H+up+dn+4,x0=2+tl,y0=2+up+H/2,f=o.f||mix(o.c,'#ffffff',.25),
+  pf=t=>{t=clamp(t,0,1);const v=t<.1?.25:0;if(b==='arch')return[Math.max(v,Math.sin(3.1416*t**1.25)**.6),Math.max(v,Math.min(.62,(t*9)**.5,((1-t)*7)**.5))];if(b==='hat')return[.3,Math.max(v,Math.sin(3.1416*t**1.25)**.8)];const q=Math.max(v,PR[b](t));return[q,q]},
+  X=t=>x0+t*L,top=t=>y0-pf(t)[0]*H/2,bot=t=>y0+pf(t)[1]*H/2,inB=(x,y)=>{const t=(x-x0)/L;return t>=0&&t<=1&&y>=top(t)-.3&&y<=bot(t)+.3};
+ const s=grid(w,h,o.o||mix(o.c,'#1d1838',.62),d=>{
+  const G={X,top,bot,y0,x0,w,h,L,H,f,Y:v=>y0+v*H/2};
+  if(o.pre)o.pre(d,G);
+  /* хвіст */
+  const c=tc||f,a=x0+2,y1=y0-ts,y2=y0+ts;
+  if(tk==='fork')d.p([[a,y0-1],[2,y1],[2+tl*.5,y0],[2,y2],[a,y0+1]],c);
+  if(tk==='moon')d.p([[a,y0-1],[x0-tl*.4,y0-ts*.5],[2,y1],[x0-tl*.55,y0],[2,y2],[x0-tl*.4,y0+ts*.5],[a,y0+1]],c);
+  if(tk==='fan')d.p([[a+1,y0-1],[4,y1],[2,y0-ts*.5],[2,y0+ts*.5],[4,y2],[a+1,y0+1]],c);
+  if(tk==='round'){d.e(2+tl*.55,y0,tl*.58,ts,c);d.p([[a+1,y0-2],[2+tl*.5,y0-3],[2+tl*.5,y0+3],[a+1,y0+2]],c)}
+  if(tk==='lyre'){d.p([[a,y0-2],[2+tl*.4,y0-ts*.8],[1,y1],[2+tl*.45,y0-ts*.35],[x0-2,y0],[2+tl*.45,y0+ts*.35],[1,y2],[2+tl*.4,y0+ts*.8],[a,y0+2]],c)}
+  if(tk==='veil')d.p([[a+1,y0-2],[2+tl*.5,y1],[3,y0-ts*.6],[1,y0+ts*.2],[3,y2-1],[2+tl*.45,y2],[a+1,y0+2]],c);
+  if(tk==='point')d.p([[a+1,y0-H*.22],[2,y0],[a+1,y0+H*.22]],c);
+  if(tk==='sword'){d.p([[a+1,y0-1],[2+tl*.5,y0-ts],[2+tl*.5,y0+ts*.8],[a+1,y0+1]],c);for(let i=0;i<tl+2;i++)d.r(Math.round(a-i),Math.round(y0+ts*.35+i*.18),1,2,o.sw||c)}
+  /* плавці */
+  const fin=([k,t1,t2,q,col=f],s)=>{const e=s<0?top:bot,xa=X(t1),xb=X(t2),ya=e(t1)-s*2,yb=e(t2)-s*2,W=xb-xa,m=(e(t1)*.5+e(t2)*.5)+s*q;
+   if(k==='tri')d.p([[xa,ya],[xa-W*.15,m],[xa+W*.4,m-s],[xb,yb]],col);
+   if(k==='sail')d.p([[xa,ya],[xa-W*.25,m-s*1.5],[xa+W*.35,m],[xa+W*.8,m-s*q*.25],[xb,yb]],col);
+   if(k==='low'){for(let x=xa;x<xb;x++){const t=(x-x0)/L,y=e(t),z=q*Math.min(1,(x-xa+1)/3,(xb-x)/3);d.r(Math.round(x),Math.round(Math.min(y-s*2,y+s*z)),1,Math.ceil(Math.abs(z)+2),col)}}
+   if(k==='spk')for(let x=xa;x<xb-1;x+=3.4){const y=e((x-x0)/L);d.p([[x,y-s*2],[x-1.5,y+s*q],[x+2.4,y-s*2]],col)}
+   if(k==='crest')d.p([[xb,yb],[xa+W*.45,m],[xa-W*.55,m+(-s)*q*.25],[xa+W*.2,m-s*q*.3],[xa+W*.4,ya]],col);
+   if(k==='veil')d.p([[xb,yb],[xa+W*.5,m-s*q*.35],[xa-W*.2,m],[xa-W*.5,m-s*q*.3],[xa,ya]],col);
+   if(k==='thr'){for(let i=0;i<q+3;i++)d.r(Math.round(xb-i*.5),Math.round(yb+s*i),1,1,col)}};
+  (o.d||[]).forEach(q=>fin(q,-1));(o.a||[]).forEach(q=>fin(q,1));
+  /* тіло */
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(inB(x+.5,y+.5)&&!(x+.5<x0+.3))d.dot(x,y,o.c);
+  const on=(t,c)=>d.on((x,y)=>inB(x,y)&&t((x-x0)/L,(y-y0)/H*2,x|0,y|0),c);
+  if(o.w)on((t,v)=>v>.28,o.w);
+  for(const[k,c,...q]of o.p||[]){
+   if(k==='v')on(t=>q.slice(1).some(z=>Math.abs(t-z)<q[0]/2),c);
+   if(k==='V')d.on((x)=>q.slice(1).some(z=>Math.abs((x-x0)/L-z)<q[0]/2),c);
+   if(k==='h')on((t,v)=>q.slice(1).some(z=>Math.abs(v-z)<q[0]/2),c);
+   if(k==='dots')on((t,v,x,y)=>y%q[0]===0&&(x+(y/q[0]%2)*(q[0]>>1))%q[0]===0,c);
+   if(k==='big')on((t,v,x,y)=>y%q[0]<2&&(x+((y/q[0]|0)%2)*(q[0]>>1))%q[0]<2,c);
+   if(k==='s')d.e(X(q[0]),y0+q[1]*H/2,q[2],q[3],c);
+   if(k==='S')on((t,v)=>((t-q[0])*L/q[2])**2+((v-q[1])*H/2/q[3])**2<1,c);
+   if(k==='rear')on(t=>t<q[0],c);if(k==='front')on(t=>t>q[0],c);
+   if(k==='back')on((t,v)=>v<q[0],c);if(k==='belly')on((t,v)=>v>q[0],c);
+   if(k==='diag')on((t,v,x,y)=>((x+y*q[2])%q[0]+q[0])%q[0]<q[1],c);
+   if(k==='net')on((t,v,x,y)=>(x+y)%q[0]===0||((x-y)%q[0]+q[0])%q[0]===0,c);
+   if(k==='wave')on((t,v,x,y)=>((y+Math.round(Math.sin(x*.7)*1.4))%q[0]+q[0])%q[0]<(q[1]||1),c);
+   if(k==='fin')d.on((x,y)=>!inB(x,y)&&((x|0)+(y|0)*2)%q[0]===0,c);
+   if(k==='tip')d.on((x,y)=>!inB(x,y)&&(y<5||y>h-5||x<5),c);
+  }
+  if(o.x)o.x(d,G);
+  if(o.e!==0){const[et=.82,ev=-.25,eb]=o.e||[],z=eb?4:3;d.eye(Math.round(X(et)-z/2),Math.round(y0+ev*H/2-z/2),eb)}
+ });
+ return{n,r,m:o.m,lv:o.lv,up:o.sw2,wave:o.wave,s}}
+const wh=(d,x,y,c,n=4,s=1)=>{for(let i=0;i<n;i++)d.dot(x+(i>>1),y+i*s,c)};
+const jelly=(n,r,W,D,A,c,c2,out,x,q={})=>({n,r,up:1,...q,s:grid(W,D+A+4,out,d=>{const k=q.k||5;
+ if(q.sq)d.p([[3,D+1],[3,6],[8,2],[W-8,2],[W-3,6],[W-3,D+1]],c);else{d.e(W/2,D-1,W/2-2,D-3,c);d.r(0,D+1,W,D+A+4,null);for(let x=2;x<W-2;x+=4)d.r(x,D+1,2,1,c)}
+ for(let i=0;i<k;i++){const x0=W/2+(i-(k-1)/2)*(W-10)/(k-1),l=A*(i%2?1:.7);for(let y=0;y<l;y++)d.r(Math.round(x0-1+Math.sin(y*.55+i)*1.5),D+1+y,2,1,i%2?c2:mix(c,c2,.5))}
+ x&&x(d,W,D);const e=D-(q.sq?8:4);d.eye(W/2-6|0,e);d.eye(W/2+3|0,e)})});
+Object.assign(FISH,{
+/* —— прісноводні, звичайні —— */
+guppy:mk('Гупі',0,{b:'slim',L:17,H:7,c:'#9fc3d8',w:'#e4f0f4',t:['fan',13,9,'#f59a55'],d:[['tri',.35,.65,5,'#f7c65a']],p:[['fin','#c2478a',5],['S','#e8627c',.45,0,2,1.5]],o:'#4c4468'}),
+molly:mk('Молінезія',0,{L:22,H:11,c:'#57536e',f:'#7a7596',t:['round',7,6],d:[['sail',.3,.75,8]],a:[['tri',.3,.5,3]],p:[['dots','#8f8aae',4]],o:'#25213a'}),
+platy:mk('Пецилія',0,{L:19,H:12,c:'#f28a4b',w:'#fbc48f',f:'#4d4763',t:['round',6,5],d:[['tri',.4,.7,4]],a:[['tri',.35,.55,3]]}),
+swordtail:mk('Мечоносець',0,{m:1,b:'slim',L:23,H:9,c:'#e85f4d',w:'#f79a77',t:['sword',13,5],sw:'#f3c64f',d:[['sail',.4,.7,5]],p:[['h','#a83440',.25,0]]}),
+danio:mk('Даніо реріо',0,{b:'slim',L:24,H:7,c:'#e9d27c',f:'#d9dcec',t:['fork',6,4],a:[['tri',.3,.55,3]],p:[['h','#43599e',.32,-.65,0,.65]],o:'#3a3f6b'}),
+barb:mk('Суматранський барбус',0,{m:1,b:'dia',L:22,H:16,c:'#f3b765',f:'#e5643f',t:['fork',6,6],d:[['tri',.4,.68,5]],a:[['tri',.3,.5,4]],p:[['v','#3d3a58',.11,.1,.38,.64,.88]],e:[.8,-.15],o:'#5a4030'}),
+rasbora:mk('Клиноподібна расбора',0,{b:'dia',L:20,H:12,c:'#f2a57f',w:'#fbd2bb',f:'#f08a63',t:['fork',6,5],d:[['tri',.45,.68,4]],a:[['tri',.35,.52,3]],x:(d,g)=>d.p([[g.X(.02),g.y0-1],[g.X(.58),g.Y(-.25)],[g.X(.56),g.Y(.7)]],'#3f4470')}),
+ternetia:mk('Тернеція',0,{b:'disc',L:20,H:17,c:'#d5d9e6',f:'#46435f',t:['fork',6,5,'#b9bfd2'],d:[['tri',.42,.62,5]],a:[['sail',.12,.58,7]],p:[['rear','#6f6d8b',.32],['v','#3d3a58',.06,.58,.75]],o:'#33304c'}),
+minor:mk('Мінор',0,{m:1,L:21,H:11,c:'#ef6b5a',w:'#f7a08c',t:['fork',6,5],d:[['tri',.42,.64,6,'#3f3b58']],a:[['low',.1,.5,3]],p:[['S','#3f3b58',.66,-.1,1.2,2.4]]}),
+cory:mk('Коридорас',0,{m:1,b:'arch',L:24,H:15,c:'#cdbd9f',f:'#e2d6bd',t:['fork',6,6],d:[['tri',.42,.68,6]],a:[['tri',.62,.78,3]],p:[['big','#6b5d58',5]],x:(d,g)=>{wh(d,g.X(.98),g.Y(.4),'#a18c70',4)},sn:2,o:'#50443f'}),
+ancistrus:mk('Анциструс',0,{m:1,b:'arch',L:28,H:14,c:'#5f4e4b',f:'#7a6560',t:['fan',7,6],d:[['sail',.35,.7,7]],p:[['dots','#d9c9b4',4]],x:(d,g)=>{[.86,.92,.98].forEach(t=>d.r(Math.round(g.X(t)),Math.round(g.top(t))-3,1,4,'#a08478'));wh(d,g.X(.99),g.y0,'#a08478',5)},sn:2,o:'#2c2228'}),
+betta:mk('Півник',0,{m:1,b:'slim',L:22,H:9,c:'#6b5fc4',f:'#c75a9c',t:['veil',16,13],d:[['veil',.25,.6,9]],a:[['veil',.2,.75,11]],p:[['fin','#7f74dc',4],['dots','#93b9ef',3]],o:'#322a66'}),
+gourami:mk('Перловий гурамі',0,{m:1,L:25,H:15,c:'#cbb6a3',w:'#f0a46a',f:'#e3c8a6',t:['fork',6,6],d:[['sail',.35,.6,6]],a:[['low',.05,.65,4],['thr',.6,.72,12]],p:[['dots','#fff6e6',3],['h','#6a5558',.16,0]],o:'#5b4a4e'}),
+lalius:mk('Ляліус',0,{m:1,L:20,H:14,c:'#5fb6dc',f:'#e76a55',t:['round',6,5],d:[['low',.1,.75,3]],a:[['low',.1,.7,3],['thr',.6,.75,8]],p:[['diag','#e35c4a',5,2,.4]],o:'#33507a'}),
+macropod:mk('Макропод',0,{m:1,L:23,H:11,c:'#5aa7c9',f:'#e4685c',t:['lyre',12,9],d:[['crest',.25,.7,6]],a:[['crest',.2,.65,6]],p:[['v','#d5574f',.07,.08,.24,.4,.56,.72]],o:'#34486e'}),
+boesemani:mk('Райдужниця',0,{b:'dia',L:25,H:15,c:'#6f86c9',f:'#f2b04c',t:['fork',6,5],d:[['low',.15,.6,3]],a:[['low',.1,.6,3]],p:[['rear','#f3a545',.48],['v','#4d62a6',.05,.55,.66]],o:'#4a4468'}),
+labeo:mk('Двоколірний лабео',0,{m:1,b:'slim',L:27,H:9,c:'#3f3b55',f:'#514c6c',t:['fork',8,7,'#e8553f'],d:[['tri',.4,.72,8]],a:[['tri',.25,.4,3],['tri',.55,.7,3]],o:'#1f1b30'}),
+killi:mk('Афіосеміон',0,{m:1,b:'slim',L:23,H:8,c:'#52b9b0',f:'#f2bd52',t:['lyre',9,6],d:[['tri',.12,.36,5]],a:[['tri',.12,.42,5]],p:[['dots','#d64b4f',3],['fin','#d64b4f',5]],o:'#2f5563'}),
+hatchet:mk('Риба-сокирка',0,{b:'hat',L:22,H:18,c:'#c5d2dc',w:'#e9f0f4',t:['fork',6,5],p:[['h','#5b6b86',.12,-.12]],d:[['tri',.15,.32,2]],e:[.84,-.02],x:(d,g)=>d.p([[g.X(.55),g.Y(-.05)],[g.X(.22),g.Y(-.72)],[g.X(.42),g.Y(.05)]],'#e5eef5'),o:'#4a5a74'}),
+telescope:mk('Телескоп',0,{m:1,b:'disc',L:20,H:16,c:'#4a4662',f:'#6a6588',t:['veil',14,11],d:[['sail',.3,.65,8]],a:[['veil',.25,.5,5]],x:(d,g)=>{const x=g.X(.9)|0,y=g.y0-3|0;d.e(x+1,y,4,4,'#77729a');d.eye(x-1,y-2,1)},sn:3,e:0,o:'#221e34'}),
+oranda:mk('Оранда',0,{b:'disc',L:22,H:17,c:'#fbf1ea',f:'#fbd9c9',t:['veil',13,10,'#f4a88f'],d:[['sail',.3,.6,6,'#f4a88f']],a:[['tri',.3,.45,4]],x:(d,g)=>{[[.7,-.8],[.83,-.72],[.94,-.35],[.6,-.85]].forEach(([t,v])=>d.e(g.X(t),g.Y(v),3.2,2.8,'#ec6a4e'))},e:[.82,.05],up:4,o:'#8a4a40'}),
+botia:mk('Боція-клоун',0,{b:'arch',L:28,H:13,c:'#f3a24c',f:'#e2563f',t:['fork',7,6],d:[['tri',.38,.58,4]],a:[['tri',.3,.44,3]],p:[['v','#39344f',.13,.12,.5,.82]],x:(d,g)=>wh(d,g.X(.98),g.Y(.45),'#d98a3b',3),sn:1,o:'#5a3b2c'}),
+kuhli:mk('В’юн кулі',0,{m:1,b:'long',L:42,H:7,c:'#f2b56f',t:['round',4,3],p:[['v','#5c3f3a',.055,.06,.17,.28,.39,.5,.61,.72,.83]],x:(d,g)=>{wh(d,g.X(.99),g.y0+1,'#c98a4a',3)},sn:1,wave:1,e:[.92,-.2],o:'#57382f'}),
+glass:mk('Скляний окунь',0,{m:1,b:'dia',L:22,H:14,c:'#d6ecec',f:'#e9f6f4',t:['fork',6,5],d:[['spk',.42,.7,4]],a:[['low',.2,.55,3]],x:(d,g)=>{d.r(Math.round(g.X(.05)),Math.round(g.y0),Math.round(g.L*.62),1,'#7aa7ad');for(let t=.12;t<.62;t+=.1)d.r(Math.round(g.X(t)),Math.round(g.y0)-2,1,5,'#7aa7ad');d.e(g.X(.66),g.y0+1,2.6,2.6,'#c9b7d8')},o:'#5b8a94'}),
+labid:mk('Жовтий лабідохроміс',0,{m:1,L:25,H:12,c:'#fbdc4e',f:'#fbe78c',t:['fan',6,5],d:[['low',.15,.8,4,'#3f3b55']],a:[['low',.15,.45,3,'#3f3b55']],o:'#8a6a1c'}),
+koi:mk('Короп коі',0,{m:1,L:34,H:13,c:'#fdf6ef',f:'#fbe5d8',t:['fork',9,8],d:[['low',.35,.7,3]],a:[['tri',.2,.32,3],['tri',.5,.66,4]],p:[['S','#ee7044',.25,-.4,4,4],['S','#ee7044',.56,-.7,5,4],['S','#ee7044',.9,-.7,3,3],['S','#4a4560',.42,.1,1.5,1.5]],x:(d,g)=>wh(d,g.X(.98),g.Y(.35),'#d9a894',3),sn:1,o:'#8a5a4c'}),
+bee:mk('Бичок-бджілка',0,{m:1,b:'drop',L:19,H:11,c:'#f8d049',f:'#fbe9a4',t:['round',5,4],d:[['tri',.5,.7,3],['tri',.18,.42,3]],a:[['tri',.2,.4,2]],p:[['v','#3d384f',.13,.1,.38,.66]],e:[.86,-.35],o:'#4d4028'}),
+kribensis:mk('Цихліда-папужка',0,{L:25,H:11,c:'#d9c49a',w:'#d9698f',f:'#e9c866',t:['point',7],d:[['low',.1,.8,3]],a:[['low',.12,.45,3]],p:[['h','#58455c',.25,-.35],['fin','#a85a8a',6]],o:'#5d4350'}),
+ramirez:mk('Метелик Рамірезі',0,{m:1,b:'oval',L:20,H:14,c:'#f4d267',f:'#f0a07c',t:['fan',6,6],d:[['low',.1,.7,3],['tri',.62,.78,7,'#3f3b55']],a:[['low',.12,.5,3]],p:[['rear','#79b7d9',.42],['dots','#a9e0ef',3],['v','#3f3b55',.09,.83],['S','#3f3b55',.52,-.25,2,2]],o:'#5e4a55'}),
+redparrot:mk('Червоний папуга',0,{m:1,b:'disc',L:22,H:19,c:'#f2694a',w:'#f99a72',t:['fan',5,5],d:[['low',.12,.6,3]],a:[['low',.12,.45,3]],x:(d,g)=>{d.p([[g.X(.93),g.y0-1],[g.X(1)+3,g.y0+1],[g.X(.93),g.y0+4]],'#f2694a')},sn:3,e:[.78,-.2,1]}),
+shrimp:{n:'Креветка',r:0,s:grid(38,26,'#8c3a30',d=>{d.p([[7,18],[1,14],[2,20],[4,25],[9,21]],'#f6a28a');[14,18,22,26].forEach((x,i)=>{for(let k=0;k<5;k++)d.r(x-(k>>1),17+k,1,1,'#f3937c')});d.p([[6,21],[9,13],[16,8],[25,8],[33,12],[35,14],[30,17],[20,16],[12,18],[9,22]],'#ef7c66');[11,15,19,23].forEach(x=>d.on((a,b)=>Math.abs(a-x-(b-12)*.15)<.7,'#fbd9cc'));for(let i=0;i<12;i++)d.dot(33+i*.35,12-i*.8,'#f6a28a');for(let i=0;i<16;i++)d.dot(31-i,7-Math.sin(i*.25)*4,'#f6a28a');d.eye(29,10)})},
+/* —— рідкісні —— */
+discus:mk('Дискус',1,{m:1,b:'disc',L:26,H:25,c:'#5cc0c4',f:'#ee8a57',t:['fan',5,5],d:[['low',.1,.7,3]],a:[['low',.1,.7,3]],p:[['wave','#e9764b',5,2],['v','#3f5a80',.06,.78]],o:'#34586e',e:[.8,-.12]}),
+oscar:mk('Астронотус',1,{m:1,L:32,H:17,c:'#4e4a5e',f:'#5f5a72',t:['fan',7,8],d:[['low',.08,.75,4]],a:[['low',.08,.4,4]],p:[['S','#ef7b3f',.3,.2,4,3],['S','#ef7b3f',.55,.5,5,3],['S','#ef7b3f',.6,-.35,3,2],['S','#f29a55',.8,.45,3,2]],x:(d,g)=>{d.e(g.X(.02),g.y0,3,3,'#ef7b3f');d.e(g.X(.02),g.y0,1.5,1.5,'#26223a')},o:'#211d30'}),
+knife:mk('Чорний ніж',1,{m:1,b:'drop',L:40,H:11,c:'#474260',t:['point',9,3,'#f4f1ea'],a:[['low',.06,.8,5,'#6d6790']],p:[['v','#f4f1ea',.04,.06,.14]],o:'#1f1b33',wave:1}),
+elephant:mk('Риба-слоник',1,{b:'slim',L:28,H:12,c:'#6b6380',f:'#857c9c',t:['fork',8,6],d:[['low',.1,.38,4]],a:[['low',.1,.42,4]],p:[['v','#e9e4f2',.035,.22,.36]],x:(d,g)=>{for(let i=0;i<8;i++)d.r(Math.round(g.X(.94)+i*.7),Math.round(g.y0+1+i*.9),3,2,'#6b6380')},sn:6,e:[.84,-.3],o:'#2f2940'}),
+gar:mk('Панцирна щука',1,{b:'long',L:40,H:8,c:'#a9b083',w:'#e6e4c4',f:'#c9a86c',t:['round',6,5],d:[['tri',.04,.18,5]],a:[['tri',.04,.18,5]],p:[['big','#5f6a4b',6]],x:(d,g)=>d.p([[g.X(.93),g.y0-3],[g.X(1)+13,g.y0-1],[g.X(1)+13,g.y0+1],[g.X(.93),g.y0+3]],'#a9b083'),sn:14,e:[.93,-.3],o:'#454d38'}),
+piranha:mk('Піранья',1,{b:'disc',L:25,H:19,c:'#8a9ab4',f:'#6e7c97',w:'#ea5b4a',t:['fork',7,7],d:[['tri',.38,.62,5]],a:[['low',.15,.45,3,'#ea5b4a']],p:[['dots','#c3d0e0',4]],x:(d,g)=>{const x=g.X(.86)|0,y=g.y0+3|0;d.r(x,y,5,3,'#40314a');[0,2,4].forEach(i=>d.r(x+i,y,1,2,'#ffffff'))},e:[.76,-.25,1],o:'#38405a'}),
+gramma:mk('Королівська грама',1,{L:23,H:10,c:'#f6cf43',f:'#f6d968',t:['fork',6,5],d:[['low',.15,.8,3,'#a566c9']],a:[['low',.2,.5,3]],p:[['front','#a052c4',.48],['S','#a052c4',.42,-.2,1.2,1.2]],o:'#5c3a72'}),
+idol:mk('Мавританський ідол',1,{m:1,b:'disc',L:21,H:23,c:'#fdf6dc',f:'#fdf6dc',t:['fan',7,5,'#403c57'],d:[['sail',.25,.7,5]],a:[['tri',.25,.6,6,'#403c57']],pre:(d,g)=>{for(let i=0;i<20;i++)d.r(Math.round(g.X(.6)-i),Math.round(g.top(.5)-3-Math.sin(i/19*2.6)*7),2,2,'#fdf6dc')},up:11,p:[['v','#403c57',.2,.74],['v','#403c57',.17,.22],['v','#f6d44a',.08,.38]],x:(d,g)=>d.p([[g.X(.93),g.y0-1],[g.X(1)+5,g.y0+2],[g.X(.93),g.y0+4]],'#f09a4a'),sn:5,e:[.8,-.2],o:'#403a4c'}),
+trigger:mk('Спинорог',1,{m:1,b:'dia',L:32,H:19,c:'#3f4468',f:'#f0c84f',t:['fan',6,6],d:[['tri',.62,.74,5,'#5a608a'],['low',.12,.45,3]],a:[['low',.12,.45,3]],p:[['S','#ffffff',.3,.45,2.5,2],['S','#ffffff',.48,.55,2.8,2.2],['S','#ffffff',.66,.5,2.2,1.8],['S','#ffffff',.38,.05,2,1.6],['S','#ffffff',.56,.05,2.2,1.7],['front','#f0a33e',.93]],e:[.74,-.4],o:'#23263f'}),
+parrotfish:mk('Риба-папуга',1,{L:32,H:14,c:'#4fc3b5',f:'#ea7fa8',w:'#8fe0c9',t:['moon',8,8],d:[['low',.1,.8,3]],a:[['low',.12,.5,3]],p:[['net','#e58ab0',6],['front','#f3a27f',.88]],x:(d,g)=>d.r(Math.round(g.X(.99))-1,Math.round(g.y0),2,3,'#ffffff'),sn:1,o:'#2f6a72'}),
+zebrasoma:mk('Жовта зебрасома',1,{b:'disc',L:23,H:19,c:'#fde047',f:'#fcea7e',t:['fork',6,5],d:[['low',.08,.8,6]],a:[['low',.08,.65,5]],p:[['h','#ffffff',.12,0]],x:(d,g)=>d.p([[g.X(.9),g.y0-3],[g.X(1)+5,g.y0+1],[g.X(1)+5,g.y0+3],[g.X(.9),g.y0+5]],'#fde047'),sn:5,e:[.8,-.25],o:'#8c7418'}),
+firefish:mk('Вогняна рибка',1,{b:'slim',L:27,H:7,c:'#fdf3df',f:'#f0704a',t:['round',6,4,'#c23c3f'],d:[['tri',.6,.76,10,'#fdf3df'],['low',.08,.55,4]],a:[['low',.08,.5,3]],p:[['rear','#ec6a45',.42],['rear','#c23c3f',.12],['front','#f8d968',.84]],o:'#7a4038'}),
+cowfish:mk('Рогата корівка',1,{b:'box',L:23,H:16,c:'#f9d95c',w:'#fdf0b4',f:'#f7e79a',t:['fan',9,5],d:[['tri',.12,.3,4]],a:[['tri',.12,.28,3]],p:[['big','#7db6d6',6]],x:(d,g)=>{d.p([[g.X(.8),g.top(.8)+2],[g.X(1)+3,g.top(.8)-5],[g.X(.96),g.top(.8)+3]],'#f3c13f');d.p([[g.X(.06),g.bot(.5)-2],[g.X(.12)-6,g.bot(.5)+3],[g.X(.24),g.bot(.5)-1]],'#f3c13f')},up:6,dn:4,sn:3,e:[.8,-.3,1],o:'#7a5c1e'}),
+grouper:mk('Групер-пантера',1,{m:1,b:'drop',L:32,H:17,c:'#f3efe9',f:'#e2dcd6',t:['round',7,6],d:[['low',.15,.75,5]],a:[['tri',.15,.38,5]],p:[['big','#3f3a50',7],['fin','#3f3a50',9]],o:'#5c5560'}),
+foxface:mk('Риба-лисичка',1,{L:28,H:15,c:'#fbd63f',f:'#fbe36f',t:['fork',6,6],d:[['spk',.1,.85,5]],a:[['spk',.1,.5,4]],p:[['front','#ffffff',.72],['v','#3b364d',.09,.88],['v','#3b364d',.08,.7]],x:(d,g)=>d.p([[g.X(.92),g.y0-1],[g.X(1)+4,g.y0+1],[g.X(.92),g.y0+4]],'#3b364d'),sn:4,e:[.83,-.25],o:'#7d5f1c'}),
+gardeneel:{n:'Садовий вугор',r:1,m:1,up:1,s:grid(16,46,'#5c5064',d=>{for(let i=0;i<38;i++){const x=8+Math.sin(i*.17)*2.4;d.e(x,6+i,2.4,1.6,'#f2ece0')}d.e(9,6,4.5,3.6,'#f2ece0');d.on((x,y)=>y>12&&(y|0)%4===0&&(x|0)%2===0,'#5c4a5c');d.e(9,18,2,2,'#4a4058');d.eye(9,4);d.r(13,8,1,1,'#5c5064')})},
+flowerhorn:mk('Флауерхорн',1,{m:1,b:'drop',L:31,H:16,c:'#ee7482',w:'#f9b3a7',f:'#f2a0a4',t:['round',7,7],d:[['low',.08,.65,5]],a:[['low',.1,.4,5]],p:[['dots','#bfe7ee',4],['S','#3f3b55',.25,0,2,2],['S','#3f3b55',.42,0,2,2],['S','#3f3b55',.58,0,1.6,1.6]],x:(d,g)=>d.e(g.X(.78),g.top(.75)+1,5.5,5,'#f58d94'),up:5,o:'#6d3348'}),
+archer:mk('Бризкун',1,{m:1,b:'dia',L:27,H:14,c:'#e3e8dc',f:'#c9cdb0',t:['fan',6,5],d:[['tri',.12,.34,5]],a:[['tri',.12,.38,4]],p:[['v','#48465a',.1,.22,.42,.62,.8]],x:(d,g)=>{[[2,-1],[4,-3],[6,-6]].forEach(([a,b])=>d.r(Math.round(g.X(1))+a,Math.round(g.y0)+b,2,2,'#7cc6ee'))},sn:8,o:'#4c4f55'}),
+mudskipper:mk('Мулистий стрибун',1,{m:1,b:'drop',L:30,H:9,c:'#a08a6c',w:'#d8c7a4',f:'#7fb4c9',t:['round',7,5],d:[['sail',.5,.72,7],['low',.12,.42,4]],p:[['dots','#74624e',4]],x:(d,g)=>{const x=g.X(.86)|0,y=g.top(.86)|0;d.e(x,y-1,3,3,'#a08a6c');d.eye(x-1,y-3);d.p([[g.X(.72),g.bot(.72)-2],[g.X(.62),g.bot(.7)+4],[g.X(.82),g.bot(.7)+4]],'#a08a6c')},up:5,dn:5,e:0,o:'#4a3c34'}),
+bichir:mk('Поліптерус',1,{m:1,b:'long',L:42,H:9,c:'#97a184',w:'#e3dfc3',t:['round',6,5],d:[['spk',.12,.8,4]],a:[['tri',.05,.15,3]],p:[['v','#5d674f',.035,.2,.34,.48,.62,.76]],x:(d,g)=>d.e(g.X(.82),g.bot(.8),3.5,2.5,'#c3c79d'),dn:3,e:[.93,-.3],wave:1,o:'#3f4838'}),
+zebrapleco:mk('Зебровий сомик',1,{m:1,b:'arch',L:28,H:13,c:'#f6f4f0',f:'#f6f4f0',t:['fork',8,7],d:[['sail',.4,.72,7]],a:[['tri',.6,.75,4]],p:[['V','#3a364c',.07,.02,.17,.32,.47,.62,.77,-.14]],e:[.86,-.3],o:'#3a364c'}),
+bala:mk('Акулячий барбус',1,{m:1,b:'slim',L:31,H:10,c:'#cfd8e2',w:'#f0f4f7',f:'#e8d27c',t:['moon',9,9],d:[['tri',.42,.66,8]],a:[['tri',.18,.34,5],['tri',.48,.6,4]],p:[['tip','#3b374c'],['net','#aebccb',5]],o:'#434a63'}),
+upsidedown:mk('Сом-перевертень',1,{m:1,b:'arch',L:25,H:12,c:'#a4938b',f:'#bfb0a4',t:['fork',7,7],d:[['tri',.4,.65,7]],a:[['tri',.2,.4,3]],p:[['big','#574b50',6]],x:(d,g)=>{wh(d,g.X(.99),g.Y(.4),'#6b5d5d',5);wh(d,g.X(.92),g.Y(.7),'#6b5d5d',4)},sn:3,o:'#42383f'}),
+stonefish:mk('Риба-камінь',1,{b:'arch',L:30,H:18,c:'#9a7f74',w:'#c4a896',f:'#7f6a68',t:['round',5,5],d:[['spk',.1,.72,5]],a:[['low',.15,.4,3]],p:[['S','#b9847c',.3,-.2,4,3],['S','#7a8a6c',.55,-.5,4,3],['S','#c9a27e',.72,.2,3,2],['dots','#5e4e50',5]],x:(d,g)=>d.p([[g.X(.9),g.y0+1],[g.X(1),g.y0-2],[g.X(.98),g.y0+5],[g.X(.88),g.y0+4]],'#5e4e50'),e:[.78,-.6],o:'#42353c'}),
+moonjelly:jelly('Місячна медуза',1,34,13,8,'#bfe0f2','#e6f3fa','#4d7898',(d,W,D)=>{[[11,5],[17,3.5],[23,5]].forEach(([x,y])=>{d.e(x,y+.5,2.4,1.6,'#a78fd6');d.e(x,y+.5,1,.7,'#e6f3fa')})},{k:9}),
+goldjelly:jelly('Золота медуза',1,24,15,15,'#f7c25e','#f29a5c','#8a5524',(d,W,D)=>d.on((x,y)=>y<D-1&&(x|0)%5===2&&y>3&&y<D-7,'#fde6a8'),{k:4}),
+boxjelly:jelly('Кубомедуза',1,24,18,18,'#a6d8ea','#7fb2dc','#35608a',(d)=>d.on((x,y)=>(x|0)===7&&y>4&&y<16,'#e3f5fb'),{sq:1,k:4}),
+/* —— легендарні —— */
+arowana:mk('Арована',2,{b:'long',L:50,H:13,c:'#e6bd62',w:'#f7e2a8',f:'#e2895a',t:['round',6,5],d:[['low',.05,.3,4]],a:[['low',.05,.45,4]],p:[['net','#b98a3c',6]],x:(d,g)=>{d.dot(g.X(1)+1,g.y0,'#c98a4a');wh(d,g.X(1)+1,g.y0-1,'#c98a4a',5,-1)},sn:4,e:[.92,-.3],o:'#6e4a28'}),
+axolotl:{n:'Аксолотль',r:2,m:1,s:grid(48,28,'#8f4a6a',d=>{d.p([[14,13],[2,8],[1,14],[3,20],[14,19]],'#f8cfd8');[[17,20],[21,21],[29,20],[33,21]].forEach(([x,y])=>{d.r(x,y,3,5,'#f2adc0');d.r(x-1,y+4,2,1,'#f2adc0')});d.e(23,16,12,5.5,'#f6bccb');d.e(37,14,8.5,7.5,'#f8c8d4');[[33,7,-4,-5],[36,6,-1,-5],[31,11,-6,-3]].forEach(([x,y,a,b])=>{d.p([[x-1,y+2],[x+a-1,y+b],[x+a+1,y+b-1],[x+2,y+1]],'#e2587f');d.r(x+a-1,y+b+1,1,2,'#e2587f');d.r(x+a+2,y+b+1,1,2,'#e2587f')});d.eye(38,11);d.r(40,17,4,1,'#8f4a6a');[[20,14],[25,17],[28,13]].forEach(([x,y])=>d.dot(x,y,'#e58aa4'))})},
+mandarin:mk('Мандаринка',2,{L:27,H:12,c:'#3f7fd4',f:'#e9783f',t:['round',8,7],d:[['sail',.55,.78,8],['low',.12,.5,4]],a:[['low',.12,.45,4]],p:[['wave','#f08a45',5,2],['fin','#4fb8c9',4],['front','#48b7a8',.86]],x:(d,g)=>{d.e(g.X(.6),g.y0+4,4,4,'#e9783f');d.on((x,y)=>((x-g.X(.6))/4)**2+((y-g.y0-4)/4)**2<1&&(x|0)%2===0,'#4fb8c9')},dn:5,e:[.86,-.5],o:'#27416f'}),
+emperor:mk('Імператорський ангел',2,{m:1,L:32,H:22,c:'#4b6fc2',f:'#f4c13d',t:['fan',6,7],d:[['low',.08,.6,4,'#4b6fc2']],a:[['low',.1,.55,4,'#35437e']],p:[['diag','#f8dc58',5,2,3],['front','#8fc0e6',.76],['v','#2c335c',.1,.83]],e:[.84,-.2],o:'#28315c'}),
+frogfish:{n:'Риба-жаба',r:2,s:grid(38,34,'#7a3f22',d=>{d.p([[9,16],[2,11],[1,18],[4,25],[10,22]],'#f2a25a');d.p([[12,10],[14,3],[20,2],[24,7]],'#f2a25a');[[16,27],[27,27]].forEach(([x,y])=>{d.r(x,y,4,5,'#e98a42');d.r(x-1,y+4,7,2,'#e98a42')});d.e(20,18,13,11.500,'#ee9446');for(const[x,y]of[[14,14],[20,10],[24,20],[15,22],[20,25],[11,18],[27,12]])d.e(x,y,1.8,1.6,'#c9622f');d.p([[27,18],[33,14],[35,18],[32,24],[26,23]],'#a84f34');for(let i=0;i<9;i++)d.dot(27+i*.8,9-i*.7,'#c9622f');d.e(35,3,1.8,1.5,'#fbe3b0');d.eye(24,12,1)})},
+riverray:{n:'Річковий скат',r:2,m:1,s:grid(46,30,'#2b2740',d=>{for(let i=0;i<16;i++)d.r(2+i,Math.round(15+Math.sin(i*.35)*2),1,2+(i>9?1:0),'#5a5476');d.e(29,15,14.500,13,'#4d4868');for(const[x,y]of[[20,10],[20,19],[25,6],[25,14],[25,23],[31,4],[32,25],[38,20],[38,9]]){d.e(x,y,2.2,2.2,'#fbf3da');d.e(x,y,1,1,'#4d4868')}d.e(35,11.500,3,2.600,'#6b6590');d.e(35,18.500,3,2.600,'#6b6590');d.eye(34,10);d.eye(34,17)})},
+coelacanth:mk('Латимерія',2,{L:40,H:17,c:'#5a75a8',f:'#7691bf',t:['round',10,9],d:[['tri',.6,.76,7],['tri',.3,.44,6]],a:[['tri',.3,.42,6],['tri',.5,.6,6],['tri',.66,.76,5]],p:[['big','#cfdcf2',8],['net','#4a6394',5]],e:[.87,-.25,1],o:'#28365c'}),
+sturgeon:mk('Осетер',2,{m:1,b:'long',L:48,H:11,c:'#8590a0',w:'#e3e6e8',f:'#98a3b2',t:['moon',9,9],d:[['spk',.2,.85,3,'#c9cfd6'],['tri',.06,.18,5]],a:[['tri',.1,.2,4]],p:[['v','#f0f2f3',.02,.2,.3,.4,.5,.6,.7,.8]],x:(d,g)=>{d.p([[g.X(.92),g.y0-3],[g.X(1)+8,g.y0+1],[g.X(1)+6,g.y0+3],[g.X(.92),g.y0+4]],'#8590a0');wh(d,g.X(1)+2,g.y0+4,'#6b7584',3)},sn:8,e:[.92,-.25],o:'#3b4454'}),
+nautilus:{n:'Наутилус',r:2,m:1,s:grid(40,34,'#7a3f30',d=>{[[33,17],[34,20],[33,23],[31,26]].forEach(([x,y],i)=>{for(let k=0;k<6;k++)d.r(x-1+k*.8,Math.round(y+Math.sin(k+i)*1),2,2,i%2?'#f6c6b4':'#eda58e')});d.e(18,16,15.500,14,'#fdf1e2');d.p([[18,16],[33,12],[34,26],[24,30]],'#fdf1e2');for(let i=0;i<7;i++){const a=2.2+i*.42;d.p([[18,16],[18+Math.cos(a)*16,16+Math.sin(a)*15],[18+Math.cos(a+.2)*16,16+Math.sin(a+.2)*15]],'#d9764f')}d.on((x,y)=>((x-19)/5)**2+((y-17)/4.5)**2<1,'#fdf1e2');for(let a=0;a<7;a+=.1)d.dot(19+Math.cos(a)*(5-a*.6),17+Math.sin(a)*(4.5-a*.6),'#c98a68');d.p([[27,14],[34,12],[35,25],[28,27]],'#f0b49e');d.eye(28,17,1)})},
+glowjelly:jelly('Медуза-ліхтарик',2,30,16,18,'#7a6fd0','#8fe3ea','#2e2a63',(d,W,D)=>{d.on((x,y)=>y>D-2&&y<D+1&&(x|0)%4<2,'#a6f3f0');[[9,7],[15,4],[21,7]].forEach(([x,y])=>d.e(x,y,1.6,1.3,'#a6f3f0'))},{k:6,glow:[15,14],gr:15}),
+/* —— суперлегендарні —— */
+oarfish:mk('Оселедцевий король',3,{m:1,b:'long',L:66,H:9,c:'#d7e0ec',t:['point',6,3,'#ea5a55'],d:[['low',.04,.86,4,'#ea5a55'],['crest',.84,.97,12,'#ea5a55']],a:[['thr',.7,.86,9,'#ea5a55']],p:[['big','#7f93b8',7]],wave:1,e:[.95,-.2],o:'#3f4d70'}),
+seadragon:{n:'Морський дракон',r:3,m:1,s:grid(62,42,'#5a4a1e',d=>{const lf=(x,y,a,l)=>{const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;for(let i=0;i<l;i++)d.r(x+Math.cos(a)*i,y+Math.sin(a)*i,1,1,'#b9a24a');d.e(X,Y,3.200,2.100,'#8cc46f');d.e(X-2,Y+2,2,1.500,'#a9d886')};
+ [[14,24,2.3,8],[14,24,3.6,8],[24,20,-1.9,11],[24,22,1.8,11],[34,18,-1.5,11],[34,21,1.4,12],[42,16,-1.2,8],[12,25,-2.2,8]].forEach(q=>lf(...q));
+ for(let i=0;i<34;i++){const x=6+i,y=27-i*.28+Math.sin(i*.22)*1.500,r=1.200+Math.min(3.600,i*.130);d.e(x,y,1.500,r,'#e9c24f')}d.p([[36,14],[42,13],[45,10],[44,18],[38,22]],'#e9c24f');d.e(45,12,4.500,3.800,'#f0cf62');d.p([[47,10],[59,12],[60,14],[47,15]],'#f0cf62');lf(45,9,-1.7,5);d.on((x,y)=>(x|0)%5===0&&x<42&&x>10,'#c78bd0','#e9c24f');d.eye(45,10)})}
+});
+{/* сом-перевертень плаває догори черевом */const s=FISH.upsidedown.s,p=s.px.slice();for(let y=0;y<s.h;y++)for(let x=0;x<s.w;x++)s.px[y*s.w+x]=p[(s.h-1-y)*s.w+x]}
+for(const i of['octopus','crab','turtle'])FISH[i].lv=14;
+const IDS=Object.keys(FISH).sort((a,b)=>FISH[a].r-FISH[b].r);
+/* картинки готуються, коли рибка вперше потрібна: так 100 видів не сповільнюють старт */
+for(const f of Object.values(FISH)){const s=f.s;f.w=s.w;f.h=s.h;
+ const lazy=(k,fn)=>Object.defineProperty(f,k,{configurable:true,get(){const v=fn();Object.defineProperty(f,k,{value:v});return v}});
+ lazy('img',()=>paint(s));lazy('gray',()=>paint(s,()=>'#8f8ba1'));lazy('faint',()=>paint(s,c=>mix(mix('#a9b4c6',c,.340),'#ffffff',.120)));
  /* 6 кадрів: хвіст (або все тіло вугра) хвилюється */
- f.fr=[0,1,2,3,4,5].map(k=>{const c=document.createElement('canvas');c.width=s.w;c.height=s.h+4;const x=c.getContext('2d');
+ lazy('fr',()=>[0,1,2,3,4,5].map(k=>{const c=document.createElement('canvas');c.width=s.w;c.height=s.h+4;const x=c.getContext('2d');
   if(f.up){for(let y=0;y<s.h;y++){const a=clamp((y-s.h*.600)/(s.h*.400),0,1)*1.600;x.drawImage(f.img,0,y,s.w,1,Math.round(Math.sin(k/6*6.283+y*.250)*a),y+2,s.w,1)}}
   else for(let i=0;i<s.w;i++){const a=f.wave?1.600:clamp(1-i/(s.w*.450),0,1)*1.900;x.drawImage(f.img,i,0,1,s.h,i,2+Math.round(Math.sin(k/6*6.283+i*.280)*a),1,s.h)}
-  return c})}
+  return c}));
+ /* силует у квадраті 28×28: щоб у замовленні не було двох схожих форм */
+ lazy('sil',()=>{const n=28,k=n/Math.max(s.w,s.h),ox=(n-s.w*k)/2,oy=(n-s.h*k)/2,a=new Uint8Array(n*n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=Math.floor((x+.5-ox)/k),Y=Math.floor((y+.5-oy)/k);a[y*n+x]=X>=0&&Y>=0&&X<s.w&&Y<s.h&&s.px[Y*s.w+X]?1:0}return a})}
+const alike=(a,b)=>{const p=FISH[a].sil,q=FISH[b].sil;let i=0,u=0;for(let k=0;k<p.length;k++){i+=p[k]&q[k];u+=p[k]|q[k]}return i/u>.74};
 
 /* мишка й палець для підказок */
 const mouseSp=k=>paint(grid(20,28,'#3b3450',d=>{d.e(10,15,8,11.500,'#fbfbfa');const L='#eba497';if(k==='left')d.on((x,y)=>x<9.500&&y<13,L);if(k==='right')d.on((x,y)=>x>10.500&&y<13,L);d.on((x,y)=>Math.abs(y-13.500)<.600||(Math.abs(x-10)<.600&&y<13),'#3b3450');if(k==='wheel'){d.r(8,6,4,6,'#3b3450');d.r(9,7,2,4,L)}else d.r(9,7,2,4,'#b9b3c9')}));
@@ -290,42 +436,58 @@ const HAND=(()=>{const m=['.....##..........','....#oo#.........','....#oo#.....
  return paint({w:17,h:m.length,px:m.flatMap(r=>[...r].map(c=>c==='#'?'#2d2742':c==='o'?'#ffffff':null))})})();
 
 /* ========== РІВНІ ==========
-   need — замовлення; more — скільки зайвих рибок; deep — скільки екранів углиб; dark — печера;
-   bub — скільки рибок у бульбашках; view: full | faint | gray */
+   k — скільки рибок у замовленні (need — точний перелік для перших рівнів); more — скільки зайвих; deep — скільки екранів углиб;
+   dark — печера; bub — скільки рибок у бульбашках; view: full | faint | gray; boss — суперлегендарна рибка рівня */
 const LEVELS=[
  {need:['clown','tang'],more:1},
  {need:['gold','butterfly','clown'],more:2},
  {need:['neon','neon','angel','puffer'],more:2},
- {need:['puffer','tang','star'],more:2,bub:2},
- {need:['seahorse','jelly','box','gold'],more:2,bub:4},
- {need:['flounder','catfish','star'],more:3,deep:2},
- {need:['ray','eel','flounder','jelly'],more:3,deep:3},
- {need:['catfish','puffer','eel'],more:2,dark:1},
- {need:['lion','ray','seahorse','butterfly'],more:3,deep:2,dark:1,bub:2},
- {need:['flying','box','hermit','angel'],more:3,deep:3,bub:2},
- {need:['angel','tang','hermit','seahorse'],more:2,view:'faint'},
- {need:['sword','butterfly','squid','puffer'],more:3,view:'faint',deep:2},
- {need:['flying','jelly','catfish','star'],more:3,view:'faint',deep:2,dark:1},
- {need:['sword','sunfish','lion','gold'],more:4,view:'faint',deep:3,bub:3},
- {need:['seahorse','crab','ray'],more:3,view:'gray'},
- {need:['hammer','octopus','eel','flounder'],more:3,view:'gray',deep:2},
- {need:['sword','turtle','sunfish','lion'],more:3,view:'gray',deep:2,bub:3},
- {need:['squid','star','box','hermit'],more:2,view:'gray',bub:2},
- {need:['hammer','ray','octopus','dolphin'],more:3,view:'gray',deep:2,dark:1},
- {need:['blob','flying','crab','jelly'],more:3,view:'gray',deep:3},
- {need:['whale','sunfish','sword','angel','puffer'],more:4,view:'gray',deep:3,bub:4},
- {need:['narwhal','squid','turtle','blob'],more:3,view:'gray',deep:2,dark:1,bub:2},
- {need:['narwhal','whale','hammer','hermit','octopus'],more:4,view:'gray',deep:3,bub:3},
- {need:['angler','whale','turtle','lion','crab'],more:4,view:'gray',deep:3,dark:1}
+ {k:3,more:2,bub:2},
+ {k:4,more:2,bub:4},
+ {k:3,more:3,deep:2},
+ {k:4,more:3,deep:3},
+ {k:3,more:2,dark:1},
+ {k:4,more:3,deep:2,dark:1,bub:2},
+ {k:4,more:3,deep:3,bub:2},
+ {k:4,more:2,view:'faint'},
+ {k:4,more:3,view:'faint',deep:2},
+ {k:4,more:3,view:'faint',deep:2,dark:1},
+ {k:4,more:4,view:'faint',deep:3,bub:3},
+ {k:3,more:3,view:'gray'},
+ {k:4,more:3,view:'gray',deep:2},
+ {k:4,more:3,view:'gray',deep:2,bub:3},
+ {k:4,more:2,view:'gray',bub:2},
+ {k:4,more:3,view:'gray',deep:2,dark:1},
+ {k:4,more:3,view:'gray',deep:3},
+ {k:5,more:4,view:'gray',deep:3,bub:4},
+ {k:4,more:3,view:'gray',deep:2,dark:1,bub:2},
+ {k:5,more:4,view:'gray',deep:3,bub:3},
+ {k:5,more:4,view:'gray',deep:3,dark:1,boss:'angler'},
+ {k:5,more:3,deep:2,bub:5},
+ {k:5,more:4,view:'faint',deep:3},
+ {k:4,more:4,view:'gray',dark:1},
+ {k:5,more:4,view:'gray',deep:2,bub:4},
+ {k:5,more:4,view:'faint',deep:3,dark:1},
+ {k:5,more:5,view:'gray',deep:3},
+ {k:5,more:4,view:'faint',deep:2,bub:5},
+ {k:5,more:5,view:'gray',deep:3,dark:1,boss:'oarfish'},
+ {k:5,more:3,deep:3,dark:1},
+ {k:5,more:4,view:'gray',bub:3},
+ {k:5,more:4,view:'gray',deep:2,bub:5},
+ {k:5,more:5,view:'faint',deep:3,bub:3},
+ {k:5,more:4,view:'gray',deep:2,dark:1},
+ {k:5,more:5,view:'gray',deep:3,bub:4},
+ {k:5,more:5,view:'faint',deep:3,dark:1,bub:3},
+ {k:5,more:6,view:'gray',deep:3,dark:1,bub:3,boss:'seadragon'}
 ];
-/* зайві рибки щоразу інші; пройдений рівень удруге дає нове замовлення: спершу ті, кого ще немає в колекції */
-function makeLevel(n){const L={...LEVELS[n]},top=n<5?0:n<14?1:2,pool=k=>shuffle(IDS.filter(i=>FISH[i].r<=k));
- if(n<S.top){const a=pool(top);L.need=[...a.filter(i=>!S.got[i]),...a.filter(i=>S.got[i])].slice(0,L.need.length);shuffle(L.need)}
- L.more=pool(top).filter(i=>!L.need.includes(i)).slice(0,L.more);return L}
 const N=LEVELS.length;
-function freeLevel(){const lost=shuffle(IDS.filter(i=>!S.got[i])),pool=shuffle(IDS.filter(i=>FISH[i].r<3||Math.random()<.150)),need=[...lost.slice(0,2)];
- for(const i of pool)if(need.length<3+(Math.random()*3|0)&&!need.includes(i))need.push(i);
- return{need:shuffle(need),more:shuffle(IDS.filter(i=>!need.includes(i)&&FISH[i].r<3)).slice(0,4),deep:1+(Math.random()*3|0),dark:Math.random()<.350?1:0,bub:Math.random()*4|0,view:pickOf(['faint','gray','gray'])}}
+/* замовлення щоразу інше: спершу ті, кого ще немає в колекції; двох схожих силуетів разом не буває */
+function choose(n,L,extra){const top=n<5?0:n<14?1:2,ok=i=>(FISH[i].r<=top||i===extra)&&(FISH[i].lv||0)<=n,all=shuffle(IDS.filter(ok)),need=L.need?[...L.need]:extra?[extra]:[],k=L.need?need.length:L.k,add=(to,max,list)=>{for(const i of list)if(to.length<max&&!need.includes(i)&&!to.includes(i)&&![...need,...to].some(j=>alike(i,j)))to.push(i);return to};
+ if(!L.need)add(need,k,[...all.filter(i=>!S.got[i]),...all.filter(i=>S.got[i])]);
+ return{...L,need:shuffle(need),more:add([],L.more,all.filter(i=>FISH[i].r<3))}}
+const makeLevel=n=>{const L={...LEVELS[n]};if(L.need&&n<S.top){L.k=L.need.length;delete L.need}return choose(n,L,L.boss)};
+function freeLevel(){const sup=IDS.filter(i=>FISH[i].r===3),lost=sup.filter(i=>!S.got[i]);
+ return choose(99,{k:3+(Math.random()*3|0),more:4,deep:1+(Math.random()*3|0),dark:Math.random()<.350?1:0,bub:Math.random()*4|0,view:pickOf(['faint','gray','gray'])},Math.random()<.250?pickOf(lost.length?lost:sup):undefined)}
 
 /* ========== ЗБЕРЕЖЕННЯ ========== */
 const KEY='aquarium'; /* стара назва гри: не міняти, щоб не зник прогрес */
@@ -480,7 +642,7 @@ function darkness(){
  g.globalCompositeOperation='destination-out';const hole=(x,y,r,s)=>{for(const[q,a]of[[1,.350],[.820,.500],[.640,1]]){g.fillStyle=`rgba(0,0,0,${a*s})`;const n=r*q/P,X=Math.round(x/P),Y=Math.round(y/P);for(let j=-n|0;j<=n;j++){const m=Math.sqrt(Math.max(0,n*n-j*j))|0;g.fillRect(X-m,Y+j,m*2+1,1)}}};
  hole(T.x+T.w/2,T.y+T.h/2,T.w*.680,.500);
  if(lamp>0){const s=Math.min(1,lamp/2);hole(ptr.x,ptr.y,clamp(Math.min(W,H)*.260,120,240)*(.700+.300*s),s)}
- for(const f of fish)if(f.F.glow)hole(f.x+(f.F.glow[0]-f.F.w/2)*P*f.dir,f.y-cam+(f.F.glow[1]-f.F.h/2)*P,P*(9+(calm?0:Math.sin(time*2)*1.500)),.900);
+ for(const f of fish)if(f.F.glow)hole(f.x+(f.F.glow[0]-f.F.w/2)*P*f.dir,f.y-cam+(f.F.glow[1]-f.F.h/2)*P,P*((f.F.gr||9)+(calm?0:Math.sin(time*2)*1.500)),.900);
  cx.drawImage(dk,0,0,w*P,h*P)}
 function draw(){
  cx.setTransform(DPR,0,0,DPR,0,0);cx.imageSmoothingEnabled=false;
@@ -530,7 +692,7 @@ $('#lampB').onclick=()=>{if(!ptr.on){ptr.x=W/2;ptr.y=T.y-40;ptr.on=true}light()}
 if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
 
 /* ========== ВІКНА ========== */
-function syncTop(){const n=Object.keys(S.got).length;$('#colN').textContent=n+' / '+IDS.length;$('#collN').textContent=n+' з '+IDS.length;
+function syncTop(){const n=Object.keys(S.got).length;$('#colN').innerHTML=n+'<span class="of"> / '+IDS.length+'</span>';$('#collN').textContent=n+' з '+IDS.length;
  $('#sndB use').setAttribute('href',S.sound?'#ic-son':'#ic-soff');$('#sndB').setAttribute('aria-label',S.sound?'Вимкнути звук':'Увімкнути звук');$('#sndSw').setAttribute('aria-checked',S.sound);$('#allSw').setAttribute('aria-checked',S.all)}
 const snd=()=>{S.sound=!S.sound;save();syncTop();Snd.grab()};$('#sndB').onclick=snd;$('#sndSw').onclick=snd;
 $('#allSw').onclick=()=>{S.all=!S.all;save();syncTop()};
