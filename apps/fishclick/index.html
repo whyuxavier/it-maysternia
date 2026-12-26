@@ -504,15 +504,18 @@ const cv=$('#sea'),cx=cv.getContext('2d');
 let W=0,H=0,DPR=1,P=3,topY=100,L=null,lvl=0,fish=[],inTank=[],slots=[],parts=[],bg=null,worldH=0,cam=0,camT=0,T={},lamp=0,over=false,held=null,ptr={x:0,y:0,on:false},idle=0,hint=null,hintT=0,time=0,shake=0,fresh=[],dk=document.createElement('canvas');
 const LAMP=12;let padW=0;
 function size(){
- const oW=W,oH=worldH;W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,2.500);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+ const oW=W,oH=worldH;W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,3);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
  P=Math.max(1,Math.round(clamp(Math.sqrt(W*H)/330,2,5)*DPR))/DPR;
  const pr=$('.pad').getBoundingClientRect(),o=$('#order').getBoundingClientRect();padW=pr.width&&pr.height?W-pr.left+4:0;topY=Math.max(o.bottom,56);
- let tw=clamp(W*.300,184,460),th=tw*.600;const mh=(H-topY)*.360;if(th>mh){th=Math.max(mh,88);tw=Math.max(th/.6,170)}
+ let tw=clamp(W*(W<H?.580:.320),184,480),th=tw*.600;const mh=(H-topY)*.360;if(th>mh){th=Math.max(mh,88);tw=Math.max(th/.6,170)}
  const w=Math.round(tw/P)*P,h=Math.round(th/P)*P;T={w,h,x:Math.round((W-w)/2),y:Math.round(topY+(H-topY)*.500-h/2)};
+ for(const f of inTank)f.k=f.k1=fitK(f.F);
  worldH=H*(L?L.deep||1:1);cam=camT=clamp(cam,0,worldH-H);
  if(oW)for(const f of fish){f.x*=W/oW;f.y*=worldH/oH}
  if(L)bg=makeBg();
 }
+/* розмір рибки в акваріумі: один піксель малюнка завжди займає ціле число пікселів екрана, тому картинка лишається чіткою */
+function fitK(F){const u=Math.round(P*DPR),n=slots.length,mw=T.w*(n>3?.520:.620),mh=(T.h-P*10)*(n>3?.700:.800);let q=u;while(q>1&&(F.w*q/DPR>mw||F.h*q/DPR>mh))q--;return q/u}
 /* фон: смуги води з піксельним переходом, скелі, корали, пісок */
 const WATER=['#d9f2f3','#c0e6ee','#a9d6ea','#98c4e4','#8fb0dc','#8a9dd2','#8089c4','#757ab5'].map(hex),BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
 function makeBg(){
@@ -566,8 +569,8 @@ function deliver(f){
  s.ok=true;s.el.classList.add('ok');s.el.querySelector('canvas').replaceWith(mini(s.id));
  if(!S.got[f.id]){S.got[f.id]=1;fresh.push(f.id);if(FISH[f.id].r>1)Snd.rare()}
  S.know.drag=1;save();syncTop();fish.splice(fish.indexOf(f),1);
- const k=Math.min(1,T.w*.340/(f.F.w*P),T.h*.460/(f.F.h*P));
- inTank.push({F:f.F,x:clamp(f.x-T.x,T.w*.200,T.w*.800),y:clamp(f.y-cam-T.y,T.h*.300,T.h*.700),k:1,k1:k,vx:(Math.random()<.500?-1:1)*rnd(12,20)*P/3,ph:rnd(0,6)});
+ const k=fitK(f.F);
+ inTank.push({F:f.F,x:clamp(f.x-T.x,T.w*.200,T.w*.800),y:clamp(f.y-cam-T.y,T.h*.300,T.h*.700),k:1,k1:k,lane:(inTank.length*2%slots.length+.500)/slots.length,vx:(inTank.length%2?-1:1)*rnd(9,15)*P/3,ph:rnd(0,6)});
  for(let i=0;i<8;i++)parts.push({x:f.x,y:T.y+T.h*.200,vx:rnd(-40,40),vy:rnd(-90,-30),t:0,l:rnd(.500,1),k:'b'});
  Snd.plop();idle=0;
  if(slots.every(s=>s.ok))win();
@@ -595,7 +598,9 @@ function update(dt){
   if(Math.abs(f.x-T.x-T.w/2)<T.w/2+hw+16&&Math.abs(sy-cy)<gapY){const up=topY+hh+6,dn=worldH-40-hh;let dir=sy<cy?-1:1;if(dir<0&&cam+cy-gapY<up)dir=1;if(dir>0&&cam+cy+gapY>dn)dir=-1;f.y+=dir*dt*clamp(gapY-Math.abs(sy-cy)+20,30,130)}
   f.y=clamp(f.y,topY+hh+4,worldH-32-hh);
  }
- for(const f of inTank){f.k+=(f.k1-f.k)*Math.min(1,dt*5);const hw=f.F.w*P*f.k/2,hh=f.F.h*P*f.k/2;f.x+=f.vx*dt;f.ph+=dt;const a=hw+P*3,b=T.w-hw-P*3;if(f.x<a){f.x=a;f.vx=Math.abs(f.vx)}if(f.x>b){f.x=b;f.vx=-Math.abs(f.vx)}f.y=clamp(f.y+Math.sin(f.ph)*4*dt,hh+P*7,Math.max(hh+P*7,T.h-hh-P*7))}
+ /* сусіди в акваріумі м'яко розходяться, щоб не затуляти одне одного */
+ for(const a of inTank)for(const b of inTank)if(a!==b){const dx=a.x-b.x,r=(a.F.w*a.k+b.F.w*b.k)*P*.420,v=(r-Math.abs(dx))/r;if(v>0)a.x+=(dx||(inTank.indexOf(a)-inTank.indexOf(b)))>0?v*34*dt:-v*34*dt}
+ for(const f of inTank){f.k+=(f.k1-f.k)*Math.min(1,dt*7);if(Math.abs(f.k1-f.k)<.030)f.k=f.k1;const hw=f.F.w*P*f.k/2,hh=f.F.h*P*f.k/2;f.x+=f.vx*dt;f.ph+=dt;const a=hw+P*3,b=T.w-hw-P*3;if(f.x<a){f.x=a;f.vx=Math.abs(f.vx)}if(f.x>b){f.x=b;f.vx=-Math.abs(f.vx)}const y0=hh+P*6,y1=Math.max(y0,T.h-hh-P*4),ty=y0+(y1-y0)*f.lane;f.y=clamp(f.y+(ty-f.y)*Math.min(1,dt*1.500)+Math.sin(f.ph)*5*dt,y0,y1)}
  parts=parts.filter(p=>{p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;return p.t<p.l});
  if(!calm&&Math.random()<dt*1.200)parts.push({x:rnd(0,W),y:H+10,vx:rnd(-4,4),vy:rnd(-50,-25),t:0,l:9,k:'b'});
  think();
@@ -621,7 +626,7 @@ function syncTip(){const t=document.body.classList.contains('touch')?1:0,k=hint?
 
 /* ========== МАЛЮВАННЯ ========== */
 const snap=v=>Math.round(v*DPR)/DPR;
-function drawFish(F,x,y,dir,k,ph,a=1){const i=Math.floor(ph*7)%6,c=F.fr[(i+6)%6],w=F.w*P*k,h=(F.h+4)*P*k;cx.save();cx.globalAlpha=a;cx.translate(snap(x),snap(y));if(dir<0)cx.scale(-1,1);cx.imageSmoothingEnabled=k<.990;cx.drawImage(c,-w/2,-h/2,w,h);cx.restore();cx.imageSmoothingEnabled=false}
+function drawFish(F,x,y,dir,k,ph,a=1){const i=Math.floor(ph*7)%6,c=F.fr[(i+6)%6],w=F.w*P*k,h=(F.h+4)*P*k;cx.save();cx.globalAlpha=a;cx.translate(snap(x-w/2)+(dir<0?w:0),snap(y-h/2));if(dir<0)cx.scale(-1,1);cx.imageSmoothingEnabled=false;cx.drawImage(c,0,0,w,h);cx.restore();cx.imageSmoothingEnabled=false}
 function ring(x,y,r,a=1){/* піксельна бульбашка */const n=Math.max(2,Math.round(r/P));cx.globalAlpha=a;for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const q=Math.hypot(i,j);if(q>n+.300)continue;const e=q>n-.800;if(e)cx.fillStyle='rgba(255,255,255,.95)';else if(n>4&&i<-n*.250&&j<-n*.250&&q>n*.600&&q<n*.800)cx.fillStyle='#ffffff';else continue;cx.fillRect(snap(x+i*P-P/2),snap(y+j*P-P/2),P+.300,P+.300)}cx.globalAlpha=1}
 const BUB={};function bubble(x,y,r){const n=Math.round(r/P),key=n+'_'+P;let c=BUB[key];if(!c){c=BUB[key]=document.createElement('canvas');c.width=c.height=n*2+3;const g=c.getContext('2d');for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const q=Math.hypot(i,j);if(q>n+.300)continue;g.fillStyle=q>n-.900?'rgba(255,255,255,.95)':i<0&&j<0&&q>n*.680&&q<n*.840&&Math.abs(i-j)<n*.600?'#ffffff':i>0&&j>0&&q>n*.800&&Math.abs(i-j)<n*.400?'rgba(190,160,230,.55)':'rgba(214,240,250,.30)';g.fillRect(i+n+1,j+n+1,1,1)}}const w=c.width*P;cx.drawImage(c,snap(x-w/2),snap(y-w/2),w,w)}
 const bubR=f=>Math.hypot(f.F.w,f.F.h)*P*.500+P*2;
@@ -650,9 +655,9 @@ function draw(){
  for(const p of parts)if(p.k==='b')ring(p.x,p.y,P*2,.700);
  for(const f of fish){const y=f.y-cam;if(f===held||y<-120||y>H+120)continue;drawFish(f.F,f.x,y,f.dir,1,f.ph);if(f.bub)bubble(f.x,y,bubR(f))}
  darkness();
- tank(0);cx.save();cx.beginPath();cx.rect(T.x,T.y-60,T.w,T.h+60);cx.clip();for(const f of inTank)drawFish(f.F,T.x+f.x,T.y+f.y,f.vx,f.k,f.ph);cx.restore();tank(1);
+ tank(0);cx.save();cx.beginPath();cx.rect(T.x,T.y-60,T.w,T.h+60);cx.clip();for(const f of[...inTank].sort((a,b)=>b.F.w*b.F.h-a.F.w*a.F.h))drawFish(f.F,T.x+f.x,T.y+f.y,f.vx,f.k,f.ph);cx.restore();tank(1);
  for(const f of fish)if(f.st==='out')drawFish(f.F,f.x,f.y-cam,f.dir,1,f.ph);
- if(held)drawFish(held.F,held.x,held.y-cam,held.dir,1.100,time*1.500);
+ if(held)drawFish(held.F,held.x,held.y-cam,held.dir,1,time*1.500);
  for(const p of parts)if(p.k==='c'){cx.fillStyle=p.c;cx.globalAlpha=clamp((p.l-p.t)*2,0,1);cx.fillRect(snap(p.x),snap(p.y),P*3,P*3);cx.globalAlpha=1}
  drawHint();
 }
