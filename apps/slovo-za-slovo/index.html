@@ -34,7 +34,7 @@ window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorag
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <!-- BEGIN PLERDY CODE -->
 <script data-plerdy_code='1'>
 (function(w,d){
@@ -303,8 +303,8 @@ window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorag
 
 <div class="snack" id="snack" hidden></div>
 
-<script src="game.js"></script>
-<script src="words.js"></script>
+<script src="game.js?v=2"></script>
+<script src="words.js?v=2"></script>
 <script data-itm-volrow>/* повзунок гучності під перемикачем «Звук» у панелі налаштувань */
 (function(){if(!window.itmSetVolume)return;
 var RS=[];function add(){RS=RS.filter(function(r){var p=r.previousElementSibling;if(!r.isConnected)return false;if(p&&(p.classList.contains('ktp-hide')||getComputedStyle(p).display==='none')){r.remove();return false}return true});document.querySelectorAll('[role=switch],button,input[type=checkbox]').forEach(function(sw){
