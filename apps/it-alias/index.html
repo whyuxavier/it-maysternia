@@ -32,7 +32,7 @@ window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorag
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261226">
 <!-- BEGIN PLERDY CODE -->
 <script data-plerdy_code='1'>
 (function(w,d){
@@ -350,6 +350,15 @@ window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorag
 
 </dialog>
 
+
+<!-- Сповіщення для вчителя: друкована гра -->
+<aside class="tnote" id="tNote" aria-label="Для вчителя" hidden>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="8" width="40" height="48" rx="9" class="logo-back" transform="rotate(10 34 32)"/><rect x="8" y="10" width="40" height="48" rx="9" class="logo-front"/><path d="M20 27l-6 7 6 7M36 27l6 7-6 7" class="logo-code"/><circle cx="28" cy="34" r="3" class="logo-dot"/></svg>
+  <a href="https://vseosvita.ua/library/nastilna-hra-informatychnyi-elias-dlia-druku-90-kartok-pole-pravyla-5-12-klas-1359657.html" target="_blank" rel="noopener" data-goatcounter-click="alias-print-notice"><b>Для вчителя</b>Є друкована настільна гра. <u>Подивитися</u></a>
+  <button type="button" id="tNoteX" aria-label="Закрити сповіщення">✕</button>
+</aside>
+<script>(function(){var K='itm-alias-tnote',n=document.getElementById('tNote'),off=null;try{off=localStorage.getItem(K)}catch(e){}if(off)return;n.hidden=false;
+document.getElementById('tNoteX').onclick=function(){n.hidden=true;try{localStorage.setItem(K,'1')}catch(e){}}})();</script>
 
 <script src="script.js"></script>
 <!-- KT-PANEL-START -->
