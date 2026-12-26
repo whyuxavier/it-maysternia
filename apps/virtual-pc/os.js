@@ -1251,7 +1251,7 @@ if(opt.catalog){const B=opt.base;
   ['sorting','Сортувальня','trainer','sort','sortuvalnia/','сортування лічба',2],['academy','Keyboard Academy','trainer','keys','keyboard-race/','друк клавіатура',5],['robot','Робот-кур\'єр','trainer','robot','robot-courier/','алгоритми',5],
   ['phishing','Фішинг-детектор','trainer','warn','phishing-detector/','безпека',5],
   ['racer','MOUSE RACER','game','car','mouse-racer/','гонки',1],['tangram','Танграм','game','tangram','tangram/','',1],['circle','Намалюй коло','game','circle','draw-circle/','',1],['blocks','Block Puzzle','game','blocks','block-puzzle/','майнкрафт',1],
-  ['mines','Сапер','game','mines','minesweeper/','',5],['wordshaker','Слово за слово','game','words','slovo-za-slovo/','wordshaker привид перетворення слова',5],['photopuzzle','Пазл з фото','game','photopz','photo-puzzle/','',1],
+  ['mines','Сапер','game','mines','minesweeper/','',5],['wordshaker','Словотвір','game','words','slovotvir/','wordshaker привид перетворення слова',5],['photopuzzle','Пазл з фото','game','photopz','photo-puzzle/','',1],
   ['pixelka','Пікселька','tool','pixel','https://whyuxavier.github.io/pixelka/','піксель малювати',1],['flowchart','Блок-схеми','tool','flow','flowchart/','алгоритм',5]
  ].filter(a=>a[6]<=(opt.maxGrade||12)&&(!opt.catalogCats||opt.catalogCats.includes(a[2]))).forEach(([id,name,cat,ic,path,kw])=>register({id,name,cat,icon:I[ic],url:/^https?:/.test(path)?path:B+path,kw:kw||''}));}
 (opt.apps||[]).forEach(register);

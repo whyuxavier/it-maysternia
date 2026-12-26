@@ -1,5 +1,5 @@
 /* ================================================================
-   Слово за слово — режим WordShaker 4×4 (uk / en) і спільна оболонка
+   Словотвір — режим WordShaker 4×4 (uk / en) і спільна оболонка
    Sections: CONFIG · I18N · STORAGE · DICT · RNG · LETTERS · SOUND ·
              BOARD · INPUT · GAME · CARD · UI · INIT
    ================================================================ */
@@ -15,7 +15,7 @@ const CONFIG = {
   MIN_COMMON: { uk: 10, en: 14 },     // board quality: everyday words from COMMON
   GEN_TRIES: 60,
   DICT_FILE: { uk: 'dict-uk.txt', en: 'dict-en.txt' },
-  GITHUB: 'https://github.com/whyuxavier/it-maysternia/tree/main/apps/slovo-za-slovo',
+  GITHUB: 'https://github.com/whyuxavier/it-maysternia/tree/main/apps/slovotvir',
   STORAGE_KEY: 'wordshaker98'
 };
 // Debug: ?time=20 shortens the round, ?day=2026-12-24 fakes the daily date (testing only)
@@ -25,7 +25,7 @@ if (_q.get('time')) CONFIG.ROUND_SEC = Math.max(3, parseInt(_q.get('time'), 10) 
 /* ---------------- I18N ---------------- */
 const T = {
   uk: {
-    brand: 'Слово за слово', tagline: 'Три гри про слова: сам, удвох або проти комп’ютера.', board: 'WordShaker', board_sub: 'Знайди якомога більше слів за 3 хвилини', rules_board: 'Правила',
+    brand: 'Словотвір', tagline: 'Три гри про слова: сам, удвох або проти комп’ютера.', board: 'WordShaker', board_sub: 'Знайди якомога більше слів за 3 хвилини', rules_board: 'Правила',
     menu: 'Меню', sound: 'Звук', stats: 'Статистика',
     daily: 'Щоденне завдання', daily_sub: '', daily_done: 'Сьогодні: {s}',
     daily_again: 'Переглянути результат', free: 'Вільна гра',
@@ -663,7 +663,7 @@ const UI = {
     $('about-desc').textContent = t('about_desc');
     $('about-dict').textContent = t('about_dict');
     document.querySelectorAll('.uk-only').forEach(el => { el.hidden = UI_LANG !== 'uk'; });
-    document.title = UI_LANG === 'uk' ? 'Слово за слово — гра в слова онлайн українською' : 'WordShaker — word game';
+    document.title = UI_LANG === 'uk' ? 'Словотвір — гра в слова онлайн українською' : 'WordShaker — word game';
     this.renderDailyBtn();
     this.renderStats();
     this.updateHud();

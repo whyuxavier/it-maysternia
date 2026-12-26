@@ -20,13 +20,13 @@ window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorag
 .ktp-vol::-moz-range-thumb,.itm-vol::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 5px rgba(0,0,0,.3)}</style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Слово за слово — гра в слова онлайн українською</title>
-<link rel="canonical" href="https://whyuxavier.github.io/it-maysternia/apps/slovo-za-slovo/">
+<title>Словотвір — гра в слова онлайн українською</title>
+<link rel="canonical" href="https://whyuxavier.github.io/it-maysternia/apps/slovotvir/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Слово за слово — гра в слова онлайн українською">
+<meta property="og:title" content="Словотвір — гра в слова онлайн українською">
 <meta property="og:description" content="Три гри в слова українською: знайди слова на дошці 4×4, зіграй у «Привида» або перетвори одне слово на інше по одній літері. Сам, удвох чи проти комп’ютера.">
-<meta property="og:url" content="https://whyuxavier.github.io/it-maysternia/apps/slovo-za-slovo/">
+<meta property="og:url" content="https://whyuxavier.github.io/it-maysternia/apps/slovotvir/">
 <meta name="description" content="Три гри в слова українською: знайди слова на дошці 4×4, зіграй у «Привида» або перетвори одне слово на інше по одній літері. Сам, удвох чи проти комп’ютера.">
 <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -34,7 +34,7 @@ window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorag
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <!-- BEGIN PLERDY CODE -->
 <script data-plerdy_code='1'>
 (function(w,d){
@@ -57,7 +57,7 @@ window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorag
 <header class="top">
   <div class="brand">
     <svg class="brand-ico" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="b-bg"/><rect x="6" y="6" width="9" height="9" rx="2.5" class="b-t"/><rect x="17" y="6" width="9" height="9" rx="2.5" class="b-t dim"/><rect x="6" y="17" width="9" height="9" rx="2.5" class="b-t dim"/><rect x="17" y="17" width="9" height="9" rx="2.5" class="b-t"/><path d="M10.5 10.5L21.5 21.5" class="b-l"/></svg>
-    <span data-i18n="brand">Слово за слово</span>
+    <span data-i18n="brand">Словотвір</span>
   </div>
   <div class="top-r">
     <button class="icon-btn" id="btn-menu" data-i18n-title="menu" title="Меню" aria-label="Меню">
@@ -70,7 +70,7 @@ window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorag
   <!-- ===== MENU ===== -->
   <section class="screen menu" id="scr-menu" data-screen="menu">
     <div class="menu-text">
-      <h1 data-i18n="brand">Слово за слово</h1>
+      <h1 data-i18n="brand">Словотвір</h1>
       <p class="tagline" data-i18n="tagline">Три гри про слова: сам, удвох або проти комп’ютера.</p>
       <div class="streak off" id="streak"></div>
       <div class="modes">
@@ -187,7 +187,7 @@ window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorag
     </details>
 
     <a class="gh" href="../../" target="_top" style="margin-right:8px"><img src="../../favicon.svg" alt="" width="20" height="20" style="flex:none">ІТ-Майстерня</a>
-    <a class="gh" href="https://github.com/whyuxavier/it-maysternia/tree/main/apps/slovo-za-slovo" target="_blank" rel="noopener">
+    <a class="gh" href="https://github.com/whyuxavier/it-maysternia/tree/main/apps/slovotvir" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
       <span>GitHub</span>
     </a>
@@ -303,8 +303,8 @@ window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorag
 
 <div class="snack" id="snack" hidden></div>
 
-<script src="game.js?v=2"></script>
-<script src="words.js?v=2"></script>
+<script src="game.js?v=3"></script>
+<script src="words.js?v=3"></script>
 <script data-itm-volrow>/* повзунок гучності під перемикачем «Звук» у панелі налаштувань */
 (function(){if(!window.itmSetVolume)return;
 var RS=[];function add(){RS=RS.filter(function(r){var p=r.previousElementSibling;if(!r.isConnected)return false;if(p&&(p.classList.contains('ktp-hide')||getComputedStyle(p).display==='none')){r.remove();return false}return true});document.querySelectorAll('[role=switch],button,input[type=checkbox]').forEach(function(sw){
