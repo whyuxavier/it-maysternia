@@ -28,7 +28,6 @@ window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorag
 <meta property="og:description" content="Три гри в слова українською: знайди слова на дошці 4×4, зіграй у «Привида» або перетвори одне слово на інше по одній літері. Сам, удвох чи проти комп’ютера.">
 <meta property="og:url" content="https://whyuxavier.github.io/it-maysternia/apps/slovo-za-slovo/">
 <meta name="description" content="Три гри в слова українською: знайди слова на дошці 4×4, зіграй у «Привида» або перетвори одне слово на інше по одній літері. Сам, удвох чи проти комп’ютера.">
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234c6ef5'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2.5' fill='%23fff'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2.5' fill='%23fff' fill-opacity='.45'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2.5' fill='%23fff' fill-opacity='.45'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2.5' fill='%23fff'/%3E%3Cpath d='M10.5 10.5L21.5 21.5' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -75,7 +74,7 @@ window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorag
       <p class="tagline" data-i18n="tagline">Три гри про слова: сам, удвох або проти комп’ютера.</p>
       <div class="streak off" id="streak"></div>
       <div class="modes">
-        <button class="mode" data-m="board"><span class="mi"><svg viewBox="0 0 30 30" aria-hidden="true" fill="currentColor"><rect x="2" y="2" width="12" height="12" rx="3.5"/><rect x="16" y="2" width="12" height="12" rx="3.5" opacity=".4"/><rect x="2" y="16" width="12" height="12" rx="3.5" opacity=".4"/><rect x="16" y="16" width="12" height="12" rx="3.5"/></svg></span><span><b data-i18n="board">Дошка</b><small data-i18n="board_sub">Знайди якомога більше слів за 3 хвилини</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="mode" data-m="board"><span class="mi"><svg viewBox="0 0 30 30" aria-hidden="true" fill="currentColor"><rect x="2" y="2" width="12" height="12" rx="3.5"/><rect x="16" y="2" width="12" height="12" rx="3.5" opacity=".4"/><rect x="2" y="16" width="12" height="12" rx="3.5" opacity=".4"/><rect x="16" y="16" width="12" height="12" rx="3.5"/></svg></span><span><b data-i18n="board">WordShaker</b><small data-i18n="board_sub">Знайди якомога більше слів за 3 хвилини</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <button class="mode uk-only" data-m="ghost"><span class="mi" data-ghost></span><span><b>Привид</b><small>Додавай по літері й не закінчуй слово</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <button class="mode uk-only" data-m="morph"><span class="mi"><svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h20M19 5l5 5-5 5M26 20H6M11 15l-5 5 5 5"/></svg></span><span><b>Перетворення</b><small>Зміни слово на інше по одній літері</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
@@ -173,7 +172,7 @@ window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorag
     <div class="stat-grid" id="stats-grid"></div>
 
     <h3 data-i18n="tab_rules">Правила</h3>
-    <details><summary data-i18n="board">Дошка</summary>
+    <details><summary data-i18n="board">WordShaker</summary>
       <ol class="rules" id="rules-list"></ol>
       <h4 data-i18n="tab_score">Бали</h4><div class="score-row" id="score-row"></div>
       <h4 data-i18n="controls" style="margin-top:14px">Керування</h4><ul class="ctrl" id="about-controls"></ul>
@@ -198,7 +197,7 @@ window.itmSetVolume=function(v,beep){V=Math.max(0,Math.min(1,v));try{localStorag
 
 <!-- ===== НАЛАШТУВАННЯ РЕЖИМІВ ===== -->
 <div class="modal" id="dlg-board" hidden>
-  <div class="sheet"><div class="sh"><h2 data-i18n="board">Дошка</h2><button class="icon-btn" type="button" data-close aria-label="Закрити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="stack">
+  <div class="sheet"><div class="sh"><h2 data-i18n="board">WordShaker</h2><button class="icon-btn" type="button" data-close aria-label="Закрити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="stack">
         <button class="btn primary big" id="btn-daily">
           <svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
           <span class="btn-txt"><span id="daily-label">Щоденне завдання</span><small id="daily-sub"></small></span>
