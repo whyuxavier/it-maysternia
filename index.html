@@ -153,6 +153,9 @@ dialog::backdrop{background:rgba(30,24,40,.45);backdrop-filter:blur(2px)}
 .dlg .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:12px;border:0;background:var(--bg2);color:var(--ink);font:700 20px Rubik;cursor:pointer}
 .gh{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 16px;border-radius:14px;background:var(--butter);color:#2e2638;text-decoration:none;font-weight:800;box-shadow:0 3px 0 var(--shadow)}
 .gh svg{width:18px;height:18px}
+.ghrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ghrow .gh{margin-top:0;padding:10px 20px}
+.gh.all{background:var(--bg2);color:var(--ink)}
+.dlg a.tl{color:var(--ink);font-weight:800}
 .ai{margin-top:14px!important;font-size:13px!important;opacity:.85}
 
 .burger{display:none;width:44px;height:40px;border:0;border-radius:14px;cursor:pointer;background:var(--peach);box-shadow:0 2px 0 var(--shadow);position:relative;padding:0}
@@ -710,9 +713,8 @@ dialog{border-radius:16px}
     <div class="wrap"><div class="mnav-sheet">
       <button type="button" class="mwho" id="whoBtn" style="--dot:var(--mint)"><span class="av" id="whoAv"></span><span class="nm" id="whoNm">Увійти</span></button><hr class="mhr">
       <div class="side mside" id="mside"></div><hr class="mhr">
+      <a href="apps/rooms/" style="--dot:var(--peach)"><span class="dot"></span>Кабінет</a>
       <a href="#updates" id="mUpd" style="--dot:var(--mint)"><span class="dot"></span>Оновлення<span class="newtag" id="newTag" hidden>нове</span></a>
-      <a href="apps/rooms/" style="--dot:var(--peach)"><span class="dot"></span>Кабінет учителя й батьків</a>
-      <a href="usi-resursy/" style="--dot:var(--sky)"><span class="dot"></span>Усі ресурси списком</a>
       <button type="button" id="mSet" style="--dot:var(--butter)"><span class="dot"></span>Налаштування</button>
       <button type="button" id="mAbout" style="--dot:var(--lilac)"><span class="dot"></span>Про сайт</button>
     </div></div>
@@ -877,10 +879,15 @@ dialog{border-radius:16px}
       <li>Натисни на картку — застосунок відкриється в новій вкладці.</li>
       <li>Штекер угорі перемикає тему: у розетці — світла, витягнутий — темна.</li>
     </ul>
+    <h3>Умови використання</h3>
+    <p>Користуйся й поширюй безкоштовно. Переробляєш або береш код чи ідею — вкажи ІТ-Майстерню, мій GitHub або мене як автора. Продавати не можна. <a class="tl" href="https://github.com/whyuxavier/it-maysternia/blob/main/LICENSE" target="_blank" rel="noopener">Докладніше</a></p>
+    <div class="ghrow">
     <a class="gh" href="https://github.com/whyuxavier/it-maysternia" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6L2.5 9.3l6.6-.8z"/></svg>
       GitHub
     </a>
+    <a class="gh all" href="usi-resursy/">Усі ресурси списком</a>
+    </div>
     <p class="ai">Створено з використанням ШІ.</p>
     </div>
     <div id="pFb" hidden>

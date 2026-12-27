@@ -23,6 +23,12 @@ Resources are grouped by topic, and the grade filter (1–4, 5–9, 10–12) sho
 
 Works in the browser without registration — on a computer, tablet or phone. The website interface is in Ukrainian.
 
+## Terms of use
+
+Free to use and share. If you adapt the code or an idea for your own version, credit the source: IT-Maysternia, [GitHub](https://github.com/whyuxavier) or the author, Oleksandr Mrochko. Selling these resources or adapted versions is not allowed.
+
+License: [CC BY-NC 4.0](LICENSE).
+
 ## Author
 
 Oleksandr Mrochko, computer science teacher at Boryspil Lyceum "Lider", Ukraine.
