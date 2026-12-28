@@ -1,5 +1,6 @@
 /* Список усіх ресурсів (usi-resursy/) і sitemap.xml — з масиву APPS в index.html.
-   Після додавання ресурсу в каталог запусти в теці репозиторію:  node tools/seo.js */
+   Після додавання ресурсу в каталог запусти в теці репозиторію:  node tools/seo.js
+   і  python3 tools/preview.py НАЗВА-ПАПКИ  (картинка-прев'ю для посилання) */
 'use strict';
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const R=path.join(__dirname,'..'),GH='https://whyuxavier.github.io/',ME=GH+'it-maysternia/';
@@ -24,6 +25,13 @@ const html=`<!DOCTYPE html>
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${url}">
+<meta property="og:site_name" content="ІТ-Майстерня">
+<meta property="og:image" content="https://whyuxavier.github.io/it-maysternia/og/usi-resursy.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Усі ресурси ІТ-Майстерні">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico" sizes="48x48 96x96">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
