@@ -31,6 +31,8 @@ SITES = {
 }
 COLLAGE = ['pctrainer', 'robot', 'photosafari', 'keyrace', 'starbattle', 'factcheck', 'racer', 'ghost', 'pyall']
 
+PORTFOLIO = ['web', 'keyrace', 'robot2', 'pyide', 'starbattle', 'data', 'racer', 'cyber', 'pixel']  # whyuxavier.github.io
+
 CSS = '''
 @font-face{font-family:Fx;src:url(FONTDIR/FixelDisplay-ExtraBold.woff2);font-weight:800}
 @font-face{font-family:Fx;src:url(FONTDIR/FixelDisplay-SemiBold.woff2);font-weight:600}
@@ -40,7 +42,7 @@ CSS = '''
 #og .br svg{width:60px;height:60px}
 #og .t{position:absolute;left:64px;top:150px;height:400px;width:476px;display:flex;align-items:center}
 #og .t span{display:block;font-weight:800;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;width:100%}
-#og .t i{font-style:normal;white-space:nowrap}#og .t b{font-weight:800}
+#og .t i{font-style:normal;white-space:nowrap}#og .t b{font-weight:800}#og .t u{display:block;margin-top:22px;font-weight:600;font-size:36px;line-height:1.25;letter-spacing:0;text-decoration:none}
 #og .a{position:absolute;right:56px;top:140px;width:560px;height:350px;display:grid;place-items:center;border-radius:40px;overflow:hidden;box-shadow:0 22px 50px rgba(60,50,140,.20),0 0 0 6px #fff}
 #og .a>svg{width:560px;height:350px;display:block;flex:none}
 #og .a.i{background:rgba(255,255,255,.55)}#og .a.i img{width:240px;height:240px;filter:drop-shadow(0 16px 18px rgba(60,50,140,.22))}
@@ -49,19 +51,19 @@ CSS = '''
 #og .g div:nth-child(3n+2){transform:translateY(-52px)}
 #og .g svg{width:100%;height:100%;display:block}
 '''
-JS = '''async ({title,art,bg,icon,logo,collage})=>{
+JS = '''async ({title,art,bg,icon,logo,collage,colors,sub})=>{
  document.getElementById('og')?.remove();
  const o=document.createElement('div');o.id='og';
  const pc=k=>`<svg viewBox="0 0 320 200">${artSVG(k)}</svg>`;
  // короткі слова з дефісом не розриваємо
  const words=t=>t.split(' ').map(w=>{const e=document.createElement('i');e.textContent=w;if(w.length>13)e.style.whiteSpace='normal';return e.outerHTML}).join(' ');
- const c=collage?['#fff1e8','#ddd3fb']:(BGC[bg.replace('--','')]||BGC.lilac);
+ const c=collage?(colors||['#fff1e8','#ddd3fb']):(BGC[bg.replace('--','')]||BGC.lilac);
  o.style.background=`linear-gradient(135deg,${c[0]},${c[1]})`;
  const pic=collage?`<div class="g">${collage.map(k=>`<div>${pc(k)}</div>`).join('')}</div>`
    :icon?`<div class="a i"><img src="${icon}"></div>`:`<div class="a">${pc(art)}</div>`;
  o.innerHTML=pic+(collage?'':`<div class="br">${logo}<span>ІТ-Майстерня</span></div>`)+`<div class="t"><span></span></div>`;
  const s=o.querySelector('.t span');
- if(collage){s.innerHTML=logo.replace('<svg','<svg style="width:104px;height:104px;display:block;margin-bottom:30px"')+'<b></b>';s.querySelector('b').innerHTML=words(title);o.querySelector('.t').style.cssText='top:0;height:630px'}
+ if(collage){s.innerHTML=logo.replace('<svg','<svg style="width:104px;height:104px;display:block;margin-bottom:30px"')+'<b></b>';s.querySelector('b').innerHTML=words(title);if(sub){const e=document.createElement('u');e.textContent=sub;s.append(e)}o.querySelector('.t').style.cssText='top:0;height:630px'}
  else s.innerHTML=words(title);
  document.body.append(o);
  await document.fonts.load('800 60px Fx','Їж');await document.fonts.load('600 30px Fx','Їж');
@@ -127,6 +129,13 @@ def main():
             for f in pages:
                 f.write_bytes(tags(f.read_bytes().decode('utf-8'), site + 'og.jpg', title, site, desc).encode('utf-8'))
             print(name, size, 'сторінок:', len(pages))
+        d = R.parent / 'whyuxavier.github.io'
+        if d.name in only and d.exists():
+            lg = (d / 'favicon.svg').read_text()
+            pg.evaluate(JS, dict(title='whyuxavier', art=None, bg='', icon=None, logo=lg, collage=PORTFOLIO,
+                                 colors=['#efeafd', '#c9ecdf'], sub='Educational projects, games and tools'))
+            pg.screenshot(path=d / 'og.jpg', type='jpeg', quality=88)
+            print(d.name)
         b.close()
 
 main()
