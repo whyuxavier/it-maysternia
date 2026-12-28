@@ -1,44 +1,44 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "top": [
   {
-   "p": "mouse-racer",
-   "n": 70
+   "p": "keyboard-race",
+   "n": 82
   },
   {
-   "p": "keyboard-race",
-   "n": 70
+   "p": "mouse-racer",
+   "n": 75
   },
   {
    "p": "fificlick",
-   "n": 52
+   "n": 60
   },
   {
    "p": "pixelka",
-   "n": 47
+   "n": 45
+  },
+  {
+   "p": "fifipc",
+   "n": 32
+  },
+  {
+   "p": "virtual-pc",
+   "n": 32
   },
   {
    "p": "key-puzzle",
-   "n": 33
+   "n": 28
   },
   {
    "p": "windows-install",
+   "n": 27
+  },
+  {
+   "p": "fishclick",
    "n": 24
   },
   {
    "p": "draw-circle",
-   "n": 24
-  },
-  {
-   "p": "virtual-pc",
-   "n": 23
-  },
-  {
-   "p": "photo-puzzle",
-   "n": 23
-  },
-  {
-   "p": "block-puzzle",
    "n": 23
   }
  ]
