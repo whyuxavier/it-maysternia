@@ -1,0 +1,109 @@
+"""Картинки-прев'ю для посилань (og/*.jpg, 1200×630) і теги og:image / twitter:card у сторінках.
+Обкладинка й назва беруться з каталогу (APPS і ART в index.html).
+Після додавання ресурсу запусти в теці репозиторію:  python3 tools/preview.py [назва-папки …]
+Потрібно: pip install playwright && playwright install chromium"""
+import os, re, sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+R = Path(__file__).resolve().parent.parent
+ME = 'https://whyuxavier.github.io/it-maysternia/'
+# сторінки без власної картки в каталозі: назва, обкладинка, колір
+EXTRA = {
+    'apps/table-lab-8': ('Таблична лабораторія, 8 клас', 'tablelab', '--sky'),
+    'apps/table-lab-9': ('Таблична лабораторія, 9 клас', 'tablelab', '--mint'),
+    'apps/mood': ('Хто ти сьогодні?', 'icon', '--mint'),
+    'apps/presentation': ('Презентація й захист', 'icon', '--lilac'),
+    'apps/rooms': ('Кабінет учителя й батьків', 'icon', '--sky'),
+    'kapsula': ('Капсула часу', 'icon', '--butter'),
+}
+COLLAGE = ['pctrainer', 'robot', 'photosafari', 'keyrace', 'starbattle', 'factcheck', 'racer', 'ghost', 'pyall']
+
+CSS = '''
+@font-face{font-family:Fx;src:url(FONTDIR/FixelDisplay-ExtraBold.woff2);font-weight:800}
+@font-face{font-family:Fx;src:url(FONTDIR/FixelDisplay-SemiBold.woff2);font-weight:600}
+#og{position:fixed;inset:0;z-index:2147483647;width:1200px;height:630px;overflow:hidden;font-family:Fx,sans-serif;color:#2f2a4a}
+#og *{box-sizing:border-box}
+#og .br{position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:16px;font-weight:600;font-size:34px}
+#og .br svg{width:60px;height:60px}
+#og .t{position:absolute;left:64px;top:150px;height:400px;width:476px;display:flex;align-items:center}
+#og .t span{display:block;font-weight:800;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;width:100%}
+#og .t i{font-style:normal;white-space:nowrap}#og .t b{font-weight:800}
+#og .a{position:absolute;right:56px;top:140px;width:560px;height:350px;display:grid;place-items:center;border-radius:40px;overflow:hidden;box-shadow:0 22px 50px rgba(60,50,140,.20),0 0 0 6px #fff}
+#og .a>svg{width:560px;height:350px;display:block;flex:none}
+#og .a.i{background:rgba(255,255,255,.55)}#og .a.i img{width:240px;height:240px;filter:drop-shadow(0 16px 18px rgba(60,50,140,.22))}
+#og .g{position:absolute;left:590px;top:-10px;display:grid;grid-template-columns:repeat(3,268px);gap:22px;transform:rotate(-8deg)}
+#og .g div{height:168px;border-radius:24px;overflow:hidden;box-shadow:0 12px 26px rgba(60,50,140,.18),0 0 0 4px #fff}
+#og .g div:nth-child(3n+2){transform:translateY(-52px)}
+#og .g svg{width:100%;height:100%;display:block}
+'''
+JS = '''async ({title,art,bg,icon,logo,collage})=>{
+ document.getElementById('og')?.remove();
+ const o=document.createElement('div');o.id='og';
+ const pc=k=>`<svg viewBox="0 0 320 200">${artSVG(k)}</svg>`;
+ // короткі слова з дефісом не розриваємо
+ const words=t=>t.split(' ').map(w=>{const e=document.createElement('i');e.textContent=w;if(w.length>13)e.style.whiteSpace='normal';return e.outerHTML}).join(' ');
+ const c=collage?['#fff1e8','#ddd3fb']:(BGC[bg.replace('--','')]||BGC.lilac);
+ o.style.background=`linear-gradient(135deg,${c[0]},${c[1]})`;
+ const pic=collage?`<div class="g">${collage.map(k=>`<div>${pc(k)}</div>`).join('')}</div>`
+   :icon?`<div class="a i"><img src="${icon}"></div>`:`<div class="a">${pc(art)}</div>`;
+ o.innerHTML=pic+(collage?'':`<div class="br">${logo}<span>ІТ-Майстерня</span></div>`)+`<div class="t"><span></span></div>`;
+ const s=o.querySelector('.t span');
+ if(collage){s.innerHTML=logo.replace('<svg','<svg style="width:104px;height:104px;display:block;margin-bottom:30px"')+'<b></b>';s.querySelector('b').innerHTML=words(title);o.querySelector('.t').style.cssText='top:0;height:630px'}
+ else s.innerHTML=words(title);
+ document.body.append(o);
+ await document.fonts.load('800 60px Fx','Їж');await document.fonts.load('600 30px Fx','Їж');
+ for(const i of o.querySelectorAll('img'))await i.decode();
+ let f=92;const h=collage?500:390;do{s.style.fontSize=(f-=2)+'px'}while(f>40&&(s.scrollWidth>s.clientWidth+1||s.offsetHeight>h));
+ return f}'''
+
+def tags(html, key, alt):
+    url = f'{ME}og/{key}.jpg'
+    alt = alt.replace('&', '&amp;').replace('"', '&quot;')
+    new = (f'<meta property="og:site_name" content="ІТ-Майстерня">\n<meta property="og:image" content="{url}">\n'
+           f'<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:width" content="1200">\n'
+           f'<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="{alt}">\n'
+           f'<meta name="twitter:card" content="summary_large_image">\n')
+    # усе — лише в першому <head>, щоб не зачепити HTML усередині скриптів гри
+    cut = html.index('</head>') if '</head>' in html else 0
+    head, rest = html[:cut], html[cut:]
+    head = re.sub(r'<meta (?:property="og:(?:site_name|image[^"]*)"|name="twitter:card")[^>]*>\n?', '', head)
+    m = re.search(r'<meta property="og:url"[^>]*>\n?', head) or re.search(r'<meta name="description"[^>]*>\n?', head)
+    add = new
+    if 'property="og:title"' not in head:
+        t = re.search(r'<title>([^<]*)', head)[1]
+        d = re.search(r'<meta name="description" content="([^"]*)"', head)[1]
+        add = f'<meta property="og:type" content="website">\n<meta property="og:locale" content="uk_UA">\n<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n' + new
+    pre = head[:m.end()]
+    return pre + ('' if pre.endswith('\n') else '\n') + add + head[m.end():] + rest
+
+def main():
+    only = set(sys.argv[1:])
+    (R / 'og').mkdir(exist_ok=True)
+    logo = (R / 'favicon.svg').read_text().replace("id='g'", "id='oglogo'").replace('url(#g)', 'url(#oglogo)')
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path=os.environ.get('CHROME') or None)
+        pg = b.new_page(viewport={'width': 1200, 'height': 630})
+        pg.route(re.compile(r'^https?:'), lambda r: r.abort())
+        pg.goto((R / 'index.html').as_uri(), wait_until='domcontentloaded')
+        pg.add_style_tag(content=CSS.replace('FONTDIR', (R / 'fonts').as_uri()))
+        jobs = {}
+        for a in pg.evaluate('APPS.map(x=>({u:x.url||"",t:x.title,a:x.art,b:x.bg}))'):
+            if a['u'].startswith(ME + 'apps/'):
+                jobs[a['u'][len(ME):].strip('/')] = (a['t'], a['a'], a['b'])
+        jobs.update(EXTRA)
+        jobs[''] = ('ІТ-Майстерня', None, None)
+        jobs['usi-resursy'] = ('Усі ресурси ІТ-Майстерні', None, None)
+        for d, (title, art, bg) in jobs.items():
+            key = d.split('/')[-1] or 'maysternia'
+            if only and key not in only: continue
+            f = R / d / 'index.html'
+            html = f.read_bytes().decode('utf-8')
+            icon = re.search(r'rel="icon"[^>]*href="(data:[^"]+)"', html)[1] if art == 'icon' else None
+            size = pg.evaluate(JS, dict(title=title, art=art, bg=bg or '', icon=icon, logo=logo, collage=None if art else COLLAGE))
+            pg.screenshot(path=R / 'og' / f'{key}.jpg', type='jpeg', quality=88)
+            f.write_bytes(tags(html, key, title).encode('utf-8'))
+            print(key, size)
+        b.close()
+
+main()
