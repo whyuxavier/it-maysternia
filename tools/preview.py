@@ -1,6 +1,8 @@
 """Картинки-прев'ю для посилань (og/*.jpg, 1200×630) і теги og:image / twitter:card у сторінках.
 Обкладинка й назва беруться з каталогу (APPS і ART в index.html).
 Після додавання ресурсу запусти в теці репозиторію:  python3 tools/preview.py [назва-папки …]
+Курси й редактори живуть в окремих репозиторіях (SITES): якщо їхні теки лежать поруч із цією,
+оновити їх можна так:  python3 tools/preview.py learn-web python-maysternia …
 Потрібно: pip install playwright && playwright install chromium"""
 import os, re, sys
 from pathlib import Path
@@ -16,6 +18,16 @@ EXTRA = {
     'apps/presentation': ('Презентація й захист', 'icon', '--lilac'),
     'apps/rooms': ('Кабінет учителя й батьків', 'icon', '--sky'),
     'kapsula': ('Капсула часу', 'icon', '--butter'),
+}
+# окремі репозиторії: назва, обкладинка, колір, опис (для сторінок без власного)
+SITES = {
+    'learn-python-7': ('Python з нуля, 7 клас', 'py7', '--lilac', ''),
+    'learn-python-8': ('Python з нуля, 8 клас', 'py8', '--mint', ''),
+    'learn-python-9': ('Python з нуля, 9 клас', 'py9', '--sky', ''),
+    'learn-web': ('HTML, CSS і JavaScript', 'web', '--mint', ''),
+    'learn-roblox': ('Roblox Studio: від блоків до гри', 'roblox', '--mint', '30 уроків від першого блоку до власної гри.'),
+    'python-maysternia': ('Python Майстерня', 'pyide', '--peri', ''),
+    'html-maysternia': ('HTML Майстерня', 'htmlmay', '--peach', 'Онлайн-редактор HTML, CSS і JavaScript з конструктором блоків.'),
 }
 COLLAGE = ['pctrainer', 'robot', 'photosafari', 'keyrace', 'starbattle', 'factcheck', 'racer', 'ghost', 'pyall']
 
@@ -57,23 +69,24 @@ JS = '''async ({title,art,bg,icon,logo,collage})=>{
  let f=92;const h=collage?500:390;do{s.style.fontSize=(f-=2)+'px'}while(f>40&&(s.scrollWidth>s.clientWidth+1||s.offsetHeight>h));
  return f}'''
 
-def tags(html, key, alt):
-    url = f'{ME}og/{key}.jpg'
+def tags(html, url, alt, page='', desc=''):
     alt = alt.replace('&', '&amp;').replace('"', '&quot;')
-    new = (f'<meta property="og:site_name" content="ІТ-Майстерня">\n<meta property="og:image" content="{url}">\n'
+    site = '' if 'og:site_name' in html and 'og/' not in url else '<meta property="og:site_name" content="ІТ-Майстерня">\n'
+    new = (f'{site}<meta property="og:image" content="{url}">\n'
            f'<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:width" content="1200">\n'
            f'<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="{alt}">\n'
            f'<meta name="twitter:card" content="summary_large_image">\n')
     # усе — лише в першому <head>, щоб не зачепити HTML усередині скриптів гри
     cut = html.index('</head>') if '</head>' in html else 0
     head, rest = html[:cut], html[cut:]
-    head = re.sub(r'<meta (?:property="og:(?:site_name|image[^"]*)"|name="twitter:card")[^>]*>\n?', '', head)
-    m = re.search(r'<meta property="og:url"[^>]*>\n?', head) or re.search(r'<meta name="description"[^>]*>\n?', head)
+    head = re.sub(r'<meta (?:property="og:(?:' + ('site_name|' if site else '') + r'image[^"]*)"|name="twitter:card")[^>]*>\n?', '', head)
+    m = re.search(r'<meta property="og:url"[^>]*>\n?', head) or re.search(r'<meta name="description"[^>]*>\n?', head) or re.search(r'<title>[^<]*</title>\n?', head)
     add = new
     if 'property="og:title"' not in head:
-        t = re.search(r'<title>([^<]*)', head)[1]
-        d = re.search(r'<meta name="description" content="([^"]*)"', head)[1]
-        add = f'<meta property="og:type" content="website">\n<meta property="og:locale" content="uk_UA">\n<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n' + new
+        t = alt if desc else re.search(r'<title>([^<]*)', head)[1]
+        own = re.search(r'<meta name="description" content="([^"]*)"', head)
+        d = own[1] if own else desc
+        add = ('' if own else f'<meta name="description" content="{d}">\n') + f'<meta property="og:type" content="website">\n<meta property="og:locale" content="uk_UA">\n<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n' + (f'<meta property="og:url" content="{page}">\n' if page else '') + new
     pre = head[:m.end()]
     return pre + ('' if pre.endswith('\n') else '\n') + add + head[m.end():] + rest
 
@@ -102,8 +115,18 @@ def main():
             icon = re.search(r'rel="icon"[^>]*href="(data:[^"]+)"', html)[1] if art == 'icon' else None
             size = pg.evaluate(JS, dict(title=title, art=art, bg=bg or '', icon=icon, logo=logo, collage=None if art else COLLAGE))
             pg.screenshot(path=R / 'og' / f'{key}.jpg', type='jpeg', quality=88)
-            f.write_bytes(tags(html, key, title).encode('utf-8'))
+            f.write_bytes(tags(html, f'{ME}og/{key}.jpg', title).encode('utf-8'))
             print(key, size)
+        for name, (title, art, bg, desc) in SITES.items():
+            d = R.parent / name
+            if name not in only or not d.exists(): continue
+            size = pg.evaluate(JS, dict(title=title, art=art, bg=bg, icon=None, logo=logo, collage=None))
+            pg.screenshot(path=d / 'og.jpg', type='jpeg', quality=88)
+            site = ME.replace('it-maysternia', name)
+            pages = [d / 'index.html', *sorted(d.glob('uroky/*.html')), *sorted(d.glob('prezentatsii/*.html'))]
+            for f in pages:
+                f.write_bytes(tags(f.read_bytes().decode('utf-8'), site + 'og.jpg', title, site, desc).encode('utf-8'))
+            print(name, size, 'сторінок:', len(pages))
         b.close()
 
 main()
