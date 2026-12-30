@@ -585,7 +585,8 @@ dialog{border-radius:16px}
 /* меню категорій і класів: напівпрозорі, без blur (blur гальмує на слабких пристроях) */
 .side,.agebar button:not([aria-pressed="true"]){background:color-mix(in srgb,var(--card) 55%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .btn:hover{transform:translateY(-1px)}
-.btn.main{box-shadow:0 6px 14px rgba(124,130,217,.22)}
+.btn.main{background:#5f63bd;color:#fff;box-shadow:0 6px 14px rgba(95,99,189,.28)}
+:root[data-theme="dark"] .btn.main{background:var(--acc);color:#24212e}
 .side{transform:none}
 /* тести списком: картинка лише в категорії */
 .tgrp{grid-column:1/-1;display:grid;grid-template-columns:230px 1fr;gap:18px;background:var(--card);border-radius:20px;padding:14px;box-shadow:0 4px 0 var(--shadow),0 0 0 1px var(--line),0 14px 30px -18px var(--shadow);animation:pop .35s ease both}
