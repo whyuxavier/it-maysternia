@@ -1,5 +1,5 @@
 // Генерація тексту для тренажера швидкості й адаптивних вправ.
-import { TEXTS, DRILL_PARTNERS } from '../content/texts.js';
+import { TEXTS, FOLK, DRILL_PARTNERS } from '../content/texts.js';
 import { lessonWords } from '../content/lessons.js';
 import { store } from './store.js';
 import { shuffle, pick } from './ui.js';
@@ -45,6 +45,22 @@ function filterByCustom(list, custom) {
   const set = [...custom.toLowerCase()].filter(c => c.trim());
   const f = list.filter(s => set.some(c => s.toLowerCase().includes(c)));
   return f.length ? f : list;
+}
+
+// Серед кожних трьох речень одне — прислів'я, скоромовка чи фразеологізм (види чергуються).
+function mixFolk(list, lang, lvl, custom, random) {
+  const mix = a => random ? shuffle(a) : a;
+  const levels = lvl ? [lvl] : ['easy', 'medium', 'hard'];
+  const kinds = mix(['prov', 'twist', 'idiom']).map(k => mix(levels.flatMap(l => FOLK[lang][l][k]).filter(s => !custom || [...custom.toLowerCase()].some(c => s.toLowerCase().includes(c))))).filter(a => a.length);
+  if (!kinds.length) return list;
+  const out = [];
+  for (let i = 0, n = 0; i < list.length; i += 2, n++) {
+    const kind = kinds[n % kinds.length];
+    const three = list.slice(i, i + 2);
+    three.splice(random ? Math.floor(Math.random() * (three.length + 1)) : 2, 0, kind[Math.floor(n / kinds.length) % kind.length]);
+    out.push(...three);
+  }
+  return out;
 }
 
 // cfg: {lang, mode, level, caps, punct, numbers, order, custom}
@@ -97,8 +113,9 @@ export function generate(cfg, approxChars = 300) {
   let pool = lvl ? src[lvl] : [...src.easy, ...src.medium, ...src.hard];
   pool = filterByCustom(pool, custom);
   const seqKey = `${mode}:${lang}:${level}`;
-  let i = order === 'seq' ? seqNext(seqKey, pool.length) : 0;
-  const list = order === 'seq' ? pool : shuffle(pool);
+  let list = order === 'seq' ? pool : shuffle(pool);
+  if (mode === 'sentences') list = mixFolk(list, lang, lvl, custom, order !== 'seq');
+  let i = order === 'seq' ? seqNext(seqKey, list.length) : 0;
   const minLen = mode === 'text' && approxChars <= 0 ? 1 : approxChars;
   do {
     push(cleanSentence(list[i++ % list.length], cfg));
