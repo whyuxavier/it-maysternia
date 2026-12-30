@@ -83,8 +83,8 @@ export function sanitize(raw) {
   if (isObj(raw.shortcuts)) for (const [k, v] of Object.entries(raw.shortcuts)) if (isObj(v)) d.shortcuts[String(k).slice(0, 40)] = { ok: num(v.ok), at: num(v.at) };
   if (isObj(raw.race)) {
     const r = raw.race, dr = d.race;
-    if (isObj(r.tracks)) for (const [k, v] of Object.entries(r.tracks)) if (/^(uk|en):\w+$/.test(k) && isObj(v)) dr.tracks[k] = { stars: Math.min(3, num(v.stars)), bestCpm: num(v.bestCpm), bestMs: num(v.bestMs), place: num(v.place) };
-    if (isObj(r.ghosts)) for (const [k, v] of Object.entries(r.ghosts)) if (/^(uk|en):\w+$/.test(k) && isObj(v) && Array.isArray(v.s)) dr.ghosts[k] = { ms: num(v.ms), s: v.s.slice(0, 1500).map(x => Math.min(1, Math.max(0, num(x)))) };
+    if (isObj(r.tracks)) for (const [k, v] of Object.entries(r.tracks)) if (/^(uk|en):[\w-]+$/.test(k) && isObj(v)) dr.tracks[k] = { stars: Math.min(3, num(v.stars)), bestCpm: num(v.bestCpm), bestMs: num(v.bestMs), place: num(v.place) };
+    if (isObj(r.ghosts)) for (const [k, v] of Object.entries(r.ghosts)) if (/^(uk|en):[\w-]+$/.test(k) && isObj(v) && Array.isArray(v.s)) dr.ghosts[k] = { ms: num(v.ms), n: num(v.n), s: v.s.slice(0, 3000).map(x => Math.min(1, Math.max(0, num(x)))) };
     if (isObj(r.records)) for (const [k, v] of Object.entries(r.records)) if (/^(uk|en):\w+$/.test(k) && isObj(v) && Array.isArray(v.s)) dr.records[k] = { chars: num(v.chars), acc: num(v.acc), s: v.s.slice(0, 800).map(x => Math.max(0, num(x))) };
     if (typeof r.car === 'string') dr.car = r.car.slice(0, 20);
     if (typeof r.color === 'string' && /^#[0-9a-f]{6}$/i.test(r.color)) dr.color = r.color;

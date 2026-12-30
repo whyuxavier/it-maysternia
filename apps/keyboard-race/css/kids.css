@@ -192,6 +192,7 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 @keyframes cdPop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.countdown.pop{animation:none}.runner{transition:none}}
 .tb-preview{padding:1.1rem 1.3rem;border-radius:20px;background:var(--surface);box-shadow:0 4px 0 var(--shadow-c),0 0 0 1px var(--line);font-family:var(--head);font-weight:600;font-size:1.45rem;color:var(--muted);line-height:1.75}
+.tb-preview .two-lines{display:block;max-height:3.5em;overflow:hidden}
 .race-page .tb-text{font-size:1.45rem}
 .result{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.7rem}
 .result h2{margin:0;font-size:clamp(1.8rem,1.2rem + 2vw,2.6rem)}

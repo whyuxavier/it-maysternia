@@ -77,7 +77,10 @@ function renderRace(el, track, restart) {
   const key = tKey(l, track.id);
   const rival = RIVALS.find(r => r.id === R().rival) || RIVALS[1];
   const text = track.gen(l);
-  const ghost = R().ghosts[key];
+  // «привид» їде в темпі рекорду: час перераховується на довжину цього тексту (рекорди старих коротких трас без n не беремо)
+  const old = R().ghosts[key];
+  const gk = old?.n ? text.length / old.n : 0;
+  const ghost = gk ? { ms: old.ms * gk, s: old.s } : null;
   const car = myCar(), color = myColor();
   const racers = [
     { name: 'Ти', you: true, car: car.id, color },
@@ -98,7 +101,7 @@ function renderRace(el, track, restart) {
       <div class="finish" aria-hidden="true"></div></div>${vergeHTML('bot')}
       <div class="countdown" aria-live="assertive"></div>
     </div>
-    <div data-typing><div class="tb-preview">${esc(text)}</div></div>
+    <div data-typing><div class="tb-preview"><span class="two-lines">${esc(text)}</span></div></div>
   </div>`;
 
   const lanes = [...el.querySelectorAll('.lane')];
@@ -158,7 +161,7 @@ function renderRace(el, track, restart) {
     racers.forEach(r => {
       if (r.you) place(r, youFrac);
       else if (r.ghost) {
-        const i = t / 200, a = ghost.s[Math.floor(i)], b = ghost.s[Math.floor(i) + 1];
+        const i = t / gk / 200, a = ghost.s[Math.floor(i)], b = ghost.s[Math.floor(i) + 1];
         const f = a === undefined ? 1 : b === undefined ? a : a + (b - a) * (i % 1);
         place(r, t >= ghost.ms ? 1 : f);
       } else {
@@ -196,7 +199,7 @@ function renderRace(el, track, restart) {
     const rec = R().tracks[key] || { stars: 0, bestCpm: 0, bestMs: 0, place: 0 };
     const newRecord = !ghost || ms < ghost.ms;
     R().tracks[key] = { stars: Math.max(rec.stars, stars), bestCpm: Math.max(rec.bestCpm, st.cpm), bestMs: rec.bestMs ? Math.min(rec.bestMs, Math.round(ms)) : Math.round(ms), place: rec.place ? Math.min(rec.place, pl) : pl };
-    if (newRecord) R().ghosts[key] = { ms: Math.round(ms), s: samples.slice(0, 1500) };
+    if (newRecord) R().ghosts[key] = { ms: Math.round(ms), n: text.length, s: samples.slice(0, 3000) };
     R().races++;
     if (pl === 1) R().wins++;
     store.save();
