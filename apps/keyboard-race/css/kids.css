@@ -133,10 +133,10 @@ dialog::backdrop{background:rgba(30,25,45,.45)}
 .panel-grid{display:grid;gap:.5rem;margin:.6rem 0 .4rem}
 .panel-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem .8rem;border-radius:16px;background:var(--surface-2)}
 .panel-row > span{display:inline-flex;align-items:center;gap:.5rem;font-weight:800}
-.switch{position:relative;width:54px;height:30px;border:0;border-radius:99px;background:#cfc9dc;cursor:pointer;flex:none}
-.switch span{position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.15);transition:transform .2s}
-.switch[aria-pressed="true"]{background:#7cc79f}
-.switch[aria-pressed="true"] span{transform:translateX(24px)}
+button.switch{position:relative;width:54px;height:30px;border:0;border-radius:99px;background:#cfc9dc;cursor:pointer;flex:none}
+button.switch span{position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.15);transition:transform .2s}
+button.switch[aria-pressed="true"]{background:#7cc79f}
+button.switch[aria-pressed="true"] span{transform:translateX(24px)}
 .small-note{font-size:.92rem}
 
 /* ---------- перегони ---------- */
@@ -504,3 +504,26 @@ body:has(>.home-field){position:relative}
   .mode-i{height:60px}
 }
 @media (prefers-reduced-motion:reduce){.play,.mode-i{transition:none}}
+
+/* ---------- сторінка налаштувань: рядки-перемикачі й телефон ---------- */
+button.switch{padding:0;border-bottom:0}
+label.switch .txt{min-width:0;flex:1}
+label.switch .txt > span{font-weight:700}
+label.switch input{width:54px;height:30px;border:0;border-radius:99px;background:#cfc9dc}
+label.switch input::after{top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+label.switch input:checked{background:#7cc79f}
+label.switch input:checked::after{transform:translateX(24px)}
+@media (max-width:640px){
+  .field > .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5em),1fr))}
+  .field > .seg button{min-width:0;padding:.35rem .5rem;line-height:1.2}
+  .panel-row:has(.seg){flex-wrap:wrap;gap:.5rem}
+  .panel-row .seg{flex:1 1 auto;min-width:0;max-width:100%;flex-wrap:nowrap}
+  .panel-row .seg button{flex:1 1 auto;min-width:0;padding:.35rem .4rem;line-height:1.2}
+}
+.field.vol-row{padding:.75rem 0;gap:.6rem;border-bottom:1px solid var(--border)}
+.panel-grid{grid-template-columns:minmax(0,1fr)}
+@media (max-width:640px){
+  .field > .seg:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .field > .seg:has(> :nth-child(3):last-child) button{padding:.35rem .2rem;font-size:.92rem}
+  .field .vol{width:100%}
+}
