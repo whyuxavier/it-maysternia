@@ -17,7 +17,7 @@ EXTRA = {
     'apps/mood': ('Хто ти сьогодні?', 'icon', '--mint'),
     'apps/presentation': ('Презентація й захист', 'icon', '--lilac'),
     'apps/rooms': ('Кабінет учителя й батьків', 'icon', '--sky'),
-    'kapsula': ('Капсула часу', 'icon', '--butter'),
+    'time-capsule': ('Капсула часу', 'icon', '--butter'),
 }
 # окремі репозиторії: назва, обкладинка, колір, опис (для сторінок без власного)
 SITES = {
@@ -104,11 +104,11 @@ def main():
         pg.add_style_tag(content=CSS.replace('FONTDIR', (R / 'fonts').as_uri()))
         jobs = {}
         for a in pg.evaluate('APPS.map(x=>({u:x.url||"",t:x.title,a:x.art,b:x.bg}))'):
-            if a['u'].startswith(ME + 'apps/'):
+            if a['u'].startswith((ME + 'apps/', ME + 'test/')):
                 jobs[a['u'][len(ME):].strip('/')] = (a['t'], a['a'], a['b'])
         jobs.update(EXTRA)
         jobs[''] = ('ІТ-Майстерня', None, None)
-        jobs['usi-resursy'] = ('Усі ресурси ІТ-Майстерні', None, None)
+        jobs['all-resources'] = ('Усі ресурси ІТ-Майстерні', None, None)
         for d, (title, art, bg) in jobs.items():
             key = d.split('/')[-1] or 'maysternia'
             if only and key not in only: continue

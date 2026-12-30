@@ -892,7 +892,7 @@ dialog{border-radius:16px}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6L2.5 9.3l6.6-.8z"/></svg>
       GitHub
     </a>
-    <a class="gh all" href="usi-resursy/">Усі ресурси списком</a>
+    <a class="gh all" href="all-resources/">Усі ресурси списком</a>
     </div>
     <p class="ai">Створено з використанням ШІ.</p>
     </div>
@@ -945,6 +945,8 @@ dialog{border-radius:16px}
                 https://whyuxavier.github.io/НАЗВА/)
         url   — якщо застосунок лежить у папці apps цього репозиторію,
                 допиши url:GH+'it-maysternia/apps/НАЗВА-ПАПКИ/'
+                Тести (exam:1) лежать окремо, у папці test:
+                url:GH+'it-maysternia/test/НАЗВА-ПАПКИ/'
                 (або повну адресу url:'https://…', якщо сайт живе деінде)
    3. Не забудь кому в кінці рядка. Збережи й завантаж index.html на GitHub.
 
@@ -963,7 +965,7 @@ const APPS = [
   {t:'first',g:[1,6],      title:'Частини комп’ютера',         desc:'Вправи з Фіфі: частини комп’ютера, мишка й клавіатура у Windows', type:'Тренажер', art:'firstpc', bg:'--lilac', repo:'it-maysternia', url:GH+'it-maysternia/apps/fifipc/'},
   {t:'first',g:[1,6],      title:'Віртуальний ПК',                 desc:'Безпечний робочий стіл: папки, вікна й програми', type:'Тренажер', art:'sandos',  bg:'--peach',  repo:'it-maysternia', url:GH+'it-maysternia/apps/virtual-pc/'},
   {t:'first',g:[1,4],      title:'Клавіатурний пазл',            desc:'Збери клавіатуру з розсипаних клавіш',            type:'Гра',         art:'keys',      bg:'--sky',    repo:'key-puzzle', url:GH+'it-maysternia/apps/key-puzzle/'},
-  {t:'first',g:[1,4],      title:'Сортувальня',                  desc:'Розклади предмети по кошиках, порахуй і склади',  type:'Тренажер',    art:'sorting',   bg:'--sky',  repo:'sortuvalnia', url:GH+'it-maysternia/apps/sortuvalnia/'},
+  {t:'first',g:[1,4],      title:'Сортувальня',                  desc:'Розклади предмети по кошиках, порахуй і склади',  type:'Тренажер',    art:'sorting',   bg:'--sky',  repo:'sortuvalnia', url:GH+'it-maysternia/apps/sorting/'},
   {t:'first',g:[1,12],     title:'Мишкові перегони',             desc:'Аркадні перегони, де мишка — твоє кермо',      type:'Гра',         art:'racer',     bg:'--mint',  repo:'mouse-racer', url:GH+'it-maysternia/apps/mouse-racer/'},
   {t:'first',g:[2,12],     title:'Клавіатурні перегони',         desc:'Друкуй без помилок — і машинка мчить до фінішу', type:'Тренажер',    art:'keyrace',   bg:'--butter', repo:'it-maysternia', url:GH+'it-maysternia/apps/keyboard-race/'},
   {t:'first',g:[7,12],     title:'Встановлення Windows',      desc:'Симулятор: флешка, UEFI і встановлення системи', type:'Тренажер', art:'wininstall', bg:'--sky', repo:'it-maysternia', url:GH+'it-maysternia/apps/windows-install/'},
@@ -981,21 +983,21 @@ const APPS = [
   {t:'algo',g:[7,9],   title:'Курс Python з нуля',                      desc:'Від print() до власної гри: уроки з практикою',                   type:'Курс',        art:'pyall',       bg:'--mint',   repo:'learn-python-8',key:'Python з нуля',
    vars:[{n:'7',t:'7 клас',d:'21 урок: від print() до функцій і turtle',bg:'--lilac',url:GH+'learn-python-7/'},{n:'8',t:'8 клас',d:'17 уроків: умови, цикли, вікна на tkinter',bg:'--mint',url:GH+'learn-python-8/'},{n:'9',t:'9 клас',d:'Списки, словники, файли й власна гра',bg:'--sky',url:GH+'learn-python-9/'}]},
   {t:'algo',g:[7,9],   title:'Roblox Studio: від блоків до гри',              desc:'30 уроків від першого блоку до власної гри',         type:'Курс',        art:'roblox',    bg:'--mint',   repo:'learn-roblox'},
-  {t:'algo',exam:1,g:[7,7],   title:'Лінійні програми: що виведе програма?', desc:'print, змінні, типи, input і f-рядки', type:'Тест', art:'lin7', bg:'--mint', repo:'it-maysternia', url:GH+'it-maysternia/apps/linear7/'},
-  {t:'algo',exam:1,g:[7,7],   title:'Розгалуження: що виведе програма?', desc:'Порівняння, if, else, elif і вкладені умови', type:'Тест', art:'br7', bg:'--sky', repo:'it-maysternia', url:GH+'it-maysternia/apps/branch7/'},
-  {t:'algo',exam:1,g:[7,7],   title:'Підпрограми: що виведе програма?', desc:'def, параметри, return і вікторина', type:'Тест', art:'fn7', bg:'--lilac', repo:'it-maysternia', url:GH+'it-maysternia/apps/func7/'},
-  {t:'algo',exam:1,g:[7,7],   title:'Вікна й події: що покаже tkinter?', desc:'Кнопки, поля, події й вікна повідомлень', type:'Тест', art:'msg7', bg:'--peach', repo:'it-maysternia', url:GH+'it-maysternia/apps/win7/'},
-  {t:'algo',exam:1,g:[7,7],   title:'Полотно: що намалює Canvas?', desc:'Лінії, фігури, кольори й клік мишею', type:'Тест', art:'cv7', bg:'--butter', repo:'it-maysternia', url:GH+'it-maysternia/apps/canvas7/'},
-  {t:'algo',exam:1,g:[8,8],   title:'Термінал: що виведе Python?', desc:'print, input, числа й f-рядки',              type:'Тест',       art:'terminal',  bg:'--lilac',  repo:'it-maysternia', url:GH+'it-maysternia/apps/terminal/'},
-  {t:'algo',exam:1,g:[8,8],   title:'Вікно: що покаже tkinter?',   desc:'Напис, кнопка, поле й «Купи слона»',          type:'Тест',       art:'tkwin',     bg:'--sky',    repo:'it-maysternia', url:GH+'it-maysternia/apps/tk-window/'},
-  {t:'algo',exam:1,g:[8,8],   title:'Космопорт: логічний пропуск', desc:'and, or і not: пропусти пасажира чи ні',       type:'Тест',       art:'kosmoport', bg:'--sky',    repo:'it-maysternia', url:GH+'it-maysternia/apps/kosmoport/'},
-  {t:'algo',exam:1,g:[8,8],   title:'Цикли: що виведе програма?',  desc:'for, range, while, лічильник і break',        type:'Тест',       art:'loops',     bg:'--mint',   repo:'it-maysternia', url:GH+'it-maysternia/apps/loops/'},
-  {t:'algo',exam:1,g:[8,8],   title:'Підсумковий тест: Python, 8 клас',        desc:'Перші кроки в Python',                           type:'Тест',       art:'snake',     bg:'--mint',   repo:'python-quest-8', url:GH+'it-maysternia/apps/python-test-8/'},
-  {t:'algo',exam:1,g:[9,9],   title:'Повторення 8 класу: що виведе програма?', desc:'Вивід, умови, цикли й вікна tkinter', type:'Тест', art:'review8', bg:'--butter', repo:'it-maysternia', url:GH+'it-maysternia/apps/review8/'},
-  {t:'algo',exam:1,g:[9,9],   title:'Списки: що виведе програма?', desc:'Індекси, split, sort і пошук у списках', type:'Тест', art:'lists', bg:'--sky', repo:'it-maysternia', url:GH+'it-maysternia/apps/lists/'},
-  {t:'algo',exam:1,g:[9,9],   title:'Рядки й словники: що виведе програма?', desc:'Функції, зрізи, методи рядків і словники', type:'Тест', art:'strdict', bg:'--peach', repo:'it-maysternia', url:GH+'it-maysternia/apps/strings/'},
-  {t:'algo',exam:1,g:[9,9],   title:'Модулі: що виведе програма?', desc:'math, datetime, random і власні модулі', type:'Тест', art:'modules', bg:'--lilac', repo:'it-maysternia', url:GH+'it-maysternia/apps/modules/'},
-  {t:'algo',exam:1,g:[9,9],   title:'Підсумковий тест: Python, 9 клас',        desc:'Цикли, списки, Turtle і Tkinter',                type:'Тест',       art:'python9',   bg:'--sky',    repo:'python-quest-9', url:GH+'it-maysternia/apps/python-test-9/'},
+  {t:'algo',exam:1,g:[7,7],   title:'Лінійні програми: що виведе програма?', desc:'print, змінні, типи, input і f-рядки', type:'Тест', art:'lin7', bg:'--mint', repo:'it-maysternia', url:GH+'it-maysternia/test/linear-programs-7/'},
+  {t:'algo',exam:1,g:[7,7],   title:'Розгалуження: що виведе програма?', desc:'Порівняння, if, else, elif і вкладені умови', type:'Тест', art:'br7', bg:'--sky', repo:'it-maysternia', url:GH+'it-maysternia/test/conditions-7/'},
+  {t:'algo',exam:1,g:[7,7],   title:'Підпрограми: що виведе програма?', desc:'def, параметри, return і вікторина', type:'Тест', art:'fn7', bg:'--lilac', repo:'it-maysternia', url:GH+'it-maysternia/test/functions-7/'},
+  {t:'algo',exam:1,g:[7,7],   title:'Вікна й події: що покаже tkinter?', desc:'Кнопки, поля, події й вікна повідомлень', type:'Тест', art:'msg7', bg:'--peach', repo:'it-maysternia', url:GH+'it-maysternia/test/windows-and-events-7/'},
+  {t:'algo',exam:1,g:[7,7],   title:'Полотно: що намалює Canvas?', desc:'Лінії, фігури, кольори й клік мишею', type:'Тест', art:'cv7', bg:'--butter', repo:'it-maysternia', url:GH+'it-maysternia/test/canvas-7/'},
+  {t:'algo',exam:1,g:[8,8],   title:'Термінал: що виведе Python?', desc:'print, input, числа й f-рядки',              type:'Тест',       art:'terminal',  bg:'--lilac',  repo:'it-maysternia', url:GH+'it-maysternia/test/terminal/'},
+  {t:'algo',exam:1,g:[8,8],   title:'Вікно: що покаже tkinter?',   desc:'Напис, кнопка, поле й «Купи слона»',          type:'Тест',       art:'tkwin',     bg:'--sky',    repo:'it-maysternia', url:GH+'it-maysternia/test/tk-window/'},
+  {t:'algo',exam:1,g:[8,8],   title:'Космопорт: логічний пропуск', desc:'and, or і not: пропусти пасажира чи ні',       type:'Тест',       art:'kosmoport', bg:'--sky',    repo:'it-maysternia', url:GH+'it-maysternia/test/spaceport/'},
+  {t:'algo',exam:1,g:[8,8],   title:'Цикли: що виведе програма?',  desc:'for, range, while, лічильник і break',        type:'Тест',       art:'loops',     bg:'--mint',   repo:'it-maysternia', url:GH+'it-maysternia/test/loops/'},
+  {t:'algo',exam:1,g:[8,8],   title:'Підсумковий тест: Python, 8 клас',        desc:'Перші кроки в Python',                           type:'Тест',       art:'snake',     bg:'--mint',   repo:'python-quest-8', url:GH+'it-maysternia/test/python-test-8/'},
+  {t:'algo',exam:1,g:[9,9],   title:'Повторення 8 класу: що виведе програма?', desc:'Вивід, умови, цикли й вікна tkinter', type:'Тест', art:'review8', bg:'--butter', repo:'it-maysternia', url:GH+'it-maysternia/test/review-8/'},
+  {t:'algo',exam:1,g:[9,9],   title:'Списки: що виведе програма?', desc:'Індекси, split, sort і пошук у списках', type:'Тест', art:'lists', bg:'--sky', repo:'it-maysternia', url:GH+'it-maysternia/test/lists/'},
+  {t:'algo',exam:1,g:[9,9],   title:'Рядки й словники: що виведе програма?', desc:'Функції, зрізи, методи рядків і словники', type:'Тест', art:'strdict', bg:'--peach', repo:'it-maysternia', url:GH+'it-maysternia/test/strings/'},
+  {t:'algo',exam:1,g:[9,9],   title:'Модулі: що виведе програма?', desc:'math, datetime, random і власні модулі', type:'Тест', art:'modules', bg:'--lilac', repo:'it-maysternia', url:GH+'it-maysternia/test/modules/'},
+  {t:'algo',exam:1,g:[9,9],   title:'Підсумковий тест: Python, 9 клас',        desc:'Цикли, списки, Turtle і Tkinter',                type:'Тест',       art:'python9',   bg:'--sky',    repo:'python-quest-9', url:GH+'it-maysternia/test/python-test-9/'},
   {t:'algo',g:[9,12], title:'HTML, CSS і JavaScript',                  desc:'HTML, CSS і JavaScript за 12 уроків',            type:'Курс',        art:'web',       bg:'--mint',  repo:'learn-web'},
   {t:'algo',g:[9,12], title:'Ghost in HTML',                      desc:'Виправ HTML і звільни привида',                   type:'Квест',       art:'ghost',     bg:'--sky',    repo:'ghost-in-html', url:GH+'it-maysternia/apps/ghost-in-html/'},
   {t:'algo',g:[8,12],  title:'Баг-шторм',                          desc:'Виправ помилки, поки падають вікна',             type:'Гра',         art:'bugs',      bg:'--coral',  repo:'bug-storm', url:GH+'it-maysternia/apps/bug-storm/'},
@@ -1003,9 +1005,9 @@ const APPS = [
   /* — Дані та безпека: безпека — для всіх, далі місії за класами, турнір наприкінці — */
   {t:'data',g:[5,12],  title:'Фішинг-детектор',                     desc:'Розпізнай шахраїв в іграх, чатах і листах',      type:'Квест',       art:'phishing',  bg:'--sky',    repo:'phishing-detector', url:GH+'it-maysternia/apps/phishing-detector/'},
   {t:'data',g:[5,12],  title:'Фактчекер',                           desc:'Створи слідчого й розкрий 9 справ про фейки', type:'Тренажер', art:'factcheck', bg:'--peach', repo:'fact-checker', url:GH+'it-maysternia/apps/fact-checker/'},
-  {t:'data',exam:1,g:[9,9],   title:'Тест: текстові документи',             desc:'Списки, стовпці, колонтитули й зміст',           type:'Тест',       art:'textdoc',   bg:'--butter', repo:'text-document-quest', url:GH+'it-maysternia/apps/text-document-test/'},
-  {t:'data',exam:1,g:[9,9],   title:'Тест: інтернет речей',       desc:'Тест про розумні пристрої',                     type:'Тест',       art:'iot',       bg:'--lilac',  repo:'iot-quest', url:GH+'it-maysternia/apps/iot-test/'},
-  {t:'data',exam:1,g:[10,10], title:'Тест: аналіз даних',       desc:'Мода, медіана й середнє на практиці',            type:'Тест',       art:'data',      bg:'--lilac',  repo:'data-analysis-quest', url:GH+'it-maysternia/apps/data-analysis-test/'},
+  {t:'data',exam:1,g:[9,9],   title:'Тест: текстові документи',             desc:'Списки, стовпці, колонтитули й зміст',           type:'Тест',       art:'textdoc',   bg:'--butter', repo:'text-document-quest', url:GH+'it-maysternia/test/text-document-test/'},
+  {t:'data',exam:1,g:[9,9],   title:'Тест: інтернет речей',       desc:'Тест про розумні пристрої',                     type:'Тест',       art:'iot',       bg:'--lilac',  repo:'iot-quest', url:GH+'it-maysternia/test/iot-test/'},
+  {t:'data',exam:1,g:[10,10], title:'Тест: аналіз даних',       desc:'Мода, медіана й середнє на практиці',            type:'Тест',       art:'data',      bg:'--lilac',  repo:'data-analysis-quest', url:GH+'it-maysternia/test/data-analysis-test/'},
   {t:'data',g:[8,9],   title:'Таблична лабораторія',              desc:'Формули, фільтри й діаграми, як в Excel', type:'Тренажер',     art:'tablelab',  bg:'--mint',   repo:'table-lab-9', url:GH+'it-maysternia/apps/table-lab-9/',
    vars:[{n:'8',t:'8 клас',d:'Формули, діаграми й зведені таблиці',bg:'--sky',url:GH+'it-maysternia/apps/table-lab-8/'},{n:'9',t:'9 клас',d:'Сортування, фільтри, статистика й пошук',bg:'--mint',url:GH+'it-maysternia/apps/table-lab-9/'}]},
   {t:'data',g:[9,12],  title:'Лабораторія даних',                desc:'SQL із перевіркою: банк, соцмережа, детектив',   type:'Тренажер',   art:'datalab',   bg:'--mint',   repo:'it-maysternia', url:GH+'it-maysternia/apps/data-lab/'},
@@ -1018,7 +1020,7 @@ const APPS = [
   {fun:1,g:[1,12], title:'Block Puzzle',                 desc:'Склади блоки в ряди, як у Майнкрафті',           type:'Гра',         art:'blocks',    bg:'--sky',    repo:'block-puzzle', url:GH+'it-maysternia/apps/block-puzzle/'},
   {fun:1,g:[5,12], title:'Сапер',                        desc:'Логічна гра: числа підказують, куди ходити',                 type:'Гра',         art:'mines',     bg:'--sky',    repo:'minesweeper', url:GH+'it-maysternia/apps/minesweeper/'},
   {fun:1,g:[1,12], title:'Зоряний бій',                  desc:'Морський бій у космосі: з другом або комп’ютером', type:'Гра',         art:'starbattle',bg:'--mint',   tone:'--mint', repo:'it-maysternia', url:GH+'it-maysternia/apps/star-battle/'},
-  {fun:1,g:[5,12], title:'Словотвір',               desc:'Три гри про слова: WordShaker, Привид і Перетворення', type:'Гра',     art:'slovo',     bg:'--mint',   repo:'it-maysternia', url:GH+'it-maysternia/apps/slovotvir/'},
+  {fun:1,g:[5,12], title:'Словотвір',               desc:'Три гри про слова: WordShaker, Привид і Перетворення', type:'Гра',     art:'slovo',     bg:'--mint',   repo:'it-maysternia', url:GH+'it-maysternia/apps/word-games/'},
   {fun:1,g:[5,12], title:'Нижче нуля',                   desc:'Що рідкісніша відповідь, то глибше падає ліфт',  type:'Гра',         art:'lift',      bg:'--mint',   tone:'--mint', repo:'it-maysternia', url:GH+'it-maysternia/apps/below-zero/'},
   {fun:1,g:[5,12], title:'Інформатичний Еліас',          desc:'Поясни IT-термін команді',                       type:'Гра',         art:'alias',     bg:'--lilac',  repo:'it-alias', url:GH+'it-maysternia/apps/it-alias/'},
   {fun:1,g:[5,12], title:'Пастка',                       desc:'Вікторина: вигадай брехню і вгадай правду',      type:'Гра',         art:'default',   bg:'--mint',   tone:'--mint', repo:'pastka'},
@@ -1884,7 +1886,7 @@ const ROOMS_URL=GH+'it-maysternia/apps/rooms/';
 const IC_LINK='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/><path class="k" d="M5.5 12.5l4.5 4.5L18.5 8"/></svg>';
 const IC_ROOM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M2 21h20M12 12h.01M16 7h4v14"/></svg>';
 const tShort=x=>/^Тест:/.test(x.title)?x.title.replace(/^Тест:\s*/,''):x.title;
-const appSlug=a=>{const m=(a.url||'').match(/apps\/([^/]+)\//);return m?m[1]:''};
+const appSlug=a=>{const m=(a.url||'').match(/(?:apps|test)\/([^/]+)\//);return m?m[1]:''};
 /* тести одного класу й теми — одна категорія з картинкою, всередині список без картинок */
 function examGroups(list){const groups=[];list.forEach(a=>{const k=a.t+'|'+(a.g?a.g.join('-'):'');const last=groups[groups.length-1];if(last&&last.k===k)last.items.push(a);else groups.push({k,items:[a]})});return groups}
 function tgroup(items,noPic,cid){const a=items[0];
@@ -2127,7 +2129,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.cpy');if(!b)ret
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.cpy');if(!b||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();e.stopPropagation();doCopy(b)},true);
 /* статистика GoatCounter: відкриття карток, копіювання посилань, лічильник у футері */
 const GC='https://whyuxavier.goatcounter.com';
-function gcSlug(u){try{const p=new URL(u,location.href).pathname.split('/').filter(Boolean);const i=p.indexOf('apps');return(i>=0?p[i+1]:p[p.length-1])||'home'}catch(e){return'other'}}
+function gcSlug(u){try{const p=new URL(u,location.href).pathname.split('/').filter(Boolean);const i=p.findIndex(x=>x==='apps'||x==='test');return(i>=0?p[i+1]:p[p.length-1])||'home'}catch(e){return'other'}}
 function gcEv(kind,url){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:kind+'/'+gcSlug(url),title:kind==='open'?'Відкрили':'Скопіювали посилання',event:true})}catch(e){}}
 
 /* «Як користуватися»: вікно з трьома кроками */

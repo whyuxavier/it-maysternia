@@ -18,7 +18,7 @@ async function count(p){
   const out=[];
   /* без тестів і розділу «Для вчителя»: топ — для учнів, що обирають самі */
   for(const x of c.O.filter(x=>!x.teacher&&!x.exam)){
-    const q=new URL(x.url||GH+x.repo+'/').pathname.split('/').filter(Boolean),i=q.indexOf('apps'),p=i>=0?q[i+1]:q[q.length-1];out.push({p,n:await count('open/'+p)});await wait(300)}
+    const q=new URL(x.url||GH+x.repo+'/').pathname.split('/').filter(Boolean),i=q.findIndex(y=>y==='apps'||y==='test'),p=i>=0?q[i+1]:q[q.length-1];out.push({p,n:await count('open/'+p)});await wait(300)}
   out.sort((x,y)=>y.n-x.n);
   if(!out.some(x=>x.n))throw Error('Усі лічильники порожні, файл не змінено');
   fs.writeFileSync(path.join(R,'popular.json'),JSON.stringify({date:new Date().toISOString().slice(0,10),top:out.filter(x=>x.n).slice(0,10)},null,1)+'\n');

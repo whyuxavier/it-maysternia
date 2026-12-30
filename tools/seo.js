@@ -1,4 +1,4 @@
-/* Список усіх ресурсів (usi-resursy/) і sitemap.xml — з масиву APPS в index.html.
+/* Список усіх ресурсів (all-resources/) і sitemap.xml — з масиву APPS в index.html.
    Після додавання ресурсу в каталог запусти в теці репозиторію:  node tools/seo.js
    і  python3 tools/preview.py НАЗВА-ПАПКИ  (картинка-прев'ю для посилання) */
 'use strict';
@@ -10,7 +10,7 @@ const link=x=>x.url||GH+x.repo+'/',esc=t=>String(t).replace(/&/g,'&amp;').replac
 const apps=c.O.filter(x=>link(x).startsWith(GH));
 const cls=x=>!x.g?'':x.g[0]===x.g[1]?x.g[0]+' клас':x.g[0]+'–'+x.g[1]+' клас';
 const groups=[['Цифрова грамотність',x=>x.t==='first'],['Алгоритми і програмування',x=>x.t==='algo'&&!x.exam],['Дані та безпека',x=>x.t==='data'&&!x.exam],['Тести',x=>x.exam],['Ігри для перерви',x=>x.fun],['Для вчителя',x=>x.teacher]];
-const url=ME+'usi-resursy/',title='Усі ресурси ІТ-Майстерні: ігри, тренажери й курси з інформатики',desc='Список усіх безкоштовних ігор, тренажерів, тестів і курсів з інформатики для 1–12 класу та інструментів для вчителя.';
+const url=ME+'all-resources/',title='Усі ресурси ІТ-Майстерні: ігри, тренажери й курси з інформатики',desc='Список усіх безкоштовних ігор, тренажерів, тестів і курсів з інформатики для 1–12 класу та інструментів для вчителя.';
 const html=`<!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -26,7 +26,7 @@ const html=`<!DOCTYPE html>
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${url}">
 <meta property="og:site_name" content="ІТ-Майстерня">
-<meta property="og:image" content="https://whyuxavier.github.io/it-maysternia/og/usi-resursy.jpg">
+<meta property="og:image" content="https://whyuxavier.github.io/it-maysternia/og/all-resources.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -58,7 +58,7 @@ ${groups.map(([n,f])=>`<h2>${n}</h2>\n<ul>\n${apps.filter(f).map(x=>`<li><a href
 </div></body>
 </html>
 `;
-fs.mkdirSync(path.join(R,'usi-resursy'),{recursive:true});fs.writeFileSync(path.join(R,'usi-resursy/index.html'),html);
+fs.mkdirSync(path.join(R,'all-resources'),{recursive:true});fs.writeFileSync(path.join(R,'all-resources/index.html'),html);
 const day=new Date().toISOString().slice(0,10);
 const urls=[...new Set([ME,url,...apps.map(x=>link(x).split('#')[0]).filter(u=>u.startsWith(ME))])];
 for(const u of urls){const f=path.join(R,u.slice(ME.length),'index.html');if(!fs.existsSync(f))throw Error('Немає '+f);if(/name="robots" content="noindex/.test(fs.readFileSync(f,'utf8')))throw Error('noindex: '+u)}
