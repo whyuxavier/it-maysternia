@@ -1466,14 +1466,31 @@ const ART={
      <path d="M230 30h36v12a18 18 0 0 1-36 0z" fill="${u('y')}"/><path d="M230 34h-8a8 8 0 0 0 8 12M266 34h8a8 8 0 0 1-8 12" stroke="#e5b84a" stroke-width="3" fill="none"/>
      <rect x="244" y="58" width="8" height="10" fill="${u('y')}"/><rect x="236" y="66" width="24" height="8" rx="4" fill="${u('y')}"/>`,
     u=>`<ellipse cx="236" cy="34" rx="8" ry="4" fill="url(#gl${UID})"/>`+spark(292,84,8,u('y'))+`<circle cx="24" cy="44" r="6" fill="${u('o')}"/>`)},
-  lift(){return sc('mint',[52,50,46],u=>
-    `<rect x="34" y="28" width="252" height="146" rx="20" fill="${u('k')}"/>
-     ${[0,1,2].map(r=>[46,206].map(x=>`<rect x="${x}" y="${42+r*42}" width="68" height="34" rx="8" fill="${u(['s','v','y'][r])}"/>`+[0,1,2].map(k=>`<rect x="${x+9+k*19}" y="${51+r*42}" width="12" height="16" rx="3" fill="#fff" opacity=".6"/>`).join('')).join('')).join('')}
-     <rect x="124" y="28" width="72" height="146" fill="#211d3b"/><path d="M148 28v48M172 28v48" stroke="#b9b3dc" stroke-width="3"/>
-     <rect x="128" y="70" width="64" height="62" rx="12" fill="${u('o')}"/><rect x="136" y="79" width="48" height="43" rx="7" fill="#fff3d6"/>
-     <rect x="144" y="90" width="32" height="24" rx="8" fill="${u('v')}"/><circle cx="153" cy="102" r="3.6" fill="#fff"/><circle cx="167" cy="102" r="3.6" fill="#fff"/>
-     <path d="M146 141l14 10 14-10M146 154l14 10 14-10" stroke="#7cf0c0" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
-    u=>spark(300,44,9,u('y')))},
+  lift(){return sc('mint',[52,50,46],u=>{const I=UID,G=(k,a,b)=>lg(k+'L'+I,a,b),U=k=>`url(#${k}L${I})`,
+    fl=[['fa','#d3e8ff','#a9cdf5'],['fb','#a99bf5','#7a68dc'],['fc','#473d86','#251f4d']];
+    return `<defs>${fl.map(f=>G(...f)).join('')}${G('sh','#3a3468','#15112b')}${G('tr','#ffc0a000','#ffc0a0')}${G('gm','#c9ffe6','#4fd6a0')}
+      <radialGradient id="glL${I}"><stop offset="0" stop-color="#7cf0c0" stop-opacity=".75"/><stop offset="1" stop-color="#7cf0c0" stop-opacity="0"/></radialGradient>
+      <clipPath id="cpL${I}"><rect x="34" y="34" width="252" height="146" rx="20"/></clipPath></defs>
+     <path d="M130 36V22a10 10 0 0 1 10-10h40a10 10 0 0 1 10 10v14z" fill="${u('k')}"/><circle cx="160" cy="25" r="8" fill="${u('y')}"/><circle cx="160" cy="25" r="2.6" fill="#8a6414"/>
+     <g clip-path="url(#cpL${I})">
+      ${fl.map((f,i)=>`<rect x="34" y="${34+i*49}" width="252" height="50" fill="${U(f[0])}"/>`).join('')}
+      <rect x="34" y="79" width="252" height="5" fill="#fff" opacity=".6"/><rect x="34" y="128" width="252" height="5" fill="#cfc5ff" opacity=".55"/>
+      <rect x="54" y="46" width="42" height="25" rx="5" fill="${u('k')}"/><rect x="58" y="50" width="34" height="17" rx="2.500" fill="${u('m')}"/><path d="M75 71v6M65 77h20" stroke="#352f58" stroke-width="4" stroke-linecap="round"/>
+      <path d="M233 60q-2-15-15-15 0 14 15 17 0-20 16-20 1 17-16 20" fill="${u('m')}"/><path d="M224 62h18l-3 17h-12z" fill="${u('o')}"/>
+      ${[48,78].map(x=>`<rect x="${x}" y="92" width="25" height="36" rx="5" fill="${u('k')}"/>`+[0,1,2].map(r=>`<rect x="${x+4}" y="${97+r*10}" width="17" height="6" rx="2" fill="${u(['s','y','o'][(r+(x>50))%3])}"/>`).join('')).join('')}
+      <rect x="212" y="95" width="52" height="29" rx="14" fill="${u('w')}"/><path d="M226 104v11M220.500 109.500h11" stroke="#6a57e8" stroke-width="4" stroke-linecap="round"/><circle cx="246" cy="113" r="3.600" fill="#f48a6c"/><circle cx="254" cy="106" r="3.600" fill="#5fc796"/>
+      <circle cx="78" cy="160" r="34" fill="${U('gl')}"/><circle cx="238" cy="160" r="34" fill="${U('gl')}"/>
+      <path d="M62 180l4-20 8-8 6 28zM78 180l3-34 9-7 6 12-3 29z" fill="${U('gm')}"/><path d="M81 146l9-7 1 41h-4z" fill="#fff" opacity=".45"/>
+      <path d="M238 142l15 8v17l-15 8-15-8v-17z" fill="${U('gm')}"/><path d="M238 142l15 8-15 8-15-8z" fill="#fff" opacity=".6"/><path d="M238 158l15-8v17l-15 8z" fill="#2f9f76" opacity=".45"/>
+      <rect x="122" y="34" width="76" height="146" fill="${U('sh')}"/><rect x="122" y="34" width="5" height="146" fill="#0d0a1f" opacity=".45"/><rect x="193" y="34" width="5" height="146" fill="#0d0a1f" opacity=".45"/>
+      <ellipse cx="160" cy="180" rx="38" ry="34" fill="${U('gl')}"/>
+      <rect x="133" y="42" width="7" height="52" rx="3.500" fill="${U('tr')}" opacity=".7"/><rect x="180" y="42" width="7" height="52" rx="3.500" fill="${U('tr')}" opacity=".7"/><path d="M152 34v52M168 34v52" stroke="#b9b3dc" stroke-width="3"/>
+     </g>
+     <g transform="rotate(-4 160 114)"><rect x="146" y="78" width="28" height="12" rx="5" fill="${u('k')}"/><rect x="127" y="84" width="66" height="60" rx="14" fill="${u('o')}"/><rect x="134" y="91" width="52" height="46" rx="8" fill="#fff3d6"/>
+      <path d="M160 104v-7" stroke="#6a57e8" stroke-width="3"/><circle cx="160" cy="96" r="3.500" fill="${u('y')}"/><path d="M143 117l-6-8M177 117l6-8" stroke="#6a57e8" stroke-width="4.500" stroke-linecap="round"/>
+      <rect x="142" y="102" width="36" height="28" rx="10" fill="${u('v')}"/><circle cx="152" cy="113" r="4.200" fill="#fff"/><circle cx="168" cy="113" r="4.200" fill="#fff"/><circle cx="152" cy="114.500" r="2" fill="#2f2a4a"/><circle cx="168" cy="114.500" r="2" fill="#2f2a4a"/><ellipse cx="160" cy="123" rx="4" ry="3.200" fill="#2f2a4a"/></g>
+     <path d="M148 157l12 9 12-9" stroke="#7cf0c0" stroke-width="5.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`},
+    u=>spark(302,40,9,u('y')))},
   bugs(){const W=(x,y,w,h,t='')=>`<g ${t}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${'url(#w'+UID+')'}"/><rect x="${x}" y="${y}" width="${w}" height="24" rx="12" fill="url(#r${UID})"/><rect x="${x}" y="${y+12}" width="${w}" height="12" fill="url(#r${UID})"/><path d="M${x+w-20} ${y+7}l9 9m0-9l-9 9" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>`;
     return sc('coral',[276,150,50],u=>
       W(40,30,126,84,'transform="rotate(-8 103 72)"')+W(104,66,140,96)+`<circle cx="134" cy="114" r="16" fill="${u('y')}"/><rect x="132" y="104" width="4" height="12" rx="2" fill="#fff"/><circle cx="134" cy="121" r="2.4" fill="#fff"/><rect x="160" y="104" width="66" height="8" rx="4" fill="#e3dff5"/><rect x="160" y="118" width="48" height="8" rx="4" fill="#e3dff5"/><rect x="120" y="140" width="56" height="12" rx="6" fill="${u('v')}"/>
