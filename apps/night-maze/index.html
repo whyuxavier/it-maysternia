@@ -459,22 +459,22 @@ const LOOK=()=>[0,.65,1,1.700][S.time];
 let raf=0,last=0;
 function begin(n){const base=build(n),h=$('hold'),wide=h.clientWidth>h.clientHeight*1.050,m=wide?turn(base):base;
   G={n,m,R:1.750-.75*(n-1)/(N-1),at:m.s,to:m.s,mt:1,px:0,py:0,have:0,opened:new Set(),steps:0,looks:0,hits:0,lamp:0,bumps:[],bt:0,bd:0,phase:'look',t:0,len:(1.900+(m.way.length-1)*.17)*LOOK(),lit:calm?1:0,path:m.way,pk:0,quick:false,dirty:true};
-  held=-1;queued=-1;blocked=false;size();G.px=X(m.s);G.py=Y(m.s);$('fly').classList.remove('l','mv');drawHand(false);button();head();say(`Рівень ${n}. Запам'ятай дорогу`);cv.setAttribute('aria-label','Лабіринт рівня '+n);
+  held=-1;queued=-1;blocked=false;fq=[];size();G.px=X(m.s);G.py=Y(m.s);$('fly').classList.remove('l','mv');drawHand(false);button();head();say(`Рівень ${n}. Запам'ятай дорогу`);cv.setAttribute('aria-label','Лабіринт рівня '+n);
   cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(frame)}
 function head(){const z=rate(G.steps,G.m.way.length-1,G.looks);if(G.z!==z){G.z=z;$('lvs').innerHTML=[1,2,3].map(q=>star(z>=q)).join('');$('lvs').setAttribute('aria-label','Зірок: '+z)}
   $('bag').innerHTML=G.m.keys.filter(k=>G.have>>k.k&1&&!G.opened.has(k.k)).map(k=>`<img alt="Ключ" src="${IM.key[k.k].src}">`).join('')}
 function button(){const b=$('act'),l=G.phase==='look';b.className='act'+(l?' on':'');b.innerHTML=l?'<span>Летіти</span>':use('bulb')+'<span>Глянути ще раз</span>';b.disabled=G.phase==='flash'||G.phase==='win'}
 function fly(){if(G.phase!=='look')return;G.quick=G.t<G.len/2;G.phase='fly';Sound.dark();button();say('Темно. Лети до друга');if(G.n===1&&!S.stars[1])drawHand(true)}
-function flash(free){if(G.phase!=='fly')return;if(!free){G.looks++;head()}G.phase='flash';G.t=0;G.path=route(G.m,G.to,G.have)||[G.to];G.pk=0;held=queued=-1;Sound.light();button();drawHand(false)}
+function flash(free){if(G.phase!=='fly')return;if(!free){G.looks++;head()}G.phase='flash';G.t=0;G.path=route(G.m,G.to,G.have)||[G.to];G.pk=0;held=queued=-1;fq=[];Sound.light();button();drawHand(false)}
 $('act').onclick=()=>{if(!G)return;if(G.phase==='look')fly();else flash()};
 function drawHand(on){const o=document.querySelector('.hand');if(o)o.remove();if(!on)return;const [a,b]=G.m.way,h=document.createElement('div');h.className='hand';h.innerHTML=use('hand');h.style.left=X(a)+'px';h.style.top=Y(a)+c*.2+'px';h.style.setProperty('--hx',X(b)-X(a)+'px');h.style.setProperty('--hy',Y(b)-Y(a)+'px');$('board').append(h)}
 
-let held=-1,queued=-1,blocked=false,run=0;
-function press(d){if(!G||G.phase!=='fly')return;if(held!==d){run=0;blocked=false}held=d;queued=d}
+let held=-1,queued=-1,blocked=false,run=0,since=0,fq=[]; /* fq — кроки від пальця */
+function press(d){if(!G||G.phase!=='fly')return;if(held!==d){run=0;blocked=false}held=d;queued=d;since=performance.now()}
 function release(){held=-1;run=0;blocked=false}
-function tryMove(){const d=queued>=0?queued:blocked?-1:held;queued=-1;if(d<0)return;const m=G.m,i=G.at,j=step(m,i,d,G.have);
+function tryMove(){const fin=fq.length>0,d=fin?fq.shift():queued>=0?queued:blocked||(run===1&&performance.now()-since<240)?-1:held;if(!fin)queued=-1;if(d<0)return;if(fin)run=0;const m=G.m,i=G.at,j=step(m,i,d,G.have);
   if(d===3)$('fly').classList.add('l');if(d===1)$('fly').classList.remove('l');
-  if(j<0){blocked=true;const o=m.g[i]>>d&1,[a,b]=DIRS[d],x=X(i)+a*c*.5,y=Y(i)+b*c*.5;let w=G.bumps.find(q=>q.i===i&&q.d===d);
+  if(j<0){blocked=true;fq=[];if(pt)pt.wall=d;const o=m.g[i]>>d&1,[a,b]=DIRS[d],x=X(i)+a*c*.5,y=Y(i)+b*c*.5;let w=G.bumps.find(q=>q.i===i&&q.d===d);
     if(!w)G.bumps.push(w={i,d,x,y,u:b?c*.42:0,v:a?c*.42:0,door:!!o,keep:.38});w.t=1;
     if(!run){G.hits++;G.bt=1;G.bd=d;Sound.wall();say(o?'Двері замкнено':'Стіна')}return}
   const o=doorAt(m,i,j);if(o&&!G.opened.has(o.k)){G.opened.add(o.k);cnt('door');Sound.door();paintLit();head()}
@@ -492,12 +492,12 @@ function frame(now){raf=0;if(!G)return;const dt=Math.min(.05,(now-last)/1000);la
   else G.lit=Math.max(0,G.lit-dt*1.500);
   if(G.lit!==lit0)ch=true;
   if(G.mt>=1&&G.phase==='fly')tryMove();
-  if(G.mt<1){G.mt=Math.min(1,G.mt+dt/.145);ch=true;if(G.mt>=1)arrive()}
-  $('fly').classList.toggle('mv',G.mt<1);
-  const e=G.mt;let x=X(G.at)+(X(G.to)-X(G.at))*e,y=Y(G.at)+(Y(G.to)-Y(G.at))*e;if(G.bt>0){G.bt=Math.max(0,G.bt-dt*5);const k=Math.sin(G.bt*Math.PI)*c*.13;x+=DIRS[G.bd][0]*k;y+=DIRS[G.bd][1]*k;ch=true}G.px=x;G.py=y;
+  if(G.mt<1){G.mt=Math.min(1,G.mt+dt/.17*(1+fq.length*.35));ch=true;if(G.mt>=1)arrive()}
+  $('fly').classList.toggle('mv',G.mt<1||fq.length>0);
+  const e=G.mt;let x=X(G.at)+(X(G.to)-X(G.at))*e,y=Y(G.at)+(Y(G.to)-Y(G.at))*e;if(G.bt>0){G.bt=Math.max(0,G.bt-dt*5);const k=Math.sin(G.bt*Math.PI)*c*.13;x+=DIRS[G.bd][0]*k;y+=DIRS[G.bd][1]*k;ch=true}const s=calm?1:1-Math.exp(-dt*17),ox=x-G.px,oy=y-G.py;if(Math.hypot(ox,oy)>.3){G.px+=ox*s;G.py+=oy*s;ch=true}else if(ox||oy){G.px=x;G.py=y;ch=true}
   for(const b of G.bumps)if(b.t>0){b.t=Math.max(0,b.t-dt*.9);ch=true}
   if(ch)paint()}
-function win(){G.phase='win';G.path=null;held=queued=-1;button();$('act').disabled=true;const opt=G.m.way.length-1,z=rate(G.steps,opt,G.looks),perf=G.steps===opt&&!G.looks,n=G.n;
+function win(){G.phase='win';G.path=null;held=queued=-1;fq=[];button();$('act').disabled=true;const opt=G.m.way.length-1,z=rate(G.steps,opt,G.looks),perf=G.steps===opt&&!G.looks,n=G.n;
   S.stars[n]=Math.max(S.stars[n]||0,z);if(perf)cnt('perf');if(!G.hits)cnt('soft');save();Sound.win();
   const r={z,quick:G.quick&&!G.looks&&!G.lamp,skip:G.m.lamps.length>0&&!G.lamp};
   setTimeout(()=>{if(!G||G.phase!=='win'||G.n!==n)return;
@@ -512,12 +512,15 @@ $('win').addEventListener('cancel',e=>{e.preventDefault();$('win').close();toMap
 let pt=null;const sp=$('s-play');
 const dirOf=(x,y)=>Math.abs(x)>Math.abs(y)?(x>0?1:3):(y>0?2:0);
 sp.addEventListener('pointerdown',e=>{if(e.button||pt||e.target.closest('button'))return;pt={id:e.pointerId,x:e.clientX,y:e.clientY,on:false};try{sp.setPointerCapture(e.pointerId)}catch(x){}});
-sp.addEventListener('pointermove',e=>{if(!pt||pt.id!==e.pointerId)return;const x=e.clientX-pt.x,y=e.clientY-pt.y,r=Math.hypot(x,y);if(r<20)return;
-  if(Math.min(Math.abs(x),Math.abs(y))<r*.6||!pt.on){const d=dirOf(x,y);if(d!==held)press(d);pt.on=true}
-  if(r>34){pt.x=e.clientX-x/r*34;pt.y=e.clientY-y/r*34}}); /* опорна точка тягнеться за пальцем, тож повернути легко */
-sp.addEventListener('pointerup',e=>{if(!pt||pt.id!==e.pointerId)return;const p=pt;pt=null;if(p.on){release();return}
+/* світлячок летить рівно за пальцем: одна клітинка — на кожен відрізок шляху пальця, палець став — світлячок теж */
+sp.addEventListener('pointermove',e=>{if(!pt||pt.id!==e.pointerId)return;const len=Math.max(32,Math.min(54,c*.85));
+  for(let k=0;k<8;k++){const x=e.clientX-pt.x,y=e.clientY-pt.y,a=Math.max(Math.abs(x),Math.abs(y)),b=Math.min(Math.abs(x),Math.abs(y));
+    if(a<len*.62||a<b*1.300)return;
+    const d=dirOf(x,y),g=len;if(d&1){pt.x+=Math.sign(x)*g;pt.y=e.clientY}else{pt.y+=Math.sign(y)*g;pt.x=e.clientX}
+    pt.on=true;if(!G||G.phase!=='fly')continue;if(pt.wall!==d){pt.wall=-1;if(fq.length&&fq[fq.length-1]===(d+2)%4)fq.pop();else if(fq.length<4)fq.push(d)}}});
+sp.addEventListener('pointerup',e=>{if(!pt||pt.id!==e.pointerId)return;const p=pt;pt=null;if(p.on)return;
   if(!G||G.phase!=='fly')return;const b=cv.getBoundingClientRect(),x=e.clientX-b.left-G.px,y=e.clientY-b.top-G.py;if(Math.hypot(x,y)>c*.25){press(dirOf(x,y));const q=queued;release();queued=q}});
-sp.addEventListener('pointercancel',()=>{pt=null;release()});
+sp.addEventListener('pointercancel',()=>{pt=null;fq=[]});
 sp.addEventListener('contextmenu',e=>e.preventDefault());
 const KD={ArrowUp:0,KeyW:0,ArrowRight:1,KeyD:1,ArrowDown:2,KeyS:2,ArrowLeft:3,KeyA:3};
 addEventListener('keydown',e=>{if(!G||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;const d=KD[e.code];
