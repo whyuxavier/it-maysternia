@@ -115,11 +115,11 @@ ITMW.mount('#set .dlg','#setTop','row');
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Нічний лабіринт — гра на пам'ять для 1–12 класу</title>
 <link rel="canonical" href="https://whyuxavier.github.io/it-maysternia/apps/night-maze/">
-<meta name="description" content="Запам'ятай лабіринт, поки світло, і проведи світлячка темним лісом до друга. 60 рівнів із ключами, дверима й ліхтариками.">
+<meta name="description" content="Простеж за зірочкою, запам'ятай дорогу й проведи світлячка темним лісом до друга. 60 рівнів із ключами, дверима й ліхтариками.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Нічний лабіринт — гра на пам'ять для 1–12 класу">
-<meta property="og:description" content="Запам'ятай лабіринт, поки світло, і проведи світлячка темним лісом до друга. 60 рівнів.">
+<meta property="og:description" content="Простеж за зірочкою, запам'ятай дорогу й проведи світлячка темним лісом до друга. 60 рівнів.">
 <meta property="og:url" content="https://whyuxavier.github.io/it-maysternia/apps/night-maze/">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/it-maysternia/og/night-maze.jpg">
@@ -283,12 +283,12 @@ details p{margin:0 0 12px;color:var(--muted);font-weight:700;font-size:15px}
   <div class="grp" id="setTop">
     <div class="rw"><span>Звук</span><button class="sw" id="swS" type="button" role="switch" aria-label="Звук"></button></div>
     <div class="rw"><span>Гучність</span><input type="range" class="ktp-vol" id="vol" min="0" max="100" step="5" aria-label="Гучність"></div>
-    <div class="rw"><span>Світло горить</span><div class="seg" id="sgV" role="group" aria-label="Скільки горить світло"><button type="button" data-v="3">Довше</button><button type="button" data-v="2">Звичайно</button><button type="button" data-v="1">Менше</button></div></div>
+    <div class="rw"><span>Зірочка летить</span><div class="seg" id="sgV" role="group" aria-label="Як швидко летить зірочка"><button type="button" data-v="3">Повільно</button><button type="button" data-v="2">Звичайно</button><button type="button" data-v="1">Швидко</button></div></div>
   </div>
   <details class="grp"><summary>Як грати</summary>
-    <p>Поки ліс освітлений, запам'ятай дорогу. Потім стане темно, і світлячок бачитиме лише те, що поруч.</p>
-    <p>Ключ відчиняє двері з такою самою фігурою. Ліхтарик ще раз освітлює весь ліс.</p>
-    <p>3 зірки – за дорогу майже без зайвих кроків. Кнопка «Глянути ще раз» забирає зірку.</p>
+    <p>Блискавка на мить освітить ліс, а тоді зірочка пролетить дорогою до друга. Стеж за нею й запам'ятовуй: далі світлячок бачитиме лише те, що поруч.</p>
+    <p>Ключ відчиняє двері з такою самою фігурою. Ліхтарик ще раз запускає зірочку.</p>
+    <p>3 зірки – за дорогу майже без зайвих кроків. Кнопка «Глянути ще раз» спрацьовує один раз за спробу й забирає зірку.</p>
     <p>Дотик або миша: веди пальцем у потрібний бік або торкнись збоку від світлячка. Клавіатура: стрілки чи WASD, пробіл – кнопка внизу.</p>
   </details>
   <details class="grp"><summary>Для вчителя</summary>
@@ -352,7 +352,8 @@ const Sound={ctx:null,
   unlock(){if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume()},
   tone(f,d=.1,type='sine',v=.07,f2=null,delay=0){if(!S.snd||!this.ctx)return;const c=this.ctx,t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();
     o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02)},
-  tap(){this.tone(620,.06,'sine',.05)},step(n){this.tone([523,587,659,784,880][n%5],.09,'sine',.035)},
+  tap(){this.tone(620,.06,'sine',.05)},spark(n){this.tone(880*2**([0,2,4,7,9][n%5]/12),.22,'sine',.03)},
+  step(n){this.tone([523,587,659,784,880][n%5],.09,'sine',.035)},
   wall(){this.tone(180,.16,'triangle',.09,120)},dark(){this.tone(440,.7,'sine',.05,150)},light(){this.tone(300,.5,'sine',.06,760)},
   key(){this.tone(880,.09,'triangle');this.tone(1320,.16,'triangle',.07,null,.08)},door(){this.tone(262,.12,'triangle',.08);this.tone(392,.2,'triangle',.08,null,.11)},
   win(){[523,659,784,1046].forEach((f,i)=>this.tone(f,.2,'triangle',.07,null,i*.12))}};
@@ -396,7 +397,7 @@ const ACH=[
  ['first','Перший політ','Долети до друга',()=>done()>=1],
  ['clean','Точно з пам\'яті','Рівень без жодного зайвого кроку',()=>S.cnt.perf>=1],
  ['clean10','Карта в голові','10 рівнів без зайвих кроків',()=>S.cnt.perf>=10],
- ['fast','Мить – і в політ','3 зірки, якщо полетіти, поки світло не минуло й половини',(r)=>r&&r.quick&&r.z===3],
+ ['fast','Мить – і в політ','3 зірки, якщо полетіти, не додивившись дорогу',(r)=>r&&r.quick&&r.z===3],
  ['key','Ключник','Відчини 10 дверей',()=>S.cnt.door>=10],
  ['lamp','Ліхтарник','Знайди 10 ліхтариків',()=>S.cnt.lamp>=10],
  ['nolamp','Обійдусь','Пройди рівень, не взявши ліхтарика',(r)=>r&&r.skip],
@@ -411,12 +412,12 @@ function award(r){for(const [id,n,,f] of ACH)if(!S.ach[id]&&f(r)){S.ach[id]=1;qu
 
 /* ===== МАЛЮВАННЯ ===== */
 const cv=$('cv'),cx=cv.getContext('2d'),LT=document.createElement('canvas'),SP=document.createElement('canvas');
-const PAD=.3;let c=40,D=1;
+const PAD=.3,SR=1.500;let c=40,D=1;
 const X=i=>(i%G.m.w+.5+PAD)*c,Y=i=>((i/G.m.w|0)+.5+PAD)*c;
 const hash=(a,b)=>{let h=(a*374761393+b*668265263)|0;h=(h^(h>>>13))*1274126177|0;return((h^(h>>>16))>>>0)/4294967296};
 function size(){const h=$('hold'),m=G.m;c=Math.floor(Math.min(h.clientWidth/(m.w+PAD*2),(h.clientHeight-8)/(m.h+PAD*2),96));D=Math.min(2.500,devicePixelRatio||1);
   const w=Math.round((m.w+PAD*2)*c),hh=Math.round((m.h+PAD*2)*c);$('board').style.width=w+'px';$('board').style.height=hh+'px';
-  for(const k of [cv,LT]){k.width=w*D;k.height=hh*D}SP.width=SP.height=Math.ceil(G.R*2*c*D);
+  for(const k of [cv,LT]){k.width=w*D;k.height=hh*D}SP.width=SP.height=Math.ceil(Math.max(G.R,SR)*2*c*D);
   $('fly').style.width=$('fly').style.height=c*1.150+'px';paintLit()}
 function walls(m){const o=[];
   for(let y=0;y<=m.h;y++){let a=-1;for(let x=0;x<=m.w;x++){const w=x<m.w&&(y===0||y===m.h||!(m.g[y*m.w+x]&1));if(w&&a<0)a=x;if(!w&&a>=0){o.push([a,y,x,y]);a=-1}}}
@@ -448,6 +449,11 @@ function door(g,d){const x=(X(d.a)+X(d.b))/2,y=(Y(d.a)+Y(d.b))/2,v=X(d.a)!==X(d.
 function rr(g,x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
 function trail(p,k,al){/* дорога світляними краплями */
   const n=(p.length-1)*3,to=n*k;cx.fillStyle='#fff0ad';for(let j=1;j<=to;j++){const i=j/3|0,f=j/3-i,a=p[i],b=p[Math.min(i+1,p.length-1)];cx.globalAlpha=al*(j%3?.75:1);cx.beginPath();cx.arc(X(a)+(X(b)-X(a))*f,Y(a)+(Y(b)-Y(a))*f,c*(j%3?.05:.075),0,7);cx.fill()}cx.globalAlpha=1}
+function comet(){const p=G.path,L=p.length-1,h=G.spark,at=k=>{const i=Math.min(L,Math.max(0,Math.floor(k))),j=Math.min(L,i+1),f=Math.max(0,k)-i;return[X(p[i])+(X(p[j])-X(p[i]))*f,Y(p[i])+(Y(p[j])-Y(p[i]))*f]};
+  for(const [b,al] of [[4,.3],[2.500,.55],[1.200,.8],[0,1]])if(h-b>=0){const [x,y]=at(h-b);spot(x,y,c*SR,al)}
+  cx.fillStyle='#fff0ad';for(let j=Math.max(0,Math.ceil((h-5)*3));j<=h*3;j++){const [x,y]=at(j/3);cx.globalAlpha=Math.max(0,1-(h-j/3)/5);cx.beginPath();cx.arc(x,y,c*(j%3?.05:.075),0,7);cx.fill()}cx.globalAlpha=1;
+  const [x,y]=at(h),g=cx.createRadialGradient(x,y,0,x,y,c*.5);g.addColorStop(0,'rgba(255,250,220,.95)');g.addColorStop(.3,'rgba(255,225,130,.5)');g.addColorStop(1,'rgba(255,225,130,0)');cx.fillStyle=g;cx.fillRect(x-c,y-c,c*2,c*2);
+  cx.fillStyle='#fffbe6';cx.beginPath();for(let k=0;k<10;k++){const a=k*Math.PI/5-Math.PI/2+h*.9,q=c*(k%2?.1:.23);cx[k?'lineTo':'moveTo'](x+Math.cos(a)*q,y+Math.sin(a)*q)}cx.closePath();cx.fill()}
 function spot(x,y,r,al){const k=SP.getContext('2d'),z=Math.ceil(r*2*D);k.globalCompositeOperation='source-over';k.clearRect(0,0,SP.width,SP.height);k.drawImage(LT,-(x-r)*D,-(y-r)*D);
   const q=k.createRadialGradient(z/2,z/2,0,z/2,z/2,z/2);q.addColorStop(0,'#000');q.addColorStop(.6,'rgba(0,0,0,.82)');q.addColorStop(1,'rgba(0,0,0,0)');k.globalCompositeOperation='destination-in';k.fillStyle=q;k.fillRect(0,0,SP.width,SP.height);
   cx.globalAlpha=al;cx.drawImage(SP,0,0,z,z,x-r,y-r,r*2,r*2);cx.globalAlpha=1}
@@ -455,23 +461,24 @@ function paint(){const W=cv.width/D,H=cv.height/D,x=G.px,y=G.py;cx.setTransform(
   if(G.lit<1)spot(x,y,G.R*c,1);
   for(const b of G.bumps){const al=b.keep+(1-b.keep)*b.t;if(b.door)spot(b.x,b.y,c*.6,al);
     else{cx.strokeStyle='#ffe9a0';cx.lineCap='round';cx.globalAlpha=al*.35;cx.lineWidth=c*.34;cx.beginPath();cx.moveTo(b.x-b.u,b.y-b.v);cx.lineTo(b.x+b.u,b.y+b.v);cx.stroke();cx.globalAlpha=al;cx.lineWidth=c*.13;cx.stroke();cx.globalAlpha=1}}
-  if(G.lit>0){cx.globalAlpha=G.lit;cx.drawImage(LT,0,0,W,H);cx.globalAlpha=1;if(G.path)trail(G.path,G.pk,G.lit)}
+  if(G.lit>0){cx.globalAlpha=G.lit;cx.drawImage(LT,0,0,W,H);cx.globalAlpha=1;if(G.path&&calm)trail(G.path,G.pk,G.lit)}
+  if(G.spark>=0)comet()
   cx.globalCompositeOperation='screen';const q=cx.createRadialGradient(x,y,0,x,y,c*.95);q.addColorStop(0,'rgba(255,214,110,.5)');q.addColorStop(1,'rgba(255,214,110,0)');cx.fillStyle=q;cx.fillRect(x-c,y-c,c*2,c*2);cx.globalCompositeOperation='source-over';
   const f=c*1.150;$('fly').style.transform=`translate(${x-f/2}px,${y-f/2}px)`}
 
 /* ===== ГРА ===== */
-const LOOK=()=>[0,.65,1,1.700][S.time],lookFor=(n,m)=>(1.900+(m.way.length-1)*(.17-.05*(n-1)/(N-1)))*LOOK();
+const LOOK=()=>[0,.65,1,1.700][S.time],speed=n=>(4.500+5.500*Math.sqrt((n-1)/(N-1)))/LOOK(),INTRO=.75,showFor=(n,p,intro)=>(intro?INTRO:.15)+(p.length-1)/speed(n)+.45;
 let raf=0,last=0;
 function begin(n){const base=build(n),h=$('hold'),wide=h.clientWidth>h.clientHeight*1.050,m=wide?turn(base):base;
-  G={n,m,R:1.750-.75*Math.sqrt((n-1)/(N-1)),at:m.s,to:m.s,mt:1,px:0,py:0,have:0,opened:new Set(),steps:0,looks:0,hits:0,lamp:0,bumps:[],bt:0,bd:0,phase:'look',t:0,len:lookFor(n,m),lit:calm?1:0,path:m.way,pk:0,quick:false,dirty:true};
-  held=-1;queued=-1;blocked=false;fq=[];size();G.px=X(m.s);G.py=Y(m.s);$('fly').classList.remove('l','mv');drawHand(false);button();head();say(`Рівень ${n}. Запам'ятай дорогу`);cv.setAttribute('aria-label','Лабіринт рівня '+n);
+  G={n,m,R:1.750-.75*Math.sqrt((n-1)/(N-1)),at:m.s,to:m.s,mt:1,px:0,py:0,have:0,opened:new Set(),steps:0,looks:0,hits:0,lamp:0,bumps:[],bt:0,bd:0,phase:'look',t:0,len:showFor(n,m.way,true),intro:INTRO,spark:-1,lit:calm?1:0,path:m.way,pk:0,quick:false,dirty:true};
+  held=-1;queued=-1;blocked=false;fq=[];size();G.px=X(m.s);G.py=Y(m.s);$('fly').classList.remove('l','mv');drawHand(false);button();head();say(`Рівень ${n}. Стеж за зірочкою`);cv.setAttribute('aria-label','Лабіринт рівня '+n);
   cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(frame)}
 function head(){const z=rate(G.steps,G.m.way.length-1,G.looks);if(G.z!==z){G.z=z;$('lvs').innerHTML=[1,2,3].map(q=>star(z>=q)).join('');$('lvs').setAttribute('aria-label','Зірок: '+z)}
   $('bag').innerHTML=G.m.keys.filter(k=>G.have>>k.k&1&&!G.opened.has(k.k)).map(k=>`<img alt="Ключ" src="${IM.key[k.k].src}">`).join('')}
-function button(){const b=$('act'),l=G.phase==='look';b.className='act'+(l?' on':'');b.innerHTML=l?'<span>Летіти</span>':use('bulb')+'<span>Глянути ще раз</span>';b.disabled=G.phase==='flash'||G.phase==='win'}
-function fly(){if(G.phase!=='look')return;G.quick=G.t<G.len/2;G.phase='fly';Sound.dark();button();say('Темно. Лети до друга');if(G.n===1&&!S.stars[1])drawHand(true)}
-function flash(free){if(G.phase!=='fly')return;if(!free){G.looks++;head()}G.phase='flash';G.t=0;G.path=route(G.m,G.to,G.have)||[G.to];G.pk=0;held=queued=-1;fq=[];Sound.light();button();drawHand(false)}
-$('act').onclick=()=>{if(!G)return;if(G.phase==='look')fly();else flash()};
+function button(){const b=$('act'),l=G.phase==='look';b.className='act'+(l?' on':'');b.innerHTML=l?'<span>Летіти</span>':G.looks&&G.phase!=='flash'?use('again')+'<span>Почати спочатку</span>':use('bulb')+'<span>Глянути ще раз</span>';b.disabled=G.phase==='flash'||G.phase==='win'}
+function fly(){if(G.phase!=='look')return;G.quick=G.t<G.len*.85;G.phase='fly';G.spark=-1;Sound.dark();button();say('Темно. Лети до друга');if(G.n===1&&!S.stars[1])drawHand(true)}
+function flash(free){if(G.phase!=='fly'||(!free&&G.looks))return;if(!free){G.looks++;head()}G.phase='flash';G.t=0;G.intro=free?.15:INTRO;G.path=route(G.m,G.to,G.have)||[G.to];G.spark=-1;G.len=showFor(G.n,G.path,!free);held=queued=-1;fq=[];Sound.light();button();drawHand(false)}
+$('act').onclick=()=>{if(!G)return;if(G.phase==='look')fly();else if(G.looks)begin(G.n);else flash()};
 function drawHand(on){const o=document.querySelector('.hand');if(o)o.remove();if(!on)return;const [a,b]=G.m.way,h=document.createElement('div');h.className='hand';h.innerHTML=use('hand');h.style.left=X(a)+'px';h.style.top=Y(a)+c*.2+'px';h.style.setProperty('--hx',X(b)-X(a)+'px');h.style.setProperty('--hy',Y(b)-Y(a)+'px');$('board').append(h)}
 
 let held=-1,queued=-1,blocked=false,run=0,since=0,fq=[]; /* fq — кроки від пальця */
@@ -486,13 +493,17 @@ function tryMove(){const fin=fq.length>0,d=fin?fq.shift():queued>=0?queued:block
   G.to=j;G.mt=0;G.steps++;run++;Sound.step(G.steps);head();drawHand(false)}
 function arrive(){const m=G.m,i=G.at=G.to,k=m.keys.find(k=>k.i===i&&!(G.have>>k.k&1)),l=m.lamps.find(l=>l.i===i&&!l.got);
   if(k){G.have|=1<<k.k;Sound.key();paintLit();head();say('Є ключ')}
-  if(l){l.got=true;G.lamp++;cnt('lamp');paintLit();flash(true);say('Ліхтарик освітив ліс')}
+  if(l){l.got=true;G.lamp++;cnt('lamp');paintLit();flash(true);say('Ліхтарик запустив зірочку')}
   if(i===m.goal)win()}
 function frame(now){raf=0;if(!G)return;const dt=Math.min(.05,(now-last)/1000);last=now;raf=requestAnimationFrame(frame);
   if(document.querySelector('dialog[open]')&&G.phase!=='win')return;
   let ch=G.dirty;G.dirty=false;const lit0=G.lit;
-  if(G.phase==='look'){G.t+=dt;G.lit=Math.min(1,G.lit+dt*2.500);G.pk=calm?1:Math.min(1,G.t/(G.len*.45));$('act').style.setProperty('--k',Math.max(0,1-G.t/G.len));ch=true;if(G.t>=G.len)fly()}
-  else if(G.phase==='flash'){G.t+=dt;G.lit=Math.min(1,G.lit+dt*4);G.pk=calm?1:Math.min(1,G.t/.8);ch=true;if(G.t>=(1.500+G.path.length*.05)*LOOK()){G.phase='fly';Sound.dark();button()}}
+  if(G.phase==='look'||G.phase==='flash'){G.t+=dt;ch=true;const q=G.t-G.intro,was=G.spark;
+    if(calm){G.lit=1;G.pk=1}
+    else{G.lit=G.intro<INTRO?0:G.t<INTRO*.6?Math.min(1,G.t*9):Math.max(0,1-(G.t-INTRO*.6)*4); /* блискавка */
+      if(q>=0){G.spark=Math.min(G.path.length-1,q*speed(G.n));if((G.spark/3|0)!==(was<0?-1:was/3|0))Sound.spark(G.spark/3|0)}}
+    if(G.phase==='look')$('act').style.setProperty('--k',Math.max(0,1-G.t/G.len));
+    if(G.t>=G.len){if(G.phase==='look')fly();else{G.phase='fly';G.spark=-1;Sound.dark();button()}}}
   else if(G.phase==='win')G.lit=Math.min(1,G.lit+dt*3);
   else G.lit=Math.max(0,G.lit-dt*1.500);
   if(G.lit!==lit0)ch=true;
@@ -574,7 +585,7 @@ function sync(){$('snd').innerHTML=use('snd'+(S.snd?1:0));$('snd').setAttribute(
   const v=Math.round((window.itmGetVolume?itmGetVolume():.8)*100);$('vol').value=v;$('vol').style.setProperty('--v',v+'%')}
 $('snd').onclick=$('swS').onclick=()=>{S.snd=!S.snd;save();sync();Sound.tap()};
 $('vol').oninput=()=>{itmSetVolume($('vol').value/100);sync()};$('vol').onchange=()=>itmSetVolume($('vol').value/100,S.snd);
-$('sgV').onclick=e=>{const b=e.target.closest('button');if(b){S.time=+b.dataset.v;save();sync();if(G&&G.phase==='look')G.len=lookFor(G.n,G.m)}};
+$('sgV').onclick=e=>{const b=e.target.closest('button');if(b){S.time=+b.dataset.v;save();sync()}};
 $('swT').onclick=()=>{S.teacher=!S.teacher;save();sync();if(!G)drawWorld()};
 let rT=0;$('rst').onclick=()=>{const b=$('rst');if(!rT){b.textContent='Натисни ще раз, щоб скинути';rT=setTimeout(()=>{rT=0;b.textContent='Скинути прогрес'},4000);return}clearTimeout(rT);rT=0;S.stars={};S.ach={};S.cnt={};save();b.textContent='Скинуто';setTimeout(()=>b.textContent='Скинути прогрес',2000);if(!G)drawWorld()};
 $('bSet').onclick=()=>{release();sync();$('set').showModal()};
