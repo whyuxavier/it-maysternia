@@ -356,7 +356,8 @@ details.sg summary::-webkit-details-marker{display:none}
 
 <dialog id="dSet"><div class="dh"><h3>Налаштування</h3><button class="rb" data-close type="button" aria-label="Закрити"><svg class="i"><use href="#i-x"/></svg></button></div>
  <div class="db">
-  <div class="sg"><div class="sr"><span>Підказку показувати одразу</span><button class="btn sm" id="hAuto" type="button" role="switch" aria-checked="false">Вимк</button></div>
+  <div class="sg"><div class="sr"><span>Зберігати прогрес на цьому пристрої</span><button class="btn sm" id="sKeep" type="button" role="switch" aria-checked="false" aria-label="Зберігати прогрес на цьому пристрої">Вимк</button></div>
+  <div class="sr"><span>Підказку показувати одразу</span><button class="btn sm" id="hAuto" type="button" role="switch" aria-checked="false">Вимк</button></div>
   <div class="sr"><span>Тема, що відкрита</span><button class="btn sm" id="rTopic" type="button">Почати заново</button></div></div>
   <details class="sg"><summary>Для вчителя</summary>
    <div class="sr"><span>Прогрес учня</span></div><div class="rep" id="rep"></div>
@@ -779,8 +780,12 @@ function usedEnd(s,c,r0){/* як подвійний клік по маркеру
 
 /* ================= Стан ================= */
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let ST=LS.get('tlab-v1',{prog:{},wb:{},hint:false});
-const save=()=>LS.set('tlab-v1',ST);
+/* прогрес живе лише до закриття сторінки; зберігається, тільки якщо ввімкнено в налаштуваннях */
+const SET=LS.get('tlab-set',{keep:false});
+let ST=SET.keep?LS.get('tlab-v1',{prog:{},wb:{}}):{prog:{},wb:{}};ST.hint=!!SET.hint;
+const save=()=>{if(SET.keep)LS.set('tlab-v1',ST)};
+const forget=()=>{try{localStorage.removeItem('tlab-v1')}catch(e){}};
+if(!SET.keep)forget();
 const ser=wb=>JSON.stringify(wb,(k,v)=>k==='_c'?undefined:k==='hidden'?[...v]:v);
 const de=j=>{const wb=JSON.parse(j);wb.sheets.forEach(s=>{s.hidden=new Set(s.hidden||[]);s.val=s.val||[];s.cf=s.cf||[];s.st=s.st||{};s.cw=s.cw||{}});wb.flags=wb.flags||{};return wb};
 let TOPIC=null,WB=null,SH=null,DEMO=null,undoSt=[];
@@ -1042,8 +1047,10 @@ function goMap(){stopDemo(true);TOPIC=null;closePop();$('topv').classList.add('h
 $('back').onclick=goMap;$('home').onclick=goMap;
 addEventListener('hashchange',()=>{const t=T.find(x=>x.id===location.hash.slice(1));if(t&&t!==TOPIC)openTopic(t);else if(!t&&TOPIC)goMap()});
 /* налаштування */
-$('setb').onclick=()=>{$('hAuto').textContent=ST.hint?'Увімк':'Вимк';$('hAuto').setAttribute('aria-checked',!!ST.hint);$('rTopic').disabled=!TOPIC;$('rep').innerHTML=T.map(t=>`<div><span>${t.title}</span><b>${Math.min(prog(t.id),t.tasks.length)} / ${t.tasks.length}</b></div>`).join('');$('rAll').textContent='Скинути';$('rAll').dataset.arm='';$('dSet').showModal()};
-$('hAuto').onclick=()=>{ST.hint=!ST.hint;save();$('hAuto').textContent=ST.hint?'Увімк':'Вимк';$('hAuto').setAttribute('aria-checked',ST.hint);if(TOPIC)renderTasks()};
+const keepUI=()=>{$('sKeep').textContent=SET.keep?'Увімк':'Вимк';$('sKeep').setAttribute('aria-checked',!!SET.keep)};
+$('sKeep').onclick=()=>{SET.keep=!SET.keep;LS.set('tlab-set',SET);if(SET.keep)save();else forget();keepUI()};
+$('setb').onclick=()=>{keepUI();$('hAuto').textContent=ST.hint?'Увімк':'Вимк';$('hAuto').setAttribute('aria-checked',!!ST.hint);$('rTopic').disabled=!TOPIC;$('rep').innerHTML=T.map(t=>`<div><span>${t.title}</span><b>${Math.min(prog(t.id),t.tasks.length)} / ${t.tasks.length}</b></div>`).join('');$('rAll').textContent='Скинути';$('rAll').dataset.arm='';$('dSet').showModal()};
+$('hAuto').onclick=()=>{ST.hint=!ST.hint;SET.hint=ST.hint;LS.set('tlab-set',SET);save();$('hAuto').textContent=ST.hint?'Увімк':'Вимк';$('hAuto').setAttribute('aria-checked',ST.hint);if(TOPIC)renderTasks()};
 $('rTopic').onclick=()=>{if(!TOPIC)return;delete ST.wb[TOPIC.id];ST.prog[TOPIC.id]=0;save();$('dSet').close();openTopic(TOPIC);stopDemo();toast('Тему почато заново')};
 $('rAll').onclick=()=>{const b=$('rAll');if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Точно скинути?';return}ST={prog:{},wb:{},hint:ST.hint};save();$('dSet').close();goMap();toast('Прогрес скинуто')};
 /* старт */
