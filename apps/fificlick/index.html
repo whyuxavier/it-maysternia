@@ -960,6 +960,7 @@ header{background:color-mix(in srgb,var(--page) 82%,transparent);border-bottom:1
 .lvb:nth-child(odd){transform:rotate(-1.5deg)}.lvb:nth-child(even){transform:rotate(1.2deg)}
 .lvb:hover{transform:translateY(-2px) rotate(0)}
 .lvb.locked{background:rgba(255,250,242,.45);box-shadow:none}
+.dpath .lvb.now{outline:4px solid #58cc02;outline-offset:3px;animation:lvNow 1.4s ease-in-out infinite}@keyframes lvNow{50%{outline-offset:7px}}@media (prefers-reduced-motion:reduce){.dpath .lvb.now{animation:none}}
 .lvb.part{outline:2.5px dashed #c9705f;outline-offset:3px}
 .repbtn{background:var(--paper);color:#3b3450;border-radius:12px;box-shadow:0 3px 0 var(--pshadow),0 0 0 1px var(--pline)}
 .menu h1{font-weight:800}
@@ -3280,7 +3281,7 @@ function renderMap(focus){
   const box=$('#mapBox'),sc=$('#s-map');
   const W=540,CX=270,STEP=150,BAND=130;
   const groups=(()=>{
-    return [['mouse','Мишка'],['keys','Клавіатура'],['all','Подарунки']].filter(([m])=>CATS[m]&&CATS[m].length).map(([m,title])=>({title,items:CATS[m].map(c=>({m,id:c.id,title:c.title,art:c.art,got:c.levels.reduce((s,l,k)=>s+starsOf(m,c.id,k),0),tot:c.levels.length*3}))}));
+    return [['mouse','Мишка'],['keys','Клавіатура'],['all','Подарунки']].filter(([m])=>CATS[m]&&CATS[m].length).map(([m,title])=>({title,items:CATS[m].map(c=>({m,id:c.id,title:c.title,art:c.art,got:c.levels.reduce((s,l,k)=>s+starsOf(m,c.id,k),0),tot:c.levels.length*3,ok:c.levels.every((l,k)=>starsOf(m,c.id,k)>0)}))}));
   })();
   const nodes=[],bands=[];let y=Math.round(250/(((sc.clientWidth||W+24)>=W+24)?1:Math.min(1.05,((sc.clientWidth||W+24)-16)/330)));const STEP2=118;
   groups.forEach((g,gi)=>{
@@ -3289,7 +3290,7 @@ function renderMap(focus){
     g.items.forEach(it=>{const i=nodes.length;nodes.push(Object.assign({},it,{x:CX+Math.round(90*Math.sin(i*.85)),y,i}));y+=STEP2;});
   });
   const fin={x:CX+Math.round(90*Math.sin(nodes.length*.85)),y};const H=y+110;
-  let cur=nodes.findIndex(n=>n.got<n.tot);const allDone=cur<0;
+  /* пройдено = у кожному завданні хоча б одна зірка; решту зірок можна дозбирати потім */let cur=nodes.findIndex(n=>!n.ok);const allDone=cur<0;
   const pts=[...nodes.map(n=>[n.x,n.y]),[fin.x,fin.y]];
   const P=catmull(pts,14);const dAll='M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
   const upto=allDone?P.length:Math.max(1,cur*14+1);
@@ -3299,7 +3300,7 @@ function renderMap(focus){
   const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const FLAG='<svg viewBox="0 0 24 24"><path d="M6 3v18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M7 4h12l-3 4 3 4H7z" fill="currentColor"/></svg>';
   const NODES=nodes.map(n=>{
-    const done=n.got===n.tot,isNow=n.i===cur,ahead=!allDone&&n.i>cur&&!done,locked=ahead&&!S.teacher;
+    const done=n.ok,isNow=n.i===cur,ahead=!allDone&&n.i>cur&&!done,locked=ahead&&!S.teacher;
     const st=locked?'lock':ahead?'ahead':isNow?'now':'done';
     const lab=n.x<CX?'left:calc(100% + 16px)':'right:calc(100% + 16px)';
     const fx=n.x<CX?'left:104px;top:-30px':'left:-112px;top:-30px';
@@ -3339,19 +3340,21 @@ function renderMap(focus){
   const avail=sc.clientWidth||W+24;
   const k=avail>=W+24?1:Math.min(1.05,(avail-16)/330);
   box.style.zoom=k;box.style.marginLeft=((avail-W*k)/2/k)+'px';box.style.marginRight='0';
-  const target=focus?nodes.find(n=>n.id===focus):(cur>0?nodes[cur]:null);
+  const fo=focus&&nodes.find(n=>n.id===focus),target=fo&&(!fo.ok||allDone)?fo:(cur>0?nodes[cur]:null);
   sc.scrollTop=target?Math.max(0,target.y*k-sc.clientHeight/2):0;
 }
 function openDistrict(m,cid){
   const c=CATS[m].find(x=>x.id===cid);
+  const nx=c.levels.findIndex((l,i)=>!starsOf(m,c.id,i));
   $('#dCard').innerHTML=`<button class="dx" id="dX" aria-label="Закрити">✕</button><h2>${tx(c.title)}</h2><p>Обери рівень</p>
-   <div class="dpath">${c.levels.map((l,i)=>{const u=unlocked(m,c.id,i),st=starsOf(m,c.id,i);return `<button class="lvb${u?'':' locked'}${st?' done':''}${st&&st<3?' part':''}" data-m="${m}" data-c="${c.id}" data-i="${i}" ${u?'':'disabled'} title="${i+1}. ${tx(l.name)}"><span class="n">${u?i+1:LOCK}</span><span class="st">${[0,1,2].map(k=>starMini(k<st)).join('')}</span></button>`}).join('')}</div>`;
+   <div class="dpath">${c.levels.map((l,i)=>{const u=unlocked(m,c.id,i),st=starsOf(m,c.id,i);return `<button class="lvb${u?'':' locked'}${st?' done':''}${i===nx&&u?' now':''}" data-m="${m}" data-c="${c.id}" data-i="${i}" ${u?'':'disabled'} title="${i+1}. ${tx(l.name)}"><span class="n">${u?i+1:LOCK}</span><span class="st">${[0,1,2].map(k=>starMini(k<st)).join('')}</span></button>`}).join('')}</div>`;
   $('#dSheet').classList.add('show');$('#dX').onclick=closeDistrict;
 }
 /* перший раз у вправі (ще жодної зірочки) — одразу перший рівень, інакше вікно вибору */
 const freshDistrict=(m,cid)=>CATS[m].find(x=>x.id===cid).levels.every((l,i)=>!starsOf(m,cid,i));
 function enterDistrict(m,cid){if(S.screen!=='map')return;if(freshDistrict(m,cid))startLevel(m,cid,0);else openDistrict(m,cid);}
-function backToDistrict(m,cid){if(freshDistrict(m,cid))return;zoomTo(cid,true);openDistrict(m,cid);}
+/* усе пройдено — лишаємось на мапі, щоб було видно наступний рівень */
+function backToDistrict(m,cid){if(freshDistrict(m,cid)||CATS[m].find(x=>x.id===cid).levels.every((l,i)=>starsOf(m,cid,i)>0))return;zoomTo(cid,true);openDistrict(m,cid);}
 function zoomTo(cid,on){const z=$('#mapZoom');if(!z)return;const b=z.querySelector(`.mpt[data-dc="${cid}"]`);
   z.querySelectorAll('.mpt').forEach(x=>x.classList.toggle('cur',on&&x===b));
   if(on&&b){z.style.transformOrigin=`${b.style.left} ${b.style.top}`;z.style.transform='scale(1.9)';z.classList.add('in');}
