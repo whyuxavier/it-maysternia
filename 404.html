@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 /* Старі адреси → нові. Перейменували папку в apps чи test — додайте рядок у MOVED, сторінку в корені — у PAGES.
-   TESTS — тести, що переїхали з apps у test. Нові назви — лише англійською. */
+   TESTS — тести, що переїхали з apps у test. Нові назви — лише англійською (виняток — kapsula). */
 (function(){
   var MOVED={
     'pc-trainer':'fificlick',
@@ -28,7 +28,7 @@
     'kosmoport':'spaceport',
     'review8':'review-8'
   };
-  var PAGES={'kapsula':'time-capsule','konfidentsiinist':'privacy','usi-resursy':'all-resources'};
+  var PAGES={'time-capsule':'kapsula','konfidentsiinist':'privacy','usi-resursy':'all-resources'};
   var TESTS=['canvas-7','conditions-7','data-analysis-test','functions-7','iot-test','linear-programs-7','lists','loops','modules','python-test-8','python-test-9','review-8','spaceport','strings','terminal','text-document-test','tk-window','windows-and-events-7'];
   var has=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)},end=location.search+location.hash,p;
   if(p=/^\/it-maysternia\/([^\/]+)(?:\/(?:index\.html)?)?$/i.exec(location.pathname)){
