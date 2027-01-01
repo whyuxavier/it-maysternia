@@ -352,7 +352,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .hat::after{--k:var(--mint);left:14px;bottom:-7px}
 .blk{--k:var(--move);position:relative;display:block;width:max-content;min-width:132px;color:var(--ink)}
 .blk::after{left:14px;bottom:-7px}
-.k-left,.k-right,.k-up,.k-down{--k:var(--turn)} .k-rep,.k-while{--k:var(--loop)} .k-if{--k:var(--cond)}
+.k-left,.k-right{--k:var(--turn)} .k-rep,.k-while{--k:var(--loop)} .k-if{--k:var(--cond)}
 .blk.locked{--k:#dedbe7;color:var(--muted)}
 .bh,.mid,.foot{display:flex;align-items:center;background:var(--k);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='7'%3E%3Cpath d='M0 0h24l-5 7H5z'/%3E%3C/svg%3E") var(--nx,14px) 0/24px 7px no-repeat,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
@@ -372,8 +372,8 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .ico{width:28px;height:28px;flex:none;border-radius:9px;background:rgba(255,255,255,.55);display:grid;place-items:center}
 .ico svg{width:20px;height:20px}
 .ws .bh,.ws .mid,.ws .foot,.ws .arm,.palette .blk:not(.locked){cursor:grab;touch-action:none}
-.blk:is(.k-left,.k-right,.k-up,.k-down)>.bh .lbl::after{content:'⇄';margin-left:8px;opacity:.45;font-size:14px}
-.palette .blk:is(.k-left,.k-right,.k-up,.k-down)>.bh .lbl::after{content:none}
+.blk.k-left>.bh .lbl::after,.blk.k-right>.bh .lbl::after{content:'⇄';margin-left:8px;opacity:.45;font-size:14px}
+.palette .blk.k-left>.bh .lbl::after,.palette .blk.k-right>.bh .lbl::after{content:none}
 .num{display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.6);border-radius:10px;padding:2px}
 .num button{width:26px;height:26px;border:0;border-radius:8px;background:var(--card);cursor:pointer;font:800 16px Rubik}
 .num b{min-width:20px;text-align:center}
@@ -497,11 +497,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <filter id="paper" x="-20%" y="-20%" width="140%" height="150%"><feOffset dx="0" dy="0"/></filter>
   <!-- іконки блоків -->
-  <symbol id="i-fwd" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="7.500" cy="11.500" rx="3.600" ry="5"/><ellipse cx="8" cy="19.300" rx="2.700" ry="2.200"/><ellipse cx="16.500" cy="6.500" rx="3.600" ry="5"/><ellipse cx="16" cy="14.300" rx="2.700" ry="2.200"/></g></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24"><circle cx="19" cy="12" r="3" fill="currentColor"/><path class="stk" style="stroke-width:3" d="M14 12H4M9 6.500L3.500 12 9 17.500"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3" fill="currentColor"/><path class="stk" style="stroke-width:3" d="M10 12h10M15 6.500l5.500 5.500-5.500 5.500"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><circle cx="12" cy="19" r="3" fill="currentColor"/><path class="stk" style="stroke-width:3" d="M12 14V4M6.500 9L12 3.500 17.500 9"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3" fill="currentColor"/><path class="stk" style="stroke-width:3" d="M12 10v10M6.500 15l5.500 5.500 5.500-5.500"/></symbol>
+  <symbol id="i-fwd" viewBox="0 0 24 24"><path class="stk" style="stroke-width:3" d="M12 20V5M6 10l6-6 6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path class="stk" style="stroke-width:3" d="M17 20v-7a5 5 0 0 0-5-5H5"/><path class="stk" style="stroke-width:3" d="M9 4L5 8l4 4"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path class="stk" style="stroke-width:3" d="M7 20v-7a5 5 0 0 1 5-5h7"/><path class="stk" style="stroke-width:3" d="M15 4l4 4-4 4"/></symbol>
   <symbol id="i-rep" viewBox="0 0 24 24"><path class="stk" style="stroke-width:2.6" d="M20 12a8 8 0 0 1-13.7 5.6M4 12A8 8 0 0 1 17.7 6.4"/><path class="stk" style="stroke-width:2.6" d="M18 2.5v4h-4M6 21.5v-4h4"/></symbol>
   <symbol id="i-while" viewBox="0 0 24 24"><path class="stk" style="stroke-width:2.6" d="M5 12a7 7 0 0 1 12-5l2 2"/><path class="stk" style="stroke-width:2.6" d="M19 4v5h-5"/><path class="ink" d="M8 21v-7l5-4 5 4v7z"/></symbol>
   <symbol id="i-if" viewBox="0 0 24 24"><path class="stk" style="stroke-width:2.6" d="M12 3l9 9-9 9-9-9z"/><rect x="8" y="9" width="8" height="6" rx="1" class="ink"/></symbol>
@@ -627,13 +625,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <figure><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M22 6h14l4 6h12l4-6h42v20H56l-4 6H40l-4-6H22z" fill="var(--move)"/><path d="M22 42h14l4 6h12l4-6h42v20H22z" fill="var(--turn)"/><path d="M104 30v8M100 34l4-4 4 4" class="stk" style="stroke-width:2.4"/></svg><figcaption>Виступ і виїмка — блоки зчіплюються, як пазл</figcaption></figure>
       <figure><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="10" y="14" width="44" height="14" rx="4" fill="var(--move)"/><rect x="10" y="28" width="44" height="14" rx="4" fill="var(--turn)"/><rect x="10" y="42" width="44" height="14" rx="4" fill="var(--move)"/><g opacity=".55" transform="translate(52 -4) rotate(-6 30 40)"><rect x="10" y="28" width="44" height="14" rx="4" fill="var(--turn)"/><rect x="10" y="42" width="44" height="14" rx="4" fill="var(--move)"/></g></svg><figcaption>Тягнеш блок — разом із ним їдуть усі нижчі</figcaption></figure>
       <figure><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="4" y="8" width="40" height="54" rx="6" fill="color-mix(in srgb,var(--bad) 14%,#fff)" stroke="var(--bad)" stroke-width="2" stroke-dasharray="4 3"/><path d="M16 26h16M20 26v-3h8v3M18 26l1 14h10l1-14" class="stk" style="stroke-width:2"/><rect x="66" y="22" width="44" height="14" rx="4" fill="var(--turn)" opacity=".5" transform="rotate(-8 88 29)"/><path d="M64 34q-8 2-14 0" class="stk" style="stroke-width:2.5" stroke-dasharray="3 4"/></svg><figcaption>Поверни блок на панель команд — видалиться</figcaption></figure>
-      <figure><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="6" y="24" width="44" height="22" rx="6" fill="var(--turn)"/><use href="#i-right" x="19" y="26" width="18" height="18"/><path d="M54 35h12M62 31l4 4-4 4" class="stk" style="stroke-width:2.4"/><rect x="70" y="24" width="44" height="22" rx="6" fill="var(--turn)"/><use href="#i-down" x="83" y="26" width="18" height="18"/></svg><figcaption>Натисни на поворот — він зміниться</figcaption></figure>
-      <figure><svg viewBox="0 0 120 70" aria-hidden="true"><g font-family="Rubik" font-weight="800" text-anchor="middle"><rect x="29" y="4" width="22" height="20" rx="5" class="pp" stroke="#2f2a40" stroke-width="1.8"/><text x="40.0" y="18.5" font-size="12">↑</text><rect x="5" y="26" width="22" height="20" rx="5" class="pp" stroke="#2f2a40" stroke-width="1.8"/><text x="16.0" y="40.5" font-size="12">←</text><rect x="29" y="26" width="22" height="20" rx="5" class="pp" stroke="#2f2a40" stroke-width="1.8"/><text x="40.0" y="40.5" font-size="12">↓</text><rect x="53" y="26" width="22" height="20" rx="5" class="pp" stroke="#2f2a40" stroke-width="1.8"/><text x="64.0" y="40.5" font-size="12">→</text><rect x="5" y="48" width="70" height="20" rx="5" fill="var(--move)" stroke="#2f2a40" stroke-width="1.8"/><text x="40.0" y="62.5" font-size="10">Пробіл</text><rect x="80" y="26" width="38" height="20" rx="5" fill="var(--mint)" stroke="#2f2a40" stroke-width="1.8"/><text x="99.0" y="40.5" font-size="10">Enter</text></g></svg><figcaption>Стрілки — повороти, пробіл — крок, Enter — запуск</figcaption></figure>
+      <figure><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="6" y="24" width="44" height="22" rx="6" fill="var(--turn)"/><path d="M22 41v-6a5 5 0 0 0-5-5h-6" class="stk" style="stroke-width:2.4"/><path d="M14 27l-3 3 3 3" class="stk" style="stroke-width:2.4"/><path d="M54 30h12M62 26l4 4-4 4M66 40H54M58 36l-4 4 4 4" class="stk" style="stroke-width:2.4"/><rect x="70" y="24" width="44" height="22" rx="6" fill="var(--turn)"/><path d="M86 41v-6a5 5 0 0 1 5-5h6" class="stk" style="stroke-width:2.4"/><path d="M94 27l3 3-3 3" class="stk" style="stroke-width:2.4"/></svg><figcaption>Натисни на поворот — він зміниться</figcaption></figure>
+      <figure><svg viewBox="0 0 120 70" aria-hidden="true"><g font-family="Rubik" font-weight="800" font-size="13" text-anchor="middle"><rect x="40" y="22" width="26" height="24" rx="5" class="pp" stroke="#2f2a40" stroke-width="1.8"/><text x="53" y="39">↑</text><rect x="10" y="34" width="26" height="24" rx="5" class="pp" stroke="#2f2a40" stroke-width="1.8"/><text x="23" y="51">←</text><rect x="70" y="34" width="26" height="24" rx="5" class="pp" stroke="#2f2a40" stroke-width="1.8"/><text x="83" y="51">→</text><rect x="74" y="6" width="40" height="24" rx="5" fill="var(--mint)" stroke="#2f2a40" stroke-width="1.8"/><text x="94" y="23" font-size="10">Enter</text></g></svg><figcaption>Стрілки додають блоки, Enter — запуск</figcaption></figure>
     </div>
     <h3>Команди</h3>
     <div class="howto">
       <div><span class="blk mini k-fwd"><span class="bh"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-fwd"/></svg></span>Крок вперед</span></span><span>на 1 клітинку</span></div>
-      <div><span class="blk mini k-right"><span class="bh"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-right"/></svg></span>Праворуч</span></span><span class="blk mini k-left"><span class="bh"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-left"/></svg></span>Ліворуч</span></span><span class="blk mini k-up"><span class="bh"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-up"/></svg></span>Угору</span></span><span class="blk mini k-down"><span class="bh"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-down"/></svg></span>Униз</span></span><span>поворот на місці — як на екрані</span></div>
+      <div><span class="blk mini k-left"><span class="bh"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-left"/></svg></span>Ліворуч</span></span><span class="blk mini k-right"><span class="bh"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-right"/></svg></span>Праворуч</span></span><span>поворот на місці. Їде вниз — дивись на екран: праворуч — це правий край</span></div>
       <div><span class="blk mini k-rep"><span class="bh"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-rep"/></svg></span>Повторити 3</span></span><span>кілька разів</span></div>
       <div><span class="blk mini k-while"><span class="bh"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-while"/></svg></span>Поки не вдома</span></span><span>повторює, доки не дійде</span></div>
       <div><span class="blk mini k-if"><span class="bh"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-if"/></svg></span>Якщо кущ</span></span><span>перевіряє, що попереду</span></div>
@@ -672,8 +670,6 @@ const BLOCKS={
   fwd:{lbl:'Крок вперед',icon:'i-fwd'},
   left:{lbl:'Поворот ліворуч',icon:'i-left'},
   right:{lbl:'Поворот праворуч',icon:'i-right'},
-  up:{lbl:'Поворот угору',icon:'i-up'},
-  down:{lbl:'Поворот униз',icon:'i-down'},
   rep:{lbl:'Повторити',pl:'Повторити',icon:'i-rep'},
   while:{lbl:'Повторювати, поки не вдома',pl:'Поки не вдома',icon:'i-while'},
   if:{lbl:'Якщо попереду кущ',pl:'Якщо кущ',icon:'i-if'}
@@ -681,31 +677,31 @@ const BLOCKS={
 const ico=k=>`<span class="ico"><svg viewBox="0 0 24 24"><use href="#${BLOCKS[k].icon}"/></svg></span>`;
 
 const CHAPTERS=[
- {title:'Лінійні алгоритми',sub:'Команди виконуються одна за одною.',blocks:['fwd','left','right','up','down'],levels:[
+ {title:'Лінійні алгоритми',sub:'Команди виконуються одна за одною.',blocks:['fwd','left','right'],levels:[
   {name:'Перша доставка',task:'Доведи робота до будинку блоками «Крок вперед» і натисни «Старт».',best:5,maps:[['#..#.#', '>....H', '.#..#.']]},
-  {name:'Перший поворот',task:'Поворот лише змінює напрямок. Праворуч, ліворуч, угору й униз — так, як ти бачиш на екрані.',best:7,maps:[['>..#..', '##.#.#', '#..H..', '.#..#.']]},
-  {name:'Униз і праворуч',task:'Робот дивиться вниз. У який бік екрана його повернути, щоб доїхати до будинку?',best:8,maps:[['v.#..#', '.##..#', '.....H', '##.#..']]},
+  {name:'Перший поворот',task:'Поворот змінює напрямок, але робот лишається на місці.',best:7,maps:[['>..#..', '##.#.#', '#..H..', '.#..#.']]},
+  {name:'Униз і праворуч',task:'Робот їде вниз. Праворуч — це правий бік екрана.',best:8,maps:[['v.#..#', '.##..#', '.....H', '##.#..']]},
   {name:'Дві посилки',task:'Доставиш обидві — рівень пройдено.',best:8,maps:[['>..H.#', '##.#..', '#.#...', '.#..H.']]},
   {name:'Лабіринт',task:'Обійди кущі. Можна запускати по одному кроку кнопкою «Крок».',best:13,maps:[['>.#..H', '#.#.#.', '#...#.', '.##..#', '..#.##']]},
   {name:'Шестерня по дорозі',task:'Бонус: збери шестерню по дорозі — отримаєш +5 шестерень.',best:10,maps:[['>...#..', '.##.#..', '.#..G.H', '...##.#', '.#....#']]},
   {name:'Три посилки',task:'Довгий маршрут через усе містечко. Склади план, перш ніж їхати.',best:18,maps:[['>..H.##', '####.##', '#H...##', '#.###..', '#...H..']]}
  ]},
- {title:'Цикли',sub:'Блок «Повторити» виконує вкладені команди кілька разів.',blocks:['fwd','left','right','up','down','rep'],levels:[
+ {title:'Цикли',sub:'Блок «Повторити» виконує вкладені команди кілька разів.',blocks:['fwd','left','right','rep'],levels:[
   {name:'Довга дорога',task:'Десять кроків поспіль? Поклади «Крок» у «Повторити» і вистав 10.',best:2,maps:[['#.#..##.#..', '>.........H', '.#..#.##...']]},
-  {name:'Сходинки',task:'Знайди, яка частина шляху повторюється.',best:5,maps:[['>.###', '#..##', '##..#', '###..', '####H']]},
-  {name:'Високі сходи',task:'Сходи вищі, але візерунок той самий. Що зміниться в програмі?',best:5,maps:[['>.#####', '#..####', '##..###', '###..##', '####..#', '#####.H']]},
+  {name:'Сходинки',task:'Знайди, яка частина шляху повторюється.',best:3,maps:[['>.###', '#..##', '##..#', '###..', '####H']]},
+  {name:'Високі сходи',task:'Сходи вищі, але візерунок той самий. Що зміниться в програмі?',best:3,maps:[['>.#####', '#..####', '##..###', '###..##', '####..#', '#####.H']]},
   {name:'Навколо ставка',task:'Три будинки по кутах. На кожен довгий бік — свій цикл.',best:8,maps:[['>....H', '.####.', '.####.', '.####.', '.####.', 'H....H']]},
   {name:'Великі сходи',task:'Кожна сходинка — 3 клітинки вбік і 2 вниз. Спробуй цикл усередині циклу.',best:7,maps:[['>...######', '###.######', '###....###', '######.###', '######....', '#########.', '#########H']]},
-  {name:'Замкова стіна',task:'Угору, вбік, униз, вбік — і знову. Знайди частину, що повторюється тричі.',best:13,maps:[['...#...#...##', '.#.#.#.#.#.##', '^#...#...#..C']]},
-  {name:'Пагорб',task:'Вгору сходинками, а потім униз. На вершині — бонус!',best:11,maps:[['###.G###', '##....##', '#..##..#', '>.####.H']]},
-  {name:'Гребінець',task:'Три печери вгорі. Заїдь у кожну й повертайся на дорогу.',best:10,maps:[['##C#C#C', '##.#.#.', '##.#.#.', '>......']]}
+  {name:'Замкова стіна',task:'Вежа, стіна, вежа, стіна… Знайди частину, що повторюється тричі.',best:8,maps:[['...#...#...##', '.#.#.#.#.#.##', '^#...#...#..C']]},
+  {name:'Пагорб',task:'Вгору сходинками, а потім униз. На вершині — бонус!',best:8,maps:[['###.G###', '##....##', '#..##..#', '>.####.H']]},
+  {name:'Гребінець',task:'Три печери вгорі. Заїдь у кожну, розвернись і повертайся на дорогу.',best:11,maps:[['##C#C#C', '##.#.#.', '##.#.#.', '>......']]}
  ]},
- {title:'Умови',sub:'Одна програма має спрацювати на обох мапах — мапи різні!',blocks:['fwd','left','right','up','down','rep','while','if'],levels:[
+ {title:'Умови',sub:'Одна програма має спрацювати на обох мапах — мапи різні!',blocks:['fwd','left','right','rep','while','if'],levels:[
   {name:'Різна довжина',task:'Скільки кроків — невідомо. «Повторювати, поки не вдома» допоможе.',best:2,maps:[['>...H'], ['>......H']]},
-  {name:'Поворот униз',task:'Кущ десь попереду. Якщо кущ — повертай униз, інакше — крок.',best:4,maps:[['>..#', '##.#', '##H#'], ['>....#', '####.#', '####.#', '####H#']]},
-  {name:'Поворот угору',task:'Тепер дорога звертає вгору.',best:4,maps:[['##H#', '##.#', '>..#'], ['####H#', '####.#', '####.#', '>....#']]},
-  {name:'Криві сходи',task:'Сходинки різні, а правило одне: праворуч вільно — їдь праворуч, кущ — униз.',best:5,maps:[['>..##', '##.##', '##...', '####H'], ['>.####', '#.####', '#...##', '###.##', '###...', '#####H']]},
-  {name:'Велика подорож',task:'Фінал! Праворуч кущ — спробуй угору, і там кущ — тоді вниз. Одна програма на обидві гірські дороги.',best:7,maps:[['######', '#...##', '#.#..#', '>.##.C'], ['#########', '###...###', '##..#..##', '>..###..C']]}
+  {name:'Поворот праворуч',task:'Кущ десь попереду. Якщо кущ — повертай праворуч, інакше — крок.',best:4,maps:[['>..#', '##.#', '##H#'], ['>....#', '####.#', '####.#', '####H#']]},
+  {name:'Поворот ліворуч',task:'Тепер дорога звертає ліворуч.',best:4,maps:[['##H#', '##.#', '>..#'], ['####H#', '####.#', '####.#', '>....#']]},
+  {name:'Криві сходи',task:'Дорога звертає кілька разів. Твоя програма з умовою впорається?',best:4,maps:[['>..##', '##.##', '##...', '####H'], ['>.####', '#.####', '#...##', '###.##', '###...', '#####H']]},
+  {name:'Велика подорож',task:'Фінал! Кущ — поверни праворуч. І там кущ? Тоді дорога йде вгору. Одна програма на обидві гірські дороги.',best:7,maps:[['######', '#...##', '#.#..#', '>.##.C'], ['#########', '###...###', '##..#..##', '>..###..C']]}
  ]}
 ];
 const LEVELS=[];CHAPTERS.forEach((c,ci)=>c.levels.forEach((l,li)=>LEVELS.push({...l,ci,num:LEVELS.length+1,blocks:c.blocks})));
@@ -714,9 +710,9 @@ const KEY='robot-courier-v1';
 const S=(()=>{let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
   return {owned:Array.isArray(d.owned)?d.owned:null,spent:+d.spent||0,robot:d.robot&&typeof d.robot==='object'?d.robot:null,snd:d.snd!==false,stars:d.stars&&typeof d.stars==='object'?d.stars:{},speed:[1,2,3].includes(d.speed)?d.speed:1,progs:d.progs&&typeof d.progs==='object'?d.progs:{},loose:d.loose&&typeof d.loose==='object'?d.loose:{},bonus:d.bonus&&typeof d.bonus==='object'?d.bonus:{},py:!!d.py,v:d.v||1}})();
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-/* v3: повороти стали «як на екрані», старі програми з поворотами більше не підходять — зірки лишаються */
-if(S.v===2){const T=/"t":"(left|right)"/;for(const k of ['progs','loose'])for(const n in S[k])if(T.test(JSON.stringify(S[k][n])))delete S[k][n];S.v=3;persist()}
-if(S.v<2){const st={};Object.entries(S.stars).forEach(([n,v])=>{n=+n;st[n<=5?n:n<=9?n+2:n+6]=v});S.stars=st;S.progs={};S.loose={};S.v=3;persist()}
+/* v4: зірки лишаються, а старі програми з поворотами прибираємо — робот їхав би за ними інакше */
+if(S.v===2||S.v===3){const T=/"t":"(left|right|up|down)"/;for(const k of ['progs','loose'])for(const n in S[k])if(T.test(JSON.stringify(S[k][n])))delete S[k][n];S.v=4;persist()}
+if(S.v<2){const st={};Object.entries(S.stars).forEach(([n,v])=>{n=+n;st[n<=5?n:n<=9?n+2:n+6]=v});S.stars=st;S.progs={};S.loose={};S.v=4;persist()}
 
 const Sound={ctx:null,
   unlock(){if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume()},
@@ -869,7 +865,7 @@ function renderNode(n,pal){
   if(n.then)return `<${tag} class="blk c k-${n.t}"${attr}>${head}${mouth(n.then,'then')}<div class="mid">інакше</div>${mouth(n.else,'else')}<div class="foot"></div></${tag}>`;
   return `<${tag} class="blk k-${n.t}"${attr}>${head}</${tag}>`;
 }
-const CATS=[{n:'Рух',c:'--move',b:['fwd','left','right','up','down']},{n:'Цикли',c:'--loop',b:['rep','while']},{n:'Умови',c:'--cond',b:['if']}];
+const CATS=[{n:'Рух',c:'--move',b:['fwd','left','right']},{n:'Цикли',c:'--loop',b:['rep','while']},{n:'Умови',c:'--cond',b:['if']}];
 const chOf=k=>CHAPTERS.findIndex(c=>c.blocks.includes(k));
 function renderPalette(){
   $('palette').innerHTML=CATS.map(c=>{
@@ -886,7 +882,7 @@ function renderProg(){
     +(empty?`<div class="wsempty"><svg viewBox="0 0 24 24"><path class="stk" style="stroke-width:2.6" d="M20 12H5M10 6l-6 6 6 6"/></svg>Перетягни сюди команди або натисни на них</div>`:'');
   let h=0;ws.querySelectorAll('.stack').forEach(s=>h=Math.max(h,s.offsetTop+s.offsetHeight));
   ws.style.minHeight=Math.max(innerWidth<640?360:460,h+60)+'px';
-  $('cnt').textContent=`Блоків: ${count(P)} · найкраще: ${L.best}`;
+  $('cnt').textContent=`Блоків: ${count(P)} · ціль: ${L.best}`;
   S.progs[L.num]=P;S.loose[L.num]=LOOSE;persist();renderPy();
 }
 $('ws').addEventListener('click',e=>{
@@ -896,8 +892,8 @@ $('ws').addEventListener('click',e=>{
     if(t.dataset.inc||t.dataset.dec){pushHist();const n=nodeById(+(t.dataset.inc||t.dataset.dec));if(n)n.n=Math.max(2,Math.min(12,n.n+(t.dataset.inc?1:-1)));Sound.add();resetRun();renderProg()}
     return;
   }
-  const bh=e.target.closest('.blk:is(.k-left,.k-right,.k-up,.k-down)>.bh');
-  if(bh){const n=nodeById(+bh.parentElement.dataset.id);if(!n)return;pushHist();n.t={right:'down',down:'left',left:'up',up:'right'}[n.t];Sound.turn();resetRun();renderProg();return}
+  const bh=e.target.closest('.blk.k-left>.bh,.blk.k-right>.bh');
+  if(bh){const n=nodeById(+bh.parentElement.dataset.id);if(!n)return;pushHist();n.t=n.t==='left'?'right':'left';Sound.turn();resetRun();renderProg();return}
   const m=e.target.closest('.mouth');
   if(m){const k=m.querySelector(':scope>.list').dataset.list.split(':');target={id:+k[0],slot:k[1]};renderProg();return}
   if(!e.target.closest('.blk')&&target){target=null;renderProg()}
@@ -906,12 +902,12 @@ function toPy(list,ind=0,d=0){const pad='    '.repeat(ind),V='ijk'[d]||'n',o=[];
   if(!list.length)return [pad+'pass'];
   list.forEach(n=>{
     if(n.t==='fwd')o.push(pad+'move_forward()');
-    else if(n.t==='left')o.push(pad+'turn_left()');else if(n.t==='right')o.push(pad+'turn_right()');else if(n.t==='up')o.push(pad+'turn_up()');else if(n.t==='down')o.push(pad+'turn_down()');
+    else if(n.t==='left')o.push(pad+'turn_left()');else if(n.t==='right')o.push(pad+'turn_right()');
     else if(n.t==='rep'){o.push(`${pad}for ${V} in range(${n.n}):`);o.push(...toPy(n.body,ind+1,d+1))}
     else if(n.t==='while'){o.push(pad+'while not at_destination():');o.push(...toPy(n.body,ind+1,d))}
     else if(n.t==='if'){o.push(pad+'if not front_is_clear():');o.push(...toPy(n.then,ind+1,d));if(n.else.length){o.push(pad+'else:');o.push(...toPy(n.else,ind+1,d))}}
   });return o}
-function pyHl(l){return l.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(#.*$)|\b(move_forward)\b|\b(turn_left|turn_right|turn_up|turn_down)\b|\b(for|in|range|while|pass)\b|\b(if|else|not)\b|\b(front_is_clear|at_destination)\b|\b(\d+)\b/g,(m,c,mv,tu,lo,co,se,nu)=>`<span class="p-${c?'com':mv?'mv':tu?'turn':lo?'loop':co?'cond':se?'sen':'num'}">${m}</span>`)}
+function pyHl(l){return l.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(#.*$)|\b(move_forward)\b|\b(turn_left|turn_right)\b|\b(for|in|range|while|pass)\b|\b(if|else|not)\b|\b(front_is_clear|at_destination)\b|\b(\d+)\b/g,(m,c,mv,tu,lo,co,se,nu)=>`<span class="p-${c?'com':mv?'mv':tu?'turn':lo?'loop':co?'cond':se?'sen':'num'}">${m}</span>`)}
 function renderPy(){const ok=L&&L.ci>=1;$('bPy').hidden=!ok;$('bPy').classList.toggle('on',!!S.py);$('pyv').hidden=!(ok&&S.py);
   if(ok&&S.py){const lines=[`# ${L.num}. ${L.name}`,...(P.length?toPy(P):['# додай блоки під «Коли старт»'])];$('pyCode').innerHTML=lines.map(l=>`<div>${pyHl(l)||' '}</div>`).join('')}}
 $('bPy').onclick=()=>{S.py=!S.py;persist();renderPy();Sound.add()};
@@ -1057,7 +1053,8 @@ function houseSVG(h,i){
   return `<g transform="translate(${x} ${y}) scale(${k})" filter="url(#paper)">${art.body}</g>
   <g id="hc${i}" ${h.done?'':'style="display:none"'}><rect x="${x+40}" y="${y+40}" width="14" height="12" rx="2" fill="#e9c27a"/><rect x="${x+45.5}" y="${y+40}" width="3" height="12" fill="#c99b4f"/><circle cx="${x+50}" cy="${y+10}" r="9" fill="#3f9d6e"/><path d="M${x+45.5} ${y+10}l3.5 3.5 6 -7" class="stk" style="stroke:#fff;stroke-width:3"/></g>`;
 }
-const FACE={up:0,right:1,down:2,left:3};
+/* повороти — від робота, а коли він їде вниз — від екрана: «праворуч» веде до правого краю */
+const turnTo=(d,t)=>d===2?(t==='right'?1:3):(d+(t==='right'?1:3))%4;
 const LOOK=[[0,-1],[1,0],[0,1],[-1,0]];
 function botInner(W){return `<g class="dir" style="transform:rotate(${W.rot}deg)"><path d="M-8 -25L0 -33L8 -25z" fill="#ee8f80" stroke="#fffcf5" stroke-width="2.5" stroke-linejoin="round"/></g><g filter="url(#paper)" transform="translate(0 6) scale(.4)" class="spr">${robotSVG(ROBOT,LOOK[W.bot.d])}</g>`}
 function drawMap(W){
@@ -1183,8 +1180,8 @@ function tick(){
     const h=W.houses.find(h=>h.x===nx&&h.y===ny&&!h.done);
     if(h){h.done=true;const i=W.houses.indexOf(h);setTimeout(()=>{const c=$('hc'+i);if(c)c.style.display=''},delay()*.8);Sound.deliver();
       updStats();if(allDone(W)&&worlds.length===1){return void(timer=setTimeout(()=>mapDone(true),delay()+150))}}
-  } else if(act in FACE){ /* напрямок — як на екрані, а не відносно робота */
-    const df=(FACE[act]-W.bot.d+4)%4;W.bot.d=FACE[act];W.rot+=df===3?-90:df*90;if(df)W.energy=(W.energy||0)+1;placeBot(W);Sound.turn();
+  } else if(act==='left'||act==='right'){
+    const nd=turnTo(W.bot.d,act),df=(nd-W.bot.d+4)%4;W.bot.d=nd;W.rot+=df===3?-90:90;W.energy=(W.energy||0)+1;placeBot(W);Sound.turn();
   }
   updStats();
   if(!stepping)timer=setTimeout(tick,act==='check'?delay()*.45:delay());
@@ -1219,7 +1216,7 @@ function win(){
   if(st>prev)S.stars[L.num]=st;persist();const gain=earned()-e0;updGears();if(gain){const gp=$('gearPill');gp.classList.remove('spin');void gp.offsetWidth;gp.classList.add('spin')}Sound.win();setMsg('Усі посилки доставлено!','ok');
   const next=LEVELS[L.num];
   $('winBody').innerHTML=`<svg viewBox="-46 -76 92 134" style="width:84px;height:auto;display:block;margin:0 auto 6px" filter="url(#paper)">${robotSVG(ROBOT,[0,0])}</svg><h2>Посилки доставлено!</h2><div class="stars">${[1,2,3].map(i=>`<svg viewBox="0 0 24 24" class="${i<=st?'on':''}" style="fill:${i<=st?'#f2b632':'var(--bg2)'};animation-delay:${i*.15}s"><use href="#i-star"/></svg>`).join('')}</div>${gain?`<p class="gain"><svg viewBox="0 0 24 24"><use href="#i-gear"/></svg>+${gain} ${gw(gain)}</p>`:''}
-    <p>Блоків у програмі: <b>${c}</b>. ${st<3?`Найкоротша програма — ${L.best} ${L.best<5?'блоки':'блоків'}. Спробуєш скоротити?`:'Найкоротша програма — супер!'}</p>${bw.length?`<p>${bonusNow?'Бонусну шестерню зібрано!':'На мапі є бонусна шестерня — спробуй її забрати.'}</p>`:''}
+    <p>Блоків у програмі: <b>${c}</b>. ${st<3?`Можна вкластися в ${L.best}. Спробуєш скоротити?`:'Дуже коротка програма — супер!'}</p>${bw.length?`<p>${bonusNow?'Бонусну шестерню зібрано!':'На мапі є бонусна шестерня — спробуй її забрати.'}</p>`:''}
     <div class="row">${next?`<button class="btn main" id="wNext">Наступний рівень</button>`:`<button class="btn main" id="wAll">До рівнів</button>`}<button class="btn" id="wAgain">Ще раз</button></div>`;
   const d=$('win');d.showModal();
   if(next)$('wNext').onclick=()=>{d.close();openLevel(next.num)};else $('wAll').onclick=()=>{d.close();openLevels()};
@@ -1239,9 +1236,9 @@ function openLevel(n){
 document.addEventListener('keydown',e=>{
   if(cur!=='play'||$('info').open||$('win').open||$('creatorDlg').open||$('intro').open||e.target.tagName==='INPUT')return;
   const has=k=>L.blocks.includes(k);
-  const ar={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];
-  if(e.key===' '&&has('fwd')&&!(e.target.closest('button,summary,a')&&!e.target.closest('.palette'))){e.preventDefault();addBlock('fwd')}
-  else if(ar){e.preventDefault();addBlock(ar)}
+  if(e.key==='ArrowUp'&&has('fwd')){e.preventDefault();addBlock('fwd')}
+  else if(e.key==='ArrowLeft'){e.preventDefault();addBlock('left')}
+  else if(e.key==='ArrowRight'){e.preventDefault();addBlock('right')}
   else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('bRun').click()}
   else if(e.key==='Backspace'){e.preventDefault();if(running)return;const l=findList(target);if(l.length){pushHist();l.pop();resetRun();renderProg()}}
 });

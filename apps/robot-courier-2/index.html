@@ -295,7 +295,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .blk{--k:var(--move);position:relative;display:block;width:max-content;color:var(--dark)}
 .blk::after,.mouth::before{content:"";position:absolute;width:24px;height:7px;background:var(--k);clip-path:polygon(0 0,100% 0,19px 100%,5px 100%);z-index:1;pointer-events:none}
 .blk::after{left:14px;bottom:-7px}
-.k-fwd,.k-mv{--k:var(--move)} .k-left,.k-right,.k-up,.k-down,.k-turn{--k:var(--turn)} .k-rep,.k-while,.k-loop{--k:var(--loop)} .k-if,.k-cond{--k:var(--cond)} .k-box{--k:var(--box)} .k-sens{--k:var(--sens)} .k-fn{--k:var(--fn)}
+.k-fwd,.k-mv{--k:var(--move)} .k-left,.k-right,.k-turn{--k:var(--turn)} .k-rep,.k-while,.k-loop{--k:var(--loop)} .k-if,.k-cond{--k:var(--cond)} .k-box{--k:var(--box)} .k-sens{--k:var(--sens)} .k-fn{--k:var(--fn)}
 .bh,.mid,.foot{display:flex;align-items:center;background:var(--k);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='7'%3E%3Cpath d='M0 0h24l-5 7H5z'/%3E%3C/svg%3E") var(--nx,14px) 0/24px 7px no-repeat,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='7'%3E%3Cpath d='M0 0h24l-5 7H5z'/%3E%3C/svg%3E") var(--nx,14px) 0/24px 7px no-repeat,linear-gradient(#000 0 0);mask-composite:exclude}
@@ -561,11 +561,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <filter id="paper" x="-20%" y="-20%" width="140%" height="150%"><feOffset dx="0" dy="0"/></filter>
-  <symbol id="i-fwd" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="7.500" cy="11.500" rx="3.600" ry="5"/><ellipse cx="8" cy="19.300" rx="2.700" ry="2.200"/><ellipse cx="16.500" cy="6.500" rx="3.600" ry="5"/><ellipse cx="16" cy="14.300" rx="2.700" ry="2.200"/></g></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24"><circle cx="19" cy="12" r="3" fill="currentColor"/><path class="stk" style="stroke-width:3" d="M14 12H4M9 6.500L3.500 12 9 17.500"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3" fill="currentColor"/><path class="stk" style="stroke-width:3" d="M10 12h10M15 6.500l5.500 5.500-5.500 5.500"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><circle cx="12" cy="19" r="3" fill="currentColor"/><path class="stk" style="stroke-width:3" d="M12 14V4M6.500 9L12 3.500 17.500 9"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3" fill="currentColor"/><path class="stk" style="stroke-width:3" d="M12 10v10M6.500 15l5.500 5.500 5.500-5.500"/></symbol>
+  <symbol id="i-fwd" viewBox="0 0 24 24"><path class="stk" style="stroke-width:3" d="M12 20V5M6 10l6-6 6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path class="stk" style="stroke-width:3" d="M17 20v-7a5 5 0 0 0-5-5H5"/><path class="stk" style="stroke-width:3" d="M9 4L5 8l4 4"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path class="stk" style="stroke-width:3" d="M7 20v-7a5 5 0 0 1 5-5h7"/><path class="stk" style="stroke-width:3" d="M15 4l4 4-4 4"/></symbol>
   <symbol id="i-rep" viewBox="0 0 24 24"><path class="stk" style="stroke-width:2.6" d="M20 12a8 8 0 0 1-13.7 5.6M4 12A8 8 0 0 1 17.7 6.4"/><path class="stk" style="stroke-width:2.6" d="M18 2.5v4h-4M6 21.5v-4h4"/></symbol>
   <symbol id="i-while" viewBox="0 0 24 24"><path class="stk" style="stroke-width:2.6" d="M5 12a7 7 0 0 1 12-5l2 2"/><path class="stk" style="stroke-width:2.6" d="M19 4v5h-5"/><path class="ink" d="M8 21v-7l5-4 5 4v7z"/></symbol>
   <symbol id="i-if" viewBox="0 0 24 24"><path class="stk" style="stroke-width:2.6" d="M12 3l9 9-9 9-9-9z"/><rect x="8" y="9" width="8" height="6" rx="1" class="ink"/></symbol>
@@ -712,7 +710,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         <h4>Посилки</h4>
         <table><tr><td>pick_up()</td><td>Взяти посилку з клітинки</td></tr><tr><td>deliver()</td><td>Віддати одну посилку на адресі</td></tr><tr><td>move_forward(n)</td><td>n кроків уперед</td></tr></table>
         <h4>Датчики (True / False)</h4>
-        <table><tr><td>front_is_clear()</td><td>Попереду вільно</td></tr><tr><td>right_is_clear()</td><td>Праворуч вільно</td></tr><tr><td>left_is_clear()</td><td>Ліворуч вільно</td></tr><tr><td>up_is_clear()</td><td>Угорі вільно</td></tr><tr><td>down_is_clear()</td><td>Унизу вільно</td></tr><tr><td>at_package()</td><td>Під роботом є посилка</td></tr><tr><td>at_destination()</td><td>Робот на адресі, яка ще чекає</td></tr><tr><td>has_package()</td><td>Робот везе хоч одну посилку</td></tr></table>
+        <table><tr><td>front_is_clear()</td><td>Попереду вільно</td></tr><tr><td>left_is_clear()</td><td>Ліворуч вільно</td></tr><tr><td>right_is_clear()</td><td>Праворуч вільно</td></tr><tr><td>at_package()</td><td>Під роботом є посилка</td></tr><tr><td>at_destination()</td><td>Робот на адресі, яка ще чекає</td></tr><tr><td>has_package()</td><td>Робот везе хоч одну посилку</td></tr></table>
         <h4>Python</h4>
         <table><tr><td>x = 3</td><td>Змінна. Також x += 1, x -= 1</td></tr><tr><td>range(a, b)</td><td>Числа від a до b−1</td></tr><tr><td>if / elif / else</td><td>Розгалуження</td></tr><tr><td>and, or, not</td><td>Логічні операції</td></tr><tr><td>== != &lt; &gt; &lt;= &gt;=</td><td>Порівняння</td></tr><tr><td>def name(p):</td><td>Власна функція з параметром</td></tr><tr><td>print(x)</td><td>Вивести значення в консоль</td></tr><tr><td># коментар</td><td>Пояснення, яке робот пропускає</td></tr></table>
       </div>
@@ -899,7 +897,7 @@ const pyType=v=>v===null?'None':typeof v==='boolean'?'bool':typeof v==='number'?
 const pyStr=v=>v===null?'None':v===true?'True':v===false?'False':Array.isArray(v)?'['+v.map(x=>typeof x==='string'?"'"+x+"'":pyStr(x)).join(', ')+']':v&&v.fn?'<функція '+v.name+'>':String(v);
 const truthy=v=>!(v===null||v===false||v===0||v===''||(Array.isArray(v)&&!v.length));
 function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let pr=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,pr+(a[i-1]===b[j-1]?0:1));pr=t}}return d[b.length]}
-const UA_HINT={'вперед':'move_forward','рух':'move_forward','ліворуч':'turn_left','праворуч':'turn_right','вгору':'turn_up','угору':'turn_up','вниз':'turn_down','униз':'turn_down','взяти':'pick_up','доставити':'deliver','друк':'print'};
+const UA_HINT={'вперед':'move_forward','рух':'move_forward','ліворуч':'turn_left','праворуч':'turn_right','взяти':'pick_up','доставити':'deliver','друк':'print'};
 function makeRunner(ast,world,opts={}){
   const LIMIT=opts.limit||4000;let ops=0;
   const G=new Map();
@@ -909,10 +907,11 @@ function makeRunner(ast,world,opts={}){
   bi('move_forward',function*(a,line){if(a.length>1)throw new PyErr('type','move_forward() приймає не більше одного числа',line,'move_forward() або move_forward(3)');
     const n=a.length?intArg(a[0],'move_forward',line):1;if(n<1)throw new PyErr('value','Кількість кроків має бути 1 або більше',line,'');if(n>30)throw new PyErr('value','Забагато кроків за раз: '+n,line,'');
     yield* world.move(n,line)},1);
-  for(const [n,d] of [['turn_up',0],['turn_right',1],['turn_down',2],['turn_left',3]])bi(n,function*(a,line){noArgs(n,a,line);yield* world.face(d,line)},1); /* напрямок — як на екрані */
+  bi('turn_left',function*(a,line){noArgs('turn_left',a,line);yield* world.turn(-1,line)},1);
+  bi('turn_right',function*(a,line){noArgs('turn_right',a,line);yield* world.turn(1,line)},1);
   bi('pick_up',function*(a,line){noArgs('pick_up',a,line);yield* world.pick(line)},1);
   bi('deliver',function*(a,line){noArgs('deliver',a,line);yield* world.deliver(line)},1);
-  for(const s of ['front_is_clear','left_is_clear','right_is_clear','up_is_clear','down_is_clear','at_package','at_destination','has_package'])
+  for(const s of ['front_is_clear','left_is_clear','right_is_clear','at_package','at_destination','has_package'])
     bi(s,function*(a,line){noArgs(s,a,line);world.sensorUsed=true;return world.sense(s)});
   bi('print',function*(a,line){yield {t:'print',text:a.map(pyStr).join(' '),line}});
   bi('range',function*(a,line){if(!a.length||a.length>3)throw new PyErr('type','range() приймає від 1 до 3 чисел',line,'range(5) або range(1, 6)');
@@ -1039,7 +1038,9 @@ class World{
       this.r.x=nx;this.r.y=ny;this.energy++;this.moves++;this.trail.push([nx,ny]);
       yield {t:'move',x:nx,y:ny,d:this.r.d,line}}
   }
-  *face(d,line){const s=(d-this.r.d+5)%4-1;this.r.d=d;if(s)this.energy++;yield {t:'turn',d:this.r.d,s,line}}
+  /* від робота, а коли він їде вниз — від екрана: turn_right() веде до правого краю */
+  side(s){const d=this.r.d;return d===2?(s>0?1:3):(d+s+4)%4}
+  *turn(s,line){const nd=this.side(s),q=(nd-this.r.d+4)%4===3?-1:1;this.r.d=nd;this.energy++;yield {t:'turn',d:nd,s:q,line}}
   *pick(line){const k=this.r.x+','+this.r.y;
     if(!this.pk[k])throw new PyErr('robot','Тут немає посилки',line,'pick_up() працює лише на клітинці з посилкою. Перевір, скільки кроків до неї.');
     this.pk[k]--;this.carry++;this.energy++;yield {t:'pick',x:this.r.x,y:this.r.y,left:this.pk[k],carry:this.carry,line}}
@@ -1050,7 +1051,7 @@ class World{
     d.got++;this.carry--;this.energy++;yield {t:'deliver',x:this.r.x,y:this.r.y,got:d.got,need:d.need,carry:this.carry,line}}
   sense(s){const {x,y,d}=this.r,k=x+','+y;
     const fr=dd=>this.free(x+DX[(dd+4)%4],y+DY[(dd+4)%4]);
-    if(s==='front_is_clear')return fr(d);const q={up_is_clear:0,right_is_clear:1,down_is_clear:2,left_is_clear:3}[s];if(q!==undefined)return fr(q);
+    if(s==='front_is_clear')return fr(d);if(s==='left_is_clear')return fr(this.side(-1));if(s==='right_is_clear')return fr(this.side(1));
     if(s==='at_package')return !!this.pk[k];if(s==='at_destination')return !!(this.dest[k]&&this.dest[k].got<this.dest[k].need);
     if(s==='has_package')return this.carry>0;return false}
   left(){return Object.values(this.dest).reduce((a,d)=>a+d.need-d.got,0)}
@@ -1064,7 +1065,7 @@ function analyze(ast){
     if(e.k==='not')A.not++;
     if(e.k==='call'){const n=e.f.k==='name'?e.f.n:'';A.calls[n]=(A.calls[n]||0)+1;if(e.args.length){A.argCalls[n]=(A.argCalls[n]||0)+1;
         e.args.forEach(a=>{const names=[];collectNames(a,names);if(names.some(x=>ctx.vars.has(x)))A.varArgs++;if(names.some(x=>ctx.loopVars.has(x)))A.loopVarArg++})}
-      if(['front_is_clear','left_is_clear','right_is_clear','up_is_clear','down_is_clear','at_package','at_destination','has_package'].includes(n))A.sensors++;
+      if(['front_is_clear','left_is_clear','right_is_clear','at_package','at_destination','has_package'].includes(n))A.sensors++;
       e.args.forEach(a=>walkE(a,ctx));walkE(e.f,ctx);return}
     ['l','r','e','i'].forEach(k=>e[k]&&typeof e[k]==='object'&&walkE(e[k],ctx));
     if(e.ch)e.ch.forEach(c=>walkE(c[1],ctx));if(e.items)e.items.forEach(i=>walkE(i,ctx));
@@ -1116,40 +1117,40 @@ const LEVELS=[
   hints:['Робот дивиться праворуч. Перша команда — move_forward().','До посилки 2 клітинки, від посилки до адреси — 3.'],
   maps:[{rows:['T#T##T##T#','>.P..D...#','#T##T#T#T#']}],goals:{lines:7,energy:7}},
  {sec:1,title:'Поворот на розі',tag:'Повороти',
-  story:'Адреса за рогом. Робот повертається на місці: праворуч, ліворуч, угору чи вниз — так, як ти бачиш на екрані.',
+  story:'Адреса за рогом. Робот повертається на місці: turn_left() — ліворуч, turn_right() — праворуч.',
   task:'Забери посилку й доправ її за поворот.',
   goal:'Посилка на адресі.',
   plan:['Доїдь до посилки й забери її','Доїдь до перехрестя','Повернись у бік адреси','Доїдь і доставь'],
-  req:[],cmds:['move_forward','turn_right','turn_left','turn_up','turn_down','pick_up','deliver'],
-  learn:{t:'Повороти',x:'Поворот не рухає робота — лише змінює напрямок. Напрямки — як на екрані: turn_right() завжди повертає до правого краю, куди б робот не дивився.',c:'turn_right()   # →\nturn_left()    # ←\nturn_up()      # ↑\nturn_down()    # ↓'},
-  hints:['Подивись на мапу: у який бік екрана звертає дорога на розі?','Після посилки ще 1 крок, потім turn_down().'],
+  req:[],cmds:['move_forward','turn_left','turn_right','pick_up','deliver'],
+  learn:{t:'Повороти',x:'Поворот не рухає робота — лише змінює напрямок. Їде вниз — дивись на екран: turn_right() поверне до правого краю.',c:'turn_left()    # ↺ на 90°\nturn_right()   # ↻ на 90°'},
+  hints:['Подивись на мапу: куди звертає дорога на розі?','Після посилки ще 1 крок, потім turn_right().'],
   maps:[{rows:['##T##T##','#>..P.##','#####.T#','#T###.##','#####D##','##T#####']}],goals:{lines:10,energy:10}},
  {sec:1,title:'Квартал',tag:'Довгий маршрут',
   story:'Дві посилки, дві адреси й кілька поворотів. Робот може везти кілька посилок одночасно.',
   task:'Збери обидві посилки й доставь їх на обидві адреси.',
   goal:'Обидві адреси отримали посилки.',
-  plan:['Їдь уздовж нижньої вулиці до першої посилки','Поверни вгору й забери другу','Поверни ліворуч і доставляй по черзі'],
-  req:[],cmds:['move_forward','turn_right','turn_left','turn_up','turn_down','pick_up','deliver'],
+  plan:['Їдь уздовж нижньої вулиці до першої посилки','Поверни на північ і забери другу','Поверни на захід і доставляй по черзі'],
+  req:[],cmds:['move_forward','turn_left','turn_right','pick_up','deliver'],
   learn:{t:'Порядок має значення',x:'Програма виконується строго згори донизу. Одна помилка в підрахунку — і робот поїде не туди. Запускай покроково, щоб перевіряти себе.',c:'# Кнопка «Крок» виконує по одному рядку'},
-  hints:['Спершу 3 кроки до першої посилки.','На розі поверни вгору: turn_up(). Друга посилка за 2 клітинки.','Помітив, скільки однакових рядків? У наступній місії навчимось їх скорочувати.'],
+  hints:['Спершу 3 кроки до першої посилки.','На розі поверни ліворуч — на північ. Друга посилка за 2 клітинки.','Помітив, скільки однакових рядків? У наступній місії навчимось їх скорочувати.'],
   maps:[{rows:['#########','#D...D..#','#######.#','#T#T###P#','#######.#','#>..P...#','#########']}],goals:{lines:22,energy:22}},
  {sec:2,title:'Довгий проспект',tag:'Параметри',
   story:'Проспект довгий, а писати move_forward() вісім разів поспіль — нудно. Команді можна передати число — параметр.',
   task:'Забери посилку в кінці проспекту й привези її на адресу на паралельній вулиці.',
   goal:'Посилка на адресі, програма не довша за 8 рядків.',
-  plan:['Одним рядком доїдь до посилки','Спустись на паралельну вулицю й поверни ліворуч','Одним рядком доїдь до адреси'],
-  req:['arg',['maxLines',8]],cmds:['move_forward','turn_right','turn_left','turn_up','turn_down','pick_up','deliver'],
+  plan:['Одним рядком доїдь до посилки','Розвернись двома поворотами','Одним рядком доїдь до адреси'],
+  req:['arg',['maxLines',8]],cmds:['move_forward','turn_left','turn_right','pick_up','deliver'],
   learn:{t:'Параметр команди',x:'Число в дужках — параметр. Воно каже, скільки разів зробити дію.',c:'move_forward(5)   # 5 клітинок поспіль'},
-  hints:['До посилки 8 клітинок.','Між вулицями 2 клітинки: turn_down(), move_forward(2), turn_left().'],
+  hints:['До посилки 8 клітинок.','Між вулицями 2 клітинки: turn_right(), move_forward(2), turn_left().'],
   maps:[{rows:['###########','#>.......P#','#T#T#T#T#.#','#D........#','###########']}],goals:{lines:7,energy:22}},
  {sec:2,title:'Однакові квартали',tag:'Змінні',
   story:'Диспетчер повідомляє: усі квартали в цьому районі однакові — по 3 клітинки. Якщо завтра розмір зміниться, хочеться виправити лише одне число.',
   task:'Збережи довжину кварталу у змінну й використовуй її в русі. Забери посилку й доставь.',
   goal:'Посилка на адресі; довжина кварталу записана у змінну.',
   plan:['Створи змінну, напр. block = 3','Рухайся сходинками: move_forward(block) і повороти','Забери посилку на першому розі','Доставь у кінці'],
-  req:['var'],cmds:['move_forward','turn_right','turn_left','turn_up','turn_down','pick_up','deliver'],
+  req:['var'],cmds:['move_forward','turn_left','turn_right','pick_up','deliver'],
   learn:{t:'Змінна',x:'Змінна — це підписана коробка зі значенням. Створюєш через «=», далі пишеш її ім\'я замість числа.',c:'speed = 2\nmove_forward(speed)   # те саме, що move_forward(2)'},
-  hints:['Назви змінну зрозуміло: block, size, step.','Маршрут: праворуч → униз → праворуч → униз, щоразу по 3 клітинки.'],
+  hints:['Назви змінну зрозуміло: block, size, step.','Маршрут: схід → південь → схід → південь, щоразу по 3 клітинки.'],
   maps:[{rows:['#########','#>..P####','####.##T#','#T##.####','####....#','#######.#','##T####.#','#######D#','#########']}],goals:{lines:10,energy:17}},
  {sec:3,title:'Чотири адреси',tag:'Цикл for',
   story:'Чотири будинки на одному проспекті чекають посилки. Відстань між ними однакова — ідеальна робота для циклу.',
@@ -1165,16 +1166,16 @@ const LEVELS=[
   task:'Посилка вже в роботі на базі — забери її й підіймись сходинками до адреси.',
   goal:'Посилка на адресі, не більше 8 рядків коду.',
   plan:['Забери посилку','Знайди одну «сходинку»: які 4 команди повторюються?','Повтори її в циклі потрібну кількість разів','Доставь'],
-  req:['for',['maxLines',8]],cmds:['move_forward','turn_right','turn_left','turn_up','turn_down','pick_up','deliver'],
-  learn:{t:'Кілька команд у тілі',x:'У тілі циклу може бути скільки завгодно рядків — головне, однаковий відступ.',c:'for i in range(2):\n    move_forward()\n    turn_down()\n    move_forward()'},
-  hints:['Сходинка: вперед, угору, вперед, праворуч.','Порахуй сходинки до адреси — їх 5.'],
+  req:['for',['maxLines',8]],cmds:['move_forward','turn_left','turn_right','pick_up','deliver'],
+  learn:{t:'Кілька команд у тілі',x:'У тілі циклу може бути скільки завгодно рядків — головне, однаковий відступ.',c:'for i in range(2):\n    move_forward()\n    turn_right()\n    move_forward()'},
+  hints:['Сходинка: вперед, ліворуч, вперед, праворуч.','Порахуй сходинки до адреси — їх 5.'],
   maps:[{rows:['########','#T####D#','#####..#','####..##','###..#T#','##..####','#>.##T##','########'],pk:{'1,6':1}}],goals:{lines:7,energy:22}},
  {sec:3,title:'Сходи, що ростуть',tag:'Змінна циклу',
   story:'Кожна сходинка цієї вулиці на клітинку довша за попередню. Змінна циклу щоразу змінюється — її можна передати як параметр!',
   task:'Забери посилку й спустися сходами до адреси.',
   goal:'Посилка на адресі, не більше 8 рядків.',
   plan:['Подивись, як змінюється довжина сходинок: 1, 2, 3…','Підбери range(…), що дає саме ці числа','Передай змінну циклу в move_forward()'],
-  req:['for','loopvar',['maxLines',8]],cmds:['move_forward','turn_right','turn_left','turn_up','turn_down','pick_up','deliver'],
+  req:['for','loopvar',['maxLines',8]],cmds:['move_forward','turn_left','turn_right','pick_up','deliver'],
   learn:{t:'range(старт, стоп)',x:'range(a, b) дає числа від a до b−1. Змінна циклу на кожному повторі отримує наступне число.',c:'for n in range(2, 5):\n    print(n)     # 2, 3, 4'},
   hints:['Сходинки: 1, 2, 3, 4 клітинки праворуч, і після кожної — 1 вниз.','range(1, 5) дає 1, 2, 3, 4.'],
   maps:[{rows:['#############','#>.###T##T###','##...##T#####','#T##....##T##','###T###.....#','#####T##T##D#','#############'],pk:{'1,1':1}}],goals:{lines:7,energy:24}},
@@ -1202,9 +1203,9 @@ const LEVELS=[
   story:'Дорога закінчується розвилкою, і щоразу відкритий інший бік. Робот має сам вирішити, куди повернути.',
   task:'Доїдь до розвилки, поверни у вільний бік і їдь до кінця, щоб доставити посилку.',
   goal:'Програма проходить усі 3 мапи.',
-  plan:['Забери посилку й їдь, поки попереду вільно','ЯКЩО вгорі вільно — поверни вгору, ІНАКШЕ — вниз','Знову їдь до кінця й доставь'],
-  req:['if','else'],cmds:['move_forward','turn_right','turn_left','turn_up','turn_down','pick_up','deliver','front_is_clear','up_is_clear','down_is_clear'],
-  learn:{t:'Умова if / else',x:'if виконує блок, лише коли умова істинна. else — коли хибна. Обидва блоки з відступом.',c:'if front_is_clear():\n    move_forward()\nelse:\n    turn_down()'},
+  plan:['Забери посилку й їдь, поки попереду вільно','ЯКЩО ліворуч вільно — поверни ліворуч, ІНАКШЕ праворуч','Знову їдь до кінця й доставь'],
+  req:['if','else'],cmds:['move_forward','turn_left','turn_right','pick_up','deliver','front_is_clear','left_is_clear','right_is_clear'],
+  learn:{t:'Умова if / else',x:'if виконує блок, лише коли умова істинна. else — коли хибна. Обидва блоки з відступом.',c:'if front_is_clear():\n    move_forward()\nelse:\n    turn_right()'},
   hints:['Спершу while front_is_clear(): move_forward().','Після розвилки той самий цикл while ще раз.'],
   maps:[{rows:['#######','#####D#','#####.#','#>....#','#######']},{rows:['#######','#######','#>....#','#####.#','#####D#']},{rows:['#######','###D###','###.#T#','#>..###','#######']}],
   pkAtStart:1,goals:{lines:10,energy:25}},
@@ -1219,44 +1220,44 @@ const LEVELS=[
   maps:[{rows:['#T#T##T#T#','#>.P..P.D#','##T#T##T##']},{rows:['#T#T##T#T#T#','#>P.P.PP..D#','##T#T##T##T#']},{rows:['#T#T##T#T#','#>....P.D#','##T#T##T##'],pk:{'1,1':1}}],
   gather:true,goals:{lines:6,energy:39}},
  {sec:5,title:'Лабіринт',tag:'if / elif / else',
-  story:'Старі промзони — справжній лабіринт. Мапи немає, але відомо: адреса завжди на правому краю. Отже, за першої нагоди — праворуч!',
+  story:'Старі промзони — справжній лабіринт. Мапи немає, але є перевірене правило: спершу пробуй праворуч, потім прямо, а в глухому куті повертай ліворуч.',
   task:'Довези посилку через лабіринт до адреси. Одна програма — для обох лабіринтів.',
   goal:'Посилка доставлена на обох мапах.',
-  plan:['Поки не на адресі:','  якщо праворуч вільно — поверни праворуч','  інакше, якщо попереду вільно — нічого не міняй (pass)','  інакше, якщо внизу вільно — поверни вниз','  інакше — поверни вгору','  і зроби крок','Доставь'],
-  req:['while','if','else'],cmds:['move_forward','turn_right','turn_left','turn_up','turn_down','pick_up','deliver','front_is_clear','right_is_clear','up_is_clear','down_is_clear','at_destination'],
+  plan:['Поки не на адресі:','  якщо праворуч вільно — поверни праворуч і крок','  інакше, якщо попереду вільно — крок','  інакше — поверни ліворуч','Доставь'],
+  req:['while','if','else'],cmds:['move_forward','turn_left','turn_right','pick_up','deliver','front_is_clear','right_is_clear','at_destination'],
   learn:{t:'elif',x:'elif — «інакше, якщо». Перевіряється лише тоді, коли попередня умова хибна. Спрацьовує лише одна гілка.',c:'if a:\n    ...\nelif b:\n    ...\nelse:\n    ...'},
-  hints:['Головний цикл: while not at_destination():','Порядок перевірок важливий: праворуч, потім прямо, потім униз, і лише тоді вгору.','move_forward() стоїть після всіх умов — крок потрібен завжди.'],
+  hints:['Головний цикл: while not at_destination():','Порядок перевірок важливий: спершу праворуч, потім прямо, потім поворот ліворуч.'],
   maps:[{rows:['###########','#####...###','#>..#.#.###','#.#.#.#..D#','#.#...#.###','#.#.###.###','###########']},{rows:['###########','#.###...###','#.#.#.#.###','#...#.#.###','#.#.#.#.###','#^#...#..D#','###########']}],
-  pkAtStart:1,goals:{lines:12,energy:52}},
- {sec:6,title:'Три заїзди',tag:'Функції def',
-  story:'Три будинки стоять у глухих заїздах над дорогою. До кожного треба заїхати й повернутися. Команди visit() у робота немає — але ти можеш її створити!',
-  task:'Створи функцію заїзду й рознеси 3 посилки.',
+  pkAtStart:1,goals:{lines:10,energy:62}},
+ {sec:6,title:'Розворот',tag:'Функції def',
+  story:'Три будинки стоять у глухих заїздах. До кожного треба заїхати й розвернутися. Команди turn_around() у робота немає — але ти можеш її створити!',
+  task:'Створи функцію розвороту й рознеси 3 посилки по заїздах.',
   goal:'3 адреси отримали посилки; є власна функція.',
-  plan:['Створи def visit(): угору, крок, доставити, вниз, крок, праворуч','Забери 3 посилки','У циклі: доїдь до заїзду й виклич visit()'],
-  req:['def','for'],cmds:['move_forward','turn_right','turn_left','turn_up','turn_down','pick_up','deliver'],
+  plan:['Створи def turn_around(): з двома поворотами','Забери 3 посилки','Для кожного заїзду: доїдь, заїдь, доставь, розвернись, виїдь, поверни','Загорни повтор у цикл'],
+  req:['def','for'],cmds:['move_forward','turn_left','turn_right','pick_up','deliver'],
   learn:{t:'Власна функція',x:'def створює нову команду з кількох інших. Сама по собі вона нічого не робить — лише коли її викликати.',c:'def jump():\n    move_forward()\n    move_forward()\n\njump()   # виклик'},
-  hints:['Тіло visit(): 6 команд, остання — turn_right(), щоб їхати далі.','Заїзди через кожні 3 клітинки, глибина — 1.'],
-  maps:[{rows:['############','####D##D##D#','#>.........#','#T##T##T##T#'],pk:{'1,2':3}}],goals:{lines:12,energy:30}},
+  hints:['def turn_around(): turn_left() двічі.','Заїзди через кожні 3 клітинки, глибина — 1.'],
+  maps:[{rows:['############','####D##D##D#','#>.........#','#T##T##T##T#'],pk:{'1,2':3}}],goals:{lines:13,energy:33}},
  {sec:6,title:'Глибокі заїзди',tag:'Параметри функції',
   story:'Тепер заїзди різної глибини: 1, 2 і 3 клітинки. Одна функція має вміти заїхати на будь-яку глибину.',
   task:'Напиши функцію з параметром глибини й доставь 3 посилки.',
   goal:'3 адреси отримали посилки; функція з параметром.',
-  plan:['def visit(depth): заїхати вгору на depth, доставити, повернутися вниз','Виклич її з різними числами','Бонус: виклич її в циклі зі змінною циклу'],
-  req:['defParam'],cmds:['move_forward','turn_right','turn_left','turn_up','turn_down','pick_up','deliver'],
+  plan:['def visit(depth): заїхати на depth, доставити, повернутися','Виклич її з різними числами','Бонус: виклич її в циклі зі змінною циклу'],
+  req:['defParam'],cmds:['move_forward','turn_left','turn_right','pick_up','deliver'],
   learn:{t:'Параметр функції',x:'Параметр — змінна всередині функції, яка отримує значення під час виклику.',c:'def go(n):\n    move_forward(n)\n\ngo(2)   # n = 2'},
   hints:['Заїзди на відстані 3 клітинки один від одного.','for depth in range(1, 4): … visit(depth)'],
-  maps:[{rows:['###########','#########D#','######D##.#','###D##.##.#','>.........#','#T##T##T###'],pk:{'0,4':3}}],goals:{lines:12,energy:36}},
+  maps:[{rows:['###########','#########D#','######D##.#','###D##.##.#','>.........#','#T##T##T###'],pk:{'0,4':3}}],goals:{lines:15,energy:39}},
  {sec:7,title:'Нічна зміна',tag:'Оптимізація',
   story:'Фінальний іспит оператора: вулиця спускається уступами, п\'ять адрес, і щоночі вони різні. Потрібна коротка, надійна й економна програма.',
   task:'Забери 5 посилок і доставь їх на всі адреси вздовж уступів. Програма має працювати на обох мапах.',
   goal:'Усі адреси отримали посилки на обох мапах.',
-  plan:['Забери посилки циклом','Пройди 3 уступи: 4 клітинки праворуч, 2 вниз','На кожній клітинці перевіряй, чи це адреса','Для ★★★: їдь, лише поки є посилки, а напрямок обирай датчиком'],
-  req:['for','if',['maxLines',14]],cmds:['move_forward','turn_right','turn_left','turn_up','turn_down','pick_up','deliver','at_destination','has_package','right_is_clear'],
-  learn:{t:'Вкладені цикли',x:'Цикл можна вкласти в інший цикл. Внутрішній повністю виконується на кожному повторі зовнішнього.',c:'for ledge in range(3):\n    turn_right()\n    for step in range(4):\n        ...'},
-  hints:['Зовнішній цикл — уступи, внутрішні — кроки праворуч і вниз.','Після кожного кроку: if at_destination(): deliver().','Коротший шлях: while has_package() — і якщо праворуч вільно, повертай праворуч, інакше вниз.'],
+  plan:['Забери посилки циклом','Пройди 3 уступи: 4 клітинки праворуч, 2 вниз','На кожній клітинці перевіряй, чи це адреса','Для ★★★: їдь, лише поки є посилки, а повертай, коли попереду зайнято'],
+  req:['for','if',['maxLines',14]],cmds:['move_forward','turn_left','turn_right','pick_up','deliver','at_destination','has_package','front_is_clear'],
+  learn:{t:'Вкладені цикли',x:'Цикл можна вкласти в інший цикл. Внутрішній повністю виконується на кожному повторі зовнішнього.',c:'for ledge in range(3):\n    for step in range(4):\n        ...\n    turn_right()'},
+  hints:['Зовнішній цикл — уступи, внутрішні — кроки праворуч і вниз.','Після кожного кроку: if at_destination(): deliver().','Коротший шлях: while has_package() — і якщо попереду не вільно, turn_right().'],
   maps:[{rows:['###############','#>.D..##T##T###','#T###D#########','##T##...D.##T##','#######T#.#####','#T##T####D..D.#','###########T#.#','##T##T##T####.#','###############'],pk:{'1,1':5}},
         {rows:['###############','#>D...##T##T###','#T###.#########','##T##D.D..##T##','#######T#.#####','#T##T####.D...#','###########T#D#','##T##T##T####.#','###############'],pk:{'1,1':5}}],
-  goals:{lines:10,energy:61}},
+  goals:{lines:8,energy:61}},
 ];
 const RCOL={sky:'#8ec5ee',coral:'#ee8f80',mint:'#86cfa8',butter:'#f2d06b',lilac:'#bba8ee',peach:'#f4ad86',pink:'#f4a3c4',graphite:'#8a87a3',gold:'#d9a93a'};
 const RDEF={color:'sky',head:'round',eyes:'dots',top:'ball',move:'wheels',box:'box'};
@@ -1309,7 +1310,7 @@ const CROP={head:'-34 -56 68 56',eyes:'-22 -44 44 30',top:'-30 -76 60 50',move:'
 const $=id=>document.getElementById(id);
 const KEY='rc2-v1';
 const ST=(()=>{let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}return Object.assign({done:{},code:{},speed:2,sound:true,hints:{},last:0},d)})();
-if(!ST.abs){for(const k in ST.code)if(/turn_|left_is|right_is/.test(ST.code[k]))delete ST.code[k];ST.abs=1;try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}} /* повороти стали «як на екрані»: старі програми з ними не підходять, зірки лишаються */
+if(ST.abs!==2){for(const k in ST.code)if(/turn_|(left|right|up|down)_is/.test(ST.code[k]))delete ST.code[k];ST.abs=2;try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}} /* повороти змінилися: старі програми з ними прибираємо, зірки лишаються */
 if(![1,2,3].includes(ST.speed))ST.speed=ST.speed>3?3:2;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
 let TEACH=false;try{TEACH=localStorage.getItem('itm-teacher')==='1'}catch(e){}
@@ -1342,12 +1343,12 @@ function setSnd(){sndBtn.innerHTML=SND.on?'<svg viewBox="0 0 24 24"><path class=
   sndBtn.setAttribute('aria-pressed',String(SND.on));sndBtn.title=SND.on?'Звук увімкнено':'Звук вимкнено'}
 sndBtn.onclick=()=>{SND.on=!SND.on;ST.sound=SND.on;save();setSnd();SND.click()};
 
-const CMDS=['move_forward','turn_left','turn_right','turn_up','turn_down','pick_up','deliver'];
-const SENS=['front_is_clear','left_is_clear','right_is_clear','up_is_clear','down_is_clear','at_package','at_destination','has_package'];
+const CMDS=['move_forward','turn_left','turn_right','pick_up','deliver'];
+const SENS=['front_is_clear','left_is_clear','right_is_clear','at_package','at_destination','has_package'];
 const BIS=['range','print','len','abs','min','max','str','int'];
 const KWS=['if','elif','else','while','for','in','def','return','pass','break','continue','and','or','not'];
 function tokCls(t){
-  if(t==='move_forward')return 't-mv';if(t.startsWith('turn_'))return 't-turn';if(t==='pick_up'||t==='deliver')return 't-box';
+  if(t==='move_forward')return 't-mv';if(t==='turn_left'||t==='turn_right')return 't-turn';if(t==='pick_up'||t==='deliver')return 't-box';
   if(['for','while','in','break','continue'].includes(t))return 't-loop';if(['if','elif','else','not','and','or'].includes(t))return 't-cond';return 't-fn'}
 const TOKRE=/(#.*$)|("[^"]*"?|'[^']*'?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_Ѐ-ӿ][A-Za-z0-9_Ѐ-ӿ]*)|([=<>!+\-*/%]+)/g;
 function hlLine(l){let out='',last=0,m,afterDef=false;TOKRE.lastIndex=0;
@@ -1430,9 +1431,9 @@ function snip(t){if(src.readOnly)return;const c=t.indexOf('|');const txt=t.repla
   const p=src.selectionStart,ls=lineStart(p),cur=src.value.slice(ls,lineEnd(p));
   let pre='';if(cur.trim()&&p===lineEnd(p)){const ind=cur.match(/^ */)[0].length+(/:\s*$/.test(cur)?4:0);pre='\n'+' '.repeat(ind)}
   if(quiet)insQuiet(pre+txt);else ins(pre+txt);if(c>=0){const e=src.selectionStart-(txt.length-c);src.setSelectionRange(e,e)}}
-const ICO={move_forward:'i-fwd',turn_left:'i-left',turn_right:'i-right',turn_up:'i-up',turn_down:'i-down',pick_up:'i-pkg',deliver:'i-pkg'};
+const ICO={move_forward:'i-fwd',turn_left:'i-left',turn_right:'i-right',pick_up:'i-pkg',deliver:'i-pkg'};
 const PCATS=[
- {n:'Рух',k:'mv',from:1,items:L=>L.cmds.filter(c=>c==='move_forward'||c.startsWith('turn_')).map(c=>[c+'()',c==='move_forward'?'mv':'turn',ICO[c],c+'()']).concat(L.sec>=2&&L.cmds.includes('move_forward')?[['move_forward(n)','mv','i-fwd','move_forward(|)']]:[])},
+ {n:'Рух',k:'mv',from:1,items:L=>L.cmds.filter(c=>['move_forward','turn_left','turn_right'].includes(c)).map(c=>[c+'()',c==='move_forward'?'mv':'turn',ICO[c],c+'()']).concat(L.sec>=2&&L.cmds.includes('move_forward')?[['move_forward(n)','mv','i-fwd','move_forward(|)']]:[])},
  {n:'Посилки',k:'box',from:1,items:L=>L.cmds.filter(c=>c==='pick_up'||c==='deliver').map(c=>[c+'()','box','i-pkg',c+'()'])},
  {n:'Датчики',k:'sens',from:4,items:L=>L.cmds.filter(c=>SENS.includes(c)).map(c=>[c+'()','sens','i-eye',c+'()'])},
  {n:'Цикли',k:'loop',from:3,items:L=>[['for i in range():','loop','i-rep','for i in range(|):']].concat(L.sec>=4?[['while :','loop','i-while','while |:']]:[]),c:true},
@@ -1705,7 +1706,7 @@ function showWin(stars,lines,energy,lOK,eOK,gain){
   $('wAgain').onclick=()=>{d.close();reset()};
 }
 
-const BLK={fwd:['Крок вперед','i-fwd'],left:['Поворот ліворуч','i-left'],right:['Поворот праворуч','i-right'],up:['Поворот угору','i-up'],down:['Поворот униз','i-down'],rep:['Повторити','i-rep'],while:['Поки не вдома','i-while'],if:['Якщо кущ','i-if']};
+const BLK={fwd:['Крок вперед','i-fwd'],left:['Поворот ліворуч','i-left'],right:['Поворот праворуч','i-right'],rep:['Повторити','i-rep'],while:['Поки не вдома','i-while'],if:['Якщо кущ','i-if']};
 function blkHTML(n,mini){const [l,ic]=BLK[n.t];const h=`<span class="bh"><span class="ico"><svg viewBox="0 0 24 24"><use href="#${ic}"/></svg></span>${l}${n.t==='rep'?' '+n.n:''}</span>`;
   const mouth=list=>`<span class="mouth"><span class="arm"></span><span class="list">${list.map(x=>blkHTML(x)).join('')}</span></span>`;
   if(n.body&&!mini)return `<span class="blk c k-${n.t}">${h}${mouth(n.body)}<span class="foot"></span></span>`;
@@ -1713,15 +1714,15 @@ function blkHTML(n,mini){const [l,ic]=BLK[n.t];const h=`<span class="bh"><span c
   return `<span class="blk${mini?' mini':''} k-${n.t}">${h}</span>`}
 const WAS={
  0:{b:[{t:'fwd'}],py:'move_forward()'},
- 1:{b:[{t:'right'},{t:'down'}],py:'turn_right()\nturn_down()'},
+ 1:{b:[{t:'left'},{t:'right'}],py:'turn_left()\nturn_right()'},
  3:{b:[{t:'rep',n:5,body:[{t:'fwd'}]}],py:'move_forward(5)'},
- 5:{b:[{t:'rep',n:3,body:[{t:'fwd'},{t:'down'},{t:'fwd'},{t:'right'}]}],py:'for i in range(3):\n    move_forward()\n    turn_down()\n    move_forward()\n    turn_right()'},
+ 5:{b:[{t:'rep',n:3,body:[{t:'fwd'},{t:'left'}]}],py:'for i in range(3):\n    move_forward()\n    turn_left()'},
  9:{b:[{t:'while',body:[{t:'fwd'}]}],py:'while not at_destination():\n    move_forward()'},
- 10:{b:[{t:'if',then:[{t:'down'}],else:[{t:'fwd'}]}],py:'if not front_is_clear():\n    turn_down()\nelse:\n    move_forward()'}
+ 10:{b:[{t:'if',then:[{t:'right'}],else:[{t:'fwd'}]}],py:'if not front_is_clear():\n    turn_right()\nelse:\n    move_forward()'}
 };
 const wasHTML=w=>`<div class="was"><small>Так це виглядало блоками</small><div style="display:flex;flex-direction:column;align-items:flex-start">${w.b.map(x=>blkHTML(x)).join('')}</div><span class="arr"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span><div class="snip">${w.py.split('\n').map(hlLine).join('\n')}</div></div>`;
 function renderHowto(){
-  const rows=[[{t:'fwd'},'move_forward()'],[{t:'left'},'turn_left()'],[{t:'right'},'turn_right()'],[{t:'up'},'turn_up()'],[{t:'down'},'turn_down()'],[{t:'rep',n:3},'for i in range(3):'],[{t:'while'},'while not at_destination():'],[{t:'if'},'if not front_is_clear():']];
+  const rows=[[{t:'fwd'},'move_forward()'],[{t:'left'},'turn_left()'],[{t:'right'},'turn_right()'],[{t:'rep',n:3},'for i in range(3):'],[{t:'while'},'while not at_destination():'],[{t:'if'},'if not front_is_clear():']];
   $('howto').innerHTML=rows.map(([b,c])=>`<div>${blkHTML(b,true)}<span class="eq">=</span><code>${hlLine(c)}</code></div>`).join('')+`<div><span>Нові в 2.0:</span><code>${hlLine('pick_up()')}</code><code>${hlLine('deliver()')}</code></div>`;
 }
 
@@ -1821,8 +1822,8 @@ document.addEventListener('keydown',e=>{
 function heroArt(){
   const rows=['##T#T##','#>....#','#T##T.#','#....D#','##T##T#'],ch=(x,y)=>(rows[y]||'')[x]||'#',m=(x,y)=>'#T'.includes(ch(x,y))?ch(x,y):'.';
   const pts=[[1,1],[5,1],[5,3]].map(([x,y])=>`${x*TS+32},${y*TS+32}`).join(' ');
-  const code=['pick_up()','move_forward(4)','turn_down()','move_forward(2)','deliver()'];
-  const col={move_forward:'#9fcdf0',turn_down:'#cdbdf2',pick_up:'#bfe3cf',deliver:'#bfe3cf'};
+  const code=['pick_up()','move_forward(4)','turn_right()','move_forward(2)','deliver()'];
+  const col={move_forward:'#9fcdf0',turn_right:'#cdbdf2',pick_up:'#bfe3cf',deliver:'#bfe3cf'};
   const tl=t=>{let s='',m2;const re=/([a-z_]+)|(\d+)|([^\w]+)/g;while((m2=re.exec(t))){const c=m2[1]?(col[m2[1]]||'#d6d8e3'):m2[2]?'#f0b58a':'#9a9caf';s+=`<tspan fill="${c}">${esc(m2[0])}</tspan>`}return s};
   return `<svg viewBox="0 0 560 430" role="img" aria-label="Робот-кур'єр їде нічним містом за програмою на Python">
    <g transform="translate(70 26)">${groundSVG(7,5,m,'h',{x:1,y:1})}
@@ -1868,7 +1869,7 @@ function demoTick(){clearTimeout(DM.t);DM.t=setTimeout(demoTick,480);const w=DM.
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const b=$('d-bot');if(!b)return;const P=DM.p,cur=P[DM.i%P.length],nx=P[(DM.i+1)%P.length];
   const nd=nx[0]>cur[0]?1:nx[0]<cur[0]?3:nx[1]>cur[1]?2:0;
-  if(nd!==w.r.d){const df=(nd-w.r.d+4)%4;DM.rot+=df===1?90:df===3?-90:180;w.r.d=nd;b.querySelector('.dir').style.transform=`rotate(${DM.rot}deg)`;b.querySelector('.spr').innerHTML=botSprite(nd,w.carry);demoCode(['turn_up()','turn_right()','turn_down()','turn_left()'][nd]);demoLampMove();return}
+  if(nd!==w.r.d){const df=(nd-w.r.d+4)%4;DM.rot+=df===1?90:df===3?-90:180;const rt=w.r.d===2?nd===1:df!==3;w.r.d=nd;b.querySelector('.dir').style.transform=`rotate(${DM.rot}deg)`;b.querySelector('.spr').innerHTML=botSprite(nd,w.carry);demoCode(rt?'turn_right()':'turn_left()');demoLampMove();return}
   DM.i++;if(DM.i%P.length===0){const st=JSON.parse(DM.start);w.pk=st.pk;w.dest=st.dest;w.carry=0;$('d-objs').innerHTML=objsSVG(w)}
   w.r.x=nx[0];w.r.y=nx[1];b.style.transform=`translate(${nx[0]*TS+32}px,${nx[1]*TS+32}px)`;demoCode('move_forward()');demoLampMove();
   const k=nx[0]+','+nx[1];
